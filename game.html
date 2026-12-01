@@ -321,7 +321,7 @@ body.flash::before{content:"";position:fixed;inset:0;background:rgba(52,211,153,
   <div class="hud">
     <div class="hud-top"><b id="hud-lv">LV.1</b><span>금융 탐험가</span><span class="hud-xp" id="hud-xp">0 / 250 XP</span></div>
     <div class="hud-bar"><i id="hud-bar"></i></div>
-    <div class="hud-sub"><span>최고 점수 <b id="hud-best">0</b></span><span>최대 콤보 <b id="hud-combo">×0</b></span></div>
+    <div class="hud-sub"><span>최고 기록 <b id="hud-best">0</b></span><span>최대 콤보 <b id="hud-combo">×0</b></span></div>
   </div>
 
   <!-- ===== HOME ===== -->
@@ -1021,7 +1021,8 @@ function endRound(quit){
   var acc = total ? R.right / total : 0;
   var mode = R.kind;
   var prev = store.best[mode] || 0;
-  var record = !quit && R.score > prev;
+  var valid = !quit && total >= Math.min(5, R.qs.length);
+  var record = valid && R.score > prev;
   if (record) store.best[mode] = R.score;
   if (R.maxCombo > store.bestCombo) store.bestCombo = R.maxCombo;
   store.xp += R.xp;
@@ -1039,6 +1040,7 @@ function endRound(quit){
     grade: gradeOf(acc, R.maxCombo),
     record: record,
     quit: !!quit,
+    valid: valid,
     best: store.best[mode],
     acc: Math.round(acc * 100)
   };
@@ -1059,10 +1061,12 @@ function showResult(d){
   html += '<div><b>×' + d.maxCombo + '</b><span>최대 콤보</span></div>';
   html += '<div><b>+' + fmt(d.xp) + '</b><span>XP</span></div>';
   html += '</div>';
-  var weak = weakList().length;
-  if (d.quit) html += '<p class="weaknote">중간에 그만둔 라운드예요 · 최고 점수에는 반영되지 않습니다</p>';
-  if (weak) html += '<p class="weaknote">틀린 용어는 약점 노트에 저장됐어요 · 지금 약점 ' + weak + '개</p>';
-  else if (d.total && !d.quit) html += '<p class="weaknote">틀린 용어가 없어요. 최고 점수 ' + fmt(d.best) + '점</p>';
+  var weak = weakList().length, notes = [];
+  if (d.quit) notes.push('중간에 그만둔 라운드예요 · 최고 점수에는 반영되지 않습니다');
+  else if (d.valid === false) notes.push('5문제 이상 푼 라운드부터 최고 점수에 반영돼요');
+  if (weak) notes.push('틀린 용어는 약점 노트에 저장 · 지금 약점 ' + weak + '개');
+  if (d.best) notes.push('이 모드 최고 ' + fmt(d.best) + '점');
+  if (notes.length) html += '<p class="weaknote">' + notes.join('<br>') + '</p>';
   html += '<div class="resactions">';
   html += '<button class="btn primary" type="button" id="res-again">한 번 더</button>';
   html += '<button class="btn" type="button" id="res-weak">약점만 복습' + (weak ? ' (' + weak + ')' : '') + '</button>';
