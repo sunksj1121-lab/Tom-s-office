@@ -58,6 +58,7 @@ button{font-family:inherit}
 .hud-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#38BDF8,#34D399);transition:width .35s}
 .hud-sub{display:flex;gap:16px;margin-top:6px;font-size:10px;color:var(--dim2);font-weight:700;font-variant-numeric:tabular-nums}
 .hud-sub b{color:#C7DAEE}
+body.playing .hud{display:none}
 
 /* ---------- screens ---------- */
 .screen{display:none}
@@ -151,8 +152,8 @@ button{font-family:inherit}
 .feverchip.on{display:inline-block;animation:fpulse 1s infinite}
 @keyframes fpulse{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,.55)}50%{box-shadow:0 0 0 7px rgba(251,191,36,0)}}
 .linerow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.hearts{display:flex;gap:3px;font-size:13px;line-height:1}
-.hearts i{font-style:normal;opacity:.22;filter:grayscale(1);transition:.2s}
+.hearts{display:flex;gap:3px;font-size:13px;line-height:1;color:#FB7185}
+.hearts i{font-style:normal;opacity:.25;filter:grayscale(1);transition:.2s}
 .hearts i.on{opacity:1;filter:none;text-shadow:0 0 8px rgba(251,113,133,.65)}
 .hearts i.pop{animation:hp .4s}
 @keyframes hp{0%{transform:scale(1.5)}100%{transform:scale(1)}}
@@ -231,7 +232,7 @@ body.flash::before{content:"";position:fixed;inset:0;background:rgba(52,211,153,
 .arcprompt .pl{display:block;font-size:9px;font-weight:900;letter-spacing:.9px;color:var(--cyan);margin-bottom:4px}
 .arcprompt b{display:block;font-size:15px;font-weight:900;letter-spacing:-.3px;color:#F2FAFF;line-height:1.3}
 .arcprompt em{display:block;font-style:normal;font-size:10px;color:var(--dim2);line-height:1.45;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.arena{position:relative;height:min(48vh,380px);min-height:290px;border-radius:16px;border:1px solid rgba(56,189,248,.22);background:radial-gradient(600px 300px at 50% 110%,rgba(56,189,248,.12),transparent 70%),#050C16;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.arena{position:relative;height:min(48vh,380px);min-height:270px;border-radius:16px;border:1px solid rgba(56,189,248,.22);background:radial-gradient(600px 300px at 50% 110%,rgba(56,189,248,.12),transparent 70%),#050C16;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .arena::after{content:"";position:absolute;left:0;right:0;bottom:44px;height:1px;background:linear-gradient(90deg,transparent,rgba(56,189,248,.4),transparent)}
 .blk{position:absolute;left:0;top:0;padding:8px 11px;border-radius:11px;background:linear-gradient(180deg,#16304C,#102438);border:1px solid rgba(125,211,252,.4);color:#EAF6FF;font-size:12.5px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.4),0 0 12px rgba(56,189,248,.12);will-change:transform;max-width:88%;overflow:hidden;text-overflow:ellipsis}
 .blk.ok{border-color:rgba(52,211,153,.5)}
@@ -297,6 +298,7 @@ body.flash::before{content:"";position:fixed;inset:0;background:rgba(52,211,153,
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast.good{border-color:rgba(52,211,153,.5)}
 .toast.bad{border-color:rgba(251,113,133,.55)}
+@media (max-height:700px){.arena{height:min(42vh,330px);min-height:240px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -729,6 +731,7 @@ function vibrate(ms){ try { if (navigator.vibrate) navigator.vibrate(ms); } catc
 /* ---------------- screens ---------------- */
 function go(name){
   $$('.screen').forEach(function(s){ s.classList.toggle('on', s.id === 'screen-' + name); });
+  document.body.classList.toggle('playing', name === 'play' || name === 'match' || name === 'arcade');
   if (name !== 'play'){ stopTimer(); }
   if (name !== 'arcade' && A) arcStop();
   window.scrollTo(0, 0);
@@ -825,6 +828,7 @@ function startRound(kind, mode, timeLimit){
   document.body.classList.remove('fever');
   $('#p-fever').classList.remove('on');
   $('#p-combo').classList.remove('on', 'hot');
+  $('#p-kind').textContent = kind === 'blank' ? '✍️ 빈칸 채우기' : '⚡ 스피드 퀴즈';
   go('play');
   renderQuestion();
 }
@@ -876,22 +880,19 @@ function renderQuestion(){
   $('#p-score').textContent = fmt(R.score);
   paintHearts();
   paintCombo();
-  var title = $('#p-title'), kicker = $('#p-kicker'), sub = $('#p-sub'), topkind = $('#p-kind');
+  var title = $('#p-title'), kicker = $('#p-kicker'), sub = $('#p-sub');
   if (q.dir === 't2d'){
     kicker.textContent = '용어 → 뜻';
-    topkind.textContent = '용어 → 뜻';
     title.className = 'p-title';
     title.textContent = q.t.t;
     sub.textContent = '이 용어의 뜻은?';
   } else if (q.dir === 'd2t'){
     kicker.textContent = '뜻 → 용어';
-    topkind.textContent = '뜻 → 용어';
     title.className = 'p-title def';
     title.textContent = q.t.d;
     sub.textContent = '이 뜻에 맞는 용어는?';
   } else {
     kicker.textContent = '빈칸 채우기';
-    topkind.textContent = '빈칸 채우기';
     title.className = 'p-title cloze';
     title.innerHTML = esc(q.before) + '<span class="blank">?</span>' + esc(q.after);
     sub.textContent = '빈칸에 들어갈 말은?';
