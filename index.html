@@ -759,8 +759,11 @@ window.addEventListener('load', function(){
   var host = document.getElementById('wnmap');
   if (!host || !window.L) return;
   var map = L.map(host,{zoomControl:false,attributionControl:true,scrollWheelZoom:false,worldCopyJump:true,minZoom:1,maxZoom:5}).setView([24,44],1);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
-    subdomains:'abcd',maxZoom:5,minZoom:1,attribution:'&copy; OpenStreetMap &copy; CARTO'
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{
+    maxZoom:5,minZoom:1,attribution:'Tiles &copy; Esri — Esri, DeLorme, NAVTEQ'
+  }).addTo(map);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{
+    maxZoom:5,minZoom:1
   }).addTo(map);
   var sum = document.getElementById('wnsum');
   function show(x){

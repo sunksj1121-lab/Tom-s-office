@@ -231,7 +231,7 @@ footer .row2{margin-top:5px}
 
 /* leaflet overrides */
 .leaflet-container{background:#0B1526;font-family:inherit}
-.leaflet-tile{filter:saturate(.82) brightness(.92)}
+.leaflet-tile{filter:saturate(.9)}
 .leaflet-control-attribution{background:rgba(9,15,29,.8)!important;color:#5d7089!important;font-size:8.5px!important}
 .leaflet-control-attribution a{color:#7E94AF!important}
 .leaflet-bar a{background:#16223A!important;color:#E9F0F9!important;border-color:rgba(255,255,255,.12)!important}
@@ -390,7 +390,7 @@ footer .row2{margin-top:5px}
     <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
       <div>마지막 업데이트 <span id="ts">2026-12-01 14:20 KST</span> · 출처: 연합뉴스 · KBS · CNA(로이터) · 대만 국방부 · 산업통상부</div>
-      <div class="row2">지도 타일 © OpenStreetMap · © CARTO · 경계 표기는 원자료 기준입니다.</div>
+      <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
   </div>
@@ -460,12 +460,15 @@ const $$ = (s,r)=> Array.prototype.slice.call((r||document).querySelectorAll(s))
 
 /* ---------- 지도 ---------- */
 const map = L.map("map",{
-  zoomControl:true, worldCopyJump:true, minZoom:2, maxZoom:6,
+  zoomControl:true, worldCopyJump:true, minZoom:1, maxZoom:6,
   scrollWheelZoom:false, attributionControl:true
 }).setView([26,52],2);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{
-  subdomains:"abcd", maxZoom:6, minZoom:2,
-  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",{
+  maxZoom:6, minZoom:1,
+  attribution:'Tiles &copy; <a href="https://www.esri.com/">Esri</a> — Esri, DeLorme, NAVTEQ'
+}).addTo(map);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",{
+  maxZoom:6, minZoom:1
 }).addTo(map);
 
 const markers = {};
