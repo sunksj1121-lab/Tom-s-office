@@ -462,7 +462,7 @@ const $$ = (s,r)=> Array.prototype.slice.call((r||document).querySelectorAll(s))
 const map = L.map("map",{
   zoomControl:true, worldCopyJump:true, minZoom:1, maxZoom:6,
   scrollWheelZoom:false, attributionControl:true
-}).setView([26,52],2);
+}).setView([24,44],1);
 L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",{
   maxZoom:6, minZoom:1,
   attribution:'Tiles &copy; <a href="https://www.esri.com/">Esri</a> — Esri, DeLorme, NAVTEQ'
@@ -491,6 +491,11 @@ NEWS.forEach(function(p){
   markers[p.id] = m;
   layer.addLayer(m);
 });
+
+function fitWorld(anim){
+  map.fitBounds(L.latLngBounds(NEWS.map(function(p){return [p.lat,p.lng];})), {padding:[26,26], animate:!!anim, maxZoom:3});
+}
+setTimeout(function(){ map.invalidateSize(); fitWorld(false); }, 260);
 
 function showSummary(p){
   const box = $("#mapsum");
@@ -564,16 +569,17 @@ $$(".f").forEach(function(btn){
 
 /* ---------- 지도 초기 위치 ---------- */
 $("#reset").addEventListener("click",function(){
-  map.setView([26,52],2,{animate:true});
   $$(".f").forEach(function(x){x.classList.remove("on");});
   $('.f[data-cat="all"]').classList.add("on");
   layer.clearLayers();
   NEWS.forEach(function(p){ layer.addLayer(markers[p.id]); });
   $$(".nc").forEach(function(c){ c.style.display=""; });
+  fitWorld(true);
+  map.closePopup();
   $("#mapsum").innerHTML = '<div class="empty">지도의 마커를 누르면 그 지점의 오늘 뉴스 요약이 여기에 표시됩니다.</div>';
 });
 
-setTimeout(function(){ map.invalidateSize(); },220);
+setTimeout(function(){ map.invalidateSize(); fitWorld(false); },220);
 window.addEventListener("resize",function(){ map.invalidateSize(); });
 </script>
 </body>
