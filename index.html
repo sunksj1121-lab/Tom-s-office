@@ -536,6 +536,17 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 .gm-btn i{font-style:normal;font-size:16px;line-height:1}
 .gm-btn span{font-size:10px;font-weight:800}
 .gm-btn.clear{background:rgba(16,185,129,.16);border-color:rgba(52,211,153,.55);color:#A7F3D0}
+
+/* ---------- 🎮 금융용어 96 게임 진입 버튼 ---------- */
+.game-cta{display:flex;align-items:center;gap:11px;margin-top:11px;padding:13px 14px;border-radius:16px;text-decoration:none;background:linear-gradient(135deg,#0B1B30 0%,#102A44 55%,#0C2138 100%);border:1px solid rgba(56,189,248,.45);box-shadow:0 10px 24px rgba(10,30,55,.22),inset 0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden}
+.game-cta::before{content:"";position:absolute;right:-26px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.3),transparent 65%)}
+.game-cta .gi{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.4)}
+.game-cta .gt{flex:1;min-width:0;position:relative}
+.game-cta .gt b{display:block;font-size:13.5px;font-weight:900;color:#EAF6FF;letter-spacing:-.3px}
+.game-cta .gt span{display:block;font-size:10px;font-weight:700;color:#8FB6D6;margin-top:2px}
+.game-cta .ga{flex:0 0 auto;font-size:11px;font-weight:900;color:#04121F;background:linear-gradient(135deg,#7DD3FC,#38BDF8);padding:8px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(56,189,248,.35)}
+.game-cta:active{transform:scale(.99)}
+.gm-game{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px;padding:11px;border-radius:12px;text-decoration:none;font-size:12px;font-weight:900;color:#04121F;background:linear-gradient(135deg,#7DD3FC,#34D399);box-shadow:0 8px 20px rgba(56,189,248,.3)}
 </style>
 </head>
 <body>
@@ -552,6 +563,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
       · 관심주      📈 .wl 안 .wlx 카드 5개 (이름 · 시세 · 1~2줄 이슈) — 시세는 실행 시점 값으로
       · 향수·코디   🧴 .pf-now 추천 향수 · .pf-out 옷차림 1줄 · .pf-item.sel(보유 6종 중 오늘 추천)
       · 금융용어    🧠 복습장 — 아래 script 안 TERMS 배열(25~30개), 카드·퀴즈·숫자는 script 자동
+      · 금융게임    🎮 game.html — 96선 전체 데이터(assets/finance-terms.js)로 4개 모드 플레이
       · 입시 탭     #p-fudan · #p-sjtu · #p-pku · #p-ntu · #p-csca
       · 주식        국내 8종 카드 / 미국 9종 카드 / 주요 이슈 .tl
       · 데일리 탭   #p-mail(입학처 회신 상태, 개인정보 금지) · #p-words(금융용어 복습 6개 .wd) ·
@@ -598,6 +610,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
         <button class="gm-btn" type="button" data-go="sec-news"><i>🌍</i><span>세계뉴스</span></button>
         <button class="gm-btn" type="button" data-go="routine-card" id="gm-qbtn"><i>✅</i><span id="gm-qlbl">미션 0/5</span></button>
       </div>
+      <a class="gm-game" href="game.html">🎮 금융용어 96 게임 시작 →</a>
     </div>
   </section>
 
@@ -709,6 +722,11 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
         <span>이 기기에만 저장</span>
       </div>
     </div>
+    <a class="game-cta" href="game.html" aria-label="금융용어 96선 암기 게임 시작">
+      <span class="gi">🎮</span>
+      <span class="gt"><b>🎮 금융용어 게임 시작</b><span>스피드 퀴즈 · 카드 짝 · 빈칸 · 오답 피하기</span></span>
+      <span class="ga">PLAY</span>
+    </a>
   </section>
 
   <!-- ===== 대학별 D-day ===== -->
@@ -1040,7 +1058,12 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <!-- ===== 금융용어 복습장 ===== -->
   <section>
-    <div class="h"><h2>🧠 금융용어 복습장</h2><span>1~11회차 · 30개</span></div>
+    <div class="h"><h2>🧠 금융용어 복습장</h2><span>96선 전체 · 4가지 게임</span></div>
+    <a class="game-cta" href="game.html" aria-label="금융용어 96선 암기 게임 시작" style="margin:0 0 11px">
+      <span class="gi">🎮</span>
+      <span class="gt"><b>🎮 금융용어 96선 게임</b><span>96개 전체 수록 · 콤보·피버·오답 자동 수집</span></span>
+      <span class="ga">PLAY</span>
+    </a>
     <div class="tabs" role="tablist">
       <button class="tab on" data-tab="fc" role="tab">🃏 플래시카드</button>
       <button class="tab" data-tab="qz" role="tab">✅ 4지선다 퀴즈</button>
