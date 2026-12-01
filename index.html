@@ -240,6 +240,17 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 <body>
 <div class="wrap">
 
+  <!--
+    [자동 갱신 지도]  내용을 바꿀 때는 아래 블록의 숫자·문구만 교체합니다.
+      · 배너 말풍선  #bubble
+      · 요약 4칸    .grid 안의 .tile 4개 (CSCA / 입시 / 주식 / 금융용어)
+      · 입시 탭     #p-fudan · #p-sjtu · #p-pku · #p-ntu · #p-csca
+      · 주식        국내 8종 카드 / 미국 9종+1 카드 / 주요 이슈 .tl
+      · 학습·루틴   #bar 의 data-w(진도 %)와 .prog-head 숫자, .routine 항목
+      · 푸터        #ts (마지막 업데이트 시각, KST)
+    D-day는 스크립트가 12/19 기준으로 자동 계산하므로 손대지 않습니다.
+  -->
+
   <!-- ===== HERO ===== -->
   <div class="hero">
     <div class="hero-top">
@@ -427,11 +438,11 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 <script>
 /* ---------- CSCA D-day (12/19, KST) ---------- */
 (function(){
-  var exam = new Date('2026-12-19T00:00:00+09:00');
+  var examDay = Date.UTC(2026, 11, 19); /* 12/19 KST */
   var now = new Date();
-  var kstNow = new Date(now.getTime() + (now.getTimezoneOffset()*60000) + 9*3600000);
-  var kstToday = new Date(kstNow.getFullYear(), kstNow.getMonth(), kstNow.getDate());
-  var d = Math.round((exam - kstToday) / 86400000);
+  var kstNow = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + 9 * 3600000);
+  var todayUTC = Date.UTC(kstNow.getFullYear(), kstNow.getMonth(), kstNow.getDate());
+  var d = Math.round((examDay - todayUTC) / 86400000);
   var txt = d > 0 ? ('D-' + d) : (d === 0 ? 'D-DAY' : ('D+' + (-d)));
   var el = document.getElementById('dday');
   if (el) el.textContent = txt;
