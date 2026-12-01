@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>World News Map · Tom</title>
+<meta name="description" content="세계 지도로 보는 오늘의 국제정세 — WORLD NEWS MAP">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="World News">
+<link rel="manifest" href="news-manifest.json">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --bg:#0A1020;
+  --bg-2:#0D1526;
+  --card:#121C31;
+  --card-2:#16223A;
+  --ink:#E9F0F9;
+  --ink-2:#A9BBD1;
+  --muted:#7E94AF;
+  --line:rgba(255,255,255,.075);
+  --line-2:rgba(255,255,255,.14);
+  --diplo:#4C9BFF;
+  --conflict:#FF5D62;
+  --econ:#2BD69B;
+  --tech:#A88BFF;
+  --sec:#FFC14D;
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(900px 420px at 15% -8%, rgba(76,155,255,.14) 0%, rgba(76,155,255,0) 62%),
+    radial-gradient(700px 380px at 92% 4%, rgba(255,93,98,.10) 0%, rgba(255,93,98,0) 60%),
+    var(--bg);
+  color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.45;
+  padding-bottom:calc(26px + env(safe-area-inset-bottom));
+}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 13px}
+
+/* ================= header ================= */
+.top{
+  position:sticky;top:0;z-index:800;
+  background:rgba(9,15,29,.92);
+  backdrop-filter:saturate(140%) blur(10px);
+  -webkit-backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top);
+}
+.top-in{display:flex;align-items:center;gap:9px;padding:11px 0 9px}
+.logo{
+  display:flex;align-items:center;gap:8px;font-size:16px;font-weight:900;letter-spacing:-.4px;
+}
+.logo .globe{
+  width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:13px;
+  background:linear-gradient(140deg,#4C9BFF,#2BD69B);color:#08111f;
+}
+.logo b{color:#fff}
+.logo span{color:var(--muted);font-weight:700;font-size:10.5px;letter-spacing:.4px;margin-left:1px}
+.live{
+  display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:900;letter-spacing:.7px;
+  color:#0A1020;background:#FF5D62;padding:3px 7px;border-radius:6px;
+}
+.live i{width:5px;height:5px;border-radius:50%;background:#0A1020;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.top-meta{margin-left:auto;text-align:right;font-size:10px;color:var(--muted);font-weight:700;line-height:1.35}
+.top-meta b{display:block;color:var(--ink-2);font-size:11.5px;font-variant-numeric:tabular-nums}
+
+/* ticker */
+.ticker{
+  position:relative;overflow:hidden;display:flex;align-items:center;gap:0;
+  border-top:1px solid var(--line);background:rgba(255,93,98,.06);
+}
+.ticker-tag{
+  flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:7px 10px 7px 2px;
+  font-size:10px;font-weight:900;letter-spacing:.8px;color:#FF8A8E;
+  background:linear-gradient(90deg,rgba(10,16,32,1) 55%,rgba(10,16,32,0));
+  position:relative;z-index:2;
+}
+.ticker-tag::after{content:"";width:1px;height:12px;background:var(--line-2)}
+.tk-view{flex:1;overflow:hidden;position:relative;height:29px}
+.tk-run{
+  position:absolute;display:flex;align-items:center;gap:26px;white-space:nowrap;height:29px;
+  animation:slide 42s linear infinite;
+}
+.tk-run:hover{animation-play-state:paused}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-2);font-weight:650}
+.tk b{color:var(--ink);font-weight:800}
+.tk .n{font-style:normal;font-size:9px;font-weight:900;padding:2px 5px;border-radius:4px;color:#0A1020}
+.tk .n.diplo{background:var(--diplo)}
+.tk .n.conflict{background:var(--conflict)}
+.tk .n.econ{background:var(--econ)}
+.tk .n.tech{background:var(--tech)}
+.tk .dotsep{width:4px;height:4px;border-radius:50%;background:#33445e}
+
+/* ================= shell ================= */
+.shell{padding-top:13px}
+.card{
+  background:linear-gradient(180deg,var(--card) 0%,#111a2d 100%);
+  border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 10px 30px rgba(0,0,0,.28);
+}
+.chead{display:flex;align-items:center;gap:8px;padding:12px 14px 10px}
+.chead h2{margin:0;font-size:14px;font-weight:900;letter-spacing:-.3px}
+.chead .en{font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:.8px}
+.chead .sp{margin-left:auto;font-size:10px;font-weight:800;color:var(--muted)}
+.rst{
+  font-family:inherit;font-size:10px;font-weight:800;color:var(--ink-2);cursor:pointer;
+  background:var(--card-2);border:1px solid var(--line-2);border-radius:999px;padding:4px 9px;
+}
+.rst:hover{border-color:var(--diplo);color:#fff}
+
+/* map */
+#map{height:290px;background:#0B1526;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#mapcard{overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:9px;padding:9px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}
+.lg{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:750;color:var(--muted)}
+.lg i{width:7px;height:7px;border-radius:50%}
+.mapsum{padding:11px 14px 13px;min-height:62px}
+.mapsum .empty{font-size:11.5px;color:var(--muted);line-height:1.5}
+.mapsum .ms-top{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.mapsum .ms-top .pl{font-size:11px;font-weight:900;color:#fff}
+.mapsum .ms-top .tm{font-size:9.5px;color:var(--muted);font-weight:700;margin-left:auto}
+.mapsum h3{margin:0 0 4px;font-size:13px;font-weight:850;line-height:1.35;letter-spacing:-.2px}
+.mapsum p{margin:0;font-size:11px;color:var(--ink-2);line-height:1.5}
+.mapsum a{display:inline-block;margin-top:6px;font-size:10px;font-weight:800;color:var(--diplo);text-decoration:none}
+
+/* category badge */
+.bdg{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:900;letter-spacing:.2px;padding:2.5px 6px;border-radius:5px}
+.bdg.diplo{background:rgba(76,155,255,.16);color:#8CC0FF}
+.bdg.conflict{background:rgba(255,93,98,.16);color:#FF9EA1}
+.bdg.econ{background:rgba(43,214,155,.14);color:#6FE8C0}
+.bdg.tech{background:rgba(168,139,255,.16);color:#C4B2FF}
+.bdg.sec{background:rgba(255,193,77,.16);color:#FFD48A}
+
+/* filters */
+.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:13px 1px 11px}
+.filters::-webkit-scrollbar{display:none}
+.f{
+  flex:0 0 auto;font-family:inherit;font-size:11.5px;font-weight:800;color:var(--ink-2);cursor:pointer;
+  background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:999px;padding:7px 12px;
+  transition:.15s;white-space:nowrap;
+}
+.f .c{font-size:9px;color:var(--muted);margin-left:4px;font-variant-numeric:tabular-nums}
+.f:hover{border-color:var(--line-2);color:#fff}
+.f.on{background:#fff;color:#0A1020;border-color:#fff}
+.f.on .c{color:#4b5a70}
+
+/* feed */
+.feed{display:flex;flex-direction:column;gap:9px}
+.nc{
+  background:linear-gradient(180deg,var(--card) 0%,#111a2d 100%);
+  border:1px solid var(--line);border-left:3px solid transparent;border-radius:13px;
+  padding:12px 13px 11px;transition:.16s;
+}
+.nc:hover{border-color:var(--line-2);transform:translateY(-1px)}
+.nc.diplo{border-left-color:var(--diplo)}
+.nc.conflict{border-left-color:var(--conflict)}
+.nc.econ{border-left-color:var(--econ)}
+.nc.tech{border-left-color:var(--tech)}
+.nc.sec{border-left-color:var(--sec)}
+.nc.flash{animation:fl 1.1s ease}
+@keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(76,155,255,0)}35%{box-shadow:0 0 0 3px rgba(76,155,255,.35)}}
+.nc-top{display:flex;align-items:center;gap:7px;margin-bottom:6px;flex-wrap:wrap}
+.nc-top .pl{font-size:10px;font-weight:800;color:var(--muted)}
+.nc-top .tm{font-size:9.5px;color:#63788f;font-weight:700;margin-left:auto;font-variant-numeric:tabular-nums}
+.nc h3{margin:0;font-size:13.5px;font-weight:850;letter-spacing:-.3px;line-height:1.38;color:#fff}
+.nc p{margin:5px 0 0;font-size:11.5px;color:var(--ink-2);line-height:1.55}
+.nc-bot{display:flex;align-items:center;gap:10px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.nc-bot .src{font-size:10px;font-weight:850;color:var(--diplo);text-decoration:none}
+.nc-bot .src::after{content:" ↗";font-size:9px}
+.nc-bot .loc{
+  margin-left:auto;font-family:inherit;font-size:9.5px;font-weight:800;color:var(--muted);
+  background:none;border:0;cursor:pointer;padding:2px 0;
+}
+.nc-bot .loc:hover{color:#fff}
+
+/* conflict */
+.cf{display:flex;flex-direction:column}
+.cf-row{display:flex;gap:10px;padding:10px 14px;border-top:1px solid var(--line);align-items:flex-start}
+.cf-row:first-child{border-top:0}
+.cf-row .lv{flex:0 0 6px;width:6px;height:6px;border-radius:50%;margin-top:6px}
+.lv.hi{background:var(--conflict);box-shadow:0 0 8px rgba(255,93,98,.85)}
+.lv.mid{background:var(--sec);box-shadow:0 0 8px rgba(255,193,77,.7)}
+.lv.low{background:var(--econ);box-shadow:0 0 8px rgba(43,214,155,.6)}
+.cf-row .who{flex:0 0 84px;font-size:11px;font-weight:850;color:#fff;line-height:1.4}
+.cf-row .what{font-size:11px;color:var(--ink-2);line-height:1.45}
+.cf-row .what b{color:var(--ink);font-weight:800}
+.cf-note{padding:10px 14px 13px;font-size:9.5px;color:#5d7089;line-height:1.5;border-top:1px solid var(--line)}
+
+/* quiz */
+.quiz{padding:0 0 6px}
+details.q{border-top:1px solid var(--line)}
+details.q:first-of-type{border-top:0}
+details.q summary{
+  list-style:none;cursor:pointer;display:flex;gap:9px;align-items:flex-start;
+  padding:12px 14px;font-size:12px;font-weight:750;color:var(--ink);line-height:1.5;
+}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary .no{
+  flex:0 0 18px;height:18px;border-radius:6px;display:grid;place-items:center;
+  font-size:9.5px;font-weight:900;background:rgba(76,155,255,.18);color:#8CC0FF;margin-top:1px;
+}
+details.q summary .qi{flex:1}
+details.q summary .ar{margin-left:auto;color:var(--muted);font-size:10px;transition:.2s}
+details.q[open] summary .ar{transform:rotate(180deg)}
+details.q .ans{
+  padding:0 14px 13px 41px;font-size:11.5px;line-height:1.6;color:var(--ink-2);
+}
+details.q .ans .ok{display:inline-block;font-size:10px;font-weight:900;color:#0A1020;background:var(--econ);border-radius:5px;padding:1px 6px;margin-right:5px}
+details.q .ans b{color:#fff;font-weight:800}
+details.q .ans a{color:var(--diplo);font-size:10px;font-weight:800;text-decoration:none}
+
+/* footer */
+footer{margin:20px 2px 0;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:10px;color:#5d7089;line-height:1.7}
+footer .brand{font-weight:900;color:var(--ink-2);font-size:11.5px}
+footer a{color:#7E94AF;text-decoration:none}
+footer .row2{margin-top:5px}
+
+/* leaflet overrides */
+.leaflet-container{background:#0B1526;font-family:inherit}
+.leaflet-tile{filter:saturate(.82) brightness(.92)}
+.leaflet-control-attribution{background:rgba(9,15,29,.8)!important;color:#5d7089!important;font-size:8.5px!important}
+.leaflet-control-attribution a{color:#7E94AF!important}
+.leaflet-bar a{background:#16223A!important;color:#E9F0F9!important;border-color:rgba(255,255,255,.12)!important}
+.leaflet-bar a:hover{background:#1d2c48!important}
+.leaflet-popup-content-wrapper{background:#16223A;color:var(--ink);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.leaflet-popup-tip{background:#16223A;border:1px solid var(--line-2)}
+.leaflet-popup-content{margin:11px 13px;font-size:11.5px;line-height:1.5;width:210px!important}
+.leaflet-popup-content b{display:block;font-size:11.5px;color:#fff;margin-bottom:3px;font-weight:850}
+.leaflet-popup-content span{color:#8FA6BF;font-size:10px;display:block}
+.leaflet-popup-content em{display:block;margin-top:5px;font-style:normal;font-size:9.5px;font-weight:800;color:#4C9BFF}
+.leaflet-popup-close-button{color:#7E94AF!important}
+
+/* pins */
+.pin{background:none;border:0}
+.pin .pdot{
+  display:block;position:relative;width:13px;height:13px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.9);
+  box-shadow:0 0 0 3px rgba(4,9,18,.55),0 0 12px currentColor;
+  background:currentColor;
+}
+.pin .pdot::after{content:"";position:absolute;left:-6px;top:-6px;width:21px;height:21px;border-radius:50%;border:1.5px solid currentColor;opacity:.55}
+.pin.hot .pdot::before{
+  content:"";position:absolute;left:-7px;top:-7px;width:23px;height:23px;border-radius:50%;
+  border:1.5px solid currentColor;animation:ring 2.1s ease-out infinite;
+}
+@keyframes ring{0%{transform:scale(.5);opacity:.85}100%{transform:scale(1.9);opacity:0}}
+.c-diplo{color:var(--diplo)}
+.c-conflict{color:var(--conflict)}
+.c-econ{color:var(--econ)}
+.c-tech{color:var(--tech)}
+.c-sec{color:var(--sec)}
+
+/* ================= desktop ================= */
+@media(min-width:1000px){
+  #map{height:430px}
+  .shell{
+    display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
+    gap:16px;align-items:start;
+    grid-template-areas:"map filters" "map feed" "conflict feed" "quiz quiz";
+  }
+  #mapcard{grid-area:map;position:sticky;top:96px}
+  #filters{grid-area:filters;padding-top:0}
+  #feed{grid-area:feed}
+  #conflict{grid-area:conflict}
+  #quiz{grid-area:quiz}
+  .feed{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .nc{display:flex;flex-direction:column}
+  .nc-bot{margin-top:auto}
+  .nc h3{font-size:13px}
+}
+@media(min-width:1000px) and (max-width:1180px){
+  .feed{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .tk-run{animation:none}
+  .pin.hot .pdot::before{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!--
+  [자동 갱신 지도] news.html — 내용을 바꿀 때는 아래 블록의 값만 교체합니다.
+    · 뉴스 데이터   <script> 안 const NEWS = [ ... ]  (항목당 한 줄: id, cat, place, lat, lng, time, src, url, hot, head, sum)
+                    cat 은 diplo(외교·정치) / conflict(분쟁·군사) / econ(경제·금융) / tech(기술·보안) / sec(안보)
+    · 속보 티커     NEWS 중 hot:1 인 항목 4~6개가 자동으로 흐릅니다 (별도 수정 불필요)
+    · 지도 마커     NEWS 의 lat/lng 그대로 (클릭 시 .mapsum 요약)
+    · 분쟁 현황     #conflict 안 .cf-row 6줄 — .lv.hi/.mid/.low 심각도, .who 지역, .what 한 줄
+    · 시사 퀴즈     #quiz 안 details.q 3개 — summary 질문, .ans 안 정답(.ok)+해설
+    · 갱신 시각     #ts (마지막 업데이트, KST)
+  개인정보(이메일·전화·주소·여권·접수번호·계좌 금액)는 넣지 않습니다. 출처 링크는 원문 기사 그대로 유지합니다.
+-->
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-in">
+      <div class="logo"><span class="globe">🌍</span><b>WORLD NEWS MAP</b><span>TOM DESK</span></div>
+      <span class="live"><i></i>LIVE</span>
+      <div class="top-meta">
+        <b id="clock">--:--:-- KST</b>
+        <span id="today">2026.12.01 (화)</span>
+      </div>
+    </div>
+  </div>
+  <div class="ticker">
+    <div class="ticker-tag">속보</div>
+    <div class="tk-view"><div class="tk-run" id="tkrun"></div></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="shell">
+
+    <!-- ===== 지도 ===== -->
+    <section class="card" id="mapcard">
+      <div class="chead">
+        <h2>🌍 세계 뉴스 지도</h2>
+        <span class="en">WORLD SITUATION</span>
+        <button class="rst" id="reset" type="button">전체 보기</button>
+      </div>
+      <div class="legend">
+        <span class="lg"><i style="background:#4C9BFF"></i>외교·정치</span>
+        <span class="lg"><i style="background:#FF5D62"></i>분쟁·군사</span>
+        <span class="lg"><i style="background:#2BD69B"></i>경제·금융</span>
+        <span class="lg"><i style="background:#A88BFF"></i>기술·보안</span>
+      </div>
+      <div id="map"></div>
+      <div class="mapsum" id="mapsum">
+        <div class="empty">지도의 마커를 누르면 그 지점의 오늘 뉴스 요약이 여기에 표시됩니다.</div>
+      </div>
+    </section>
+
+    <!-- ===== 필터 ===== -->
+    <nav class="filters" id="filters">
+      <button class="f on" data-cat="all" type="button">전체 <span class="c" id="c-all">0</span></button>
+      <button class="f" data-cat="diplo" type="button">외교·정치 <span class="c" id="c-diplo">0</span></button>
+      <button class="f" data-cat="conflict" type="button">분쟁·군사 <span class="c" id="c-conflict">0</span></button>
+      <button class="f" data-cat="econ" type="button">경제·금융 <span class="c" id="c-econ">0</span></button>
+      <button class="f" data-cat="tech" type="button">기술·보안 <span class="c" id="c-tech">0</span></button>
+    </nav>
+
+    <!-- ===== 뉴스피드 ===== -->
+    <section id="feed" class="feed" aria-live="polite"></section>
+
+    <!-- ===== 주요 분쟁 현황 ===== -->
+    <section class="card" id="conflict" style="margin-top:13px">
+      <div class="chead"><h2>⚔️ 주요 분쟁 현황</h2><span class="en">FLASHPOINTS</span><span class="sp">12/1 기준</span></div>
+      <div class="cf">
+        <div class="cf-row"><i class="lv hi"></i><div class="who">우크라이나</div><div class="what">24시간 <b>교전 93건</b> · 야간 드론 <b>139기</b> · 자포리자·드니프로 방향 최열</div></div>
+        <div class="cf-row"><i class="lv hi"></i><div class="who">레바논</div><div class="what">이스라엘 남부 <b>공습 지속</b> · 6/26 정전 이후에도 영토 10km 이상 점령</div></div>
+        <div class="cf-row"><i class="lv hi"></i><div class="who">이란</div><div class="what"><b>미 재공격 시 보복</b> 경고 · 트럼프는 이스라엘 새 정부까지 자제 요구</div></div>
+        <div class="cf-row"><i class="lv hi"></i><div class="who">호르무즈</div><div class="what">유조선 <b>2척 기뢰 피격</b> · 후티, 사우디 가스시설 잇단 타격</div></div>
+        <div class="cf-row"><i class="lv mid"></i><div class="who">대만해협</div><div class="what">하루 <b>共機 6架次 · 共艦 7척</b> · 중선 이월 4架次</div></div>
+        <div class="cf-row"><i class="lv mid"></i><div class="who">한반도</div><div class="what">북중 <b>정상회담 12/1~3</b> · 12/14 G20 앞 대미 메시지 조율</div></div>
+      </div>
+      <div class="cf-note">심각도: <span style="color:#FF9EA1;font-weight:800">● 높음</span> · <span style="color:#FFD48A;font-weight:800">● 중간</span> — 각국 발표·주요 외신 보도 기준, 하루 단위로 바뀝니다.</div>
+    </section>
+
+    <!-- ===== 시사 퀴즈 ===== -->
+    <section class="card" id="quiz" style="margin-top:13px">
+      <div class="chead"><h2>🧠 오늘의 시사 퀴즈</h2><span class="en">DAILY QUIZ</span><span class="sp">눌러서 정답</span></div>
+      <details class="q">
+        <summary><span class="no">1</span><span class="qi">김정은 위원장의 이번 중국 방문은 집권 후 몇 번째 방문이고, 어떤 격의 방문인가?</span><span class="ar">▾</span></summary>
+        <div class="ans"><span class="ok">정답</span><b>7번째 방중 · 첫 국빈방문</b><br>11/30 밤 전용열차로 평양을 출발해 12/1 저녁 베이징에 도착합니다. 중국이 ‘국빈방문’으로 발표한 것은 이번이 처음이며, 12/2 시진핑 주석과 회담·환영연회를 갖고 12/3 귀국할 예정입니다. <a href="https://www.yna.co.kr/view/AKR20261201075400504" target="_blank" rel="noopener">연합뉴스</a></div>
+      </details>
+      <details class="q">
+        <summary><span class="no">2</span><span class="qi">스페인 조기총선에서 국민당(PP)과 복스(Vox)가 합쳐 확보한 의석은 모두 몇 석인가?</span><span class="ar">▾</span></summary>
+        <div class="ans"><span class="ok">정답</span><b>184석</b> (국민당 132 + 복스 52, 과반 176)<br>집권 사회노동당은 116석에 그쳤고 페드로 산체스 총리는 당 대표와 의원직에서 물러났습니다. 8년 만의 정권 교체로, 새 총리 선출 투표는 내년 1월 중순 전망입니다. <a href="https://www.yna.co.kr/view/AKR20261130174400085" target="_blank" rel="noopener">연합뉴스</a></div>
+      </details>
+      <details class="q">
+        <summary><span class="no">3</span><span class="qi">11월 한국 반도체 수출액과, 전체 수출에서 차지한 비중은?</span><span class="ar">▾</span></summary>
+        <div class="ans"><span class="ok">정답</span><b>629.8억 달러 · 51.8%</b><br>전년 동월보다 264.9% 늘어 월간 역대 최대입니다. 11월 전체 수출은 1,216억4천만 달러로 사상 최대를 경신했고, 1~11월 누적 수출은 1조518억 달러로 처음 1조 달러를 넘었습니다. <a href="https://www.yna.co.kr/view/AKR20261201034353003" target="_blank" rel="noopener">연합뉴스</a></div>
+      </details>
+    </section>
+
+    <footer>
+      <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-01 14:20 KST</span> · 출처: 연합뉴스 · KBS · CNA(로이터) · 대만 국방부 · 산업통상부</div>
+      <div class="row2">지도 타일 © OpenStreetMap · © CARTO · 경계 표기는 원자료 기준입니다.</div>
+      <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
+    </footer>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* ============================================================
+   뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
+   ============================================================ */
+const NEWS = [
+{id:"beijing",cat:"diplo",place:"베이징",lat:39.9042,lng:116.4074,time:"12/1 11:01",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261201075400504",hot:1,
+ head:"김정은, 첫 中 국빈방중…오늘 저녁 시진핑과 정상회담",
+ sum:"김 위원장이 11/30 밤 전용열차로 평양을 출발해 12/1 저녁 베이징에 도착합니다. 12/2 시진핑 주석과 회담·환영연회를 갖고 12/3 귀국할 예정입니다. 집권 후 7번째 방중이자 첫 국빈방문으로, 리설주 여사와 조용원·최선희가 동행했습니다."},
+{id:"madrid",cat:"diplo",place:"마드리드",lat:40.4168,lng:-3.7038,time:"11/30 22:20",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261130174400085",hot:1,
+ head:"스페인 총선 우파 과반…산체스, 당 대표 사임",
+ sum:"11/29 조기총선에서 국민당 132석·복스 52석으로 합계 184석, 과반(176석)을 넘겼습니다. 사회노동당은 116석에 그쳤고 페드로 산체스 총리는 당 대표와 의원직 사퇴를 발표했습니다. 8년 만의 정권 교체입니다."},
+{id:"kyiv",cat:"conflict",place:"키이우",lat:50.4501,lng:30.5234,time:"12/1 13:22",src:"Fakty ICTV · mapofwars",url:"https://fakty.com.ua/ru/ukraine/20261201-karta-bojovyh-dij-na-1-grudnya-2026-sytuatsiya-na-fronti/",hot:1,
+ head:"우크라이나 전선 24시간 교전 93건…야간 드론 139기",
+ sum:"러시아군은 공습 40회, 유도폭탄 126발을 투하했습니다. 우크라이나 공군은 밤사이 공격용 드론 139기를 보고했습니다. 오레히우·콜로미이치 등 자포리자·드니프로 방향이 가장 치열하고, 하르키우 카자차 로판에서도 맞붙었습니다."},
+{id:"beirut",cat:"conflict",place:"베이루트",lat:33.8938,lng:35.5018,time:"12/1 09:14",src:"코리아스탠다드",url:"https://www.koreastandard.news/article/%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%EA%B5%B0-%EB%A0%88%EB%B0%94%EB%85%BC-%EB%82%A8%EB%B6%80-2%EA%B3%B3-%EA%B3%B5%EC%8A%B5-%EB%B2%A0%EC%9D%B4%EB%A3%A8%ED%8A%B8-%EC%83%81%EA%B3%B5%EC%97%94-mx3y38nu",hot:0,
+ head:"이스라엘, 레바논 남부 공습…베이루트 상공엔 무인기",
+ sum:"이스라엘군이 11/30 레바논 남부 자우타르 알사르키야·마이파둔 일대와 크파르테브닛을 공습하고 베이루트 상공에 무인기를 투입했습니다. 레바논 국영통신은 6/26 정전 합의 위반이라고 비판했습니다."},
+{id:"tehran",cat:"conflict",place:"테헤란",lat:35.6892,lng:51.3890,time:"12/1 06:21",src:"KBS",url:"https://news.kbs.co.kr/news/pc/view/view.do?ncd=8726697",hot:1,
+ head:"이란 “전쟁 재개되면 미 데이터센터 타격”…트럼프는 이스라엘에 자제 요구",
+ sum:"모흐센 레자이 이란 최고국가안보회의 사무총장이 CNN 인터뷰에서 미국이 공격을 재개하면 역내 미 통신망·AI 데이터센터·석유회사를 타격하겠다고 경고했습니다. 트럼프 대통령은 이스라엘에 새 정부가 구성될 때까지 이란을 공격하지 말라고 했습니다."},
+{id:"hormuz",cat:"conflict",place:"호르무즈 해협",lat:26.5667,lng:56.2500,time:"12/1 10:44",src:"CNA(로이터)",url:"https://www.channelnewsasia.com/business/oil-edges-higher-mideast-disruptions-counter-supply-glut-concern-6594736",hot:0,
+ head:"호르무즈 유조선 2척 기뢰 피격…후티는 사우디 가스시설 공격",
+ sum:"이란 혁명수비대는 오만 카사브 북쪽에서 유조선 2척이 해상 기뢰에 닿아 폭발·화재했다고 밝혔습니다. 친이란 후티는 제다항과 사우디 동부주·하미스무샤이트 가스시설을 잇달아 공격했습니다. 걸프 수출은 오히려 늘어 유가 상승은 제한적입니다."},
+{id:"taipei",cat:"conflict",place:"타이베이",lat:25.0330,lng:121.5654,time:"12/1 06:00",src:"대만 국방부",url:"https://www.mnd.gov.tw/news/plaact/88384",hot:0,
+ head:"대만해협, 하루 새 中共기 6架次·共艦 7척",
+ sum:"대만 국방부는 11/30 06:00~12/1 06:00 사이 중국군 항공기 6대(중선 이월 4대), 함정 7척, 공무선 1척이 대만해협 주변에서 활동했다고 밝혔습니다. 대만군은 임무기·함정·지상 미사일로 감시·대응 중이라고 전했습니다."},
+{id:"seoul",cat:"econ",place:"서울",lat:37.5665,lng:126.9780,time:"12/1 11:37",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261201034353003",hot:1,
+ head:"11월 수출 1,216억 달러 사상 최대…반도체 629.8억 달러",
+ sum:"산업통상부는 11월 수출이 1,216억4천만 달러로 전년 동월보다 100.2% 늘며 월간 역대 최대를 기록했다고 밝혔습니다. 반도체는 629억8천만 달러(+264.9%)로 전체의 51.8%, 처음으로 50%를 넘었습니다. 1~11월 누적 수출은 1조518억 달러입니다."},
+{id:"washington",cat:"econ",place:"워싱턴 D.C.",lat:38.9072,lng:-77.0369,time:"11/29 07:00",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261129007400009",hot:0,
+ head:"12월 FOMC 25bp 인상 기정사실…젠슨 황, 이번 주 의회 출석",
+ sum:"12/8~9 FOMC를 앞두고 시장은 25bp 인상을 기정사실로 반영하고 있습니다. 11월 고용보고서는 12/4 발표, 신규 고용은 8만 명 수준 둔화가 예상됩니다. 젠슨 황 엔비디아 CEO는 한국시간 12/2 하원 3개 위원회 비공개 인터뷰, 12/4 상원 은행위 공개 청문회에 나섭니다."},
+{id:"london",cat:"econ",place:"런던",lat:51.5074,lng:-0.1278,time:"12/1 10:44",src:"CNA(로이터)",url:"https://www.channelnewsasia.com/business/oil-edges-higher-mideast-disruptions-counter-supply-glut-concern-6594736",hot:0,
+ head:"브렌트유 90.66달러…호르무즈 긴장에 소폭 반등",
+ sum:"12/1 0100 GMT 브렌트유는 0.24% 오른 배럴당 90.66달러, WTI는 82.52달러를 기록했습니다. 11월 한 달 브렌트·WTI는 각각 19%·21% 하락해 6월 이후 첫 월간 하락이었습니다. 골드만삭스는 12월 브렌트 전망을 105달러로 올려 잡았습니다."},
+{id:"berlin",cat:"tech",place:"베를린",lat:52.5200,lng:13.4050,time:"12/1 00:16",src:"CNA(로이터)",url:"https://www.channelnewsasia.com/business/german-cybersecurity-agency-examines-claim-rsa-2048-encryption-was-cracked-6593351",hot:0,
+ head:"독일 BSI, ‘RSA-2048 해독’ 주장 집중 검토",
+ sum:"독일 연방정보보안청(BSI)이 금융·전자서명의 기반인 RSA-2048이 해독됐다는 미확인 주장을 검토 중이라고 밝혔습니다. 아직 어떤 AI 연구소도 공개적으로 주장하지 않았고 증거도 없습니다. 비트콤은 “공개 RSA 챌린지로 증명된 바 없어 공황에 빠질 이유는 없다”고 했습니다."},
+{id:"texas",cat:"tech",place:"스타베이스 · 오스틴",lat:25.9970,lng:-97.1560,time:"11/30 14:29",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261130109700009",hot:1,
+ head:"스페이스X·테슬라 합병 임박…교환비율·프리미엄이 쟁점",
+ sum:"WSJ은 양사가 전액 주식교환 방식 합병을 논의 중이며 연말 전후 합의 가능성이 있다고 보도했습니다. 테슬라 주주에게 20% 이상 프리미엄을 줘야 한다는 관측이 나오고, 12/3 테슬라 주총 전 타결을 바라는 목소리도 있습니다. 합산 시가총액은 약 3조4천억 달러입니다."}
+];
+
+const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
+const $ = (s,r)=> (r||document).querySelector(s);
+const $$ = (s,r)=> Array.prototype.slice.call((r||document).querySelectorAll(s));
+
+/* ---------- 시계 ---------- */
+(function(){
+  const d = new Date();
+  const k = new Date(d.getTime() + d.getTimezoneOffset()*60000 + 9*3600000);
+  const wd = ["일","월","화","수","목","금","토"][k.getDay()];
+  $("#today").textContent = k.getFullYear()+"."+String(k.getMonth()+1).padStart(2,"0")+"."+String(k.getDate()).padStart(2,"0")+" ("+wd+")";
+  function tick(){
+    const n = new Date();
+    const t = new Date(n.getTime() + n.getTimezoneOffset()*60000 + 9*3600000);
+    $("#clock").textContent = [t.getHours(),t.getMinutes(),t.getSeconds()].map(function(v){return String(v).padStart(2,"0");}).join(":")+" KST";
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* ---------- 지도 ---------- */
+const map = L.map("map",{
+  zoomControl:true, worldCopyJump:true, minZoom:2, maxZoom:6,
+  scrollWheelZoom:false, attributionControl:true
+}).setView([26,52],2);
+L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{
+  subdomains:"abcd", maxZoom:6, minZoom:2,
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+}).addTo(map);
+
+const markers = {};
+const layer = L.layerGroup().addTo(map);
+
+function pinIcon(cat,hot){
+  return L.divIcon({
+    className:"pin c-"+cat+(hot?" hot":""),
+    html:'<i class="pdot"></i>',
+    iconSize:[13,13], iconAnchor:[6,6], popupAnchor:[0,-8]
+  });
+}
+
+NEWS.forEach(function(p){
+  const pop = '<b>'+p.place+'</b><span>'+CATNAME[p.cat]+' · '+p.time+'</span>'+p.head+'<em>요약 보기 →</em>';
+  const m = L.marker([p.lat,p.lng],{icon:pinIcon(p.cat,p.hot),title:p.place,riseOnHover:true})
+    .bindPopup(pop,{closeButton:true,autoPanPadding:[24,24]});
+  m.on("click",function(){ showSummary(p); });
+  m._news = p;
+  markers[p.id] = m;
+  layer.addLayer(m);
+});
+
+function showSummary(p){
+  const box = $("#mapsum");
+  box.innerHTML =
+    '<div class="ms-top"><span class="bdg '+p.cat+'">'+CATNAME[p.cat]+'</span>'+
+    '<span class="pl">📍 '+p.place+'</span><span class="tm">'+p.time+'</span></div>'+
+    '<h3>'+p.head+'</h3><p>'+p.sum+'</p>'+
+    '<a href="'+p.url+'" target="_blank" rel="noopener">'+p.src+' 원문 기사 ↗</a>';
+}
+
+/* ---------- 뉴스피드 ---------- */
+const feed = $("#feed");
+function render(){
+  feed.innerHTML = NEWS.map(function(p){
+    return '<article class="nc '+p.cat+'" data-cat="'+p.cat+'" data-id="'+p.id+'">'+
+      '<div class="nc-top"><span class="bdg '+p.cat+'">'+CATNAME[p.cat]+'</span><span class="pl">📍 '+p.place+'</span><span class="tm">'+p.time+'</span></div>'+
+      '<h3>'+p.head+'</h3><p>'+p.sum+'</p>'+
+      '<div class="nc-bot"><a class="src" href="'+p.url+'" target="_blank" rel="noopener">'+p.src+'</a>'+
+      '<button class="loc" type="button" data-id="'+p.id+'">지도에서 보기</button></div></article>';
+  }).join("");
+  $$(".nc .loc").forEach(function(b){
+    b.addEventListener("click",function(e){
+      e.stopPropagation();
+      const p = NEWS.filter(function(x){return x.id===b.dataset.id;})[0];
+      focusOn(p);
+    });
+  });
+  $$(".nc").forEach(function(c){
+    c.addEventListener("click",function(e){
+      if(e.target.closest("a")) return;
+      const p = NEWS.filter(function(x){return x.id===c.dataset.id;})[0];
+      focusOn(p,true);
+    });
+  });
+}
+render();
+
+function focusOn(p,noScroll){
+  showSummary(p);
+  if(!noScroll) map.setView([p.lat,p.lng], Math.max(map.getZoom(),3), {animate:true});
+  markers[p.id].openPopup();
+}
+
+/* ---------- 필터 ---------- */
+const counts = {all:NEWS.length,diplo:0,conflict:0,econ:0,tech:0,sec:0};
+NEWS.forEach(function(p){ counts[p.cat] = (counts[p.cat]||0)+1; });
+Object.keys(counts).forEach(function(k){ const el=$("#c-"+k); if(el) el.textContent = counts[k]; });
+
+$$(".f").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    $$(".f").forEach(function(x){x.classList.remove("on");});
+    btn.classList.add("on");
+    const cat = btn.dataset.cat;
+    layer.clearLayers();
+    $$(".nc").forEach(function(c){
+      const hit = (cat==="all" || c.dataset.cat===cat);
+      c.style.display = hit ? "" : "none";
+    });
+    NEWS.forEach(function(p){ if(cat==="all" || p.cat===cat) layer.addLayer(markers[p.id]); });
+  });
+});
+
+/* ---------- 속보 티커 ---------- */
+(function(){
+  const hot = NEWS.filter(function(p){return p.hot;}).slice(0,6);
+  const one = hot.map(function(p){
+    return '<span class="tk"><i class="n '+p.cat+'">'+CATNAME[p.cat]+'</i><b>'+p.place+'</b>'+p.head+'</span><i class="dotsep"></i>';
+  }).join("");
+  $("#tkrun").innerHTML = one + one;
+})();
+
+/* ---------- 지도 초기 위치 ---------- */
+$("#reset").addEventListener("click",function(){
+  map.setView([26,52],2,{animate:true});
+  $$(".f").forEach(function(x){x.classList.remove("on");});
+  $('.f[data-cat="all"]').classList.add("on");
+  layer.clearLayers();
+  NEWS.forEach(function(p){ layer.addLayer(markers[p.id]); });
+  $$(".nc").forEach(function(c){ c.style.display=""; });
+  $("#mapsum").innerHTML = '<div class="empty">지도의 마커를 누르면 그 지점의 오늘 뉴스 요약이 여기에 표시됩니다.</div>';
+});
+
+setTimeout(function(){ map.invalidateSize(); },220);
+window.addEventListener("resize",function(){ map.invalidateSize(); });
+</script>
+</body>
+</html>

@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Tom's Office">
 <link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="icon" href="assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
@@ -279,6 +280,43 @@ section{margin-top:20px}
 .split .s{font-size:10.5px;font-weight:750;color:var(--ink-2);background:#FBF7EF;border:1px solid #F2E7D5;border-radius:8px;padding:4px 7px}
 .split .s.now{background:var(--sky-soft);border-color:#CDE6F7;color:#1F567D;font-weight:850}
 
+/* ---------- world news map ---------- */
+.flat{padding:0;overflow:hidden}
+.wn-map{height:198px;background:#EAF4FB;border-bottom:1px solid var(--line)}
+.wn-sum{padding:11px 13px 10px;border-bottom:1px solid var(--line);background:#FCFEFF}
+.wn-sum-top{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);font-weight:750}
+.wn-sum-top b{color:var(--ink);font-size:11.5px;font-weight:850}
+.wn-tm{margin-left:auto;color:var(--muted);font-size:9.5px;font-weight:700}
+.wn-cat{font-size:9px;font-weight:900;padding:2px 5px;border-radius:4px;letter-spacing:-.1px}
+.wn-cat.diplo{background:#E9F5FD;color:var(--sky-deep)}
+.wn-cat.conflict{background:#FDEEE9;color:#C8473B}
+.wn-cat.econ{background:#E8F6EF;color:#2E8A63}
+.wn-cat.tech{background:#F1EDFD;color:#6D51C7}
+.wn-sum-head{font-size:12.5px;font-weight:820;color:var(--ink);line-height:1.4;margin-top:4px;letter-spacing:-.2px}
+.wn-sum-src{display:inline-block;margin-top:5px;font-size:9.5px;font-weight:800;color:var(--sky-deep);text-decoration:none}
+.wn-list{padding:4px 0}
+.wn-item{display:flex;gap:8px;padding:8px 13px;border-top:1px solid #F4EADB;text-decoration:none}
+.wn-item:first-child{border-top:0}
+.wn-item .dc{flex:0 0 6px;width:6px;height:6px;border-radius:50%;margin-top:5px}
+.wn-item .dc.diplo{background:var(--sky-deep)}
+.wn-item .dc.conflict{background:var(--up)}
+.wn-item .dc.econ{background:var(--good)}
+.wn-item .dc.tech{background:#7A5BD6}
+.wn-item .tx{flex:1;min-width:0}
+.wn-item .wl-h{display:block;font-size:11.5px;font-weight:750;color:var(--ink);line-height:1.42;letter-spacing:-.2px}
+.wn-item .wl-m{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;font-weight:700}
+.wn-btn{display:block;margin:3px 12px 12px;padding:11px;text-align:center;border-radius:12px;background:var(--sky-deep);color:#fff;font-size:12.5px;font-weight:800;text-decoration:none;box-shadow:0 5px 14px rgba(62,147,201,.26)}
+.wn-map .leaflet-control-attribution{font-size:8px!important;background:rgba(255,255,255,.82)!important}
+.wn-map .leaflet-tile{filter:saturate(.9)}
+.wnpin{background:none;border:0}
+.wnpin i{display:block;position:relative;width:9px;height:9px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 1px 4px rgba(30,50,70,.35)}
+.wnpin i.diplo{background:var(--sky-deep);color:var(--sky-deep)}
+.wnpin i.conflict{background:var(--up);color:var(--up)}
+.wnpin i.econ{background:var(--good);color:var(--good)}
+.wnpin i.tech{background:#7A5BD6;color:#7A5BD6}
+.wnpin.hot i::after{content:"";position:absolute;left:-4.5px;top:-4.5px;width:15px;height:15px;border-radius:50%;border:1.5px solid currentColor;opacity:.55;animation:wnring 2s ease-out infinite}
+@keyframes wnring{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.8);opacity:0}}
+
 /* footer */
 footer{
   margin:22px 2px 0;padding-top:14px;border-top:1px dashed var(--line);
@@ -302,6 +340,8 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
       · 주식        국내 8종 카드 / 미국 9종 카드 / 주요 이슈 .tl
       · 데일리 탭   #p-mail(입학처 회신 상태, 개인정보 금지) · #p-words(금융용어 복습 6개 .wd) ·
                     #p-week(오늘 루틴·운동 분할·기후동행카드·CSCA 일정) · #p-flash(24h 반도체·배터리·AI 속보)
+      · 세계 뉴스  🌍 세계 뉴스 지도 카드 — #wnmap 미니 지도 마커(아래 <script> 안 WN 배열: p 지역, la/ln 좌표,
+                    c 카테고리, h 헤드라인, u 원문 링크, hot), #wnsum 클릭 요약, .wn-list 5줄, .wn-btn(→ news.html)
       · 학습·루틴   #bar 의 data-w(진도 %)와 .prog-head 숫자, .routine 항목
       · 푸터        #ts (마지막 업데이트 시각, KST)
     D-day는 스크립트가 12/19 기준으로 자동 계산하므로 손대지 않습니다.
@@ -315,7 +355,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
       <span class="hero-date">12.01 (화)</span>
     </div>
     <img class="hero-img" src="assets/tom-banner.png" alt="책상 앞 모니터에서 일하는 하늘색 ㅁ 캐릭터" width="1280" height="720">
-    <div class="bubble" id="bubble">복단대 1단계 오늘 시작! CSCA D-18</div>
+    <div class="bubble" id="bubble" data-template="복단대 1단계 접수 중 · CSCA {d}">복단대 1단계 접수 중 · CSCA D-18</div>
   </div>
 
   <!-- ===== 날씨 ===== -->
@@ -500,6 +540,29 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
     </div>
   </section>
 
+  <!-- ===== 세계 뉴스 지도 ===== -->
+  <section>
+    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/1 14:20</span></div>
+    <div class="card flat">
+      <div id="wnmap" class="wn-map"></div>
+      <div id="wnsum">
+        <div class="wn-sum">
+          <div class="wn-sum-top"><span class="wn-cat diplo">외교</span><b>베이징</b><span class="wn-tm">12/1 11:01</span></div>
+          <div class="wn-sum-head">김정은, 첫 中 국빈방중…오늘 저녁 시진핑과 정상회담</div>
+          <a class="wn-sum-src" href="https://www.yna.co.kr/view/AKR20261201075400504" target="_blank" rel="noopener">연합뉴스 원문 ↗</a>
+        </div>
+      </div>
+      <div class="wn-list">
+        <a class="wn-item" href="https://www.yna.co.kr/view/AKR20261130174400085" target="_blank" rel="noopener"><i class="dc diplo"></i><span class="tx"><span class="wl-h">스페인 총선 우파 과반…산체스, PSOE 대표 사임</span><span class="wl-m">마드리드 · 11/30 22:20</span></span></a>
+        <a class="wn-item" href="https://fakty.com.ua/ru/ukraine/20261201-karta-bojovyh-dij-na-1-grudnya-2026-sytuatsiya-na-fronti/" target="_blank" rel="noopener"><i class="dc conflict"></i><span class="tx"><span class="wl-h">우크라이나 전선 교전 93건 · 야간 드론 139기</span><span class="wl-m">키이우 · 12/1 13:22</span></span></a>
+        <a class="wn-item" href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8726697" target="_blank" rel="noopener"><i class="dc conflict"></i><span class="tx"><span class="wl-h">이란 “전쟁 재개되면 미 데이터센터 타격” 경고</span><span class="wl-m">테헤란 · 12/1 06:21</span></span></a>
+        <a class="wn-item" href="https://www.yna.co.kr/view/AKR20261201034353003" target="_blank" rel="noopener"><i class="dc econ"></i><span class="tx"><span class="wl-h">11월 반도체 수출 629.8억 달러 · 비중 첫 50% 돌파</span><span class="wl-m">서울 · 12/1 11:37</span></span></a>
+        <a class="wn-item" href="https://www.channelnewsasia.com/business/german-cybersecurity-agency-examines-claim-rsa-2048-encryption-was-cracked-6593351" target="_blank" rel="noopener"><i class="dc tech"></i><span class="tx"><span class="wl-h">독일 BSI, RSA-2048 해독설 집중 검토</span><span class="wl-m">베를린 · 12/1 00:16</span></span></a>
+      </div>
+      <a class="wn-btn" href="./news.html">독립 뉴스앱 크게 열기 →</a>
+    </div>
+  </section>
+
   <!-- ===== 데일리 ===== -->
   <section>
     <div class="h"><h2>📌 오늘의 데일리</h2><span>12/1 화</span></div>
@@ -630,8 +693,12 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
   var txt = d > 0 ? ('D-' + d) : (d === 0 ? 'D-DAY' : ('D+' + (-d)));
   var el = document.getElementById('dday');
   if (el) el.textContent = txt;
+  /* 말풍선: data-template 의 {d} 만 치환 (문구를 덮어쓰지 않음) */
   var b = document.getElementById('bubble');
-  if (b && d > 0) b.textContent = '복단대 1단계 오늘 시작! CSCA D-' + d;
+  if (b) {
+    var tpl = b.getAttribute('data-template') || '';
+    if (tpl.indexOf('{d}') > -1) b.textContent = tpl.replace('{d}', txt);
+  }
   var wd = ['일','월','화','수','목','금','토'][kstNow.getDay()];
   var hd = document.querySelector('.hero-date');
   if (hd) hd.textContent = String(kstNow.getMonth()+1).padStart(2,'0') + '.' + String(kstNow.getDate()).padStart(2,'0') + ' (' + wd + ')';
@@ -668,6 +735,45 @@ window.addEventListener('load', function(){
       try { localStorage.setItem(key, JSON.stringify(state)); } catch(e){}
     });
   });
+})();
+</script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* ---------- 🌍 세계 뉴스 지도 (news.html 과 같은 소재를 축약) ---------- */
+(function(){
+  var WN = [
+    {p:'베이징',la:39.9042,ln:116.4074,c:'diplo',cat:'외교',d:'12/1 11:01',s:'연합뉴스',hot:1,u:'https://www.yna.co.kr/view/AKR20261201075400504',h:'김정은, 첫 中 국빈방중…오늘 저녁 시진핑과 정상회담'},
+    {p:'마드리드',la:40.4168,ln:-3.7038,c:'diplo',cat:'외교',d:'11/30 22:20',s:'연합뉴스',u:'https://www.yna.co.kr/view/AKR20261130174400085',h:'스페인 총선 우파 과반 · 산체스 당 대표 사임'},
+    {p:'키이우',la:50.4501,ln:30.5234,c:'conflict',cat:'분쟁',d:'12/1 13:22',s:'Fakty ICTV',hot:1,u:'https://fakty.com.ua/ru/ukraine/20261201-karta-bojovyh-dij-na-1-grudnya-2026-sytuatsiya-na-fronti/',h:'24시간 교전 93건 · 야간 드론 139기'},
+    {p:'베이루트',la:33.8938,ln:35.5018,c:'conflict',cat:'분쟁',d:'12/1 09:14',s:'코리아스탠다드',u:'https://www.koreastandard.news/article/%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%EA%B5%B0-%EB%A0%88%EB%B0%94%EB%85%BC-%EB%82%A8%EB%B6%80-2%EA%B3%B3-%EA%B3%B5%EC%8A%B5-%EB%B2%A0%EC%9D%B4%EB%A3%A8%ED%8A%B8-%EC%83%81%EA%B3%B5%EC%97%94-mx3y38nu',h:'이스라엘, 레바논 남부 공습 · 베이루트 상공 무인기'},
+    {p:'테헤란',la:35.6892,ln:51.3890,c:'conflict',cat:'분쟁',d:'12/1 06:21',s:'KBS',u:'https://news.kbs.co.kr/news/pc/view/view.do?ncd=8726697',h:'“전쟁 재개되면 미 데이터센터 타격” 경고'},
+    {p:'호르무즈',la:26.5667,ln:56.2500,c:'conflict',cat:'분쟁',d:'12/1 10:44',s:'CNA(로이터)',u:'https://www.channelnewsasia.com/business/oil-edges-higher-mideast-disruptions-counter-supply-glut-concern-6594736',h:'유조선 2척 기뢰 피격 · 후티, 사우디 가스시설 공격'},
+    {p:'타이베이',la:25.0330,ln:121.5654,c:'conflict',cat:'분쟁',d:'12/1 06:00',s:'대만 국방부',u:'https://www.mnd.gov.tw/news/plaact/88384',h:'中共기 6架次 · 共艦 7척, 하루 새 대만해협 활동'},
+    {p:'서울',la:37.5665,ln:126.9780,c:'econ',cat:'경제',d:'12/1 11:37',s:'연합뉴스',hot:1,u:'https://www.yna.co.kr/view/AKR20261201034353003',h:'11월 수출 1,216억 달러 · 반도체 629.8억 달러 사상 최대'},
+    {p:'워싱턴',la:38.9072,ln:-77.0369,c:'econ',cat:'경제',d:'11/29 07:00',s:'연합뉴스',u:'https://www.yna.co.kr/view/AKR20261129007400009',h:'12월 FOMC 25bp 인상 기정사실 · 젠슨 황 의회 증언'},
+    {p:'런던',la:51.5074,ln:-0.1278,c:'econ',cat:'경제',d:'12/1 10:44',s:'CNA(로이터)',u:'https://www.channelnewsasia.com/business/oil-edges-higher-mideast-disruptions-counter-supply-glut-concern-6594736',h:'브렌트유 90.66달러 · 11월 한 달 19% 하락'},
+    {p:'베를린',la:52.5200,ln:13.4050,c:'tech',cat:'기술',d:'12/1 00:16',s:'CNA(로이터)',u:'https://www.channelnewsasia.com/business/german-cybersecurity-agency-examines-claim-rsa-2048-encryption-was-cracked-6593351',h:'BSI, RSA-2048 해독설 집중 검토 · 공개 증거 없음'},
+    {p:'스타베이스',la:25.9970,ln:-97.1560,c:'tech',cat:'기술',d:'11/30 14:29',s:'연합뉴스',hot:1,u:'https://www.yna.co.kr/view/AKR20261130109700009',h:'스페이스X·테슬라 합병 임박 · 교환비율이 쟁점'}
+  ];
+  var host = document.getElementById('wnmap');
+  if (!host || !window.L) return;
+  var map = L.map(host,{zoomControl:false,attributionControl:true,scrollWheelZoom:false,worldCopyJump:true,minZoom:1,maxZoom:5}).setView([24,44],1);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
+    subdomains:'abcd',maxZoom:5,minZoom:1,attribution:'&copy; OpenStreetMap &copy; CARTO'
+  }).addTo(map);
+  var sum = document.getElementById('wnsum');
+  function show(x){
+    sum.innerHTML = '<div class="wn-sum"><div class="wn-sum-top"><span class="wn-cat '+x.c+'">'+x.cat+'</span><b>'+x.p+'</b>'+
+      '<span class="wn-tm">'+x.d+'</span></div><div class="wn-sum-head">'+x.h+'</div>'+
+      '<a class="wn-sum-src" href="'+x.u+'" target="_blank" rel="noopener">'+x.s+' 원문 ↗</a></div>';
+  }
+  WN.forEach(function(x){
+    var ic = L.divIcon({className:'wnpin'+(x.hot?' hot':''),html:'<i class="'+x.c+'"></i>',iconSize:[9,9],iconAnchor:[4,4.5]});
+    L.marker([x.la,x.ln],{icon:ic,title:x.p}).addTo(map).on('click',function(){ show(x); });
+  });
+  setTimeout(function(){ map.invalidateSize(); },400);
+  window.addEventListener('resize',function(){ map.invalidateSize(); });
 })();
 </script>
 </body>
