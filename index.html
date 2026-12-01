@@ -513,6 +513,29 @@ footer{
 footer .brand{font-weight:800;color:var(--ink-2);font-size:11.5px}
 footer .sync{display:inline-flex;align-items:center;gap:4px;margin-top:3px}
 footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
+
+/* ---------- 🎮 다크 네온 미션 비서실 ---------- */
+.gm-card{background:linear-gradient(180deg,#0A1222 0%,#0E1A30 100%);border:1px solid #1E3252;border-radius:18px;padding:12px;color:#E7EFF9;box-shadow:0 12px 28px rgba(8,15,30,.28)}
+.gm-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.gm-lv{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:900;color:#7DD3FC;letter-spacing:-.2px}
+.gm-lv b{background:linear-gradient(135deg,#0EA5E9,#38BDF8);color:#04111F;padding:2px 7px;border-radius:7px;font-size:10.5px}
+.gm-xp-txt{font-size:10.5px;font-weight:800;color:#93AAC4;font-variant-numeric:tabular-nums}
+.gm-bar{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-bottom:10px}
+.gm-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#38BDF8,#34D399);border-radius:99px;transition:width .4s ease}
+.gm-stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(56,189,248,.22);background:#050B16}
+.gm-stage img{display:block;width:100%;height:auto}
+.gm-spot{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;border:2px solid rgba(125,211,252,.92);background:rgba(9,19,38,.78);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 16px rgba(56,189,248,.55);transition:transform .18s ease}
+.gm-spot:active{transform:translate(-50%,-50%) scale(.92)}
+.gm-spot::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1.5px solid rgba(56,189,248,.55);animation:gmpulse 2.2s ease-out infinite;pointer-events:none}
+.gm-spot span{position:absolute;top:108%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;font-weight:850;color:#E0F2FE;background:rgba(6,13,28,.88);border:1px solid rgba(56,189,248,.35);padding:2px 6px;border-radius:6px;pointer-events:none}
+.gm-spot.done{border-color:#34D399;box-shadow:0 0 16px rgba(52,211,153,.55)}
+@keyframes gmpulse{0%{transform:scale(.9);opacity:.85}75%{opacity:.15}100%{transform:scale(1.45);opacity:0}}
+.gm-tip{position:absolute;left:10px;bottom:10px;background:rgba(7,15,31,.88);border:1px solid rgba(125,211,252,.32);color:#E0F2FE;font-size:10.5px;font-weight:800;padding:5px 10px;border-radius:99px;backdrop-filter:blur(6px)}
+.gm-dock{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.gm-btn{background:rgba(255,255,255,.06);border:1px solid rgba(148,163,184,.2);border-radius:11px;padding:8px 4px;color:#E2E8F0;font-family:inherit;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
+.gm-btn i{font-style:normal;font-size:16px;line-height:1}
+.gm-btn span{font-size:10px;font-weight:800}
+.gm-btn.clear{background:rgba(16,185,129,.16);border-color:rgba(52,211,153,.55);color:#A7F3D0}
 </style>
 </head>
 <body>
@@ -551,6 +574,32 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
     <img class="hero-img" src="assets/tom-banner.png" alt="책상 앞 모니터에서 일하는 하늘색 ㅁ 캐릭터" width="1280" height="720">
     <div class="bubble" id="bubble" data-template="복단대 1단계 접수 중 · CSCA {d}">복단대 1단계 접수 중 · CSCA D-18</div>
   </div>
+
+  <!-- ===== 🎮 다크 네온 미션 비서실 ===== -->
+  <section style="margin-top:14px">
+    <div class="h"><h2>🎮 Tom의 다크 네온 비서실</h2><span>소품을 눌러 이동</span></div>
+    <div class="gm-card">
+      <div class="gm-top">
+        <div class="gm-lv"><b id="gm-lv">LV.1</b><span>상중님 퀘스트</span></div>
+        <div class="gm-xp-txt" id="gm-xp">오늘 0 / 5 · 0 XP</div>
+      </div>
+      <div class="gm-bar"><i id="gm-bar"></i></div>
+      <div class="gm-stage">
+        <img src="assets/tom-room-dark.png" alt="다크 네온 Tom의 비서실 아이소메트릭 방" width="1024" height="1024">
+        <button class="gm-spot" type="button" data-go="sec-stock" style="left:25%;top:43%" aria-label="주식 보기">📈<span>주식</span></button>
+        <button class="gm-spot" type="button" data-go="sec-study" style="left:53%;top:24%" aria-label="공부 입시 보기">📚<span>입시·순공</span></button>
+        <button class="gm-spot" type="button" data-go="sec-news" style="left:75%;top:48%" aria-label="세계 뉴스 보기">🌍<span>세계뉴스</span></button>
+        <button class="gm-spot" type="button" data-go="routine-card" id="gm-spot-wk" style="left:72%;top:76%" aria-label="운동 루틴 보기">💪<span>오늘 미션</span></button>
+        <div class="gm-tip" id="gm-tip">✨ 소품을 눌러보세요 · 오늘 미션 5개</div>
+      </div>
+      <div class="gm-dock">
+        <button class="gm-btn" type="button" data-go="sec-stock"><i>📈</i><span>주식</span></button>
+        <button class="gm-btn" type="button" data-go="sec-study"><i>📚</i><span>입시·순공</span></button>
+        <button class="gm-btn" type="button" data-go="sec-news"><i>🌍</i><span>세계뉴스</span></button>
+        <button class="gm-btn" type="button" data-go="routine-card" id="gm-qbtn"><i>✅</i><span id="gm-qlbl">미션 0/5</span></button>
+      </div>
+    </div>
+  </section>
 
   <!-- ===== 날씨 ===== -->
   <section>
@@ -644,7 +693,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
   </div>
 
   <!-- ===== 순공 타이머 ===== -->
-  <section>
+  <section id="sec-study">
     <div class="h"><h2>⏱️ 순공 2시간 타이머</h2><span>오늘 누적 <b id="tm-sum">00:00:00</b></span></div>
     <div class="card">
       <div class="tm-time" id="tm-clock">00:00:00</div>
@@ -747,7 +796,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
   </section>
 
   <!-- ===== 주식 ===== -->
-  <section>
+  <section id="sec-stock">
     <div class="h"><h2>📈 보유 주식 &amp; 주요 촉매</h2><span>국내 8 · 미국 9</span></div>
 
     <div class="card">
@@ -820,7 +869,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
   </section>
 
   <!-- ===== 세계 뉴스 지도 ===== -->
-  <section>
+  <section id="sec-news">
     <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/1 18:47</span></div>
     <div class="wn-card">
       <div class="wn-head">
@@ -1271,7 +1320,30 @@ window.addEventListener('load', function(){
         ' 휴식일도 운동 한 날/안 한 날을 구분해 기록해요.';
     }
     renderMonthly();
+    var totalXp = 0;
+    Object.keys(days).forEach(function(k){
+      var dkObj = days[k] || {};
+      baseNeed.forEach(function(f){ if (dkObj[f]) totalXp += 10; });
+      if (wkState(dkObj)) totalXp += 15;
+    });
+    var lv = Math.floor(totalXp / 100) + 1;
+    var pct = totalXp % 100;
+    var gLv = document.getElementById('gm-lv'); if (gLv) gLv.textContent = 'LV.' + lv;
+    var gXp = document.getElementById('gm-xp'); if (gXp) gXp.textContent = '오늘 ' + done + ' / 5 · ' + totalXp + ' XP';
+    var gBar = document.getElementById('gm-bar'); if (gBar) gBar.style.width = (done === 5 ? 100 : Math.max(pct, done * 20)) + '%';
+    var gTip = document.getElementById('gm-tip');
+    if (gTip) gTip.textContent = done === 5 ? '🎉 오늘 미션 올클리어! (+65 XP)' : ('✨ 소품을 눌러보세요 · 오늘 미션 ' + (5 - done) + '개 남음');
+    var gQbtn = document.getElementById('gm-qbtn'), gQlbl = document.getElementById('gm-qlbl'), gSpotWk = document.getElementById('gm-spot-wk');
+    if (gQlbl) gQlbl.textContent = done === 5 ? 'CLEAR!' : ('미션 ' + done + '/5');
+    if (gQbtn) gQbtn.classList.toggle('clear', done === 5);
+    if (gSpotWk) gSpotWk.classList.toggle('done', done === 5);
   }
+  document.querySelectorAll('[data-go]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = document.getElementById(btn.getAttribute('data-go'));
+      if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
   wkBtns.forEach(function(b){
     b.addEventListener('click', function(){
       var v = b.getAttribute('data-wk');
