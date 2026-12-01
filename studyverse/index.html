@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<title>STUDYVERSE — 공부가 세계를 키운다</title>
+<meta name="description" content="실제 공부 시간이 게임 속 세계를 성장시키는 프리미엄 학습 게임. Phase 1·2 — 로비, 공부 타이머, 통합 보상 경제." />
+<meta name="theme-color" content="#0b0f1a" />
+<meta name="color-scheme" content="dark" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="STUDYVERSE" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="world"></div>
+<div class="aurora a1"></div>
+<div class="aurora a2"></div>
+<div class="aurora a3"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4fe3ff"/><stop offset="55%" stop-color="#35e0a1"/><stop offset="100%" stop-color="#f5c15a"/>
+    </linearGradient>
+    <linearGradient id="tGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4fe3ff"/><stop offset="70%" stop-color="#35e0a1"/><stop offset="100%" stop-color="#7dffcf"/>
+    </linearGradient>
+    <linearGradient id="tGradGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe1a0"/><stop offset="60%" stop-color="#f5c15a"/><stop offset="100%" stop-color="#e29a35"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6 20.2 7v10L12 21.4 3.8 17V7L12 2.6Z" stroke="url(#ringGrad)" stroke-width="1.5" stroke-linejoin="round"/><path d="M15.4 8.4H10.2l-1.6 2.2 3.1 1.5 1.7 1.5-1.8 2h-3.4" stroke="#f5c15a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">STUDYVERSE</div>
+        <div class="brand-sub">STUDY · BUILD · ASCEND</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="lvl-chip" id="topLevelChip"><span class="dot"></span>LV <b id="topLevel">1</b></div>
+      <button class="icon-btn" id="soundToggle" aria-label="효과음 켜기/끄기" title="효과음">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path class="wave1" d="M15.2 8.6a4.8 4.8 0 0 1 0 6.8"/><path class="wave2" d="M17.8 6a8.4 8.4 0 0 1 0 12"/><path class="mute-slash" d="M4 4l16 16" style="display:none"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HOME ================= -->
+    <section class="view active" id="view-home" data-view="home">
+      <div class="card hero">
+        <div class="hero-top">
+          <div class="avatar-ring">
+            <div class="avatar" id="homeAvatar">🦊<span class="lvl-badge" id="homeAvatarLvl">1</span></div>
+          </div>
+          <div class="hero-id">
+            <div class="hero-name"><span id="homeName">상중</span><span class="tag">ACADEMY</span></div>
+            <div class="hero-title" id="homeTitle">새벽의 탐구자 · 시즌 1</div>
+            <div class="xp-row">
+              <div class="xp-meta"><span>EXP <b id="xpNow">0</b> / <span id="xpNeed">100</span></span><span id="xpPct">0%</span></div>
+              <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="res-grid">
+          <div class="res">
+            <div class="res-ico coin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6v8.8M9.6 9.8h4.2a1.9 1.9 0 0 1 0 3.8H9.4a1.9 1.9 0 0 0 0 3.8h4.4" stroke-linecap="round"/></svg></div>
+            <div class="res-body"><div class="res-label">COIN</div><div class="res-val" id="homeCoins">0</div></div>
+          </div>
+          <div class="res">
+            <div class="res-ico energy"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 2.4 5.6 13.1c-.3.4 0 .9.5.9h4.6l-1.2 7.2c-.1.7.7 1 1.1.5l7.9-10.9c.3-.4 0-.9-.5-.9h-4.7l1.1-6.8c.1-.7-.7-1-1.2-.5Z"/></svg></div>
+            <div class="res-body"><div class="res-label">ENERGY</div><div class="res-val" id="homeEnergy">0<small>/60</small></div></div>
+          </div>
+          <div class="res">
+            <div class="res-ico streak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.6 2.2c.3 3-1.2 4.4-2.7 5.9-1.7 1.7-3.4 3.5-3.4 6.6A6.5 6.5 0 0 0 13 21a6.4 6.4 0 0 0 6.4-6.4c0-2.5-1.2-4.3-2.6-6.1-.5 1.2-1.2 2-2.1 2.6.4-3.2-.4-6.3-2.1-8.9Z"/></svg></div>
+            <div class="res-body"><div class="res-label">STREAK</div><div class="res-val" id="homeStreak">0<small>일</small></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card goal-card">
+        <div class="ring-wrap">
+          <svg width="104" height="104" viewBox="0 0 104 104">
+            <circle class="ring-bg" cx="52" cy="52" r="44"/>
+            <circle class="ring-fg" id="goalRing" cx="52" cy="52" r="44" stroke-dasharray="276.5" stroke-dashoffset="276.5"/>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-num"><span id="goalPct">0</span><span>%</span></div>
+            <div class="ring-cap">TODAY</div>
+          </div>
+        </div>
+        <div class="goal-info">
+          <h4>오늘의 공부</h4>
+          <p id="goalMsg">첫 세션을 시작해 세계를 깨워 보세요</p>
+          <div class="goal-nums">
+            <div><b id="todayMin">0</b><span>공부 분</span></div>
+            <div><b id="goalMin">120</b><span>일일 목표</span></div>
+          </div>
+          <div class="goal-badge locked" id="goalBadge">보상 대기</div>
+        </div>
+      </div>
+
+      <div class="card card-pad" id="bonusCard" style="margin-top:10px;display:none">
+        <div style="font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted-2);margin-bottom:9px">GOAL REWARDS</div>
+        <div id="bonusList"></div>
+      </div>
+
+      <div class="section-title"><h3>일일 미션</h3><span class="more" id="missionReset">매일 00:00 초기화</span></div>
+      <div class="mission-list" id="missionList"></div>
+
+      <div class="section-title"><h3>게임 모드</h3><span class="more">Phase 4–6</span></div>
+      <div class="game-row" id="homeGameRow"></div>
+
+      <div class="section-title"><h3>주간 기록</h3><span class="more" id="weekRange">이번 주</span></div>
+      <div class="card chart-card">
+        <div class="chart-head">
+          <div><h4>Study Rhythm</h4><p>요일별 공부 시간 (분)</p></div>
+          <div class="chart-total"><b id="weekTotal">0</b><span>MIN / WEEK</span></div>
+        </div>
+        <div class="bars" id="weekBars"></div>
+      </div>
+      <p class="footnote">STUDYVERSE · Phase 1 &amp; 2 · 데이터는 이 기기에 저장됩니다</p>
+    </section>
+
+    <!-- ================= STUDY ================= -->
+    <section class="view" id="view-study" data-view="study">
+      <div class="view-head">
+        <div>
+          <p class="view-kicker">FOCUS CHAMBER</p>
+          <h2 class="view-title">공부 <span class="thin">타이머</span></h2>
+        </div>
+        <div class="lvl-chip"><span class="dot"></span>오늘 <b id="studyToday">0</b>분</div>
+      </div>
+
+      <div class="card timer-card" id="timerCard">
+        <div class="timer-top">
+          <div class="mode-chip" id="timerModeChip">25 MIN FOCUS</div>
+          <div class="mode-chip sub" id="timerSubjectChip"><span class="t-dot" style="color:#4fe3ff;background:#4fe3ff"></span><span id="timerSubjectName">수학</span></div>
+        </div>
+        <div class="timer-stage">
+          <svg class="timer-svg" viewBox="0 0 240 240">
+            <circle class="t-bg" cx="120" cy="120" r="104"/>
+            <circle class="t-ticks" cx="120" cy="120" r="116"/>
+            <circle class="t-fg" id="timerRing" cx="120" cy="120" r="104" stroke-dasharray="653.45" stroke-dashoffset="653.45"/>
+          </svg>
+          <div class="timer-readout">
+            <div class="t-time" id="timerTime">25:00</div>
+            <div class="t-status" id="timerStatus">READY</div>
+            <div class="t-over" id="timerOver" style="display:none"></div>
+          </div>
+        </div>
+
+        <div class="presets" id="presetRow">
+          <button class="preset active" data-preset="25"><b>25:00</b><span>FOCUS</span><div class="rw">25C · 25XP</div></button>
+          <button class="preset" data-preset="50"><b>50:00</b><span>DEEP</span><div class="rw">55C · 55XP</div></button>
+          <button class="preset" data-preset="custom"><b>CUSTOM</b><span>직접 입력</span><div class="rw" id="customPresetLabel">분 단위</div></button>
+        </div>
+        <div class="custom-row" id="customRow">
+          <input type="number" id="customMin" min="1" max="240" value="30" inputmode="numeric" aria-label="커스텀 분" />
+          <span class="unit">분</span>
+          <button class="apply" id="applyCustom">적용</button>
+        </div>
+
+        <div class="subjects" id="subjectRow"></div>
+        <div class="custom-row" id="subjectAddRow">
+          <input type="text" id="newSubjectName" maxlength="10" placeholder="새 과목 이름" aria-label="새 과목 이름" />
+          <button class="apply" id="addSubjectBtn">추가</button>
+        </div>
+
+        <div class="controls" id="timerControls">
+          <button class="btn btn-primary" id="btnStart">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.2-6.8a1 1 0 0 0 0-1.7L9.6 4.3A1 1 0 0 0 8 5.2Z"/></svg>
+            <span>시작</span>
+          </button>
+          <button class="btn btn-ghost" id="btnPause" style="display:none">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+            <span>일시정지</span>
+          </button>
+          <button class="btn btn-ghost" id="btnResume" style="display:none">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.2-6.8a1 1 0 0 0 0-1.7L9.6 4.3A1 1 0 0 0 8 5.2Z"/></svg>
+            <span>재개</span>
+          </button>
+          <button class="btn btn-gold" id="btnFinish" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.4 4.4L19 7"/></svg>
+            <span>완료</span>
+          </button>
+          <button class="btn btn-ghost btn-sm" id="btnCancel" title="기록 없이 취소" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div class="session-live" id="sessionLive">
+          <div style="display:flex;justify-content:space-between;font-size:11px">
+            <span style="color:var(--muted)">진행 중 세션</span>
+            <b id="liveElapsed" style="font-variant-numeric:tabular-nums">00:00</b>
+          </div>
+        </div>
+        <p class="timer-hint" id="timerHint">목표 시간을 넘겨도 계속 기록됩니다 · <b>1분 미만</b>은 보상 없음</p>
+      </div>
+
+      <div class="section-title"><h3>오늘 · 이번 주</h3><span class="more" id="studyGoalEdit">목표 <b id="studyGoalVal">120</b>분</span></div>
+      <div class="stat-grid">
+        <div class="stat"><div class="k">Today</div><div class="v" id="statToday">0<small>분</small></div><div class="d" id="statTodaySub">세션 0회</div></div>
+        <div class="stat"><div class="k">This week</div><div class="v" id="statWeek">0<small>분</small></div><div class="d" id="statWeekSub">목표 600분</div></div>
+        <div class="stat"><div class="k">Today reward</div><div class="v" id="statCoin">0<small>C</small></div><div class="d" id="statCoinSub">+0 XP</div></div>
+        <div class="stat"><div class="k">Focus avg</div><div class="v" id="statAvg">0<small>분</small></div><div class="d">세션 평균</div></div>
+      </div>
+
+      <div class="section-title"><h3>세션 히스토리</h3><span class="more" id="histCount">최근 30개</span></div>
+      <div class="hist" id="historyList"></div>
+
+      <details class="rules">
+        <summary>보상 규칙 · 세션 검증 방식</summary>
+        <div class="rules-body" id="rulesBody"></div>
+      </details>
+    </section>
+
+    <!-- ================= GAMES ================= -->
+    <section class="view" id="view-games" data-view="games">
+      <div class="view-head">
+        <div>
+          <p class="view-kicker">ARCADE DISTRICT</p>
+          <h2 class="view-title">게임 <span class="thin">허브</span></h2>
+          <p class="view-desc">공부로 얻은 에너지와 코인이 세 게임을 하나로 잇습니다.</p>
+        </div>
+      </div>
+      <div class="card" style="padding:12px 14px;margin-bottom:12px;display:flex;gap:11px;align-items:center">
+        <div class="res-ico energy" style="width:32px;height:32px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 2.4 5.6 13.1c-.3.4 0 .9.5.9h4.6l-1.2 7.2c-.1.7.7 1 1.1.5l7.9-10.9c.3-.4 0-.9-.5-.9h-4.7l1.1-6.8c.1-.7-.7-1-1.2-.5Z"/></svg></div>
+        <div style="flex:1"><div style="font-size:12px;font-weight:700">보유 에너지 <b id="gamesEnergy" style="color:var(--cyan-2);font-family:var(--font-display);font-size:14px">0</b></div><div style="font-size:10px;color:var(--muted-2)">게임 1회 플레이에 5–10 에너지가 사용될 예정입니다</div></div>
+        <div class="badge lock">PHASE 4–6</div>
+      </div>
+      <div id="gamesHub"></div>
+      <div class="card" style="padding:14px;margin-top:2px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.4l2.8 1.6" stroke-linecap="round"/></svg>
+          <b style="font-size:12px">통합 진행 현황</b>
+        </div>
+        <p style="margin:0 0 10px;font-size:10.8px;color:var(--muted);line-height:1.6">Phase 1·2 완료로 공부 기록 → 코인·XP·에너지 경제가 실제로 작동합니다. 각 게임은 이 지갑을 그대로 사용하도록 Phase 4–6에서 연결됩니다.</p>
+        <div class="phase-list">
+          <div class="phase done"><i>✓</i>Phase 1 · 메인 UI &amp; 5탭 내비게이션</div>
+          <div class="phase done"><i>✓</i>Phase 2 · 타이머 &amp; 통합 보상</div>
+          <div class="phase now"><i>2</i>Phase 3 · 계정 동기화 (localStorage → 클라우드)</div>
+          <div class="phase"><i>4</i>Phase 4 · Dodge Runner</div>
+          <div class="phase"><i>5</i>Phase 5 · Idle Kingdom</div>
+          <div class="phase"><i>6</i>Phase 6 · RPG Character</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KINGDOM ================= -->
+    <section class="view" id="view-kingdom" data-view="kingdom">
+      <div class="view-head">
+        <div>
+          <p class="view-kicker">DOMAIN OF KNOWLEDGE</p>
+          <h2 class="view-title">나의 <span class="thin">왕국</span></h2>
+        </div>
+      </div>
+      <div class="card k-hero">
+        <div class="k-art">
+          <div class="k-grid"></div>
+          <div class="k-silhouette">🏰</div>
+          <div class="k-art-overlay">
+            <div class="lockmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" stroke-linecap="round"/></svg></div>
+            <h3>KINGDOM SEALED</h3>
+            <p>Phase 5에서 개방 · 공부 기록과 연동 예정</p>
+          </div>
+        </div>
+        <div class="k-body">
+          <div style="display:flex;justify-content:space-between;font-size:10px;letter-spacing:.1em;font-weight:800;color:var(--muted-2);margin-bottom:5px">
+            <span>왕국 개발 연동 준비</span><span id="kingdomPct">0%</span>
+          </div>
+          <div class="integ-track"><div class="integ-fill" id="kingdomBar" style="width:0%"></div></div>
+          <p style="margin:8px 0 0;font-size:10.5px;color:var(--muted);line-height:1.55">누적 공부 <b id="kingdomTotalMin" style="color:#e3ecff">0분</b>은 Phase 5에서 왕국 성장 재화로 환산됩니다. 지금 쌓아둔 기록이 그대로 이어집니다.</p>
+        </div>
+      </div>
+
+      <div class="section-title"><h3>영지 미리보기</h3><span class="more">잠김</span></div>
+      <div class="card card-pad">
+        <div class="k-row"><div class="k-ico">🏠</div><div class="k-info"><b>주거 지구</b><span>거주민 정착 · 공부 세션마다 인구 증가</span></div><span class="k-tag">PHASE 5</span></div>
+        <div class="k-row"><div class="k-ico">🌾</div><div class="k-info"><b>농경 지구</b><span>자동 생산 · 오프라인 수확</span></div><span class="k-tag">PHASE 5</span></div>
+        <div class="k-row"><div class="k-ico">🏪</div><div class="k-info"><b>상업 지구</b><span>코인 교환 · 건물 업그레이드</span></div><span class="k-tag">PHASE 5</span></div>
+        <div class="k-row"><div class="k-ico">🏰</div><div class="k-info"><b>중앙 성채</b><span>주간 목표 달성 시 해금</span></div><span class="k-tag">LOCKED</span></div>
+      </div>
+
+      <div class="card card-pad" style="margin-top:12px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:15px">📜</span><b style="font-size:12px">왜 잠겨 있나요?</b></div>
+        <p style="margin:0;font-size:11px;color:var(--muted);line-height:1.65">프롬프트 원칙에 따라 <b style="color:#e3ecff">미완성 게임을 플레이 가능한 것처럼 보여주지 않습니다.</b> Phase 1·2의 공부·보상 기반이 검증된 뒤 Phase 5에서 왕국 건설이 연결됩니다.</p>
+      </div>
+    </section>
+
+    <!-- ================= PROFILE ================= -->
+    <section class="view" id="view-profile" data-view="profile">
+      <div class="card profile-head">
+        <div class="avatar-ring">
+          <div class="avatar" id="profileAvatar">🦊<span class="lvl-badge" id="profileAvatarLvl">1</span></div>
+        </div>
+        <h2 class="p-name"><span id="profileName">상중</span><span class="tag" style="font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--cyan-2);background:rgba(79,227,255,.12);border:1px solid rgba(79,227,255,.32);padding:2px 6px;border-radius:6px">LV <span id="profileLvl">1</span></span></h2>
+        <div class="p-title" id="profileTitle">새벽의 탐구자</div>
+        <div class="p-lvlbar">
+          <div class="xp-meta"><span>EXP <b id="pXpNow">0</b> / <span id="pXpNeed">100</span></span><span id="pXpPct">0%</span></div>
+          <div class="xp-track"><div class="xp-fill" id="pXpFill"></div></div>
+        </div>
+        <div class="avatar-picker" id="avatarPicker"></div>
+        <div class="wealth">
+          <div><b id="pCoins" style="color:var(--gold-2)">0</b><span>COIN</span></div>
+          <div><b id="pEnergy" style="color:var(--cyan-2)">0</b><span>ENERGY</span></div>
+          <div><b id="pTotalXp" style="color:var(--emerald-2)">0</b><span>TOTAL XP</span></div>
+        </div>
+      </div>
+
+      <div class="section-title"><h3>업적</h3><span class="more" id="achCount">0 / 8</span></div>
+      <div class="ach-grid" id="achGrid"></div>
+
+      <div class="section-title"><h3>목표 설정</h3></div>
+      <div class="card">
+        <div class="setting-row">
+          <div class="setting-main"><b>일일 공부 목표</b><span>달성 시 1일 1회 보너스</span></div>
+          <div class="stepper">
+            <button data-goal="daily" data-dir="-1" aria-label="줄이기">−</button>
+            <div class="num"><span id="setDailyGoal">120</span><span style="font-size:9px;color:var(--muted-2)">분</span></div>
+            <button data-goal="daily" data-dir="1" aria-label="늘리기">+</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main"><b>주간 공부 목표</b><span>달성 시 주 1회 특별 보상</span></div>
+          <div class="stepper">
+            <button data-goal="weekly" data-dir="-1" aria-label="줄이기">−</button>
+            <div class="num"><span id="setWeeklyGoal">600</span><span style="font-size:9px;color:var(--muted-2)">분</span></div>
+            <button data-goal="weekly" data-dir="1" aria-label="늘리기">+</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main"><b>하루 목표 달성 보너스</b><span>코인 · XP · 에너지</span></div>
+          <div class="field"><input type="number" id="bonusDaily" min="0" max="500" step="5" /><span>C / XP</span></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main"><b>주간 목표 특별 보상</b><span>코인 · XP (＋왕국 아이템 예정)</span></div>
+          <div class="field"><input type="number" id="bonusWeekly" min="0" max="2000" step="10" /><span>C / XP</span></div>
+        </div>
+      </div>
+
+      <div class="section-title"><h3>보상 설정</h3><span class="more">프로필에서 조정</span></div>
+      <div class="card">
+        <div class="setting-row">
+          <div class="setting-main"><b>25분 집중 보상</b><span>25C · 25XP · 10E (기본)</span></div>
+          <div class="field"><input type="number" id="rw25c" min="0" max="500" /><span>COIN</span></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main"><b>50분 집중 보상</b><span>55C · 55XP · 25E (기본)</span></div>
+          <div class="field"><input type="number" id="rw50c" min="0" max="1000" /><span>COIN</span></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main"><b>에너지 최대치</b><span>게임 플레이 재화</span></div>
+          <div class="field"><input type="number" id="energyMax" min="20" max="999" step="10" /><span>E</span></div>
+        </div>
+      </div>
+
+      <div class="section-title"><h3>앱 설정</h3></div>
+      <div class="card">
+        <div class="setting-row">
+          <div class="setting-main"><b>효과음</b><span>Web Audio · 시작/완료/보상</span></div>
+          <button class="toggle" id="soundToggleRow" aria-label="효과음 토글"></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main"><b>이름</b><span>로비에 표시되는 이름</span></div>
+          <div class="field"><input type="text" id="nameInput" maxlength="12" style="width:110px;text-align:right" /></div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main"><b>데이터 백업</b><span>JSON 파일로 내보내기</span></div>
+          <button class="btn btn-ghost btn-sm" id="btnExport">내보내기</button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main"><b>데이터 복원</b><span>백업 JSON 불러오기</span></div>
+          <button class="btn btn-ghost btn-sm" id="btnImport">불러오기</button>
+          <input type="file" id="importFile" accept="application/json,.json" style="display:none" />
+        </div>
+        <div class="setting-row">
+          <div class="setting-main"><b>전체 초기화</b><span>모든 기록·보상 삭제 (되돌릴 수 없음)</span></div>
+          <button class="btn btn-danger btn-sm" id="btnReset">초기화</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:14px;margin-top:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:12px">빌드 정보</b><span class="badge" style="background:rgba(53,224,161,.12);border-color:rgba(53,224,161,.35);color:var(--emerald-2)">PHASE 1 · 2</span></div>
+        <div style="font-size:10.5px;color:var(--muted);line-height:1.6">STUDYVERSE web build v0.2.0 · 저장소 <code style="color:#9fb2d6">studyverse.v1</code><br />세션 <b id="sessionCount" style="color:#e3ecff">0</b>개 · 누적 <b id="totalMinutes" style="color:#e3ecff">0</b>분 · 데이터는 이 브라우저에만 저장됩니다.</div>
+      </div>
+      <p class="footnote">STUDYVERSE — REAL STUDY TIME = IN-GAME PROGRESSION</p>
+    </section>
+  </main>
+
+  <!-- ================= BOTTOM NAV ================= -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-nav="home" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10.4 12 3.8l8 6.6V19a1.6 1.6 0 0 1-1.6 1.6H15v-6H9v6H5.6A1.6 1.6 0 0 1 4 19v-8.6Z"/></svg>
+        <span>HOME</span><i class="nav-dot"></i>
+      </button>
+      <button class="nav-btn" data-nav="study" aria-label="Study">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.6" r="8"/><path d="M12 8.2v4.7l3 1.8"/><path d="M9.4 2.6h5.2"/></svg>
+        <span>STUDY</span><i class="nav-dot"></i>
+      </button>
+      <button class="nav-btn" data-nav="games" aria-label="Games">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 7.2h8.8a4.6 4.6 0 0 1 4.5 3.8l.8 4.4a2.6 2.6 0 0 1-4.6 2.1l-1.3-1.7H8.2l-1.3 1.7a2.6 2.6 0 0 1-4.6-2.1l.8-4.4a4.6 4.6 0 0 1 4.5-3.8Z"/><path d="M7.8 10.4v3M6.3 11.9h3"/><circle cx="16.4" cy="11.4" r=".9" fill="currentColor" stroke="none"/><circle cx="18.2" cy="13.4" r=".9" fill="currentColor" stroke="none"/></svg>
+        <span>GAMES</span><i class="nav-dot"></i>
+      </button>
+      <button class="nav-btn" data-nav="kingdom" aria-label="Kingdom">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.4V9.6l3.2 2.2L12 5.4l4.8 6.4L20 9.6v10.8"/><path d="M4 20.4h16"/><path d="M9.6 20.4v-4.2a2.4 2.4 0 0 1 4.8 0v4.2"/></svg>
+        <span>KINGDOM</span><i class="nav-dot"></i>
+      </button>
+      <button class="nav-btn" data-nav="profile" aria-label="Profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.4" r="3.9"/><path d="M4.6 20.2c.6-3.5 3.6-5.6 7.4-5.6s6.8 2.1 7.4 5.6"/></svg>
+        <span>PROFILE</span><i class="nav-dot"></i>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<!-- reward modal -->
+<div class="modal" id="rewardModal">
+  <div class="modal-card">
+    <div class="reward-emblem" id="rewardEmblem">⚔️</div>
+    <div class="modal-kicker" id="rewardKicker">SESSION CLEARED</div>
+    <h2 id="rewardTitle">집중 완료</h2>
+    <p class="modal-sub" id="rewardSub">검증된 공부 시간이 세계에 반영되었습니다</p>
+    <div class="reward-grid">
+      <div class="reward-cell c1"><div class="n" id="rwCoins">+0</div><div class="l">COIN</div></div>
+      <div class="reward-cell c2"><div class="n" id="rwXp">+0</div><div class="l">XP</div></div>
+      <div class="reward-cell c3"><div class="n" id="rwEnergy">+0</div><div class="l">ENERGY</div></div>
+    </div>
+    <div class="modal-detail" id="rewardDetail"></div>
+    <div class="modal-actions"><button class="btn btn-primary" id="rewardClose">수령 완료</button></div>
+  </div>
+</div>
+
+<!-- level up modal -->
+<div class="modal levelup" id="levelModal">
+  <div class="modal-card">
+    <div class="reward-emblem">✦</div>
+    <div class="modal-kicker" style="color:var(--gold)">LEVEL UP</div>
+    <h2 id="levelTitle">LEVEL 2</h2>
+    <p class="modal-sub" id="levelSub">새로운 단계에 진입했습니다</p>
+    <div class="modal-detail" id="levelDetail">XP가 쌓여 레벨이 올랐습니다. 보유 자원은 그대로 유지됩니다.</div>
+    <div class="modal-actions"><button class="btn btn-gold" id="levelClose">계속</button></div>
+  </div>
+</div>
+
+<!-- confirm modal -->
+<div class="modal" id="confirmModal">
+  <div class="modal-card">
+    <div class="reward-emblem cyan" id="confirmEmblem">!</div>
+    <div class="modal-kicker" id="confirmKicker" style="color:var(--cyan)">CONFIRM</div>
+    <h2 id="confirmTitle" style="font-size:20px">확인</h2>
+    <p class="modal-sub" id="confirmSub"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="confirmNo">취소</button>
+      <button class="btn btn-primary" id="confirmYes">확인</button>
+    </div>
+  </div>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
