@@ -14,7 +14,7 @@
   const pad2 = (n) => String(n).padStart(2, '0');
   const fmt = (n) => Math.round(n).toLocaleString('ko-KR');
 
-  const APP_VERSION = '0.2.0';
+  const APP_VERSION = '0.2.5';
   const STORE_KEY = 'studyverse.v1';
   const WEEK_LABELS = ['월', '화', '수', '목', '금', '토', '일'];
 
