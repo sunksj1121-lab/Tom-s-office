@@ -968,6 +968,10 @@
       $('timerSubjectChip').querySelector('.t-dot').style.background = subjectColor(t.subject);
       $('timerModeChip').textContent = (Math.round(t.plannedSec / 60) + ' MIN ' + (t.mode === 'custom' ? 'CUSTOM' : 'FOCUS')).toUpperCase();
     } else {
+      const subj = subjectById(state.activeSubject);
+      $('timerSubjectName').textContent = subj.name;
+      $('timerSubjectChip').querySelector('.t-dot').style.color = subjectColor(subj.id);
+      $('timerSubjectChip').querySelector('.t-dot').style.background = subjectColor(subj.id);
       $('timerModeChip').textContent = selectedPreset === 'custom' ? (customMinutes + ' MIN CUSTOM') : (selectedPreset + ' MIN FOCUS');
     }
   }
