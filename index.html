@@ -317,6 +317,98 @@ section{margin-top:20px}
 .wnpin.hot i::after{content:"";position:absolute;left:-4.5px;top:-4.5px;width:15px;height:15px;border-radius:50%;border:1.5px solid currentColor;opacity:.55;animation:wnring 2s ease-out infinite}
 @keyframes wnring{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.8);opacity:0}}
 
+/* ---------- 순공 타이머 ---------- */
+.tm-time{font-size:38px;font-weight:850;letter-spacing:-1.6px;font-variant-numeric:tabular-nums;text-align:center;color:var(--ink);line-height:1.1}
+.tm-time.run{color:var(--sky-deep)}
+.tm-time.done{color:var(--good)}
+.tm-bar{height:9px;border-radius:999px;background:#EDF4F9;overflow:hidden;margin-top:11px}
+.tm-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8FD2F2,#3E93C9);transition:width .4s}
+.tm-bar.full i{background:linear-gradient(90deg,#6FCF9E,#2FA46B)}
+.tm-meta{display:flex;justify-content:space-between;font-size:10.5px;font-weight:750;color:var(--muted);margin-top:7px;font-variant-numeric:tabular-nums}
+.tm-btns{display:grid;grid-template-columns:1.15fr 1fr .8fr;gap:6px;margin-top:11px}
+.btn{font-family:inherit;font-size:12.5px;font-weight:800;padding:10px 6px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer}
+.btn.main{background:var(--sky-deep);border-color:var(--sky-deep);color:#fff;box-shadow:0 4px 12px rgba(62,147,201,.25)}
+.btn[disabled]{opacity:.4}
+.tm-rec{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.tm-rec span{font-size:10px;font-weight:750;color:var(--ink-2);background:#FBF7EF;border:1px solid #F2E7D5;border-radius:7px;padding:3px 7px}
+
+/* ---------- D-day 타일 ---------- */
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ddi{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:11px 12px;box-shadow:var(--shadow)}
+.ddi .t{display:block;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-.1px}
+.ddi .n{display:block;font-size:22px;font-weight:850;letter-spacing:-.9px;color:var(--sky-deep);font-variant-numeric:tabular-nums;margin-top:1px}
+.ddi .s{display:block;font-size:9.5px;color:var(--ink-2);margin-top:2px;line-height:1.35}
+.ddi.urgent .n{color:var(--up)}
+.ddi.past .n{color:var(--muted)}
+
+/* ---------- 관심주 워치리스트 ---------- */
+.wl{display:flex;flex-direction:column;gap:8px}
+.wlx{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#FCFEFF}
+.wlx .top{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.wlx .nm{font-size:12.5px;font-weight:850;color:var(--ink);letter-spacing:-.2px}
+.wlx .tk{font-size:9px;font-weight:800;color:var(--muted);letter-spacing:.3px}
+.wlx .px{margin-left:auto;font-size:11.5px;font-weight:850;font-variant-numeric:tabular-nums;color:var(--ink)}
+.wlx .px.up{color:var(--up)}
+.wlx .px.dn{color:var(--down)}
+.wlx .cm{font-size:11px;color:var(--ink-2);line-height:1.45;margin-top:4px}
+.wlx .tag{font-size:9px;font-weight:800;color:var(--sky-deep);background:var(--sky-soft);border-radius:5px;padding:2px 5px}
+
+/* ---------- 향수·코디 추천 ---------- */
+.pf-now{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(180deg,#FBF3E2,#FFFDF8);border:1px solid #F0DFBB;border-radius:14px;padding:11px 12px}
+.pf-now .em{font-size:21px;line-height:1.1}
+.pf-now b{display:block;font-size:13px;font-weight:850;color:#8A5A12;letter-spacing:-.2px}
+.pf-now span{display:block;font-size:10.5px;color:#9A6E12;line-height:1.5;margin-top:2px}
+.pf-out{margin-top:9px;font-size:11.5px;color:var(--ink-2);line-height:1.55}
+.pf-out b{color:var(--ink);font-weight:800}
+details.pf-all{margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}
+details.pf-all summary{font-size:11px;font-weight:800;color:var(--sky-deep);cursor:pointer;list-style:none}
+details.pf-all summary::-webkit-details-marker{display:none}
+details.pf-all summary::after{content:"  ▾";font-size:9px}
+details.pf-all[open] summary::after{content:"  ▴"}
+.pf-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.pf-item{background:#FAFDFF;border:1px solid #E4F0F8;border-radius:10px;padding:7px 8px}
+.pf-item .nm{display:block;font-size:10px;font-weight:800;color:#1F567D;line-height:1.35;letter-spacing:-.2px}
+.pf-item .sg{display:block;font-size:8.5px;font-weight:800;color:var(--muted);margin-top:2px}
+.pf-item.sel{border-color:#EFD9A9;background:#FFFBF0}
+.pf-item.sel .sg{color:#9A6E12}
+
+/* ---------- 운동 주간 · 스트릭 ---------- */
+.wk7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:2px}
+.wk7 .d7{text-align:center;border-radius:9px;padding:6px 0;background:#FBF7EF;border:1px solid #F2E7D5}
+.wk7 .d7 .dw{display:block;font-size:11px;font-weight:850;color:var(--ink-2)}
+.wk7 .d7 .ds{display:block;font-size:7px;font-weight:750;color:var(--muted);margin-top:1px;letter-spacing:-.4px;white-space:nowrap}
+.wk7 .d7.train{border-color:#CDE6F7;background:var(--sky-soft)}
+.wk7 .d7.now{background:var(--sky-deep);border-color:var(--sky-deep);box-shadow:0 4px 10px rgba(62,147,201,.25)}
+.wk7 .d7.now .dw,.wk7 .d7.now .ds{color:#fff}
+.pill.fire{background:#FDEEE9;color:#C8473B}
+
+/* ---------- 플래시카드 ---------- */
+.fc{perspective:800px}
+.fc-card{position:relative;height:152px;transform-style:preserve-3d;transition:transform .35s;cursor:pointer}
+.fc-card.flip{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px}
+.fc-front{background:linear-gradient(160deg,#EAF6FE,#FFFFFF);border:1px solid #D5EAF7}
+.fc-back{background:linear-gradient(160deg,#FFFDF8,#FFFFFF);border:1px solid #F0DFBB;transform:rotateY(180deg)}
+.fc-front .q{font-size:19px;font-weight:850;color:#1F567D;letter-spacing:-.4px}
+.fc-front .rd,.fc-back .rd{font-size:9px;font-weight:800;color:var(--muted);margin-top:6px;letter-spacing:.2px}
+.fc-front .hint{font-size:9px;font-weight:750;color:#8FB6CE;margin-top:10px}
+.fc-back .a{font-size:12.5px;font-weight:750;color:var(--ink);line-height:1.55;word-break:keep-all}
+.fc-back .em{font-size:17px;margin-bottom:3px}
+.fc-nav{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;margin-top:11px}
+.fc-nav .btn{padding:9px 12px}
+.fc-idx{text-align:center;font-size:11px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.fc-shuffle{display:block;width:100%;margin-top:6px}
+.qz-q{font-size:13.5px;font-weight:850;color:var(--ink);line-height:1.45;letter-spacing:-.2px}
+.qz-q em{font-style:normal;color:var(--sky-deep)}
+.qz-opts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.qz-o{font-family:inherit;text-align:left;font-size:11.5px;font-weight:700;color:var(--ink-2);background:#FAFDFF;border:1px solid #E4F0F8;border-radius:11px;padding:10px 11px;cursor:pointer;line-height:1.45}
+.qz-o.ok{background:#E8F6EF;border-color:#CFEBDB;color:#2E8A63;font-weight:850}
+.qz-o.no{background:#FDEEE9;border-color:#F7D8D2;color:#C8473B}
+.qz-fb{font-size:11px;color:var(--ink-2);margin-top:9px;min-height:15px;line-height:1.5}
+.qz-fb b{color:var(--ink)}
+.qz-top{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.qz-score{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--sky-deep);font-variant-numeric:tabular-nums}
+
 /* footer */
 footer{
   margin:22px 2px 0;padding-top:14px;border-top:1px dashed var(--line);
@@ -336,6 +428,11 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
       · 날씨        🌤️ 상도동 날씨 카드 (.wx-temp 기온, .wx-cond 상태, .wx-sub 상세, .wx-badges 판단, .dust 미세먼지)
       · 거시지표    🌍 글로벌 거시 카드 (.metrics 숫자 5칸, .heads 헤드라인 3건)
       · 요약 4칸    .grid 안의 .tile 4개 (CSCA / 입시 / 주식 / 금융용어)
+      · 순공 타이머  ⏱️ 카드 — 시간·누적은 script 가 localStorage 로 관리하므로 숫자를 손으로 고치지 않음
+      · D-day 타일  🎯 .ddi 4개 — 날짜가 바뀌면 data-date 만 고치면 D-day는 자동 계산
+      · 관심주      📈 .wl 안 .wlx 카드 5개 (이름 · 시세 · 1~2줄 이슈) — 시세는 실행 시점 값으로
+      · 향수·코디   🧴 .pf-now 추천 향수 · .pf-out 옷차림 1줄 · .pf-item.sel(보유 6종 중 오늘 추천)
+      · 금융용어    🧠 복습장 — 아래 script 안 TERMS 배열(25~30개), 카드·퀴즈·숫자는 script 자동
       · 입시 탭     #p-fudan · #p-sjtu · #p-pku · #p-ntu · #p-csca
       · 주식        국내 8종 카드 / 미국 9종 카드 / 주요 이슈 .tl
       · 데일리 탭   #p-mail(입학처 회신 상태, 개인정보 금지) · #p-words(금융용어 복습 6개 .wd) ·
@@ -344,7 +441,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
                     c 카테고리, h 헤드라인, u 원문 링크, hot), #wnsum 클릭 요약, .wn-list 5줄, .wn-btn(→ news.html)
       · 학습·루틴   #bar 의 data-w(진도 %)와 .prog-head 숫자, .routine 항목
       · 푸터        #ts (마지막 업데이트 시각, KST)
-    D-day는 스크립트가 12/19 기준으로 자동 계산하므로 손대지 않습니다.
+    D-day는 스크립트가 오늘 날짜로 자동 계산합니다(#dday = CSCA 12/19, .ddi = 대학별 4건). 날짜를 옮길 때만 data-date를 고칩니다.
   -->
 
   <!-- ===== HERO ===== -->
@@ -379,6 +476,30 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
         <span class="di">PM2.5 <b>19</b> ㎍/㎥<em class="gr-b">보통</em></span>
       </div>
       <div class="attr"><a href="https://developer.apple.com/weatherkit/data-source-attribution/">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/">AirKorea · 한국환경공단</a></div>
+    </div>
+
+    <div class="card" style="margin-top:10px">
+      <div class="card-head"><h3>🧴 오늘 맞춤 향수 · 옷차림</h3><span class="en">11° · 체감 8°</span><span class="pill go">겨울 추천</span></div>
+      <div class="pf-now">
+        <span class="em">🧴</span>
+        <div>
+          <b>버버리 터치 포 맨</b>
+          <span>포근한 우디·머스크 — 흐리고 쌀쌀한 날 가까이서 은은하게 붙어요. 도톰한 아우터와 잘 맞습니다.</span>
+        </div>
+      </div>
+      <div class="pf-out">👕 <b>옷차림</b> · 니트나 후드 위에 도톰한 아우터(울 코트·패딩 조끼). 아침 4°까지 내려가니 목도리, 바람 막는 안감이 좋아요. 실내는 따뜻해 벗기 쉬운 겹겹이가 낫습니다.</div>
+      <details class="pf-all">
+        <summary>보유 6종 · 계절 보기</summary>
+        <div class="pf-list">
+          <div class="pf-item"><span class="nm">캘빈클라인 이터니티 아쿠아</span><span class="sg">여름 · 물향·시트러스</span></div>
+          <div class="pf-item"><span class="nm">타미 진스 코롱</span><span class="sg">여름 · 자몽·오렌지</span></div>
+          <div class="pf-item"><span class="nm">잔느 아떼 록키 맨 이리듐</span><span class="sg">여름 · 시트러스·우디</span></div>
+          <div class="pf-item sel"><span class="nm">버버리 터치 포 맨</span><span class="sg">겨울 · 오늘 추천</span></div>
+          <div class="pf-item"><span class="nm">베르사체 에로스</span><span class="sg">겨울 · 바닐라·통카</span></div>
+          <div class="pf-item"><span class="nm">랄프로렌 폴로 블랙</span><span class="sg">사계절 · 시트러스·우디</span></div>
+        </div>
+        <div class="note" style="margin-top:8px"><b>대안</b> · 더 가볍게 나가고 싶은 날은 폴로 블랙, 밖에서 오래 있는 날 밤에는 에로스</div>
+      </details>
     </div>
   </section>
 
@@ -424,6 +545,36 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
       <div class="s">10회차 완료 · 잔여 11개</div>
     </div>
   </div>
+
+  <!-- ===== 순공 타이머 ===== -->
+  <section>
+    <div class="h"><h2>⏱️ 순공 2시간 타이머</h2><span>오늘 누적 <b id="tm-sum">00:00:00</b></span></div>
+    <div class="card">
+      <div class="tm-time" id="tm-clock">00:00:00</div>
+      <div class="tm-bar" id="tm-bar"><i id="tm-fill"></i></div>
+      <div class="tm-meta"><span id="tm-goal">목표 02:00:00 · 0%</span><span id="tm-state">대기</span></div>
+      <div class="tm-btns">
+        <button class="btn main" id="tm-start" type="button">▶ 시작</button>
+        <button class="btn" id="tm-pause" type="button" disabled>❚❚ 일시정지</button>
+        <button class="btn" id="tm-reset" type="button">리셋</button>
+      </div>
+      <div class="tm-rec">
+        <span id="tm-rec">오늘 기록 없음</span>
+        <span>이 기기에만 저장</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 대학별 D-day ===== -->
+  <section>
+    <div class="h"><h2>🎯 대학별 마감 D-day</h2><span>오늘 날짜 자동 계산</span></div>
+    <div class="dd">
+      <div class="ddi" data-date="2027-02-26" data-suffix="마감"><span class="t">복단대</span><span class="n">D-?</span><span class="s">1단계 접수 마감 · 2027.2.26</span></div>
+      <div class="ddi" data-date="2027-01-05" data-suffix="마감"><span class="t">상해교통대</span><span class="n">D-?</span><span class="s">1차 서류 마감 · 2027.1.5</span></div>
+      <div class="ddi" data-date="2026-12-18" data-suffix="시작"><span class="t">북경대</span><span class="n">D-?</span><span class="s">접수 시작 · 2026.12.18</span></div>
+      <div class="ddi" data-date="2026-12-19" data-suffix="시험"><span class="t">CSCA</span><span class="n">D-?</span><span class="s">본시험 · 2026.12.19</span></div>
+    </div>
+  </section>
 
   <!-- ===== 입시 ===== -->
   <section>
@@ -537,6 +688,37 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
         <li><span class="d">12/1 · 12/3</span> 젠슨 황 미 의회 증언</li>
         <li><span class="d">보도</span> 스페이스X · 테슬라 합병 보도</li>
       </ul>
+    </div>
+  </section>
+
+  <!-- ===== 관심주 워치리스트 ===== -->
+  <section>
+    <div class="h"><h2>📈 기업 분석 · 관심주</h2><span>12/1 시세</span></div>
+    <div class="card">
+      <div class="card-head"><h3>워치리스트 5종</h3><span class="en">분석 요청 이력</span><span class="pill go">관찰용</span></div>
+      <div class="wl">
+        <div class="wlx">
+          <div class="top"><span class="nm">스튜디오드래곤</span><span class="tk">253450</span><span class="px dn">3.1만원대 -6%</span></div>
+          <div class="cm">3분기 매출 1,590억(+16.5%)·영업익 151억(+44.4%). 중국향 구작 판매 기대에 한 달 45% 급등 뒤 차익 실현. 대신증권 목표가 4.5만원(11/26 상향).</div>
+        </div>
+        <div class="wlx">
+          <div class="top"><span class="nm">로보티즈</span><span class="tk">108490</span><span class="px up">30.7만원 +0.8%</span></div>
+          <div class="cm">3분기 매출 135억(+45.8%)이나 영업손실 26억. 2027년 1월 AI Sapiens 납품·2분기 중국 휴머노이드향 Q시리즈 공급 예정, 현대차증권 목표가 41.5만원.</div>
+        </div>
+        <div class="wlx">
+          <div class="top"><span class="nm">리천차이나</span><span class="tk">LICN</span><span class="px up">$1.35 +33.7%</span></div>
+          <div class="cm">11/30 종가 기준. 1년 -99.5%, 시총 수억 원대 초소형주로 급등락이 반복돼요. 재무·세무 자문 중국 기업 — 뉴스만 따라가며 관찰.</div>
+        </div>
+        <div class="wlx">
+          <div class="top"><span class="nm">테슬라</span><span class="tk">TSLA</span><span class="px up">약 $413 +3.4%</span></div>
+          <div class="cm">스페이스X 합병 논의 진전(전액 주식교환, 테슬라 주주 20~35% 프리미엄 거론). 12/3 주총, 1/16까지 발표 확률 74%(칼시). 선행 PER 191배 부담.</div>
+        </div>
+        <div class="wlx">
+          <div class="top"><span class="nm">앤트로픽</span><span class="tk">ANT · 나스닥</span><span class="px up">$106.45 +14.6%</span></div>
+          <div class="cm">11/19 상장(공모가 $83, 역대 최대 IPO). 11/30 종가 · 시총 1조4,200억 달러. AI 개발 속도제한 선언을 시장이 신뢰 신호로 받았습니다.</div>
+        </div>
+      </div>
+      <div class="note"><b>읽는 법</b> · 가격은 11/30 종가·12/1 장중 값이고 투자 권유가 아니에요. 수치는 자동 갱신 때 다시 확인합니다.</div>
     </div>
   </section>
 
@@ -656,14 +838,26 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
       <div class="note" style="margin-top:11px">금융용어 96선 · <b>10회차 완료</b> · 잔여 <b>11개</b></div>
     </div>
 
-    <div class="card" style="margin-top:10px">
-      <div class="card-head"><h3>오늘의 루틴</h3><span class="en">화요일 = 휴식일</span></div>
-      <div class="routine">
-        <label class="chk"><input type="checkbox" data-k="study"><span class="box"></span><span class="lbl">순공 2시간</span></label>
-        <label class="chk"><input type="checkbox" data-k="creatine"><span class="box"></span><span class="lbl">크레아틴</span></label>
-        <label class="chk"><input type="checkbox" data-k="water"><span class="box"></span><span class="lbl">물 자주 마시기</span></label>
-        <label class="chk"><input type="checkbox" data-k="sleep"><span class="box"></span><span class="lbl">자정 전 취침</span></label>
+    <div class="card" style="margin-top:10px" id="routine-card">
+      <div class="card-head"><h3 id="rt-day">오늘 화요일</h3><span class="en" id="rt-kind">휴식일</span><span class="pill fire" id="streak">🔥 0일 연속</span></div>
+      <div class="wk7" id="wk7">
+        <div class="d7" data-d="1"><span class="dw">월</span><span class="ds">가슴·삼두</span></div>
+        <div class="d7" data-d="2"><span class="dw">화</span><span class="ds">휴식</span></div>
+        <div class="d7" data-d="3"><span class="dw">수</span><span class="ds">이두·복근</span></div>
+        <div class="d7" data-d="4"><span class="dw">목</span><span class="ds">휴식</span></div>
+        <div class="d7" data-d="5"><span class="dw">금</span><span class="ds">휴식</span></div>
+        <div class="d7" data-d="6"><span class="dw">토</span><span class="ds">가슴·팔</span></div>
+        <div class="d7" data-d="0"><span class="dw">일</span><span class="ds">휴식</span></div>
       </div>
+      <div class="routine">
+        <label class="chk"><input type="checkbox" data-k="study" data-streak="1"><span class="box"></span><span class="lbl">순공 2시간</span></label>
+        <label class="chk"><input type="checkbox" data-k="creatine" data-streak="1"><span class="box"></span><span class="lbl">크레아틴</span></label>
+        <label class="chk"><input type="checkbox" data-k="water" data-streak="1"><span class="box"></span><span class="lbl">물 자주 마시기</span></label>
+        <label class="chk"><input type="checkbox" data-k="sleep" data-streak="1"><span class="box"></span><span class="lbl">자정 전 취침</span></label>
+        <label class="chk"><input type="checkbox" data-k="workout" data-streak="1"><span class="box"></span><span class="lbl" id="rt-wk-lbl">운동</span></label>
+        <div class="chk" style="cursor:default"><span class="box" style="border-style:dashed;background:#FAFDFF"></span><span class="lbl" id="rt-nc">오늘 0 / 4</span></div>
+      </div>
+      <div class="note" id="streak-note"><b>스트릭</b> · 하루 항목을 다 채우면 연속 일수가 올라가요. 기록은 이 기기에만 남습니다.</div>
     </div>
 
     <div class="card" style="margin-top:10px">
@@ -676,9 +870,43 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
     </div>
   </section>
 
+  <!-- ===== 금융용어 복습장 ===== -->
+  <section>
+    <div class="h"><h2>🧠 금융용어 복습장</h2><span>1~10회차 · 29개</span></div>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="fc" role="tab">🃏 플래시카드</button>
+      <button class="tab" data-tab="qz" role="tab">✅ 4지선다 퀴즈</button>
+    </div>
+    <div class="panel on" id="p-fc">
+      <div class="card">
+        <div class="fc">
+          <div class="fc-card" id="fc-card">
+            <div class="fc-face fc-front"><div class="q" id="fc-q">기준금리</div><div class="rd" id="fc-r">1회차</div><div class="hint">터치하면 뜻이 보여요</div></div>
+            <div class="fc-face fc-back"><div class="em">💡</div><div class="a" id="fc-a">중앙은행이 정하는 정책금리로, 시중금리 전체의 기준</div><div class="rd" id="fc-r2">1회차</div><div class="hint">다시 터치하면 돌아가요</div></div>
+          </div>
+        </div>
+        <div class="fc-nav">
+          <button class="btn" id="fc-prev" type="button">←</button>
+          <span class="fc-idx" id="fc-idx">1 / 29</span>
+          <button class="btn" id="fc-next" type="button">→</button>
+        </div>
+        <button class="btn fc-shuffle" id="fc-rand" type="button">🔀 랜덤 카드</button>
+      </div>
+    </div>
+    <div class="panel" id="p-qz">
+      <div class="card">
+        <div class="qz-top"><span class="pill go">1분 복습</span><span class="qz-score" id="qz-score">0 / 0</span></div>
+        <div class="qz-q" id="qz-q">용어의 뜻을 골라보세요</div>
+        <div class="qz-opts" id="qz-opts"></div>
+        <div class="qz-fb" id="qz-fb">보기를 골라보세요</div>
+        <button class="btn fc-shuffle" id="qz-next" type="button">건너뛰기 →</button>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <div class="brand">🖥️ Tom's Office</div>
-    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-01 14:06 KST</span></div>
+    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-01 14:50 KST</span></div>
   </footer>
 </div>
 
@@ -729,12 +957,237 @@ window.addEventListener('load', function(){
   var state = {};
   try { state = JSON.parse(localStorage.getItem(key) || '{}'); } catch(e){ state = {}; }
   document.querySelectorAll('.chk input').forEach(function(cb){
+    if (cb.hasAttribute('data-streak')) return;
     if (state[cb.dataset.k]) cb.checked = true;
     cb.addEventListener('change', function(){
       state[cb.dataset.k] = cb.checked;
       try { localStorage.setItem(key, JSON.stringify(state)); } catch(e){}
     });
   });
+})();
+</script>
+
+<script>
+/* ---------- 🎯 대학별 D-day (오늘 날짜 기준 자동 계산) ---------- */
+(function(){
+  var n = new Date();
+  var k = new Date(n.getTime() + n.getTimezoneOffset() * 60000 + 9 * 3600000);
+  var today = Date.UTC(k.getFullYear(), k.getMonth(), k.getDate());
+  var pastMap = {'마감':'마감됨','시작':'접수 중','시험':'종료'};
+  document.querySelectorAll('.ddi').forEach(function(el){
+    var p = (el.getAttribute('data-date') || '').split('-');
+    if (p.length !== 3) return;
+    var t = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+    var d = Math.round((t - today) / 86400000);
+    var out = el.querySelector('.n');
+    var sfx = el.getAttribute('data-suffix') || '';
+    if (d > 0) { out.textContent = 'D-' + d; }
+    else if (d === 0) { out.textContent = 'D-DAY'; el.classList.add('urgent'); }
+    else { out.textContent = pastMap[sfx] || '지남'; el.classList.add('past'); }
+    if (d > 0 && d <= 7) el.classList.add('urgent');
+  });
+})();
+
+/* ---------- ⏱️ 순공 2시간 타이머 (오늘 누적, 이 기기에만) ---------- */
+(function(){
+  var clock = document.getElementById('tm-clock');
+  if (!clock) return;
+  var GOAL = 7200;
+  var d = new Date();
+  var K = 'tom-office-timer-' + d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  var base = 0, since = 0, tick = null, hit = false;
+  try { var raw = JSON.parse(localStorage.getItem(K) || 'null'); if (raw) { base = raw.sec || 0; since = raw.since || 0; } } catch(e){}
+  function sec(){ return base + (since ? Math.floor((Date.now() - since) / 1000) : 0); }
+  function fmt(s){ var h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(x<10?'0':'')+x; }
+  function save(){ try { localStorage.setItem(K, JSON.stringify({sec:base, since:since})); } catch(e){} }
+  function goal(s){
+    if (s < GOAL || hit) return;
+    hit = true;
+    var cb = document.querySelector('#routine-card input[data-k="study"]');
+    if (cb && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event('change')); }
+  }
+  function render(){
+    var s = sec();
+    clock.textContent = fmt(s);
+    clock.className = 'tm-time' + (since ? ' run' : '') + (s >= GOAL ? ' done' : '');
+    var pct = Math.min(100, s / GOAL * 100);
+    var fill = document.getElementById('tm-fill'); if (fill) fill.style.width = pct + '%';
+    var bar = document.getElementById('tm-bar'); if (bar) bar.classList.toggle('full', s >= GOAL);
+    var g = document.getElementById('tm-goal'); if (g) g.textContent = '목표 02:00:00 · ' + Math.floor(pct) + '%';
+    var st = document.getElementById('tm-state'); if (st) st.textContent = (s >= GOAL) ? '목표 달성' : (since ? '진행 중' : '대기');
+    var sm = document.getElementById('tm-sum'); if (sm) sm.textContent = fmt(s);
+    var rec = document.getElementById('tm-rec'); if (rec) rec.textContent = s > 0 ? ('오늘 ' + Math.round(s/60) + '분 누적') : '오늘 기록 없음';
+    var bs = document.getElementById('tm-start'); if (bs) bs.disabled = !!since;
+    var bp = document.getElementById('tm-pause'); if (bp) bp.disabled = !since;
+    goal(s);
+  }
+  function loop(){ render(); tick = setTimeout(loop, 1000); }
+  function stop(){ if (tick) { clearTimeout(tick); tick = null; } }
+  document.getElementById('tm-start').addEventListener('click', function(){ if (since) return; since = Date.now(); save(); loop(); });
+  document.getElementById('tm-pause').addEventListener('click', function(){ if (!since) return; base = sec(); since = 0; stop(); save(); render(); });
+  document.getElementById('tm-reset').addEventListener('click', function(){
+    if (!confirm('오늘 타이머 기록을 지울까요?')) return;
+    base = 0; since = 0; hit = false; stop(); save(); render();
+  });
+  window.addEventListener('beforeunload', function(){ if (since) { base = sec(); save(); } });
+  if (since) loop(); else render();
+})();
+
+/* ---------- 💪 요일 분할 · 오늘 루틴 · 스트릭 ---------- */
+(function(){
+  var card = document.getElementById('routine-card');
+  if (!card) return;
+  var KEY = 'tom-office-days';
+  var days = {};
+  try { days = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ days = {}; }
+  function dk(dt){ return dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + String(dt.getDate()).padStart(2,'0'); }
+  function parse(s){ var p = s.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function train(wd){ return wd === 1 || wd === 3 || wd === 6; }
+  function need(s){ var wd = parse(s).getDay(); var r = ['study','creatine','water','sleep']; if (train(wd)) r.push('workout'); return r; }
+  var now = new Date();
+  var today = dk(now);
+  if (!days[today]) days[today] = {};
+  try {
+    var old = JSON.parse(localStorage.getItem('tom-office-' + now.getFullYear() + '-' + (now.getMonth()+1) + '-' + now.getDate()) || 'null');
+    if (old) Object.keys(old).forEach(function(k){ if (days[today][k] === undefined) days[today][k] = old[k]; });
+  } catch(e){}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(days)); } catch(e){} }
+  function full(s){ var o = days[s]; if (!o) return false; return need(s).every(function(k){ return !!o[k]; }); }
+  var wd = now.getDay();
+  var names = ['일','월','화','수','목','금','토'];
+  var plan = {1:'가슴·삼두·복근', 3:'이두·복근', 6:'가슴·팔·복근'};
+  document.querySelectorAll('#wk7 .d7').forEach(function(el){
+    var d = +el.getAttribute('data-d');
+    el.classList.toggle('now', d === wd);
+    el.classList.toggle('train', train(d));
+  });
+  var h = document.getElementById('rt-day'); if (h) h.textContent = '오늘 ' + names[wd] + '요일';
+  var kd = document.getElementById('rt-kind'); if (kd) kd.textContent = train(wd) ? plan[wd] : '휴식일';
+  var wl = document.getElementById('rt-wk-lbl'); if (wl) wl.textContent = train(wd) ? '운동 (' + plan[wd] + ')' : '운동 (휴식일)';
+  function sync(){
+    var o = days[today] || (days[today] = {});
+    var req = need(today), done = 0;
+    req.forEach(function(k){ if (o[k]) done++; });
+    var n = 0, cur = parse(today);
+    if (!full(today)) cur.setDate(cur.getDate() - 1);
+    for (var i = 0; i < 400; i++){ var k2 = dk(cur); if (!full(k2)) break; n++; cur.setDate(cur.getDate() - 1); }
+    var badge = document.getElementById('streak');
+    if (badge) badge.textContent = n > 0 ? ('🔥 ' + n + '일 연속') : '🔥 스트릭 0';
+    var nc = document.getElementById('rt-nc'); if (nc) nc.textContent = '오늘 ' + done + ' / ' + req.length;
+    var note = document.getElementById('streak-note');
+    if (note){
+      var left = req.length - done;
+      note.innerHTML = '<b>스트릭</b> · ' + (left ? ('오늘 ' + left + '개 남았어요.') : '오늘 몫 완료!') +
+        (train(wd) ? '' : ' 휴식일이라 운동은 집계에서 빼요.') + ' 기록은 이 기기에만 남습니다.';
+    }
+  }
+  card.querySelectorAll('input[data-streak]').forEach(function(cb){
+    if (days[today][cb.dataset.k]) cb.checked = true;
+    cb.addEventListener('change', function(){
+      days[today][cb.dataset.k] = cb.checked ? 1 : 0;
+      save(); sync();
+    });
+  });
+  sync();
+})();
+</script>
+
+<script>
+/* ---------- 🧠 금융용어 플래시카드 · 퀴즈 (1~10회차 핵심 29개) ---------- */
+(function(){
+  var T = [
+    {t:'기준금리', m:'중앙은행이 정하는 정책금리로, 시중금리 전체의 기준', r:'1회차'},
+    {t:'가산금리', m:'기준금리에 신용도·만기 같은 위험을 더해 붙이는 금리', r:'1회차'},
+    {t:'양적완화정책', m:'중앙은행이 국채 등을 사들여 시중에 돈을 푸는 정책', r:'1회차'},
+    {t:'주당순이익(EPS)', m:'순이익을 발행주식수로 나눈 1주당 이익', r:'2회차'},
+    {t:'주가수익비율(PER)', m:'주가를 EPS로 나눈 값, 이익 대비 주가가 몇 배인지', r:'2회차'},
+    {t:'공매도', m:'빌린 주식을 먼저 팔고 나중에 되사서 갚는 거래', r:'2회차'},
+    {t:'국채', m:'정부가 자금을 빌리며 발행하는 채권, 가장 안전한 축', r:'3회차'},
+    {t:'만기수익률(YTM)', m:'채권을 만기까지 보유할 때의 연평균 수익률', r:'3회차'},
+    {t:'전환사채(CB)', m:'정해진 조건에 주식으로 바꿀 수 있는 회사채', r:'3회차'},
+    {t:'선물거래', m:'미래의 정한 날에 정한 가격으로 사고팔기로 하는 계약', r:'4회차'},
+    {t:'콜옵션', m:'정한 가격에 살 수 있는 권리', r:'4회차'},
+    {t:'통화스왑', m:'서로 다른 통화의 원금과 이자를 맞바꾸는 계약', r:'4회차'},
+    {t:'골디락스경제', m:'물가와 실업은 낮고 성장은 좋은 이상적인 상태', r:'5회차'},
+    {t:'디플레이션', m:'물가가 계속 내려가는 현상', r:'5회차'},
+    {t:'애그플레이션', m:'농산물 가격 상승이 물가 전체를 끌어올리는 것', r:'5회차'},
+    {t:'고통지수', m:'실업률과 물가상승률을 더한 값, 클수록 삶이 힘들다', r:'6회차'},
+    {t:'낙수효과', m:'대기업·고소득층이 잘되면 아래로 퍼진다는 주장', r:'6회차'},
+    {t:'분수효과', m:'아래층을 키우면 전체 경제가 커진다는 주장', r:'6회차'},
+    {t:'예대율', m:'대출금을 예금으로 나눈 비율', r:'7회차'},
+    {t:'뱅크런', m:'예금자들이 한꺼번에 돈을 빼가는 사태', r:'7회차'},
+    {t:'자기자본비율', m:'자기자본을 위험가중자산으로 나눈 건전성 지표', r:'7회차'},
+    {t:'M&amp;A', m:'기업의 인수와 합병', r:'8회차'},
+    {t:'워크아웃', m:'채권단이 주도해 기업을 살리는 구조조정', r:'8회차'},
+    {t:'역모기지론', m:'집을 담보로 노후 생활비를 매달 받는 대출', r:'8회차'},
+    {t:'기축통화', m:'국제 거래·준비자산으로 널리 쓰이는 통화', r:'9회차'},
+    {t:'경상수지', m:'상품·서비스 수출입과 이전수지를 합친 국제수지', r:'9회차'},
+    {t:'보호무역주의', m:'관세·수입규제로 자국 산업을 보호하는 정책', r:'10회차'},
+    {t:'평가절하', m:'자국 통화 가치를 인위적으로 낮추는 것', r:'10회차'},
+    {t:'기회비용', m:'하나를 고르며 포기한 대안의 가장 큰 가치', r:'10회차'}
+  ];
+  function plain(s){ return s.replace(/&amp;/g, '&'); }
+  var card = document.getElementById('fc-card');
+  if (card){
+    var i = 0;
+    var q = document.getElementById('fc-q'), a = document.getElementById('fc-a'),
+        r1 = document.getElementById('fc-r'), r2 = document.getElementById('fc-r2'),
+        idx = document.getElementById('fc-idx');
+    var show = function(n){
+      i = ((n % T.length) + T.length) % T.length;
+      card.classList.remove('flip');
+      q.innerHTML = T[i].t;
+      a.textContent = T[i].m;
+      r1.textContent = T[i].r; r2.textContent = T[i].r;
+      idx.textContent = (i + 1) + ' / ' + T.length;
+    };
+    card.addEventListener('click', function(){ card.classList.toggle('flip'); });
+    document.getElementById('fc-prev').addEventListener('click', function(){ show(i - 1); });
+    document.getElementById('fc-next').addEventListener('click', function(){ show(i + 1); });
+    document.getElementById('fc-rand').addEventListener('click', function(){ show(Math.floor(Math.random() * T.length)); });
+    show(0);
+  }
+  var qEl = document.getElementById('qz-q');
+  if (!qEl) return;
+  var optsEl = document.getElementById('qz-opts'), fbEl = document.getElementById('qz-fb'),
+      scoreEl = document.getElementById('qz-score'), nextBtn = document.getElementById('qz-next');
+  var right = 0, total = 0, answered = true;
+  function shuffle(arr){ for (var i = arr.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
+  function ask(){
+    answered = false;
+    var answer = T[Math.floor(Math.random() * T.length)];
+    var opts = [answer.m], used = {}; used[answer.m] = 1;
+    while (opts.length < 4){
+      var c = T[Math.floor(Math.random() * T.length)].m;
+      if (!used[c]) { used[c] = 1; opts.push(c); }
+    }
+    shuffle(opts);
+    qEl.innerHTML = '“<em>' + answer.t + '</em>” 의 뜻은?';
+    optsEl.innerHTML = '';
+    opts.forEach(function(o){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'qz-o'; b.textContent = o;
+      b.addEventListener('click', function(){
+        if (answered) return;
+        answered = true; total++;
+        if (o === answer.m){
+          b.classList.add('ok'); right++;
+          fbEl.innerHTML = '정답이에요 · <b>' + answer.t + '</b>';
+        } else {
+          b.classList.add('no');
+          fbEl.innerHTML = '아쉬워요 · 정답은 <b>' + answer.m + '</b>';
+          Array.prototype.forEach.call(optsEl.children, function(x){ if (x.textContent === answer.m) x.classList.add('ok'); });
+        }
+        scoreEl.textContent = right + ' / ' + total;
+        nextBtn.textContent = '다음 문제 →';
+      });
+      optsEl.appendChild(b);
+    });
+    fbEl.textContent = '보기를 골라보세요';
+    nextBtn.textContent = '건너뛰기 →';
+  }
+  nextBtn.addEventListener('click', ask);
+  ask();
 })();
 </script>
 
