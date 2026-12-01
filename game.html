@@ -615,7 +615,7 @@ function filterPool(){
 }
 function poolFor(mode){
   if (mode === 'all') return TERMS.slice();
-  if (mode === 'weak'){ var w = weakList(); return w.length >= 4 ? w : filterPool(); }
+  if (mode === 'weak') return weakList();
   return filterPool();
 }
 
@@ -770,8 +770,8 @@ var R = null;
 var cfg = { quiz: { round: '10', time: 10 }, blank: { round: '10', time: 12 } };
 var lastPlay = null;
 
-function buildQuizQ(t){
-  var dir = Math.random() < 0.5 ? 't2d' : 'd2t';
+function buildQuizQ(t, forceDir){
+  var dir = forceDir || (Math.random() < 0.5 ? 't2d' : 'd2t');
   var first = dir === 't2d' ? shortD(t.d) : t.t;
   var opts = [{ id: t.n, label: first }];
   var seen = {}; seen[first] = 1;
@@ -801,14 +801,19 @@ function buildClozeQ(t){
 
 function startRound(kind, mode, timeLimit){
   var base = poolFor(mode);
-  if (base.length < 4){ base = TERMS.slice(); toast('출제할 용어가 부족해 전체에서 시작해요'); }
+  if (!base.length){ toast('출제할 용어가 없어요. 약점 노트를 확인해 주세요'); return; }
   var n = base.length;
   if (mode === 'all') n = base.length;
   else if (mode === 'weak') n = Math.min(10, base.length);
   else if (kind === 'blank') n = Math.min(parseInt(cfg.blank.round, 10) || 10, base.length);
   else n = Math.min(10, base.length);
   var chosen = (mode === 'all') ? shuffle(base.slice()) : sampleTerms(base, n);
-  var qs = chosen.map(function(t){ return kind === 'blank' ? buildClozeQ(t) : buildQuizQ(t); });
+  var lead = Math.random() < 0.5 ? 't2d' : 'd2t';
+  var qs = chosen.map(function(t, qi){
+    if (kind === 'blank') return buildClozeQ(t);
+    var d = (qi % 2 === 0) ? lead : (lead === 't2d' ? 'd2t' : 't2d');
+    return buildQuizQ(t, d);
+  });
   if (!qs.length){ toast('문제를 만들 수 없어요'); return; }
   lastPlay = { kind: kind, mode: mode, time: timeLimit };
   R = {
@@ -871,19 +876,22 @@ function renderQuestion(){
   $('#p-score').textContent = fmt(R.score);
   paintHearts();
   paintCombo();
-  var title = $('#p-title'), kicker = $('#p-kicker'), sub = $('#p-sub');
+  var title = $('#p-title'), kicker = $('#p-kicker'), sub = $('#p-sub'), topkind = $('#p-kind');
   if (q.dir === 't2d'){
     kicker.textContent = '용어 → 뜻';
+    topkind.textContent = '용어 → 뜻';
     title.className = 'p-title';
     title.textContent = q.t.t;
     sub.textContent = '이 용어의 뜻은?';
   } else if (q.dir === 'd2t'){
     kicker.textContent = '뜻 → 용어';
+    topkind.textContent = '뜻 → 용어';
     title.className = 'p-title def';
     title.textContent = q.t.d;
     sub.textContent = '이 뜻에 맞는 용어는?';
   } else {
     kicker.textContent = '빈칸 채우기';
+    topkind.textContent = '빈칸 채우기';
     title.className = 'p-title cloze';
     title.innerHTML = esc(q.before) + '<span class="blank">?</span>' + esc(q.after);
     sub.textContent = '빈칸에 들어갈 말은?';
@@ -963,8 +971,8 @@ function answer(btn, id, timedOut){
   var termLine = esc(q.t.t) + ' <small>' + esc(q.t.en) + '</small>';
   $('#p-fbterm').innerHTML = termLine;
   $('#p-fbdef').textContent = q.t.d;
-  $('#p-fbex').innerHTML = '<b>예</b>' + esc(q.t.e);
-  $('#p-fbpair').innerHTML = '<b>짝</b>' + esc(q.t.p);
+  $('#p-fbex').innerHTML = '<b>예</b> ' + esc(q.t.e);
+  $('#p-fbpair').innerHTML = '<b>짝</b> ' + esc(q.t.p);
 
   var next = $('#p-fbnext');
   if (R.hearts <= 0){
@@ -973,7 +981,7 @@ function answer(btn, id, timedOut){
     R.adv = setTimeout(function(){ if (R && R.dead) endRound(); }, 2600);
   } else {
     next.textContent = (R.i + 1 >= R.qs.length) ? '결과 보기 →' : '다음 문제 →';
-    if (ok) R.adv = setTimeout(nextQ, 1800);
+    if (ok) R.adv = setTimeout(nextQ, 2200);
   }
   fb.hidden = false;
 }
@@ -994,7 +1002,7 @@ function gradeOf(acc, combo){
   return 'C';
 }
 
-function endRound(){
+function endRound(quit){
   if (!R) return;
   stopTimer();
   document.body.classList.remove('fever');
@@ -1002,7 +1010,7 @@ function endRound(){
   var acc = total ? R.right / total : 0;
   var mode = R.kind;
   var prev = store.best[mode] || 0;
-  var record = R.score > prev;
+  var record = !quit && R.score > prev;
   if (record) store.best[mode] = R.score;
   if (R.maxCombo > store.bestCombo) store.bestCombo = R.maxCombo;
   store.xp += R.xp;
@@ -1019,6 +1027,7 @@ function endRound(){
     xp: R.xp,
     grade: gradeOf(acc, R.maxCombo),
     record: record,
+    quit: !!quit,
     best: store.best[mode],
     acc: Math.round(acc * 100)
   };
@@ -1034,13 +1043,15 @@ function showResult(d){
   html += '<div class="resscore">' + fmt(d.score) + '<small>점</small></div>';
   html += '<div class="restitle">' + esc(d.title) + (d.extra ? ' · ' + esc(d.extra) : '') + '</div>';
   html += '<div class="resgrid">';
-  html += '<div><b>' + d.right + '/' + d.total + '</b><span>' + (d.unit === '개' ? '캐치' : '정답') + '</span></div>';
+  var rlbl = d.unit === '개' ? '캐치' : (d.unit === '쌍' ? '짝' : '정답');
+  html += '<div><b>' + d.right + '/' + d.total + '</b><span>' + rlbl + '</span></div>';
   html += '<div><b>×' + d.maxCombo + '</b><span>최대 콤보</span></div>';
   html += '<div><b>+' + fmt(d.xp) + '</b><span>XP</span></div>';
   html += '</div>';
   var weak = weakList().length;
+  if (d.quit) html += '<p class="weaknote">중간에 그만둔 라운드예요 · 최고 점수에는 반영되지 않습니다</p>';
   if (weak) html += '<p class="weaknote">틀린 용어는 약점 노트에 저장됐어요 · 지금 약점 ' + weak + '개</p>';
-  else if (d.total) html += '<p class="weaknote">틀린 용어가 없어요. 최고 점수 ' + fmt(d.best) + '점</p>';
+  else if (d.total && !d.quit) html += '<p class="weaknote">틀린 용어가 없어요. 최고 점수 ' + fmt(d.best) + '점</p>';
   html += '<div class="resactions">';
   html += '<button class="btn primary" type="button" id="res-again">한 번 더</button>';
   html += '<button class="btn" type="button" id="res-weak">약점만 복습' + (weak ? ' (' + weak + ')' : '') + '</button>';
@@ -1063,9 +1074,8 @@ function showResult(d){
     sfxTap();
     if (!lastPlay){ go('home'); return; }
     if (lastPlay.kind === 'match') startMatch();
-    else if (lastPlay.kind === 'arcade') openArcade();
-    else if (lastPlay.kind === 'blank') go('setupblank');
-    else go('setupquiz');
+    else if (lastPlay.kind === 'arcade') arcStart();
+    else startRound(lastPlay.kind, lastPlay.mode, lastPlay.time);
   };
   $('#res-weak').onclick = function(){
     sfxTap();
@@ -1081,6 +1091,12 @@ var M = null, MT = 0;
 function startMatch(){
   var base = filterPool();
   var terms = sampleTerms(base, 6);
+  if (terms.length < 6){
+    var extra = shuffle(TERMS.filter(function(x){
+      return !terms.some(function(y){ return y.n === x.n; });
+    }));
+    while (terms.length < 6 && extra.length) terms.push(extra.pop());
+  }
   var cards = [];
   terms.forEach(function(t){
     cards.push({ id: t.n, kind: 't', label: t.t, t: t, done: false });
@@ -1362,13 +1378,13 @@ function catchBlock(b){
   }
   paintArcHUD();
 }
-function arcEnd(){
+function arcEnd(quit){
   if (!A) return;
   A.run = false;
   if (A.raf) cancelAnimationFrame(A.raf);
   var sec = Math.round((nowms() - A.t0) / 1000);
   var prev = store.best.arcade;
-  var record = A.score > prev;
+  var record = !quit && A.score > prev;
   if (record) store.best.arcade = A.score;
   if (A.maxCombo > store.bestCombo) store.bestCombo = A.maxCombo;
   var xp = A.caught * 5;
@@ -1379,7 +1395,7 @@ function arcEnd(){
   var data = {
     mode: 'arcade', title: '🛡️ 오답 피하기', score: A.score, right: A.caught, total: total,
     unit: '개', maxCombo: A.maxCombo, xp: xp, grade: gradeOf(acc, A.maxCombo), record: record,
-    best: store.best.arcade, extra: sec + '초 생존 · 레벨 ' + A.level
+    quit: !!quit, best: store.best.arcade, extra: sec + '초 생존 · 레벨 ' + A.level
   };
   A = null;
   document.body.classList.remove('fever');
@@ -1410,9 +1426,9 @@ function renderNote(){
         '<span class="nt">' + esc(t.t) + '</span>' +
         '<span class="ns">' + esc(t.s) + '</span>' +
         '<span class="nx">틀림 ' + (r.x || 0) + ' · 맞힘 ' + (r.o || 0) + '</span></summary>' +
-        '<p><b>뜻</b>' + esc(t.d) + '</p>' +
-        '<p><b>예</b>' + esc(t.e) + '</p>' +
-        '<p><b>짝</b>' + esc(t.p) + '</p></details>';
+        '<p><b>뜻</b> ' + esc(t.d) + '</p>' +
+        '<p><b>예</b> ' + esc(t.e) + '</p>' +
+        '<p><b>짝</b> ' + esc(t.p) + '</p></details>';
     }).join('');
   }
   $('#n-stat').textContent = list.length + '개';
@@ -1509,7 +1525,7 @@ function init(){
 
   $('#p-quit').addEventListener('click', function(){
     stopTimer();
-    if (R && (R.right + R.wrong) > 0){ endRound(); return; }
+    if (R && (R.right + R.wrong) > 0){ endRound(true); return; }
     R = null;
     $('#p-fb').hidden = true;
     go('home');
@@ -1542,7 +1558,7 @@ function init(){
   });
   $('#a-quit').addEventListener('click', function(){
     if (!A){ go('home'); return; }
-    arcEnd();
+    arcEnd(true);
   });
 
   /* arena drag */
