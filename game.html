@@ -276,6 +276,8 @@ body.flash::before{content:"";position:fixed;inset:0;background:rgba(52,211,153,
 .nitem{background:linear-gradient(180deg,#0D1A2C,#0A1424);border:1px solid var(--line);border-radius:14px;padding:0;margin-bottom:8px;overflow:hidden}
 .nitem summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px 13px;cursor:pointer}
 .nitem summary::-webkit-details-marker{display:none}
+.nitem summary::after{content:"▾";color:#6C819A;font-size:10px;margin-left:6px;transition:transform .2s}
+.nitem[open] summary::after{transform:rotate(180deg)}
 .nitem .nt{font-size:13.5px;font-weight:900;letter-spacing:-.3px}
 .nitem .ns{font-size:10.5px;color:var(--dim);font-weight:700}
 .nitem .nx{margin-left:auto;font-size:9.5px;font-weight:800;color:#FFB4C0;white-space:nowrap}
@@ -771,7 +773,7 @@ function updateHome(){
     el.textContent = '최고 ' + fmt(store.best[el.getAttribute('data-best')] || 0);
   });
   var fname = { all: '전체 ' + N_TOTAL + '개', learned: '학습 완료 ' + lc + '개', new: '미학습 ' + (N_TOTAL - lc) + '개', weak: '약점 ' + w + '개' }[filter];
-  $('#filter-note').textContent = '지금은 ' + fname + '에서 출제해요.';
+  $('#filter-note').textContent = '지금은 ' + fname + '에서 출제해요 · 11회차 기준 91개 학습';
 }
 
 /* ---------------- quiz / blank engine ---------------- */
