@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-01 15:48 KST</span> · 출처: 연합뉴스 · BBC · 로이터 · KBS · 대만 해순서</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-01 17:48 KST</span> · 출처: 연합뉴스 · BBC · 로이터 · KBS · 대만 해순서</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,9 +423,9 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
-{id:"beijing",cat:"diplo",place:"베이징",lat:39.9042,lng:116.4074,time:"12/1 13:21",src:"BBC News · 연합뉴스",url:"https://www.bbc.com/news/live/cxj0572756gyt",hot:1,
- head:"김정은, 장갑열차로 베이징 도착…44년 만 첫 국빈방중",
- sum:"김정은 북한 국무위원장이 단둥을 거쳐 베이징에 도착했습니다. 1982년 김일성 주석 이후 44년 만의 첫 국빈방중으로, 시진핑 주석과 정상회담 및 환영연회를 갖고 12/3 귀국할 예정입니다."},
+{id:"beijing",cat:"diplo",place:"베이징",lat:39.9042,lng:116.4074,time:"12/1 17:27",src:"연합뉴스 · BBC",url:"https://www.yna.co.kr/view/AKR20261201170100083?section=international%2Fall",hot:1,
+ head:"김정은, 인민대회당 이동…44년 만 국빈방중 정상회담 돌입",
+ sum:"김정은 북한 국무위원장이 베이징 도착 후 북한대사관을 거쳐 인민대회당으로 이동해 시진핑 주석과의 정상회담·환영식 일정에 들어갔습니다. 같은 날 중국은 한국 등 49개국 무비자 입국 정책을 2028년 말까지 연장했습니다."},
 {id:"washington",cat:"diplo",place:"워싱턴 D.C.",lat:38.9072,lng:-77.0369,time:"12/1 13:05",src:"연합뉴스(로이터)",url:"https://www.yna.co.kr/view/MYH20261201013400038",hot:1,
  head:"美, 미중정상회담 2주 앞두고 기업에 ‘中 주의보’ 발령",
  sum:"미국 국무부·국토안보부·무역대표부(USTR)가 미중 정상회담을 2주 앞두고 중국 내 사업환경 악화를 경고하는 공동 주의보를 발령했습니다. 중국의 희토류 수출통제에 맞서 협상력을 확보하려는 조치로 해석됩니다."},
@@ -444,18 +444,18 @@ const NEWS = [
 {id:"tehran",cat:"conflict",place:"테헤란",lat:35.6892,lng:51.3890,time:"12/1 06:21",src:"KBS",url:"https://news.kbs.co.kr/news/pc/view/view.do?ncd=8726697",hot:1,
  head:"이란 “전쟁 재개되면 미 데이터센터 타격”…트럼프는 이스라엘에 자제 요구",
  sum:"모흐센 레자이 이란 최고국가안보회의 사무총장이 CNN 인터뷰에서 미국이 공격을 재개하면 역내 미 통신망·AI 데이터센터·석유회사를 타격하겠다고 경고했습니다. 트럼프 대통령은 이스라엘에 새 정부가 구성될 때까지 이란을 공격하지 말라고 했습니다."},
-{id:"hormuz",cat:"conflict",place:"호르무즈 해협",lat:26.5667,lng:56.2500,time:"12/1 14:35",src:"로이터",url:"https://www.msn.com/en-us/money/economy/oil-gains-over-1-as-mideast-disruptions-counter-supply-glut-concern/ar-AA2iBdRY",hot:0,
- head:"호르무즈 유조선 2척 기뢰 피격…사우디 동부 순항미사일·드론 요격",
- sum:"오만 카사브 북쪽에서 유조선 2척이 해상 기뢰에 피격된 데 이어 사우디 주도 연합군은 리야드 향발 후티 순항미사일 2기와 동부주 상공 드론 6기를 요격했다고 밝혔습니다. 걸프행 공선(空船) 공급은 8월 말 대비 40% 줄었습니다."},
+{id:"hormuz",cat:"conflict",place:"호르무즈 해협",lat:26.5667,lng:56.2500,time:"12/1 16:47",src:"로이터",url:"https://www.brecorder.com/news/40451531",hot:0,
+ head:"이란 혁명수비대 “호르무즈 유조선 2척 기뢰 폭발” 확인",
+ sum:"이란 혁명수비대 해군은 오만 카사브 북쪽 해상에서 미군 엄호 아래 통과하던 유조선 2척이 해상 기뢰에 맞아 폭발했다고 밝혔습니다. 사우디 주도 연합군의 후티 순항미사일·드론 요격까지 겹쳐 걸프 해운 긴장이 고조됐습니다."},
 {id:"seoul",cat:"econ",place:"서울",lat:37.5665,lng:126.9780,time:"12/1 11:37",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261201034353003",hot:1,
  head:"11월 수출 1,216억 달러 사상 최대…반도체 629.8억 달러",
  sum:"산업통상부는 11월 수출이 1,216억4천만 달러로 전년 동월보다 100.2% 늘며 월간 역대 최대를 기록했다고 밝혔습니다. 반도체는 629억8천만 달러(+264.9%)로 전체의 51.8%, 처음으로 50%를 넘었습니다. 1~11월 누적 수출은 1조518억 달러입니다."},
 {id:"london",cat:"econ",place:"런던",lat:51.5074,lng:-0.1278,time:"12/1 14:35",src:"로이터",url:"https://www.msn.com/en-us/money/economy/oil-gains-over-1-as-mideast-disruptions-counter-supply-glut-concern/ar-AA2iBdRY",hot:0,
  head:"브렌트유 91.96달러(+1.7%)…중동 수송 차질에 유가 반등",
  sum:"12/1 0525 GMT 브렌트유는 1.7% 오른 배럴당 91.96달러, WTI는 83.80달러로 반등했습니다. 호르무즈 기뢰 피격과 후티의 사우디 에너지 시설 공격이 공급 과잉 우려를 상쇄했습니다."},
-{id:"berlin",cat:"tech",place:"베를린",lat:52.5200,lng:13.4050,time:"12/1 00:16",src:"CNA(로이터)",url:"https://www.channelnewsasia.com/business/german-cybersecurity-agency-examines-claim-rsa-2048-encryption-was-cracked-6593351",hot:0,
- head:"독일 BSI, ‘RSA-2048 해독’ 주장 집중 검토",
- sum:"독일 연방정보보안청(BSI)이 금융·전자서명의 기반인 RSA-2048이 해독됐다는 미확인 주장을 검토 중이라고 밝혔습니다. 아직 어떤 AI 연구소도 공개적으로 주장하지 않았고 증거도 없습니다. 비트콤은 “공개 RSA 챌린지로 증명된 바 없어 공황에 빠질 이유는 없다”고 했습니다."},
+{id:"hangzhou",cat:"tech",place:"항저우 · 중국",lat:30.2741,lng:120.1551,time:"12/1 17:31",src:"연합뉴스 · 로이터",url:"https://www.yna.co.kr/view/AKR20261201041851009?section=international%2Fchina",hot:1,
+ head:"中, 보행·휴머노이드 로봇 수출 통제(12/29 시행)…유니트리 8% 급락",
+ sum:"중국 상무부와 해관총서가 군사용 전용 우려를 이유로 고성능 보행·휠레그 로봇, 통합관절 부품, AI 훈련 시스템을 이중용도 수출통제 목록에 추가했습니다. 해외 매출 비중이 40%를 넘는 유니트리 주가는 8.04% 급락했습니다."},
 {id:"texas",cat:"tech",place:"스타베이스 · 오스틴",lat:25.9970,lng:-97.1560,time:"11/30 14:29",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261130109700009",hot:1,
  head:"스페이스X·테슬라 합병 임박…교환비율·프리미엄이 쟁점",
  sum:"WSJ은 양사가 전액 주식교환 방식 합병을 논의 중이며 연말 전후 합의 가능성이 있다고 보도했습니다. 테슬라 주주에게 20% 이상 프리미엄을 줘야 한다는 관측이 나오고, 12/3 테슬라 주총 전 타결을 바라는 목소리도 있습니다. 합산 시가총액은 약 3조4천억 달러입니다."}
