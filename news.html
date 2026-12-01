@@ -274,19 +274,26 @@ footer .row2{margin-top:5px}
 .c-tech{color:var(--tech)}
 .c-sec{color:var(--sec)}
 
+/* mobile: wrappers dissolve so the order matches the brief (map → filters → feed → conflict → quiz) */
+.shell{display:flex;flex-direction:column}
+.col-l,.col-r{display:contents}
+#mapcard{order:1} #filters{order:2} #feed{order:3} #conflict{order:4} #quiz{order:5}
+@media(max-width:999px){
+  #mapcard{margin-top:0}
+  #conflict{margin-top:13px}
+}
+
 /* ================= desktop ================= */
 @media(min-width:1000px){
   #map{height:430px}
   .shell{
     display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
-    gap:16px;align-items:start;
-    grid-template-areas:"map filters" "map feed" "conflict feed" "quiz quiz";
+    column-gap:16px;row-gap:16px;align-items:start;
   }
-  #mapcard{grid-area:map;align-self:start}
-  #filters{grid-area:filters;padding-top:0;align-self:start}
-  #feed{grid-area:feed;align-self:start}
-  #conflict{grid-area:conflict;align-self:start;margin-top:0!important}
-  #quiz{grid-area:quiz;margin-top:0!important}
+  .col-l{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:16px;order:0}
+  .col-r{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:0;order:0}
+  #quiz{grid-column:1/-1;grid-row:2;order:0;margin-top:0!important}
+  #filters{padding-top:0}
   .feed{display:grid;grid-template-columns:1fr 1fr;gap:9px}
   .nc{display:flex;flex-direction:column}
   .nc-bot{margin-top:auto}
@@ -335,6 +342,7 @@ footer .row2{margin-top:5px}
 <div class="wrap">
   <div class="shell">
 
+    <div class="col-l">
     <!-- ===== 지도 ===== -->
     <section class="card" id="mapcard">
       <div class="chead">
@@ -354,20 +362,8 @@ footer .row2{margin-top:5px}
       </div>
     </section>
 
-    <!-- ===== 필터 ===== -->
-    <nav class="filters" id="filters">
-      <button class="f on" data-cat="all" type="button">전체 <span class="c" id="c-all">0</span></button>
-      <button class="f" data-cat="diplo" type="button">외교·정치 <span class="c" id="c-diplo">0</span></button>
-      <button class="f" data-cat="conflict" type="button">분쟁·군사 <span class="c" id="c-conflict">0</span></button>
-      <button class="f" data-cat="econ" type="button">경제·금융 <span class="c" id="c-econ">0</span></button>
-      <button class="f" data-cat="tech" type="button">기술·보안 <span class="c" id="c-tech">0</span></button>
-    </nav>
-
-    <!-- ===== 뉴스피드 ===== -->
-    <section id="feed" class="feed" aria-live="polite"></section>
-
     <!-- ===== 주요 분쟁 현황 ===== -->
-    <section class="card" id="conflict" style="margin-top:13px">
+    <section class="card" id="conflict">
       <div class="chead"><h2>⚔️ 주요 분쟁 현황</h2><span class="en">FLASHPOINTS</span><span class="sp">12/1 기준</span></div>
       <div class="cf">
         <div class="cf-row"><i class="lv hi"></i><div class="who">우크라이나</div><div class="what">24시간 <b>교전 93건</b> · 야간 드론 <b>139기</b> · 자포리자·드니프로 방향 최열</div></div>
@@ -379,6 +375,21 @@ footer .row2{margin-top:5px}
       </div>
       <div class="cf-note">심각도: <span style="color:#FF9EA1;font-weight:800">● 높음</span> · <span style="color:#FFD48A;font-weight:800">● 중간</span> — 각국 발표·주요 외신 보도 기준, 하루 단위로 바뀝니다.</div>
     </section>
+    </div><!-- /col-l -->
+
+    <div class="col-r">
+    <!-- ===== 필터 ===== -->
+    <nav class="filters" id="filters">
+      <button class="f on" data-cat="all" type="button">전체 <span class="c" id="c-all">0</span></button>
+      <button class="f" data-cat="diplo" type="button">외교·정치 <span class="c" id="c-diplo">0</span></button>
+      <button class="f" data-cat="conflict" type="button">분쟁·군사 <span class="c" id="c-conflict">0</span></button>
+      <button class="f" data-cat="econ" type="button">경제·금융 <span class="c" id="c-econ">0</span></button>
+      <button class="f" data-cat="tech" type="button">기술·보안 <span class="c" id="c-tech">0</span></button>
+    </nav>
+
+    <!-- ===== 뉴스피드 ===== -->
+    <section id="feed" class="feed" aria-live="polite"></section>
+    </div><!-- /col-r -->
 
     <!-- ===== 시사 퀴즈 ===== -->
     <section class="card" id="quiz" style="margin-top:13px">
@@ -396,14 +407,14 @@ footer .row2{margin-top:5px}
         <div class="ans"><span class="ok">정답</span><b>629.8억 달러 · 51.8%</b><br>전년 동월보다 264.9% 늘어 월간 역대 최대입니다. 11월 전체 수출은 1,216억4천만 달러로 사상 최대를 경신했고, 1~11월 누적 수출은 1조518억 달러로 처음 1조 달러를 넘었습니다. <a href="https://www.yna.co.kr/view/AKR20261201034353003" target="_blank" rel="noopener">연합뉴스</a></div>
       </details>
     </section>
+  </div>
 
-    <footer>
+  <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
       <div>마지막 업데이트 <span id="ts">2026-12-01 14:20 KST</span> · 출처: 연합뉴스 · KBS · CNA(로이터) · 대만 국방부 · 산업통상부</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
-  </div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
