@@ -487,6 +487,8 @@
     $('soundToggle').classList.toggle('off', !soundOn);
     $('soundToggle').querySelector('.mute-slash').style.display = soundOn ? 'none' : '';
     $('soundToggleRow').classList.toggle('on', soundOn);
+    const bv = $('buildVersion');
+    if (bv) bv.textContent = APP_VERSION;
   }
 
   function paintXp() {
