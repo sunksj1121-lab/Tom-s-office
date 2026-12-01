@@ -272,11 +272,11 @@ footer .row2{margin-top:5px}
     gap:16px;align-items:start;
     grid-template-areas:"map filters" "map feed" "conflict feed" "quiz quiz";
   }
-  #mapcard{grid-area:map;position:sticky;top:96px}
-  #filters{grid-area:filters;padding-top:0}
-  #feed{grid-area:feed}
-  #conflict{grid-area:conflict}
-  #quiz{grid-area:quiz}
+  #mapcard{grid-area:map;align-self:start}
+  #filters{grid-area:filters;padding-top:0;align-self:start}
+  #feed{grid-area:feed;align-self:start}
+  #conflict{grid-area:conflict;align-self:start;margin-top:0!important}
+  #quiz{grid-area:quiz;margin-top:0!important}
   .feed{display:grid;grid-template-columns:1fr 1fr;gap:9px}
   .nc{display:flex;flex-direction:column}
   .nc-bot{margin-top:auto}
