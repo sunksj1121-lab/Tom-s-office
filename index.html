@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tom's Office · AI 비서실</title>
+<meta name="description" content="Tom's Office — 입시·주식·루틴 현황판">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FDF8F1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tom's Office">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+:root{
+  --cream:#FDF8F1;
+  --cream-2:#F6EADA;
+  --card:#FFFFFF;
+  --sky:#7FC4EB;
+  --sky-deep:#3E93C9;
+  --sky-soft:#E9F5FD;
+  --ink:#2B3A46;
+  --ink-2:#4A5B69;
+  --muted:#8698A5;
+  --line:#EFE4D4;
+  --up:#E2574C;
+  --down:#2F76C4;
+  --good:#3FA97A;
+  --warn:#E1A03A;
+  --radius:18px;
+  --shadow:0 6px 18px rgba(120,105,85,.08), 0 1px 3px rgba(120,105,85,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #EAF6FE 0%, rgba(234,246,254,0) 60%),
+    var(--cream);
+  color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.45;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:480px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px 0}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  border-radius:22px;
+  overflow:hidden;
+  background:linear-gradient(180deg,#DCF0FD 0%, #F3FAFF 58%, #FFFFFF 100%);
+  box-shadow:var(--shadow);
+  border:1px solid #E4EFF7;
+}
+.hero-img{display:block;width:100%;height:auto}
+.hero-top{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 14px 10px;
+}
+.hero-title{
+  font-size:21px;font-weight:800;letter-spacing:-.4px;
+  color:#1F567D;margin:0;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:10px;font-weight:800;letter-spacing:.6px;
+  color:#fff;background:linear-gradient(135deg,#4CC38A,#2FA46B);
+  padding:4px 9px;border-radius:999px;
+  box-shadow:0 3px 8px rgba(47,164,107,.28);
+}
+.dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+.hero-date{margin-left:auto;font-size:11px;color:#6E93AB;font-weight:600}
+.bubble{
+  position:relative;
+  margin:0 12px 12px;
+  padding:11px 14px;
+  background:#FFFDF8;
+  border:1.5px solid #FFE6B8;
+  border-radius:14px;
+  font-size:13.5px;
+  font-weight:700;
+  color:#8A5A12;
+  box-shadow:0 3px 10px rgba(200,160,80,.10);
+}
+.bubble::after{
+  content:"";position:absolute;left:22px;bottom:-8px;
+  width:12px;height:12px;background:#FFFDF8;
+  border-right:1.5px solid #FFE6B8;border-bottom:1.5px solid #FFE6B8;
+  transform:rotate(45deg);
+}
+
+/* ---------- summary grid ---------- */
+.grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px;
+}
+.tile{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:12px 12px 11px;
+  box-shadow:var(--shadow);
+}
+.tile .k{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.1px;display:flex;align-items:center;gap:5px}
+.tile .v{font-size:23px;font-weight:850;letter-spacing:-.8px;margin-top:3px;color:var(--ink)}
+.tile .v small{font-size:12px;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:0}
+.tile .s{font-size:10.5px;color:var(--ink-2);margin-top:3px;line-height:1.35}
+.v.sky{color:var(--sky-deep)}
+.v.red{color:var(--up)}
+
+/* ---------- section ---------- */
+section{margin-top:20px}
+.h{display:flex;align-items:baseline;gap:7px;margin:0 2px 9px}
+.h h2{font-size:15px;font-weight:800;margin:0;letter-spacing:-.3px}
+.h span{font-size:11px;color:var(--muted);font-weight:600}
+
+/* ---------- tabs ---------- */
+.tabs{
+  display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  padding:2px 2px 8px;margin:0 -2px;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);font-family:inherit;font-size:12px;font-weight:700;
+  padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  transition:.15s;
+}
+.tab.on{background:var(--sky-deep);border-color:var(--sky-deep);color:#fff;box-shadow:0 4px 10px rgba(62,147,201,.25)}
+.panel{display:none}
+.panel.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;box-shadow:var(--shadow);
+}
+.card + .card{margin-top:10px}
+.card-head{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.card-head h3{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.3px}
+.card-head .en{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.pill{
+  margin-left:auto;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;
+  white-space:nowrap;
+}
+.pill.go{background:#E9F5FD;color:var(--sky-deep)}
+.pill.soon{background:#FDEEE9;color:#C8473B}
+.pill.wait{background:#FBF3E2;color:#9A6E12}
+.pill.done{background:#E8F6EF;color:#2E8A63}
+.pill.calm{background:#F1F3F5;color:#6B7C89}
+
+.rows{display:flex;flex-direction:column;gap:7px}
+.row{display:flex;gap:8px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.row b{color:var(--ink);font-weight:750}
+.ico{flex:0 0 15px;color:var(--sky-deep);font-size:11px;line-height:19px}
+
+.note{
+  margin-top:10px;padding:9px 11px;border-radius:12px;
+  background:var(--sky-soft);border:1px solid #D5EAF7;
+  font-size:11.5px;color:#28668C;line-height:1.45;
+}
+.note b{color:#1B5375}
+
+/* timeline */
+.tl{margin-top:2px}
+.tl li{list-style:none;position:relative;padding-left:20px;padding-bottom:11px;font-size:12.5px;color:var(--ink-2)}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{
+  content:"";position:absolute;left:4px;top:6px;width:7px;height:7px;border-radius:50%;
+  background:#fff;border:2px solid var(--sky);
+}
+.tl li.hot::before{background:var(--up);border-color:var(--up);box-shadow:0 0 0 3px rgba(226,87,76,.13)}
+.tl li:not(:last-child)::after{
+  content:"";position:absolute;left:7px;top:14px;bottom:0;width:1.5px;background:#E3EFF7;
+}
+.tl b{color:var(--ink);font-weight:750}
+.tl .d{display:inline-block;min-width:64px;font-weight:800;color:var(--sky-deep);font-variant-numeric:tabular-nums}
+.tl li.hot .d{color:var(--up)}
+
+/* stock chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{
+  font-size:11px;font-weight:700;color:var(--ink-2);
+  background:#FAFDFF;border:1px solid #E2EFF8;border-radius:9px;
+  padding:5px 8px;font-variant-numeric:tabular-nums;
+}
+.chip span{color:var(--muted);font-weight:600;margin-left:4px}
+.chip.dn{color:var(--down);background:#F1F7FD;border-color:#DCEBF9}
+.chip.dn span{color:#6E97C2}
+.mkt{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mkt .m{font-size:11.5px;font-weight:700;color:var(--ink-2);background:#FBF7EF;border-radius:8px;padding:5px 8px}
+.mkt .m b{color:var(--up)}
+
+/* progress */
+.prog-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.prog-head .p{font-size:20px;font-weight:850;letter-spacing:-.6px}
+.prog-head .p small{font-size:12px;color:var(--muted);font-weight:700}
+.prog-head .pc{font-size:12px;font-weight:800;color:var(--sky-deep)}
+.bar{height:10px;border-radius:999px;background:#EDF4F9;overflow:hidden}
+.bar i{
+  display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,#8FD2F2,#3E93C9);
+  transition:width .9s cubic-bezier(.4,0,.2,1);
+}
+
+/* routine */
+.routine{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:2px}
+.chk{
+  display:flex;align-items:center;gap:8px;
+  background:#fff;border:1px solid var(--line);border-radius:13px;
+  padding:10px 11px;font-size:12.5px;font-weight:650;color:var(--ink-2);
+  box-shadow:var(--shadow);cursor:pointer;user-select:none;
+}
+.chk input{display:none}
+.box{
+  flex:0 0 18px;width:18px;height:18px;border-radius:6px;
+  border:2px solid #D7E2EA;background:#fff;position:relative;transition:.15s;
+}
+.box::after{
+  content:"";position:absolute;left:4.5px;top:1.5px;width:5px;height:9px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);
+  transition:.15s;
+}
+.chk input:checked + .box{background:var(--sky-deep);border-color:var(--sky-deep)}
+.chk input:checked + .box::after{transform:rotate(45deg) scale(1)}
+.chk input:checked ~ .lbl{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+
+/* footer */
+footer{
+  margin:22px 2px 0;padding-top:14px;border-top:1px dashed var(--line);
+  text-align:center;font-size:10.5px;color:var(--muted);line-height:1.6;
+}
+footer .brand{font-weight:800;color:var(--ink-2);font-size:11.5px}
+footer .sync{display:inline-flex;align-items:center;gap:4px;margin-top:3px}
+footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <div class="hero">
+    <div class="hero-top">
+      <h1 class="hero-title">Tom's Office</h1>
+      <span class="badge"><i class="dot"></i>LIVE</span>
+      <span class="hero-date">12.01 (화)</span>
+    </div>
+    <img class="hero-img" src="assets/tom-banner.png" alt="책상 앞 모니터에서 일하는 하늘색 ㅁ 캐릭터" width="1280" height="720">
+    <div class="bubble" id="bubble">복단대 1단계 오늘 시작! CSCA D-18</div>
+  </div>
+
+  <!-- ===== 요약 4칸 ===== -->
+  <div class="grid">
+    <div class="tile">
+      <div class="k">🎯 CSCA 12월</div>
+      <div class="v red" id="dday">D-18</div>
+      <div class="s">12/19 문과중문·수학</div>
+    </div>
+    <div class="tile">
+      <div class="k">🎓 입시 진행</div>
+      <div class="v">3<small>개교</small></div>
+      <div class="s">복단·상해교통·북경 + 대만대 완료</div>
+    </div>
+    <div class="tile">
+      <div class="k">📈 보유 주식</div>
+      <div class="v">17<small>종 손실</small></div>
+      <div class="s">신규 양전 0 · MSFT 근접</div>
+    </div>
+    <div class="tile">
+      <div class="k">📖 금융용어</div>
+      <div class="v sky">85<small>/ 96</small></div>
+      <div class="s">10회차 완료 · 잔여 11개</div>
+    </div>
+  </div>
+
+  <!-- ===== 입시 ===== -->
+  <section>
+    <div class="h"><h2>🎓 중화권 입시 현황</h2><span>2027학년도</span></div>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="fudan" role="tab">복단대</button>
+      <button class="tab" data-tab="sjtu" role="tab">상해교통대</button>
+      <button class="tab" data-tab="pku" role="tab">북경대</button>
+      <button class="tab" data-tab="ntu" role="tab">대만대</button>
+      <button class="tab" data-tab="csca" role="tab">CSCA</button>
+    </div>
+
+    <div class="panel on" id="p-fudan">
+      <div class="card">
+        <div class="card-head"><h3>복단대</h3><span class="en">FUDAN</span><span class="pill go">접수 중</span></div>
+        <div class="rows">
+          <div class="row"><i class="ico">●</i><div><b>1단계 접수 개시</b> — 오늘 12/1 시작, ~2/26 마감</div></div>
+          <div class="row"><i class="ico">●</i><div><b>단일 전공 결정 대기</b> — 경제학 vs 금융학</div></div>
+          <div class="row"><i class="ico">●</i><div>입학처 성적 문의 <b>회신 대기</b></div></div>
+        </div>
+        <div class="note"><b>다음 할 일</b> · 전공 하나 고르면 접수 바로 진행 가능</div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-sjtu">
+      <div class="card">
+        <div class="card-head"><h3>상해교통대</h3><span class="en">SJTU</span><span class="pill soon">마감 1/5</span></div>
+        <div class="rows">
+          <div class="row"><i class="ico">●</i><div><b>1차 마감 1/5</b> — D-35</div></div>
+          <div class="row"><i class="ico">●</i><div>7단계 서류 <b>마무리 중</b></div></div>
+          <div class="row"><i class="ico">●</i><div>추천서 <b>2통</b> · PDF 보완 필요</div></div>
+        </div>
+        <div class="note"><b>다음 할 일</b> · 추천서 2통 + PDF 보완 → 제출</div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-pku">
+      <div class="card">
+        <div class="card-head"><h3>북경대</h3><span class="en">PKU</span><span class="pill wait">12/18 시작</span></div>
+        <div class="rows">
+          <div class="row"><i class="ico">●</i><div><b>접수 12/18 개시</b> — D-17</div></div>
+          <div class="row"><i class="ico">●</i><div><b>전형 결정 대기</b> — 일반 vs 필기면제 · 2지망</div></div>
+          <div class="row"><i class="ico">●</i><div>계정 활성화 메일 <b>스팸함 확인</b> · CSCA 비중 문의 회신 대기</div></div>
+        </div>
+        <div class="note"><b>다음 할 일</b> · 스팸함에서 계정 활성화 링크 확인</div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-ntu">
+      <div class="card">
+        <div class="card-head"><h3>대만대</h3><span class="en">NTU</span><span class="pill done">제출 완료</span></div>
+        <div class="rows">
+          <div class="row"><i class="ico">●</i><div><b>최종 제출 완료</b></div></div>
+          <div class="row"><i class="ico">●</i><div>보완 요청 없음 — 결과 대기</div></div>
+        </div>
+        <div class="note"><b>상태</b> · 추가로 챙길 서류 없음</div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-csca">
+      <div class="card">
+        <div class="card-head"><h3>CSCA 12월 일정</h3><span class="en">시험</span><span class="pill soon">D-18</span></div>
+        <ul class="tl">
+          <li><span class="d">12/10 (목)</span> 수험표 다운로드</li>
+          <li><span class="d">12/11~13</span> 장비 테스트</li>
+          <li><span class="d">12/15 (화)</span> 집중 모의</li>
+          <li><span class="d">12/17 (목)</span> 집중 모의</li>
+          <li class="hot"><span class="d">12/19 (토)</span> <b>본시험</b> · 문과중문 + 수학</li>
+        </ul>
+        <div class="note"><b>준비물</b> · 수험표 미리 받아두고 장비 테스트는 하루 전까지 끝내기</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 주식 ===== -->
+  <section>
+    <div class="h"><h2>📈 보유 주식 &amp; 주요 촉매</h2><span>18종</span></div>
+
+    <div class="card">
+      <div class="card-head"><h3>국내 8종</h3><span class="en">11/30 마감</span><span class="pill soon">전원 평단 아래</span></div>
+      <div class="chips">
+        <span class="chip">SK하이닉스<span>1,237,000원</span></span>
+        <span class="chip">삼성전자<span>191,700원</span></span>
+        <span class="chip">외 6종<span>평단 아래</span></span>
+      </div>
+      <div class="mkt">
+        <span class="m">12/1 장중 코스피 <b>5,370선</b></span>
+        <span class="m">SK하이닉스 <b>130만 원</b> 돌파</span>
+        <span class="m">11월 반도체 수출 <b>629.8억 달러</b> 사상 최대</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>미국 9종 + 비상장 1종</h3><span class="en">11/27 마감</span><span class="pill soon">전원 평단 아래</span></div>
+      <div class="chips">
+        <span class="chip dn">MSFT<span>-0.80% · 본전 최근접</span></span>
+        <span class="chip dn">AMD<span>-8.86%</span></span>
+        <span class="chip">외 7종 + 비상장 1</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>주요 이슈</h3><span class="en">오늘·이번 주</span></div>
+      <ul class="tl">
+        <li class="hot"><span class="d">오늘 18:00</span> SK하이닉스 미국 D램팹 연내 착공 <b>조회공시 기한</b></li>
+        <li><span class="d">12/1 · 12/3</span> 젠슨 황 미 의회 증언</li>
+        <li><span class="d">보도</span> 스페이스X · 테슬라 합병 보도</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 학습/루틴 ===== -->
+  <section>
+    <div class="h"><h2>📖 학습 · 오늘의 루틴</h2><span>화요일</span></div>
+
+    <div class="card">
+      <div class="prog-head">
+        <div class="p">85<small> / 96</small></div>
+        <div class="pc">88.5%</div>
+      </div>
+      <div class="bar"><i id="bar" data-w="88.5"></i></div>
+      <div class="note" style="margin-top:11px">금융용어 96선 · <b>10회차 완료</b> · 잔여 <b>11개</b></div>
+    </div>
+
+    <div class="card" style="margin-top:10px">
+      <div class="card-head"><h3>오늘의 루틴</h3><span class="en">화요일 = 휴식일</span></div>
+      <div class="routine">
+        <label class="chk"><input type="checkbox" data-k="study"><span class="box"></span><span class="lbl">순공 2시간</span></label>
+        <label class="chk"><input type="checkbox" data-k="creatine"><span class="box"></span><span class="lbl">크레아틴</span></label>
+        <label class="chk"><input type="checkbox" data-k="water"><span class="box"></span><span class="lbl">물 자주 마시기</span></label>
+        <label class="chk"><input type="checkbox" data-k="sleep"><span class="box"></span><span class="lbl">자정 전 취침</span></label>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:10px">
+      <div class="card-head"><h3>체크리스트</h3><span class="en">입시 3건</span></div>
+      <div class="routine" style="grid-template-columns:1fr">
+        <label class="chk"><input type="checkbox" data-k="todo-fudan"><span class="box"></span><span class="lbl">복단대 단일 전공 고르기</span></label>
+        <label class="chk"><input type="checkbox" data-k="todo-pku"><span class="box"></span><span class="lbl">북경대 스팸함 · 계정 활성화 확인</span></label>
+        <label class="chk"><input type="checkbox" data-k="todo-sjtu"><span class="box"></span><span class="lbl">상해교통대 추천서 2통 준비</span></label>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="brand">🖥️ Tom's Office</div>
+    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-01 13:35 KST</span></div>
+  </footer>
+</div>
+
+<script>
+/* ---------- CSCA D-day (12/19, KST) ---------- */
+(function(){
+  var exam = new Date('2026-12-19T00:00:00+09:00');
+  var now = new Date();
+  var kstNow = new Date(now.getTime() + (now.getTimezoneOffset()*60000) + 9*3600000);
+  var kstToday = new Date(kstNow.getFullYear(), kstNow.getMonth(), kstNow.getDate());
+  var d = Math.round((exam - kstToday) / 86400000);
+  var txt = d > 0 ? ('D-' + d) : (d === 0 ? 'D-DAY' : ('D+' + (-d)));
+  var el = document.getElementById('dday');
+  if (el) el.textContent = txt;
+  var b = document.getElementById('bubble');
+  if (b && d > 0) b.textContent = '복단대 1단계 오늘 시작! CSCA D-' + d;
+  var wd = ['일','월','화','수','목','금','토'][kstNow.getDay()];
+  var hd = document.querySelector('.hero-date');
+  if (hd) hd.textContent = String(kstNow.getMonth()+1).padStart(2,'0') + '.' + String(kstNow.getDate()).padStart(2,'0') + ' (' + wd + ')';
+})();
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+    document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on');});
+    t.classList.add('on');
+    var p = document.getElementById('p-' + t.dataset.tab);
+    if (p) p.classList.add('on');
+  });
+});
+
+/* ---------- progress bar ---------- */
+window.addEventListener('load', function(){
+  var bar = document.getElementById('bar');
+  if (bar) requestAnimationFrame(function(){ bar.style.width = bar.dataset.w + '%'; });
+});
+
+/* ---------- checklist (per-day, on this device) ---------- */
+(function(){
+  var today = new Date();
+  var key = 'tom-office-' + today.getFullYear() + '-' + (today.getMonth()+1) + '-' + today.getDate();
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(key) || '{}'); } catch(e){ state = {}; }
+  document.querySelectorAll('.chk input').forEach(function(cb){
+    if (state[cb.dataset.k]) cb.checked = true;
+    cb.addEventListener('change', function(){
+      state[cb.dataset.k] = cb.checked;
+      try { localStorage.setItem(key, JSON.stringify(state)); } catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
