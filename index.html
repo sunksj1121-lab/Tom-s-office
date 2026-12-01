@@ -227,6 +227,54 @@ section{margin-top:20px}
 .chk input:checked + .box::after{transform:rotate(45deg) scale(1)}
 .chk input:checked ~ .lbl{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
 
+/* ---------- weather ---------- */
+.wx-top{display:flex;align-items:center;gap:13px}
+.wx-temp{font-size:40px;font-weight:850;letter-spacing:-1.6px;line-height:.95;color:var(--sky-deep);font-variant-numeric:tabular-nums}
+.wx-temp small{font-size:14px;font-weight:750;color:var(--muted);margin-left:1px;letter-spacing:0}
+.wx-cond{font-size:13px;font-weight:800;color:var(--ink)}
+.wx-sub{font-size:10.5px;color:var(--muted);margin-top:3px;font-weight:650;line-height:1.45}
+.wx-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.vd{font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:999px;border:1px solid;letter-spacing:-.1px}
+.vd.ok{background:#E8F6EF;border-color:#CFEBDB;color:#2E8A63}
+.vd.warn{background:#FBF3E2;border-color:#F0DFBB;color:#9A6E12}
+.vd.bad{background:#FDEEE9;border-color:#F7D8D2;color:#C8473B}
+.dust{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.dust .di{font-size:11px;font-weight:750;color:var(--ink-2)}
+.dust .di b{font-weight:850;color:var(--ink);font-variant-numeric:tabular-nums}
+.dust .di em{font-style:normal;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;margin-left:3px}
+.gr-b{background:#E8F6EF;color:#2E8A63}
+.gr-w{background:#FBF3E2;color:#9A6E12}
+.gr-x{background:#FDEEE9;color:#C8473B}
+.attr{font-size:9px;color:#BCC8D1;margin-top:8px;letter-spacing:.1px}
+.attr a{color:#BCC8D1;text-decoration:none}
+
+/* ---------- macro metrics ---------- */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mt{background:#FAFDFF;border:1px solid #E4F0F8;border-radius:11px;padding:8px 9px}
+.mt .l{display:block;font-size:9.5px;font-weight:750;color:var(--muted);letter-spacing:-.1px}
+.mt .n{display:block;font-size:15px;font-weight:850;letter-spacing:-.5px;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
+.mt .n.red{color:var(--up)}
+.mt .g{display:block;font-size:9px;font-weight:750;color:var(--muted);margin-top:1px}
+.heads{margin-top:11px;padding-top:9px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:6px}
+.hd{display:flex;gap:7px;font-size:11.5px;line-height:1.45;color:var(--ink-2)}
+.hd i{flex:0 0 auto;font-style:normal;font-size:9px;font-weight:850;color:var(--sky-deep);background:var(--sky-soft);border-radius:5px;padding:2px 5px;height:16px;line-height:12px;margin-top:1px}
+.hd b{color:var(--ink);font-weight:750}
+
+/* ---------- finance words ---------- */
+.words{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wd{background:#FAFDFF;border:1px solid #E4F0F8;border-radius:11px;padding:8px 9px}
+.wd b{display:block;font-size:11.5px;font-weight:800;color:#1F567D;letter-spacing:-.2px}
+.wd span{display:block;font-size:10px;color:var(--ink-2);margin-top:3px;line-height:1.4}
+
+/* ---------- weekly ---------- */
+.wk{display:flex;flex-direction:column;gap:8px}
+.wk .r{display:flex;gap:8px;font-size:12px;color:var(--ink-2);line-height:1.5}
+.wk .r .t{flex:0 0 58px;font-weight:800;color:var(--sky-deep);font-size:11px;padding-top:1px}
+.wk .r b{color:var(--ink);font-weight:750}
+.split{display:flex;gap:5px;flex-wrap:wrap}
+.split .s{font-size:10.5px;font-weight:750;color:var(--ink-2);background:#FBF7EF;border:1px solid #F2E7D5;border-radius:8px;padding:4px 7px}
+.split .s.now{background:var(--sky-soft);border-color:#CDE6F7;color:#1F567D;font-weight:850}
+
 /* footer */
 footer{
   margin:22px 2px 0;padding-top:14px;border-top:1px dashed var(--line);
@@ -243,9 +291,13 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
   <!--
     [자동 갱신 지도]  내용을 바꿀 때는 아래 블록의 숫자·문구만 교체합니다.
       · 배너 말풍선  #bubble
+      · 날씨        🌤️ 상도동 날씨 카드 (.wx-temp 기온, .wx-cond 상태, .wx-sub 상세, .wx-badges 판단, .dust 미세먼지)
+      · 거시지표    🌍 글로벌 거시 카드 (.metrics 숫자 5칸, .heads 헤드라인 3건)
       · 요약 4칸    .grid 안의 .tile 4개 (CSCA / 입시 / 주식 / 금융용어)
       · 입시 탭     #p-fudan · #p-sjtu · #p-pku · #p-ntu · #p-csca
       · 주식        국내 8종 카드 / 미국 9종+1 카드 / 주요 이슈 .tl
+      · 데일리 탭   #p-mail(입학처 회신 상태, 개인정보 금지) · #p-words(금융용어 복습 6개 .wd) ·
+                    #p-week(오늘 루틴·운동 분할·기후동행카드·CSCA 일정) · #p-flash(24h 반도체·배터리·AI 속보)
       · 학습·루틴   #bar 의 data-w(진도 %)와 .prog-head 숫자, .routine 항목
       · 푸터        #ts (마지막 업데이트 시각, KST)
     D-day는 스크립트가 12/19 기준으로 자동 계산하므로 손대지 않습니다.
@@ -261,6 +313,49 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
     <img class="hero-img" src="assets/tom-banner.png" alt="책상 앞 모니터에서 일하는 하늘색 ㅁ 캐릭터" width="1280" height="720">
     <div class="bubble" id="bubble">복단대 1단계 오늘 시작! CSCA D-18</div>
   </div>
+
+  <!-- ===== 날씨 ===== -->
+  <section>
+    <div class="h"><h2>🌤️ 상도동 날씨 · 미세먼지</h2><span>14:01 기준</span></div>
+    <div class="card">
+      <div class="wx-top">
+        <div class="wx-temp">11<small>°C</small></div>
+        <div>
+          <div class="wx-cond">대체로 흐림</div>
+          <div class="wx-sub">체감 8° · 최고 12° / 최저 4° · 강수 0%<br>습도 39% · 바람 10km/h 북서 · UV 2</div>
+        </div>
+      </div>
+      <div class="wx-badges">
+        <span class="vd ok">☂️ 우산 필요 없음</span>
+        <span class="vd ok">😷 마스크 필요 없음</span>
+        <span class="vd warn">내일 오후 비 가능 43%</span>
+      </div>
+      <div class="dust">
+        <span class="di">PM10 <b>43</b> ㎍/㎥<em class="gr-b">보통</em></span>
+        <span class="di">PM2.5 <b>19</b> ㎍/㎥<em class="gr-b">보통</em></span>
+      </div>
+      <div class="attr"><a href="https://developer.apple.com/weatherkit/data-source-attribution/">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/">AirKorea · 한국환경공단</a></div>
+    </div>
+  </section>
+
+  <!-- ===== 글로벌 거시 ===== -->
+  <section>
+    <div class="h"><h2>🌍 글로벌 거시 · 헤드라인</h2><span>12/1 14:00</span></div>
+    <div class="card">
+      <div class="metrics">
+        <div class="mt"><span class="l">공포·탐욕</span><span class="n red">29</span><span class="g">Fear</span></div>
+        <div class="mt"><span class="l">달러인덱스</span><span class="n">104.43</span><span class="g">DXY</span></div>
+        <div class="mt"><span class="l">원·달러</span><span class="n">1,325.67</span><span class="g">원</span></div>
+        <div class="mt"><span class="l">브렌트유</span><span class="n">$95.66</span><span class="g">배럴</span></div>
+        <div class="mt"><span class="l">12월 FOMC</span><span class="n">95.9%</span><span class="g">25bp 인상 확률</span></div>
+      </div>
+      <div class="heads">
+        <div class="hd"><i>외교</i><div><b>김정은 첫 국빈 방중</b> · 시진핑 정상회담</div></div>
+        <div class="hd"><i>유럽</i><div><b>스페인 조기총선</b> · 우파 과반 승리</div></div>
+        <div class="hd"><i>보안</i><div>독일 BSI <b>RSA-2048 해독 주장</b> 검증 중</div></div>
+      </div>
+    </div>
+  </section>
 
   <!-- ===== 요약 4칸 ===== -->
   <div class="grid">
@@ -396,6 +491,86 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
     </div>
   </section>
 
+  <!-- ===== 데일리 ===== -->
+  <section>
+    <div class="h"><h2>📌 오늘의 데일리</h2><span>12/1 화</span></div>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="mail" role="tab">📬 메일 회신</button>
+      <button class="tab" data-tab="words" role="tab">📖 용어 복습</button>
+      <button class="tab" data-tab="week" role="tab">🗓️ 주간 루틴</button>
+      <button class="tab" data-tab="flash" role="tab">⚡ 핵심 속보</button>
+    </div>
+
+    <div class="panel on" id="p-mail">
+      <div class="card">
+        <div class="card-head"><h3>입학처 회신 · 메일</h3><span class="en">상태만 표시</span><span class="pill wait">2건 대기</span></div>
+        <div class="rows">
+          <div class="row"><i class="ico">●</i><div><b>복단대 성적 문의</b> — 11/26 발송 · 자동응답 외 <b>5일째 회신 대기</b></div></div>
+          <div class="row"><i class="ico">●</i><div><b>북경대 CSCA 비중 문의</b> — 11/27 발송 · <b>4일째 회신 대기</b></div></div>
+          <div class="row"><i class="ico">●</i><div><b>북경대 스팸함</b> — 계정 활성화 메일 4통 · <b>확인 필요</b></div></div>
+          <div class="row"><i class="ico">●</i><div><b>상해교통대</b> — 회신 완료</div></div>
+          <div class="row"><i class="ico">●</i><div><b>대만대</b> — 보완 요청 0건</div></div>
+        </div>
+        <div class="note"><b>다음 할 일</b> · 스팸함에서 계정 활성화 메일 4통부터 확인</div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-words">
+      <div class="card">
+        <div class="card-head"><h3>어제 복습 · 10회차</h3><span class="en">6개 용어</span><span class="pill go">85 / 96</span></div>
+        <div class="words">
+          <div class="wd"><b>보호무역주의</b><span>자국 산업 보호 위해 관세·수입규제</span></div>
+          <div class="wd"><b>환율조작국</b><span>수출 유리하게 인위적 환율 개입국</span></div>
+          <div class="wd"><b>평가절하</b><span>자국 통화 가치를 인위적으로 낮춤</span></div>
+          <div class="wd"><b>금본위제</b><span>화폐 가치를 일정량 금에 고정</span></div>
+          <div class="wd"><b>빅맥지수</b><span>각국 빅맥 가격으로 환율 적정성 비교</span></div>
+          <div class="wd"><b>기회비용</b><span>하나 선택해 포기한 대안의 최대 가치</span></div>
+        </div>
+        <div class="note"><b>오늘 밤 21:00</b> · 마지막 11회차(11개) 완주 예정</div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-week">
+      <div class="card">
+        <div class="card-head"><h3>오늘 화요일</h3><span class="en">휴식일</span><span class="pill calm">운동 X</span></div>
+        <div class="wk">
+          <div class="r"><span class="t">오늘</span><div>운동 휴식일 · <b>순공 2h</b> · 크레아틴 · 자정 전 취침</div></div>
+          <div class="r"><span class="t">운동 분할</span><div><div class="split">
+            <span class="s">월 가슴·삼두·복근</span>
+            <span class="s now">화 휴식</span>
+            <span class="s">수 이두·복근</span>
+            <span class="s">토 가슴·팔·복근</span>
+          </div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>기후동행카드</h3><span class="en">충전</span><span class="pill soon">내일 07:30</span></div>
+        <div class="rows"><div class="row"><i class="ico">●</i><div>매주 <b>수요일 07:30</b> 충전 알림 · 다음은 <b>내일 12/2</b></div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>CSCA 12월</h3><span class="en">입시</span><span class="pill soon">D-18</span></div>
+        <ul class="tl">
+          <li><span class="d">12/10 09:00</span> 수험표 다운로드</li>
+          <li><span class="d">12/11~13</span> 장비 테스트</li>
+          <li><span class="d">12/15 · 17</span> 집중 모의</li>
+          <li class="hot"><span class="d">12/19</span> <b>본시험</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" id="p-flash">
+      <div class="card">
+        <div class="card-head"><h3>반도체·배터리·AI</h3><span class="en">최근 24시간</span><span class="pill go">4건</span></div>
+        <ul class="tl">
+          <li class="hot"><span class="d">수출</span> 11월 반도체 수출 <b>629.8억 달러 (+264.9% YoY)</b> 사상 최대 경신 · 전체 수출의 51.8%</li>
+          <li class="hot"><span class="d">공시</span> SK하이닉스 美 오하이오 D램 팹 <b>12월 착공</b> 보도 → 오늘 조회공시 요구, <b>18시 시한</b></li>
+          <li><span class="d">M&amp;A</span> <b>스페이스X · 테슬라 합병 근접</b> (WSJ)</li>
+          <li><span class="d">AI</span> 앤트로픽 차세대 모델 6주 연기 속 <b>+15.86%</b> 급등</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== 학습/루틴 ===== -->
   <section>
     <div class="h"><h2>📖 학습 · 오늘의 루틴</h2><span>화요일</span></div>
@@ -431,7 +606,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <footer>
     <div class="brand">🖥️ Tom's Office</div>
-    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-01 13:35 KST</span></div>
+    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-01 14:05 KST</span></div>
   </footer>
 </div>
 
@@ -456,8 +631,9 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tab').forEach(function(t){
   t.addEventListener('click', function(){
-    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
-    document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on');});
+    var sec = t.closest('section') || document;
+    sec.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+    sec.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on');});
     t.classList.add('on');
     var p = document.getElementById('p-' + t.dataset.tab);
     if (p) p.classList.add('on');
