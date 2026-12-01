@@ -1063,7 +1063,7 @@ function showResult(d){
   var weak = weakList().length, notes = [];
   if (d.quit) notes.push('중간에 그만둔 라운드예요 · 최고 점수에는 반영되지 않습니다');
   else if (d.valid === false) notes.push('5문제 이상 푼 라운드부터 최고 점수에 반영돼요');
-  if (weak) notes.push('틀린 용어는 약점 노트에 저장 · 지금 약점 ' + weak + '개');
+  if (weak) notes.push('약점 노트에 ' + weak + '개가 있어요 · 약점만 모아 복습할 수 있어요');
   if (d.best) notes.push('이 모드 최고 ' + fmt(d.best) + '점');
   if (notes.length) html += '<p class="weaknote">' + notes.join('<br>') + '</p>';
   html += '<div class="resactions">';
