@@ -211,21 +211,21 @@ main{padding:2px 16px calc(var(--nav-h) + 30px)}
 .res-val small{font-size:10px;color:var(--muted);font-weight:600}
 
 /* ---------- today goal ---------- */
-.goal-card{margin-top:12px;padding:16px;display:flex;gap:16px;align-items:center}
-.ring-wrap{position:relative;width:104px;height:104px;flex:0 0 auto}
-.ring-wrap svg{transform:rotate(-90deg)}
+.goal-card{margin-top:12px;padding:15px 14px;display:flex;gap:13px;align-items:center}
+.ring-wrap{position:relative;width:92px;height:92px;flex:0 0 auto}
+.ring-wrap svg{transform:rotate(-90deg);width:100%;height:100%}
 .ring-bg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:9}
 .ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.9,.2,1);filter:drop-shadow(0 0 7px rgba(79,227,255,.45))}
 .ring-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.ring-num{font-family:var(--font-display);font-size:25px;font-weight:700;line-height:1;letter-spacing:.01em}
+.ring-num{font-family:var(--font-display);font-size:22px;font-weight:700;line-height:1;letter-spacing:.01em}
 .ring-num span{font-size:12px;color:var(--muted);font-weight:600}
 .ring-cap{font-size:9px;letter-spacing:.16em;color:var(--muted-2);font-weight:800;margin-top:3px}
 .goal-info{flex:1;min-width:0}
-.goal-info h4{margin:0 0 3px;font-size:14px;font-weight:800}
-.goal-info p{margin:0;font-size:11.5px;color:var(--muted)}
-.goal-nums{display:flex;gap:14px;margin-top:11px}
+.goal-info h4{margin:0 0 3px;font-size:13.5px;font-weight:800}
+.goal-info p{margin:0;font-size:10.8px;color:var(--muted);line-height:1.4}
+.goal-nums{display:flex;gap:16px;margin-top:9px}
 .goal-nums div{min-width:0}
-.goal-nums b{font-family:var(--font-display);font-size:17px;font-weight:700;display:block;line-height:1.15}
+.goal-nums b{font-family:var(--font-display);font-size:16px;font-weight:700;display:block;line-height:1.15}
 .goal-nums span{font-size:9.5px;color:var(--muted-2);font-weight:700;letter-spacing:.08em}
 .goal-badge{
   display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:10.5px;font-weight:700;
@@ -266,7 +266,7 @@ main{padding:2px 16px calc(var(--nav-h) + 30px)}
 .m-check svg{width:14px;height:14px}
 
 /* ---------- game quick cards ---------- */
-.game-row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.game-row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x mandatory;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 94%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 94%,transparent 100%)}
 .game-row::-webkit-scrollbar{display:none}
 .game-card{
   scroll-snap-align:start;position:relative;flex:0 0 63%;border-radius:18px;overflow:hidden;
@@ -360,7 +360,7 @@ main{padding:2px 16px calc(var(--nav-h) + 30px)}
 .custom-row .unit{font-size:12px;color:var(--muted);font-weight:700}
 .custom-row .apply{padding:11px 14px;border-radius:12px;font-size:12px;font-weight:800;background:rgba(79,227,255,.14);color:var(--cyan-2);border:1px solid rgba(79,227,255,.35)}
 
-.subjects{display:flex;gap:7px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;margin-top:14px}
+.subjects{display:flex;gap:7px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;margin-top:14px;mask-image:linear-gradient(90deg,#000 93%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 93%,transparent 100%)}
 .subjects::-webkit-scrollbar{display:none}
 .subj{
   display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;white-space:nowrap;
@@ -368,7 +368,7 @@ main{padding:2px 16px calc(var(--nav-h) + 30px)}
   transition:.2s;
 }
 .subj .dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 7px currentColor}
-.subj.active{background:linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.03));border-color:rgba(255,255,255,.3);color:#fff;box-shadow:0 8px 20px -16px rgba(255,255,255,.9)}
+.subj.active{background:linear-gradient(180deg, rgba(79,227,255,.2), rgba(79,227,255,.05));border-color:rgba(79,227,255,.55);color:#eafcff;box-shadow:0 0 0 1px rgba(79,227,255,.14), 0 10px 24px -16px rgba(79,227,255,.95)}
 .subj.add{border-style:dashed;color:var(--muted)}
 .subj[data-color="math"]{--sc:#4fe3ff}
 .subj.active[data-color="math"]{color:#9af4ff;border-color:rgba(79,227,255,.5)}

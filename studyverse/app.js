@@ -540,7 +540,7 @@
       badge.classList.add('locked');
       badge.textContent = (goal - today) + '분 남음';
       badge.style.cursor = 'default';
-      $('goalMsg').textContent = today === 0 ? '첫 세션을 시작해 세계를 깨워 보세요' : '목표까지 ' + (goal - today) + '분 남았습니다';
+      $('goalMsg').textContent = today === 0 ? '첫 세션으로 세계를 깨워 보세요' : '목표까지 ' + (goal - today) + '분 남았어요';
     }
     badge.onclick = function () {
       if (!dailyClaimed() && today >= goal) claimDaily();
