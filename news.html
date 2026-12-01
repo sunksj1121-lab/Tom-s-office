@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-02 07:56 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-02 08:47 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,9 +423,9 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
-{id:"beijing",cat:"sec",place:"베이징 · 저궤도",lat:39.9042,lng:116.4074,time:"12/2 05:48",src:"연합뉴스 · 로이터",url:"https://www.yna.co.kr/view/AKR20261202006251071",hot:1,
- head:"中 우주·심해전력 美 추격…“위성 타격 무기 시험·무인잠수함 위협”",
- sum:"중국이 10월 말 저궤도에서 타 위성을 물리적으로 타격하는 우주무기를 시험 발사했습니다. 미 의회 보고서는 중국이 무인잠수함(UVV)과 해저 지도 작성으로 미국의 심해 전력 우위까지 잠식하고 있다고 진단했습니다."},
+{id:"beijing",cat:"diplo",place:"베이징",lat:39.9042,lng:116.4074,time:"12/2 07:35",src:"연합뉴스 · 조선중앙통신",url:"https://www.yna.co.kr/view/IPT20261202000001365",hot:1,
+ head:"북중 정상 6개월 만에 밀착 과시…비핵화 언급 없이 “확고한 지지”",
+ sum:"시진핑 주석과 김정은 위원장이 베이징 정상회담에서 전략적 관계 격상과 변함없는 지지를 재확인했습니다. 양측 발표에 한반도 비핵화 언급이 빠지면서 북한의 핵보유국 지위를 사실상 묵인했다는 해석이 나옵니다."},
 {id:"beirut",cat:"conflict",place:"베이루트",lat:33.8938,lng:35.5018,time:"12/2 04:28",src:"연합뉴스 · 알자지라",url:"https://www.yna.co.kr/view/AKR20261202006700079",hot:1,
  head:"헤즈볼라, ‘폭발물 밀수’ 특별재판 회부에 반발…베이루트 마비",
  sum:"레바논 내각이 헤즈볼라 폭발물 밀반입 사건을 단심제 국가안보 특별재판부에 넘기자 지지자들이 도로와 공항 진입로를 점거했습니다. 충돌 과정에서 레바논 군인 1명이 사망해 무장해제 갈등이 고조되고 있습니다."},
@@ -447,9 +447,9 @@ const NEWS = [
 {id:"kyiv",cat:"conflict",place:"키이우",lat:50.4501,lng:30.5234,time:"12/2 01:50",src:"연합뉴스 · 로이터",url:"https://www.yna.co.kr/view/AKR20261201189351109",hot:1,
  head:"러, 크림대교 보복 대낮 공습…체르카시 교량 붕괴·6명 사망",
  sum:"러시아가 탄도·순항미사일 40발과 드론 약 100대로 우크라이나를 공습해 민간인 6명이 숨지고 체르카시 교량 일부가 무너졌습니다. 키이우 영국 대사관저도 파편 피해를 입었습니다."},
-{id:"london",cat:"diplo",place:"런던",lat:51.5074,lng:-0.1278,time:"12/2 06:03",src:"AP · Straits Times",url:"https://www.straitstimes.com/world/while-you-were-sleeping-5-stories-you-might-have-missed-dec-2-2026",hot:0,
- head:"英, 주영 중국대사 초치…“대사관 부지서 불법 전기충격기 소지”",
- sum:"영국 외무부가 런던 옛 로열민트 중국 신대사관 부지에서 중국 측 인사가 전기충격기를 소지했다는 의혹과 관련해 중국대사를 공식 초치했습니다. 밀리밴드 외무장관은 외교관도 영국 법을 준수해야 한다고 경고했습니다."},
+{id:"madrid",cat:"diplo",place:"마드리드",lat:40.4168,lng:-3.7038,time:"12/2 08:00",src:"The Guardian · BBC",url:"https://www.theonlinecitizen.com/2026/12/02/spain-s-right-wins-majority-as-sanchez-quits-with-vox-poised-to-enter-government",hot:1,
+ head:"스페인 총선 우파 PP·극우 복스 184석 과반…산체스 8년 집권 막 내려",
+ sum:"스페인 총선에서 국민당(PP) 132석과 극우 복스(Vox) 52석이 합계 184석으로 과반을 확보해 산체스 총리가 대표직 사퇴를 선언했습니다. 1975년 프랑코 사후 처음으로 극우 정당의 중앙정부 연정 참여가 가시화됐습니다."},
 {id:"hormuz",cat:"conflict",place:"호르무즈 해협 · 테헤란",lat:26.5667,lng:56.2500,time:"12/2 05:51",src:"연합뉴스 · 로이터",url:"https://www.yna.co.kr/view/AKR20261202009100072",hot:1,
  head:"호르무즈 유조선 3척 기뢰 피격에 유가 5% 급등…WTI $86.41",
  sum:"호르무즈 해협에서 유조선 3척이 기뢰에 피격되고 사우디가 리야드·동부주 향한 후티 순항미사일 2기·드론 6대를 요격하며 국제유가가 5% 가까이 급등했습니다. 트럼프 대통령도 이란과 합의를 원치 않는다고 못 박았습니다."},
