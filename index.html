@@ -191,6 +191,8 @@ section{margin-top:20px}
 .chip span{color:var(--muted);font-weight:600;margin-left:4px}
 .chip.dn{color:var(--down);background:#F1F7FD;border-color:#DCEBF9}
 .chip.dn span{color:#6E97C2}
+.chip.up{color:var(--up);background:#FDF1EF;border-color:#F8DFDA}
+.chip.up span{color:#C97C72}
 .mkt{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .mkt .m{font-size:11.5px;font-weight:700;color:var(--ink-2);background:#FBF7EF;border-radius:8px;padding:5px 8px}
 .mkt .m b{color:var(--up)}
@@ -297,7 +299,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
       · 거시지표    🌍 글로벌 거시 카드 (.metrics 숫자 5칸, .heads 헤드라인 3건)
       · 요약 4칸    .grid 안의 .tile 4개 (CSCA / 입시 / 주식 / 금융용어)
       · 입시 탭     #p-fudan · #p-sjtu · #p-pku · #p-ntu · #p-csca
-      · 주식        국내 8종 카드 / 미국 9종+1 카드 / 주요 이슈 .tl
+      · 주식        국내 8종 카드 / 미국 9종 카드 / 주요 이슈 .tl
       · 데일리 탭   #p-mail(입학처 회신 상태, 개인정보 금지) · #p-words(금융용어 복습 6개 .wd) ·
                     #p-week(오늘 루틴·운동 분할·기후동행카드·CSCA 일정) · #p-flash(24h 반도체·배터리·AI 속보)
       · 학습·루틴   #bar 의 data-w(진도 %)와 .prog-head 숫자, .routine 항목
@@ -373,8 +375,8 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
     </div>
     <div class="tile">
       <div class="k">📈 보유 주식</div>
-      <div class="v">17<small style="margin-left:0">종 손실</small></div>
-      <div class="s">신규 양전 0 · MSFT 근접</div>
+      <div class="v red">2<small style="margin-left:0">종 양전</small></div>
+      <div class="s">SK하이닉스 · 레인보우로보틱스</div>
     </div>
     <div class="tile">
       <div class="k">📖 금융용어</div>
@@ -458,14 +460,15 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <!-- ===== 주식 ===== -->
   <section>
-    <div class="h"><h2>📈 보유 주식 &amp; 주요 촉매</h2><span>18종</span></div>
+    <div class="h"><h2>📈 보유 주식 &amp; 주요 촉매</h2><span>국내 8 · 미국 9</span></div>
 
     <div class="card">
-      <div class="card-head"><h3>국내 8종</h3><span class="en">11/30 마감</span><span class="pill soon">전원 평단 아래</span></div>
+      <div class="card-head"><h3>국내 8종</h3><span class="en">12/1 잔고</span><span class="pill soon">평가 -3.83%</span></div>
       <div class="chips">
-        <span class="chip">SK하이닉스<span>1,237,000원</span></span>
-        <span class="chip">삼성전자<span>191,700원</span></span>
-        <span class="chip">외 6종<span>평단 아래</span></span>
+        <span class="chip up">SK하이닉스<span>+6.34%</span></span>
+        <span class="chip up">레인보우로보틱스<span>+19.89%</span></span>
+        <span class="chip dn">삼성전자 1주<span>-0.17%</span></span>
+        <span class="chip">외 4종<span>평단 아래</span></span>
       </div>
       <div class="mkt">
         <span class="m">12/1 장중 코스피 <b>5,370선</b></span>
@@ -475,12 +478,16 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
     </div>
 
     <div class="card">
-      <div class="card-head"><h3>미국 9종 + 비상장 1종</h3><span class="en">11/27 마감</span><span class="pill soon">전원 평단 아래</span></div>
+      <div class="card-head"><h3>미국 9종</h3><span class="en">12/1 잔고</span><span class="pill soon">평가 -17.60%</span></div>
       <div class="chips">
-        <span class="chip dn">MSFT<span>-0.80% · 본전 최근접</span></span>
-        <span class="chip dn">AMD<span>-8.86%</span></span>
-        <span class="chip">외 7종 + 비상장 1</span>
+        <span class="chip dn">엔비디아<span>신규 · -12.12%</span></span>
+        <span class="chip dn">엔비디아 소수점<span>-6.97%</span></span>
+        <span class="chip">인텔 2주<span>추매</span></span>
+        <span class="chip">브로드컴<span>추매</span></span>
+        <span class="chip">AMD<span>추매</span></span>
+        <span class="chip">MSFT · 아이온큐<span>매도 제외</span></span>
       </div>
+      <div class="note"><b>비중 변화</b> · 엔비디아 신규 편입 · 아이온큐·마이크로소프트 매도</div>
     </div>
 
     <div class="card">
@@ -608,7 +615,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <footer>
     <div class="brand">🖥️ Tom's Office</div>
-    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-01 14:08 KST</span></div>
+    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-01 14:06 KST</span></div>
   </footer>
 </div>
 
