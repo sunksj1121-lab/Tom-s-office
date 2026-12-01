@@ -390,6 +390,21 @@ details.pf-all[open] summary::after{content:"  ▴"}
 .wk-seg button{border:1px solid #E2DDD2;background:#FBF7EF;color:var(--muted);border-radius:7px;padding:4px 9px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit}
 .wk-seg button.on-done{background:#E8F7EF;border-color:#86EFAC;color:#15803D}
 .wk-seg button.on-skip{background:#F1F5F9;border-color:#CBD5E1;color:#475569}
+.m-nav{display:flex;align-items:center;gap:6px}
+.m-nav button{border:1px solid #E2DDD2;background:#FBF7EF;color:var(--ink-2);border-radius:7px;padding:2px 8px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit}
+.m-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.m-cal .mh{text-align:center;font-size:9px;font-weight:800;color:var(--muted);padding-bottom:2px}
+.m-cal .mc{min-height:32px;border-radius:8px;border:1px solid #F0EAE0;background:#FFFEFA;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:750;color:var(--ink-2);position:relative}
+.m-cal .mc.empty{background:transparent;border-color:transparent}
+.m-cal .mc.today{border-color:var(--sky-deep);box-shadow:inset 0 0 0 1px var(--sky-deep)}
+.m-cal .mc.wk-d{background:#ECFDF3;border-color:#A7F3D0;color:#15803D}
+.m-cal .mc.wk-s{background:#F1F5F9;border-color:#CBD5E1;color:#64748B}
+.m-cal .mc .ms{font-size:8px;font-weight:850;line-height:1;margin-top:2px}
+.m-cal .mc.all::after{content:'★';position:absolute;top:1px;right:3px;font-size:7px;color:#D97706}
+.m-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.m-st{background:#FBF7EF;border:1px solid #F0EAE0;border-radius:10px;padding:7px 4px;text-align:center}
+.m-st b{display:block;font-size:13px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+.m-st span{display:block;font-size:9px;font-weight:750;color:var(--muted);margin-top:2px}
 .pill.fire{background:#FDEEE9;color:#C8473B}
 
 /* ---------- 플래시카드 ---------- */
@@ -950,6 +965,20 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
       <div class="note" id="streak-note"><b>스트릭</b> · 하루 항목을 다 채우면 연속 일수가 올라가요. 기록은 이 기기에만 남습니다.</div>
     </div>
 
+    <div class="card" style="margin-top:10px" id="monthly-card">
+      <div class="card-head">
+        <h3>📊 월간 활동 리포트</h3>
+        <div class="m-nav">
+          <button type="button" id="m-prev">◀</button>
+          <span class="en" id="m-title">2026.12</span>
+          <button type="button" id="m-next">▶</button>
+        </div>
+      </div>
+      <div class="m-cal" id="m-cal"></div>
+      <div class="m-stats" id="m-stats"></div>
+      <div class="note"><b>활동 범례</b> · 초록(✓ 운동 한 날) · 회색(— 안 한 날) · ★(5개 루틴 올클리어). 매달 말일 밤 노션·채팅으로도 종합 리포트를 보내드려요.</div>
+    </div>
+
     <div class="card" style="margin-top:10px">
       <div class="card-head"><h3>체크리스트</h3><span class="en">입시 3건</span></div>
       <div class="routine" style="grid-template-columns:1fr">
@@ -1167,6 +1196,46 @@ window.addEventListener('load', function(){
   var kd = document.getElementById('rt-kind'); if (kd) kd.textContent = train(wd) ? plan[wd] : '휴식일';
   var wl = document.getElementById('rt-wk-lbl'); if (wl) wl.textContent = train(wd) ? '운동 (' + plan[wd] + ')' : '운동 (휴식일)';
   var wkBtns = document.querySelectorAll('#wk-row button[data-wk]');
+  var mYear = now.getFullYear(), mMonth = now.getMonth();
+  var mCal = document.getElementById('m-cal');
+  var mStats = document.getElementById('m-stats');
+  var mTitle = document.getElementById('m-title');
+  function renderMonthly(){
+    if (!mCal || !mStats) return;
+    if (mTitle) mTitle.textContent = mYear + '.' + String(mMonth + 1).padStart(2, '0');
+    var first = new Date(mYear, mMonth, 1);
+    var lastDay = new Date(mYear, mMonth + 1, 0).getDate();
+    var startOff = (first.getDay() + 6) % 7;
+    var hdr = ['월','화','수','목','금','토','일'].map(function(x){ return '<div class="mh">' + x + '</div>'; }).join('');
+    var cells = '';
+    for (var b = 0; b < startOff; b++) cells += '<div class="mc empty"></div>';
+    var cntDone = 0, cntSkip = 0, cntStudy = 0, cntAll = 0;
+    for (var d = 1; d <= lastDay; d++){
+      var dt = new Date(mYear, mMonth, d);
+      var k = dk(dt), o = days[k] || {};
+      var wst = wkState(o), isAll = full(k);
+      if (wst === 'done') cntDone++;
+      else if (wst === 'skip') cntSkip++;
+      if (o.study) cntStudy++;
+      if (isAll) cntAll++;
+      var cls = 'mc';
+      if (k === today) cls += ' today';
+      if (wst === 'done') cls += ' wk-d';
+      else if (wst === 'skip') cls += ' wk-s';
+      if (isAll) cls += ' all';
+      var sym = wst === 'done' ? '✓' : (wst === 'skip' ? '—' : (o.study ? '공' : '·'));
+      cells += '<div class="' + cls + '"><span>' + d + '</span><span class="ms">' + sym + '</span></div>';
+    }
+    mCal.innerHTML = hdr + cells;
+    mStats.innerHTML =
+      '<div class="m-st"><b>' + cntDone + '일</b><span>운동 한 날</span></div>' +
+      '<div class="m-st"><b>' + cntSkip + '일</b><span>안 한 날</span></div>' +
+      '<div class="m-st"><b>' + cntStudy + '일</b><span>순공 2h</span></div>' +
+      '<div class="m-st"><b>' + cntAll + '일</b><span>올클리어 ★</span></div>';
+  }
+  var mp = document.getElementById('m-prev'), mn = document.getElementById('m-next');
+  if (mp) mp.addEventListener('click', function(){ mMonth--; if (mMonth < 0){ mMonth = 11; mYear--; } renderMonthly(); });
+  if (mn) mn.addEventListener('click', function(){ mMonth++; if (mMonth > 11){ mMonth = 0; mYear++; } renderMonthly(); });
   function sync(){
     var o = days[today] || (days[today] = {});
     var done = 0;
@@ -1201,6 +1270,7 @@ window.addEventListener('load', function(){
       note.innerHTML = '<b>스트릭</b> · ' + (left ? ('오늘 ' + left + '개 남았어요.') : '오늘 몫 완료!') +
         ' 휴식일도 운동 한 날/안 한 날을 구분해 기록해요.';
     }
+    renderMonthly();
   }
   wkBtns.forEach(function(b){
     b.addEventListener('click', function(){
