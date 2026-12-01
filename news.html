@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-01 20:46 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-01 23:47 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,9 +423,9 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
-{id:"beijing",cat:"diplo",place:"베이징",lat:39.9042,lng:116.4074,time:"12/1 20:34",src:"연합뉴스 · CCTV",url:"https://www.yna.co.kr/view/AKR20261201188800083",hot:1,
- head:"시진핑·김정은 정상회담 종료…경협·공동이익 재확인",
- sum:"시진핑 주석과 김정은 위원장이 베이징 인민대회당에서 정상회담을 마쳤습니다. 김 위원장은 무역·인프라·관광 협력 강화 의향을 밝혔고, 시 주석은 북중 공동이익과 양호한 전략환경 수호 결심이 불변이라고 말했습니다."},
+{id:"beijing",cat:"diplo",place:"베이징",lat:39.9042,lng:116.4074,time:"12/1 21:40",src:"연합뉴스 · CCTV",url:"https://www.yna.co.kr/view/AKR20261201190400083",hot:1,
+ head:"김정은 “북중관계 제1전략사업” · 시진핑 “北 확고히 지지”",
+ sum:"베이징 인민대회당에서 21발 예포·의장대 사열 속 44년 만의 국빈 방중 정상회담이 열렸습니다. 양 정상은 신압록강대교 등 국경 인프라·경협 확대를 강조했고 핵·북미 대화 언급은 없었습니다."},
 {id:"washington",cat:"diplo",place:"워싱턴 D.C.",lat:38.9072,lng:-77.0369,time:"12/1 13:05",src:"연합뉴스(로이터)",url:"https://www.yna.co.kr/view/MYH20261201013400038",hot:1,
  head:"美, 미중정상회담 2주 앞두고 기업에 ‘中 주의보’ 발령",
  sum:"미국 국무부·국토안보부·무역대표부(USTR)가 미중 정상회담을 2주 앞두고 중국 내 사업환경 악화를 경고하는 공동 주의보를 발령했습니다. 중국의 희토류 수출통제에 맞서 협상력을 확보하려는 조치로 해석됩니다."},
@@ -435,18 +435,18 @@ const NEWS = [
 {id:"taipei",cat:"conflict",place:"타이베이 · 진먼다오",lat:25.0330,lng:121.5654,time:"12/1 15:22",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261201133800009",hot:0,
  head:"대만 “中 해경선, 진먼 제한수역 작년 이후 89차례 진입”",
  sum:"대만 해순서는 중국 해경선이 지난해 46차례, 올해 이미 43차례 진먼다오 제한수역에 진입했다고 밝혔습니다. 동부 뤼다오·란위 인근에도 중국 해경선이 나타나 600t급 지안함(CG 607) 등을 급파해 감시 중입니다."},
-{id:"kyiv",cat:"conflict",place:"키이우",lat:50.4501,lng:30.5234,time:"12/1 19:33",src:"AP · 가디언",url:"https://www.theguardian.com/world/2026/dec/01/russia-launches-mass-missile-and-drone-strikes-on-ukraine",hot:1,
- head:"러시아 3차 미사일·드론 주간 공습…최소 5명 사망",
- sum:"러시아가 키이우와 우크라이나 전역에 대낮 3차례 탄도·순항미사일과 드론 공습을 가해 최소 5명이 숨지고 20여 명이 다쳤습니다. 키이우 교량이 일시 폐쇄됐고 에너지 시설 피격으로 9개 주에 정전이 발생했습니다."},
+{id:"kyiv",cat:"conflict",place:"키이우",lat:50.4501,lng:30.5234,time:"12/1 22:49",src:"AP · 로이터",url:"https://www.arabnews.com/world/uk-summons-russian-diplomat-after-british-diplomatic-residence-in-kyiv-damaged-by-drone-fragments-3014767",hot:1,
+ head:"러 공습에 키이우 英대사 관저 피격…영국, 러 대사대리 초치",
+ sum:"러시아가 탄도·순항미사일 40발과 드론 약 100대로 우크라이나를 공습해 최소 6명이 숨졌습니다. 키이우 영국 대사 관저도 드론 파편에 손상돼 영국 외무부가 주영 러시아 대사대리를 초치했습니다."},
 {id:"sanfrancisco",cat:"tech",place:"샌프란시스코",lat:37.7749,lng:-122.4194,time:"12/1 17:40",src:"BBC News",url:"https://www.bbc.com/news/articles/c6y80vl349zko",hot:1,
  head:"앤트로픽 “최신 AI 모델, 세계 첨단 암호화 이론적 취약점 발견”",
  sum:"앤트로픽은 최신 AI 모델 중 하나가 세계 최첨단 암호화 기술의 잠재적 결함을 발견했다고 발표했습니다. 당장 오늘 보안 시스템에 실질 위협은 없지만, 기존 인터넷·금융 암호 안전성의 전제를 흔드는 연구 결과입니다."},
-{id:"narva",cat:"conflict",place:"나르바",lat:59.3772,lng:28.1903,time:"12/1 19:33",src:"AP News",url:"https://www.guardonline.com/news/national/ap-news-summary-at-5-33-a-m-est/article_a0198dd9-d558-5c53-a919-df60c8c09330.html",hot:1,
- head:"에스토니아, 러 사보타주 지목 뒤 국경 5곳 무기한 폐쇄",
- sum:"에스토니아 내부보안국(KAPO)이 8월 탈린 방산기업 방화 사건 등의 배후로 러시아 정보기관을 지목한 뒤, 에스토니아 정부가 러시아와 연결된 국경 검문소 5곳을 전부 무기한 폐쇄했습니다."},
-{id:"hormuz",cat:"conflict",place:"호르무즈 해협",lat:26.5667,lng:56.2500,time:"12/1 16:47",src:"로이터",url:"https://www.brecorder.com/news/40451531",hot:0,
- head:"이란 혁명수비대 “호르무즈 유조선 2척 기뢰 폭발” 확인",
- sum:"이란 혁명수비대 해군은 오만 카사브 북쪽 해상에서 미군 엄호 아래 통과하던 유조선 2척이 해상 기뢰에 맞아 폭발했다고 밝혔습니다. 사우디 주도 연합군의 후티 순항미사일·드론 요격까지 겹쳐 걸프 해운 긴장이 고조됐습니다."},
+{id:"narva",cat:"conflict",place:"나르바",lat:59.3772,lng:28.1903,time:"12/1 21:56",src:"로이터",url:"https://www.devdiscourse.com/article/international/4014622-reuters-world-news-summary",hot:1,
+ head:"에스토니아, 콘크리트·철조망으로 러 남부 국경 완전 봉쇄",
+ sum:"에스토니아 군과 국경수비대가 영하의 날씨 속에 러시아와 접한 남부 국경 검문소에 콘크리트 블록과 철조망을 설치해 완전 차단했습니다. 이번 국경 폐쇄는 방산기업 사보타주 의혹에 따른 것으로 최소 6개월 유지됩니다."},
+{id:"hormuz",cat:"conflict",place:"호르무즈 해협",lat:26.5667,lng:56.2500,time:"12/1 21:56",src:"로이터",url:"https://www.devdiscourse.com/article/international/4014622-reuters-world-news-summary",hot:0,
+ head:"이란 “호르무즈 유조선 3척째 기뢰 화재…美 봉쇄 대응 실행”",
+ sum:"이란 혁명수비대 해군은 오만 무산담 북쪽 해상에서 비인가 항로를 지나던 유조선이 기뢰에 맞아 이날 3척째 화재가 났다고 밝혔습니다. 또 미 군사·민간 목표물을 겨냥한 봉쇄 대응 작전을 곧 실행하겠다고 경고했습니다."},
 {id:"seoul",cat:"econ",place:"서울",lat:37.5665,lng:126.9780,time:"12/1 11:37",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261201034353003",hot:1,
  head:"11월 수출 1,216억 달러 사상 최대…반도체 629.8억 달러",
  sum:"산업통상부는 11월 수출이 1,216억4천만 달러로 전년 동월보다 100.2% 늘며 월간 역대 최대를 기록했다고 밝혔습니다. 반도체는 629억8천만 달러(+264.9%)로 전체의 51.8%, 처음으로 50%를 넘었습니다. 1~11월 누적 수출은 1조518억 달러입니다."},
