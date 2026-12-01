@@ -1514,7 +1514,7 @@ function init(){
   bindSeg('sq-round', function(v){
     cfg.quiz.round = v;
     var tip = $('#sq-tip');
-    if (v === 'all') tip.textContent = '96문제 전체 · 하트 5개 · 중간에 그만둬도 기록 저장';
+    if (v === 'all') tip.textContent = '96문제 전체 · 하트 5개 · 끝까지 도전해야 최고 점수에 반영';
     else if (v === 'weak') tip.textContent = '약점 용어만 집중 · 하트 3개';
     else tip.textContent = '하트 3개 · 틀리면 바로 해설 · 약점 풀 자동 저장';
   });
