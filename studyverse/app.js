@@ -40,6 +40,7 @@
     return pad2(m) + ':' + pad2(s);
   }
   function humanDur(sec) {
+    if (sec < 60) return Math.max(0, Math.round(sec)) + '초';
     const m = Math.round(sec / 60);
     if (m < 60) return m + '분';
     const h = Math.floor(m / 60), r = m % 60;
@@ -900,7 +901,7 @@
     askConfirm({
       title: '세션을 취소할까요?',
       sub: '지금까지의 ' + humanDur(Math.floor(elapsedMs() / 1000)) + ' 기록은 저장되지 않습니다.',
-      emblem: '×', kicker: 'ABANDON SESSION', yes: '기록 없이 취소', danger: true,
+      emblem: '×', kicker: 'ABANDON SESSION', yes: '기록 없이 취소', no: '계속 공부', danger: true,
       onYes: function () {
         state.timer = null;
         stopTickerIfIdle();
