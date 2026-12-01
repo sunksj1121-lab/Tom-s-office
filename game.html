@@ -997,6 +997,8 @@ function answer(btn, id, timedOut){
 
 function nextQ(){
   if (!R) return;
+  if (!R.answered) return;   /* 이미 넘어간 뒤의 늦은 탭이 문제를 건너뛰지 않도록 */
+  R.answered = false;
   if (R.adv){ clearTimeout(R.adv); R.adv = 0; }
   $('#p-fb').hidden = true;
   R.i++;
