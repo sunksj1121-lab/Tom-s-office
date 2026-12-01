@@ -409,6 +409,77 @@ details.pf-all[open] summary::after{content:"  ▴"}
 .qz-top{display:flex;align-items:center;gap:8px;margin-bottom:9px}
 .qz-score{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--sky-deep);font-variant-numeric:tabular-nums}
 
+/* ---------- 세계 뉴스 지도 · 프리미엄 인텔리전스 카드 (다크 네이비) ---------- */
+.wn-card{
+  background:linear-gradient(180deg,#0b1220 0%,#111a2e 58%,#0d1526 100%);
+  border:1px solid rgba(255,255,255,.09);border-radius:20px;
+  box-shadow:0 16px 34px rgba(22,32,52,.24),0 2px 6px rgba(22,32,52,.16),inset 0 1px 0 rgba(255,255,255,.06);
+  padding:12px 12px 12px;overflow:hidden;
+}
+.wn-head{display:flex;align-items:center;gap:8px;padding:1px 2px 9px}
+.wn-title{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:900;letter-spacing:1.5px;color:#7E93B0}
+.wn-title i{width:6px;height:6px;border-radius:50%;background:#4CC38A;box-shadow:0 0 0 3px rgba(76,195,138,.16);animation:pulse 2s infinite}
+.wn-reset{margin-left:auto;font-family:inherit;font-size:10px;font-weight:800;color:#CBD8E8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 10px;cursor:pointer}
+.wn-reset:active{background:rgba(255,255,255,.15)}
+.wn-chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:0 2px 10px}
+.wn-chips::-webkit-scrollbar{display:none}
+.wc{flex:0 0 auto;font-family:inherit;font-size:10px;font-weight:800;color:#9FB2C8;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:999px;padding:5px 10px;cursor:pointer;transition:.15s}
+.wc b{font-weight:900;opacity:.55;margin-left:4px;font-variant-numeric:tabular-nums}
+.wc.on{color:#0B1220;background:#8FD2F2;border-color:#8FD2F2}
+.wc.on b{opacity:.55}
+.wc[data-cat="conflict"].on{background:#FF8B7E;border-color:#FF8B7E}
+.wc[data-cat="econ"].on{background:#6FD6A3;border-color:#6FD6A3}
+.wc[data-cat="tech"].on{background:#B49DF6;border-color:#B49DF6}
+.wn-stage{position:relative;border-radius:15px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0F1728}
+.wn-map{height:264px;background:#0F1728}
+.wn-stage .leaflet-container{background:#0F1728;font-family:inherit}
+#wnsum{position:absolute;left:7px;right:7px;bottom:7px;z-index:420}
+.wg{
+  background:rgba(10,16,28,.74);
+  backdrop-filter:blur(10px) saturate(130%);-webkit-backdrop-filter:blur(10px) saturate(130%);
+  border:1px solid rgba(255,255,255,.13);border-radius:13px;padding:9px 11px;
+  box-shadow:0 10px 24px rgba(0,0,0,.38);
+}
+.wg-top{display:flex;align-items:center;gap:6px;font-size:9px;color:#8FA4BE;font-weight:800}
+.wg-top b{color:#EAF2FB;font-size:10.5px;font-weight:900;letter-spacing:-.1px}
+.wg-tm{margin-left:auto;color:#7C90A8;font-weight:700;font-variant-numeric:tabular-nums}
+.wg-cat{font-size:8.5px;font-weight:900;padding:2px 5px;border-radius:4px;letter-spacing:-.1px}
+.wg-cat.diplo{background:rgba(95,182,232,.18);color:#8FD2F2}
+.wg-cat.conflict{background:rgba(255,120,105,.18);color:#FF9C90}
+.wg-cat.econ{background:rgba(111,214,163,.16);color:#7EE0B0}
+.wg-cat.tech{background:rgba(180,157,246,.18);color:#C4B2FB}
+.wg-head{font-size:12px;font-weight:850;color:#F3F8FF;line-height:1.4;margin-top:5px;letter-spacing:-.2px}
+.wg-sum{font-size:10px;color:#A9BCD2;line-height:1.5;margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.wg-src{display:inline-block;margin-top:5px;font-size:9px;font-weight:800;color:#8FD2F2;text-decoration:none}
+.wn-list{padding:4px 2px 0}
+.wn-item{display:flex;gap:8px;padding:9px 2px;border-top:1px solid rgba(255,255,255,.065);text-decoration:none}
+.wn-item:first-child{border-top:0}
+.wn-item .dc{flex:0 0 6px;width:6px;height:6px;border-radius:50%;margin-top:5px;box-shadow:0 0 6px currentColor}
+.wn-item .dc.diplo{background:#5FB6E8;color:#5FB6E8}
+.wn-item .dc.conflict{background:#FF7869;color:#FF7869}
+.wn-item .dc.econ{background:#6FD6A3;color:#6FD6A3}
+.wn-item .dc.tech{background:#B49DF6;color:#B49DF6}
+.wn-item .tx{flex:1;min-width:0}
+.wn-item .wl-h{display:block;font-size:11.5px;font-weight:800;color:#E7EFF9;line-height:1.4;letter-spacing:-.2px}
+.wn-item .wl-s{display:block;font-size:9.5px;color:#8EA3BB;line-height:1.45;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wn-item .wl-m{display:block;font-size:9px;color:#6F839B;margin-top:3px;font-weight:700}
+.wn-more{display:none;width:100%;margin:8px 0 0;font-family:inherit;font-size:10.5px;font-weight:800;color:#9FB2C8;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:10px;padding:8px;cursor:pointer}
+.wn-btn{display:block;margin:10px 0 0;padding:11px;text-align:center;border-radius:12px;background:linear-gradient(135deg,#2E7FB8,#5FB6E8);color:#fff;font-size:12.5px;font-weight:800;text-decoration:none;box-shadow:0 8px 18px rgba(46,127,184,.35)}
+.wn-stage .leaflet-control-attribution{background:rgba(11,18,32,.62)!important;color:#7C90A8!important;font-size:8px!important;padding:2px 5px!important}
+.wn-stage .leaflet-control-attribution a{color:#93AAC4!important}
+.wnpin{background:none;border:0}
+.wnpin i{display:block;position:relative;width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);box-shadow:0 0 9px currentColor,0 0 2px rgba(255,255,255,.8)}
+.wnpin i.diplo{background:#5FB6E8;color:#5FB6E8}
+.wnpin i.conflict{background:#FF7869;color:#FF7869}
+.wnpin i.econ{background:#6FD6A3;color:#6FD6A3}
+.wnpin i.tech{background:#B49DF6;color:#B49DF6}
+.wnpin.hot i::after,.wnpin.hot i::before{
+  content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;
+  border-radius:50%;border:1.5px solid currentColor;animation:wnring 2.6s ease-out infinite;
+}
+.wnpin.hot i::before{animation-delay:1.3s}
+@keyframes wnring{0%{transform:scale(.8);opacity:.85}70%{opacity:.18}100%{transform:scale(3.4);opacity:0}}
+
 /* footer */
 footer{
   margin:22px 2px 0;padding-top:14px;border-top:1px dashed var(--line);
@@ -437,8 +508,9 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
       · 주식        국내 8종 카드 / 미국 9종 카드 / 주요 이슈 .tl
       · 데일리 탭   #p-mail(입학처 회신 상태, 개인정보 금지) · #p-words(금융용어 복습 6개 .wd) ·
                     #p-week(오늘 루틴·운동 분할·기후동행카드·CSCA 일정) · #p-flash(24h 반도체·배터리·AI 속보)
-      · 세계 뉴스  🌍 세계 뉴스 지도 카드 — #wnmap 미니 지도 마커(아래 <script> 안 WN 배열: p 지역, la/ln 좌표,
-                    c 카테고리, h 헤드라인, u 원문 링크, hot), #wnsum 클릭 요약, .wn-list 5줄, .wn-btn(→ news.html)
+      · 세계 뉴스  🌍 세계 뉴스 지도 카드 — 다크 네이비 프레임(.wn-card) + #wnmap 미니 지도(다크 타일 264px),
+                    칩 #wn-chips / 전체보기 #wn-reset / 글래스 요약 #wnsum / 목록 #wn-list(스크립트가 WN 배열로 생성),
+                    WN 배열 항목: p 지역, la/ln 좌표, c 카테고리, cat 한글, h 헤드라인, w 2~3문장 줄거리, u 원문 링크, hot
       · 학습·루틴   #bar 의 data-w(진도 %)와 .prog-head 숫자, .routine 항목
       · 푸터        #ts (마지막 업데이트 시각, KST)
     D-day는 스크립트가 오늘 날짜로 자동 계산합니다(#dday = CSCA 12/19, .ddi = 대학별 4건). 날짜를 옮길 때만 data-date를 고칩니다.
@@ -725,22 +797,24 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
   <!-- ===== 세계 뉴스 지도 ===== -->
   <section>
     <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/1 14:20</span></div>
-    <div class="card flat">
-      <div id="wnmap" class="wn-map"></div>
-      <div id="wnsum">
-        <div class="wn-sum">
-          <div class="wn-sum-top"><span class="wn-cat diplo">외교</span><b>베이징</b><span class="wn-tm">12/1 11:01</span></div>
-          <div class="wn-sum-head">김정은, 첫 中 국빈방중…오늘 시진핑과 정상회담</div>
-          <a class="wn-sum-src" href="https://www.yna.co.kr/view/AKR20261201075400504" target="_blank" rel="noopener">연합뉴스 원문 ↗</a>
-        </div>
+    <div class="wn-card">
+      <div class="wn-head">
+        <span class="wn-title"><i></i>GLOBAL INTELLIGENCE</span>
+        <button class="wn-reset" id="wn-reset" type="button">전체보기</button>
       </div>
-      <div class="wn-list">
-        <a class="wn-item" href="https://www.yna.co.kr/view/AKR20261130174400085" target="_blank" rel="noopener"><i class="dc diplo"></i><span class="tx"><span class="wl-h">스페인 총선 우파 과반…산체스, PSOE 대표 사임</span><span class="wl-m">마드리드 · 11/30 22:20</span></span></a>
-        <a class="wn-item" href="https://fakty.com.ua/ru/ukraine/20261201-karta-bojovyh-dij-na-1-grudnya-2026-sytuatsiya-na-fronti/" target="_blank" rel="noopener"><i class="dc conflict"></i><span class="tx"><span class="wl-h">우크라이나 전선 교전 93건 · 야간 드론 139기</span><span class="wl-m">키이우 · 12/1 13:22</span></span></a>
-        <a class="wn-item" href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8726697" target="_blank" rel="noopener"><i class="dc conflict"></i><span class="tx"><span class="wl-h">이란 “전쟁 재개되면 미 데이터센터 타격” 경고</span><span class="wl-m">테헤란 · 12/1 06:21</span></span></a>
-        <a class="wn-item" href="https://www.yna.co.kr/view/AKR20261201034353003" target="_blank" rel="noopener"><i class="dc econ"></i><span class="tx"><span class="wl-h">11월 반도체 수출 629.8억 달러 · 비중 첫 50% 돌파</span><span class="wl-m">서울 · 12/1 11:37</span></span></a>
-        <a class="wn-item" href="https://www.channelnewsasia.com/business/german-cybersecurity-agency-examines-claim-rsa-2048-encryption-was-cracked-6593351" target="_blank" rel="noopener"><i class="dc tech"></i><span class="tx"><span class="wl-h">독일 BSI, RSA-2048 해독설 집중 검토</span><span class="wl-m">베를린 · 12/1 00:16</span></span></a>
+      <div class="wn-chips" id="wn-chips">
+        <button class="wc on" data-cat="all" type="button">전체<b>12</b></button>
+        <button class="wc" data-cat="conflict" type="button">분쟁<b>5</b></button>
+        <button class="wc" data-cat="diplo" type="button">외교<b>2</b></button>
+        <button class="wc" data-cat="econ" type="button">경제<b>3</b></button>
+        <button class="wc" data-cat="tech" type="button">기술<b>2</b></button>
       </div>
+      <div class="wn-stage">
+        <div id="wnmap" class="wn-map"></div>
+        <div id="wnsum"></div>
+      </div>
+      <div class="wn-list" id="wn-list"></div>
+      <button class="wn-more" id="wn-more" type="button">목록 더 보기</button>
       <a class="wn-btn" href="./news.html">독립 뉴스앱 크게 열기 →</a>
     </div>
   </section>
@@ -906,7 +980,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <footer>
     <div class="brand">🖥️ Tom's Office</div>
-    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-01 14:50 KST</span></div>
+    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-01 14:36 KST</span></div>
   </footer>
 </div>
 
@@ -1196,41 +1270,132 @@ window.addEventListener('load', function(){
 /* ---------- 🌍 세계 뉴스 지도 (news.html 과 같은 소재를 축약) ---------- */
 (function(){
   var WN = [
-    {p:'베이징',la:39.9042,ln:116.4074,c:'diplo',cat:'외교',d:'12/1 11:01',s:'연합뉴스',hot:1,u:'https://www.yna.co.kr/view/AKR20261201075400504',h:'김정은, 첫 中 국빈방중…오늘 시진핑과 정상회담'},
-    {p:'마드리드',la:40.4168,ln:-3.7038,c:'diplo',cat:'외교',d:'11/30 22:20',s:'연합뉴스',u:'https://www.yna.co.kr/view/AKR20261130174400085',h:'스페인 총선 우파 과반 · 산체스 당 대표 사임'},
-    {p:'키이우',la:50.4501,ln:30.5234,c:'conflict',cat:'분쟁',d:'12/1 13:22',s:'Fakty ICTV',hot:1,u:'https://fakty.com.ua/ru/ukraine/20261201-karta-bojovyh-dij-na-1-grudnya-2026-sytuatsiya-na-fronti/',h:'24시간 교전 93건 · 야간 드론 139기'},
-    {p:'베이루트',la:33.8938,ln:35.5018,c:'conflict',cat:'분쟁',d:'12/1 09:14',s:'코리아스탠다드',u:'https://www.koreastandard.news/article/%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%EA%B5%B0-%EB%A0%88%EB%B0%94%EB%85%BC-%EB%82%A8%EB%B6%80-2%EA%B3%B3-%EA%B3%B5%EC%8A%B5-%EB%B2%A0%EC%9D%B4%EB%A3%A8%ED%8A%B8-%EC%83%81%EA%B3%B5%EC%97%94-mx3y38nu',h:'이스라엘, 레바논 남부 공습 · 베이루트 상공 무인기'},
-    {p:'테헤란',la:35.6892,ln:51.3890,c:'conflict',cat:'분쟁',d:'12/1 06:21',s:'KBS',u:'https://news.kbs.co.kr/news/pc/view/view.do?ncd=8726697',h:'“전쟁 재개되면 미 데이터센터 타격” 경고'},
-    {p:'호르무즈',la:26.5667,ln:56.2500,c:'conflict',cat:'분쟁',d:'12/1 10:44',s:'CNA(로이터)',u:'https://www.channelnewsasia.com/business/oil-edges-higher-mideast-disruptions-counter-supply-glut-concern-6594736',h:'유조선 2척 기뢰 피격 · 후티, 사우디 가스시설 공격'},
-    {p:'타이베이',la:25.0330,ln:121.5654,c:'conflict',cat:'분쟁',d:'12/1 06:00',s:'대만 국방부',u:'https://www.mnd.gov.tw/news/plaact/88384',h:'中共기 6架次 · 共艦 7척, 하루 새 대만해협 활동'},
-    {p:'서울',la:37.5665,ln:126.9780,c:'econ',cat:'경제',d:'12/1 11:37',s:'연합뉴스',hot:1,u:'https://www.yna.co.kr/view/AKR20261201034353003',h:'11월 수출 1,216억 달러 · 반도체 629.8억 달러 사상 최대'},
-    {p:'워싱턴',la:38.9072,ln:-77.0369,c:'econ',cat:'경제',d:'11/29 07:00',s:'연합뉴스',u:'https://www.yna.co.kr/view/AKR20261129007400009',h:'12월 FOMC 25bp 인상 기정사실 · 젠슨 황 의회 증언'},
-    {p:'런던',la:51.5074,ln:-0.1278,c:'econ',cat:'경제',d:'12/1 10:44',s:'CNA(로이터)',u:'https://www.channelnewsasia.com/business/oil-edges-higher-mideast-disruptions-counter-supply-glut-concern-6594736',h:'브렌트유 90.66달러 · 11월 한 달 19% 하락'},
-    {p:'베를린',la:52.5200,ln:13.4050,c:'tech',cat:'기술',d:'12/1 00:16',s:'CNA(로이터)',u:'https://www.channelnewsasia.com/business/german-cybersecurity-agency-examines-claim-rsa-2048-encryption-was-cracked-6593351',h:'BSI, RSA-2048 해독설 집중 검토 · 공개 증거 없음'},
-    {p:'스타베이스',la:25.9970,ln:-97.1560,c:'tech',cat:'기술',d:'11/30 14:29',s:'연합뉴스',hot:1,u:'https://www.yna.co.kr/view/AKR20261130109700009',h:'스페이스X·테슬라 합병 임박 · 교환비율이 쟁점'}
+    {p:'베이징',la:39.9042,ln:116.4074,c:'diplo',cat:'외교',d:'12/1 11:01',s:'연합뉴스',hot:1,u:'https://www.yna.co.kr/view/AKR20261201075400504',h:'김정은, 첫 中 국빈방중…오늘 시진핑과 정상회담',w:'김정은 북한 국무위원장이 취임 뒤 처음으로 중국 국빈 방문 길에 올랐습니다. 오늘 시진핑 주석과 정상회담을 갖고 경제 협력과 한반도 정세를 논의할 전망입니다.'},
+    {p:'마드리드',la:40.4168,ln:-3.7038,c:'diplo',cat:'외교',d:'11/30 22:20',s:'연합뉴스',u:'https://www.yna.co.kr/view/AKR20261130174400085',h:'스페인 총선 우파 과반 · 산체스 당 대표 사임',w:'스페인 조기총선에서 우파 진영이 과반 의석을 확보했습니다. 산체스 총리가 이끄는 사회노동당(PSOE)은 당 대표직까지 내려놓으면서 유럽 정치 지형에도 변화가 예상됩니다.'},
+    {p:'키이우',la:50.4501,ln:30.5234,c:'conflict',cat:'분쟁',d:'12/1 13:22',s:'Fakty ICTV',hot:1,u:'https://fakty.com.ua/ru/ukraine/20261201-karta-bojovyh-dij-na-1-grudnya-2026-sytuatsiya-na-fronti/',h:'24시간 교전 93건 · 야간 드론 139기',w:'우크라이나 전선에서 하루 93건의 교전이 벌어졌고 러시아군은 야간에 드론 139기를 투입했습니다. 동부 전선을 중심으로 공세가 이어지며 소모전이 길어지는 모습입니다.'},
+    {p:'베이루트',la:33.8938,ln:35.5018,c:'conflict',cat:'분쟁',d:'12/1 09:14',s:'코리아스탠다드',u:'https://www.koreastandard.news/article/%EC%9D%B4%EC%8A%A4%EB%9D%BC%EC%97%98%EA%B5%B0-%EB%A0%88%EB%B0%94%EB%85%BC-%EB%82%A8%EB%B6%80-2%EA%B3%B3-%EA%B3%B5%EC%8A%B5-%EB%B2%A0%EC%9D%B4%EB%A3%A8%ED%8A%B8-%EC%83%81%EA%B3%B5%EC%97%94-mx3y38nu',h:'이스라엘, 레바논 남부 공습 · 베이루트 상공 무인기',w:'이스라엘군이 레바논 남부 2곳을 공습했고 베이루트 상공에는 무인기가 다시 모습을 드러냈습니다. 국경을 넘는 군사 행동이 이어지며 확전 우려가 커지고 있습니다.'},
+    {p:'테헤란',la:35.6892,ln:51.3890,c:'conflict',cat:'분쟁',d:'12/1 06:21',s:'KBS',u:'https://news.kbs.co.kr/news/pc/view/view.do?ncd=8726697',h:'“전쟁 재개되면 미 데이터센터 타격” 경고',w:'이란이 전쟁이 다시 시작되면 미국의 데이터센터를 타격하겠다고 공개 경고했습니다. 중동 긴장이 재차 높아지는 가운데 나온 발언이라 미국·이스라엘과의 충돌 위험이 다시 부각됐습니다.'},
+    {p:'호르무즈',la:26.5667,ln:56.2500,c:'conflict',cat:'분쟁',d:'12/1 10:44',s:'CNA(로이터)',u:'https://www.channelnewsasia.com/business/oil-edges-higher-mideast-disruptions-counter-supply-glut-concern-6594736',h:'유조선 2척 기뢰 피격 · 후티, 사우디 가스시설 공격',w:'호르무즈 해협에서 유조선 2척이 기뢰에 피격됐고 후티는 사우디 가스시설을 공격했습니다. 원유 수송로 불안이 커지면서 유가가 반등했습니다.'},
+    {p:'타이베이',la:25.0330,ln:121.5654,c:'conflict',cat:'분쟁',d:'12/1 06:00',s:'대만 국방부',u:'https://www.mnd.gov.tw/news/plaact/88384',h:'中共기 6架次 · 共艦 7척, 하루 새 대만해협 활동',w:'중국군 항공기 6대와 함정 7척이 하루 사이 대만해협 주변에서 활동한 것으로 대만 국방부가 집계했습니다. 대만을 향한 군사적 압박이 이어지고 있습니다.'},
+    {p:'서울',la:37.5665,ln:126.9780,c:'econ',cat:'경제',d:'12/1 11:37',s:'연합뉴스',hot:1,u:'https://www.yna.co.kr/view/AKR20261201034353003',h:'11월 수출 1,216억 달러 · 반도체 629.8억 달러 사상 최대',w:'11월 수출이 1,216억 달러를 기록했고 반도체만 629.8억 달러로 사상 최대를 세웠습니다. 반도체 비중이 처음으로 50%를 넘어 수출 구조가 반도체 중심으로 재편됐습니다.'},
+    {p:'워싱턴',la:38.9072,ln:-77.0369,c:'econ',cat:'경제',d:'11/29 07:00',s:'연합뉴스',u:'https://www.yna.co.kr/view/AKR20261129007400009',h:'12월 FOMC 25bp 인상 기정사실 · 젠슨 황 의회 증언',w:'12월 FOMC에서 25bp 인상이 기정사실로 받아들여지고 있습니다. 젠슨 황 엔비디아 CEO의 의회 증언도 예정돼 AI 반도체 정책을 둘러싼 논의가 이어집니다.'},
+    {p:'런던',la:51.5074,ln:-0.1278,c:'econ',cat:'경제',d:'12/1 10:44',s:'CNA(로이터)',u:'https://www.channelnewsasia.com/business/oil-edges-higher-mideast-disruptions-counter-supply-glut-concern-6594736',h:'브렌트유 90.66달러 · 11월 한 달 19% 하락',w:'브렌트유가 90달러대에서 거래되며 11월 한 달 19% 하락했습니다. 공급 과잉 우려가 바닥을 눌렀고 중동 긴장이 반등 재료로 작용하고 있습니다.'},
+    {p:'베를린',la:52.5200,ln:13.4050,c:'tech',cat:'기술',d:'12/1 00:16',s:'CNA(로이터)',u:'https://www.channelnewsasia.com/business/german-cybersecurity-agency-examines-claim-rsa-2048-encryption-was-cracked-6593351',h:'BSI, RSA-2048 해독설 집중 검토 · 공개 증거 없음',w:'독일 정보기관 BSI가 RSA-2048 암호가 해독됐다는 주장을 검토하고 있습니다. 아직 공개된 증거는 없지만 사실로 확인되면 인터넷 보안의 기반이 흔들릴 수 있습니다.'},
+    {p:'스타베이스',la:25.9970,ln:-97.1560,c:'tech',cat:'기술',d:'11/30 14:29',s:'연합뉴스',hot:1,u:'https://www.yna.co.kr/view/AKR20261130109700009',h:'스페이스X·테슬라 합병 임박 · 교환비율이 쟁점',w:'스페이스X와 테슬라가 전액 주식교환 방식 합병에 가까워졌다는 보도가 나왔습니다. 테슬라 주주 프리미엄과 교환비율이 핵심 쟁점으로, 연말 안에 발표될 수 있다는 관측입니다.'}
   ];
   var host = document.getElementById('wnmap');
-  if (!host || !window.L) return;
-  var map = L.map(host,{zoomControl:false,attributionControl:true,scrollWheelZoom:false,worldCopyJump:true,minZoom:1,maxZoom:5}).setView([24,44],1);
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{
-    maxZoom:5,minZoom:1,attribution:'Tiles &copy; Esri — Esri, DeLorme, NAVTEQ'
-  }).addTo(map);
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{
-    maxZoom:5,minZoom:1
-  }).addTo(map);
-  var sum = document.getElementById('wnsum');
-  function show(x){
-    sum.innerHTML = '<div class="wn-sum"><div class="wn-sum-top"><span class="wn-cat '+x.c+'">'+x.cat+'</span><b>'+x.p+'</b>'+
-      '<span class="wn-tm">'+x.d+'</span></div><div class="wn-sum-head">'+x.h+'</div>'+
-      '<a class="wn-sum-src" href="'+x.u+'" target="_blank" rel="noopener">'+x.s+' 원문 ↗</a></div>';
-  }
-  WN.forEach(function(x){
-    var ic = L.divIcon({className:'wnpin'+(x.hot?' hot':''),html:'<i class="'+x.c+'"></i>',iconSize:[9,9],iconAnchor:[4,4.5]});
-    L.marker([x.la,x.ln],{icon:ic,title:x.p}).addTo(map).on('click',function(){ show(x); });
+  var listEl = document.getElementById('wn-list');
+  var sumEl = document.getElementById('wnsum');
+  var moreBtn = document.getElementById('wn-more');
+  var resetBtn = document.getElementById('wn-reset');
+  var chips = document.querySelectorAll('#wn-chips .wc');
+  if (!host || !listEl) return;
+
+  /* 카테고리별 개수 (칩에 표시) */
+  chips.forEach(function(b){
+    var c = b.getAttribute('data-cat');
+    var n = c === 'all' ? WN.length : WN.filter(function(x){ return x.c === c; }).length;
+    var tag = b.querySelector('b');
+    if (tag) tag.textContent = n;
   });
-  setTimeout(function(){ map.invalidateSize(); },400);
-  window.addEventListener('resize',function(){ map.invalidateSize(); });
+
+  var cat = 'all', shown = 6;
+  var map = null, markers = [];
+
+  function glass(x){
+    return '<div class="wg">' +
+      '<div class="wg-top"><span class="wg-cat ' + x.c + '">' + x.cat + '</span><b>' + x.p + '</b><span class="wg-tm">' + x.d + '</span></div>' +
+      '<div class="wg-head">' + x.h + '</div>' +
+      '<p class="wg-sum">' + x.w + '</p>' +
+      '<a class="wg-src" href="' + x.u + '" target="_blank" rel="noopener">' + x.s + ' 원문 ↗</a>' +
+      '</div>';
+  }
+  function show(x, fly){
+    sumEl.innerHTML = glass(x);
+    if (fly && map) map.flyTo([x.la, x.ln], 3, {duration:1.1});
+  }
+  function pick(c){
+    var vis = WN.filter(function(x){ return c === 'all' || x.c === c; });
+    var top = vis.filter(function(x){ return x.hot; })[0] || vis[0];
+    if (top) show(top, false);
+    return vis;
+  }
+  function renderList(){
+    var vis = WN.filter(function(x){ return cat === 'all' || x.c === cat; });
+    var sorted = vis.slice().sort(function(a, b){ return (b.hot ? 1 : 0) - (a.hot ? 1 : 0); });
+    listEl.innerHTML = sorted.slice(0, shown).map(function(x){
+      return '<a class="wn-item" href="' + x.u + '" target="_blank" rel="noopener"><i class="dc ' + x.c + '"></i>' +
+        '<span class="tx"><span class="wl-h">' + x.h + '</span><span class="wl-s">' + x.w + '</span>' +
+        '<span class="wl-m">' + x.p + ' · ' + x.d + ' · ' + x.s + '</span></span></a>';
+    }).join('');
+    if (moreBtn){
+      if (sorted.length > 6){
+        moreBtn.style.display = 'block';
+        moreBtn.textContent = (shown > 6) ? '목록 접기' : ('목록 더 보기 +' + (sorted.length - 6));
+      } else {
+        moreBtn.style.display = 'none';
+      }
+    }
+  }
+  function applyFilter(c){
+    cat = c; shown = 6;
+    chips.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-cat') === c); });
+    if (map){
+      markers.forEach(function(m){
+        var on = (c === 'all' || m._x.c === c);
+        if (on){ if (!map.hasLayer(m)) m.addTo(map); }
+        else { if (map.hasLayer(m)) map.removeLayer(m); }
+      });
+      var vis = pick(c);
+      if (vis.length > 1){
+        var b = L.latLngBounds(vis.map(function(x){ return [x.la, x.ln]; }));
+        map.fitBounds(b, {paddingTopLeft:[26,26], paddingBottomRight:[26,132], maxZoom:4});
+      } else if (vis.length === 1){
+        map.setView([vis[0].la, vis[0].ln], 3);
+      }
+    } else {
+      pick(c);
+    }
+    renderList();
+  }
+
+  if (window.L){
+    map = L.map(host,{zoomControl:false,attributionControl:true,scrollWheelZoom:false,worldCopyJump:true,minZoom:1,maxZoom:6})
+      .setView([24,44],1);
+    var attr = 'Tiles &copy; Esri — Esri, DeLorme, NAVTEQ';
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{
+      maxZoom:6,minZoom:1,attribution:attr
+    }).addTo(map);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{
+      maxZoom:6,minZoom:1
+    }).addTo(map);
+    WN.forEach(function(x){
+      var ic = L.divIcon({className:'wnpin' + (x.hot ? ' hot' : ''), html:'<i class="' + x.c + '"></i>', iconSize:[9,9], iconAnchor:[4.5,4.5]});
+      var m = L.marker([x.la, x.ln], {icon:ic, title:x.p});
+      m._x = x;
+      m.on('click', function(){ show(x, true); });
+      m.addTo(map);
+      markers.push(m);
+    });
+    setTimeout(function(){ map.invalidateSize(); }, 400);
+    window.addEventListener('resize', function(){ if (map) map.invalidateSize(); });
+  }
+
+  chips.forEach(function(b){
+    b.addEventListener('click', function(){ applyFilter(b.getAttribute('data-cat')); });
+  });
+  if (resetBtn) resetBtn.addEventListener('click', function(){
+    applyFilter('all');
+    if (map) map.flyTo([24,44],1,{duration:1.1});
+  });
+  if (moreBtn) moreBtn.addEventListener('click', function(){
+    shown = (shown > 6) ? 6 : 999;
+    renderList();
+  });
+  pick('all');
+  renderList();
 })();
 </script>
+
 </body>
 </html>
