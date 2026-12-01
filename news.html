@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-01 18:47 KST</span> · 출처: 연합뉴스 · BBC · 로이터 · KBS · 대만 해순서</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-01 19:46 KST</span> · 출처: 연합뉴스 · BBC · AP · 로이터 · KBS</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,9 +423,9 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
-{id:"beijing",cat:"diplo",place:"베이징",lat:39.9042,lng:116.4074,time:"12/1 18:10",src:"연합뉴스 · CCTV",url:"https://www.yna.co.kr/view/MYH20261201018800038",hot:1,
- head:"시진핑·김정은 인민대회당 환영식…오늘 북중 정상회담",
- sum:"김정은 북한 국무위원장이 인민대회당에 도착해 시진핑 주석의 국빈 환영식을 가졌으며, 중국 CCTV는 오늘 두 정상이 정상회담을 진행할 예정이라고 전했습니다. 같은 날 중국은 한국 등 49개국 무비자 입국 정책을 2028년 말까지 연장했습니다."},
+{id:"beijing",cat:"diplo",place:"베이징",lat:39.9042,lng:116.4074,time:"12/1 18:42",src:"연합뉴스 · AP",url:"https://www.yna.co.kr/view/AKR20261201169051083",hot:1,
+ head:"시진핑·김정은, 인민대회당서 6개월 만에 정상회담",
+ sum:"시진핑 주석과 김정은 위원장이 베이징 인민대회당 북대청에서 국빈 환영식에 이어 회담을 진행했습니다. 김여정 부부장 동행이 확인됐고 환영 만찬도 예정돼 있으며, 한국 정부는 중국에 회담 결과 공유를 요청했습니다."},
 {id:"washington",cat:"diplo",place:"워싱턴 D.C.",lat:38.9072,lng:-77.0369,time:"12/1 13:05",src:"연합뉴스(로이터)",url:"https://www.yna.co.kr/view/MYH20261201013400038",hot:1,
  head:"美, 미중정상회담 2주 앞두고 기업에 ‘中 주의보’ 발령",
  sum:"미국 국무부·국토안보부·무역대표부(USTR)가 미중 정상회담을 2주 앞두고 중국 내 사업환경 악화를 경고하는 공동 주의보를 발령했습니다. 중국의 희토류 수출통제에 맞서 협상력을 확보하려는 조치로 해석됩니다."},
@@ -435,9 +435,9 @@ const NEWS = [
 {id:"taipei",cat:"conflict",place:"타이베이 · 진먼다오",lat:25.0330,lng:121.5654,time:"12/1 15:22",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261201133800009",hot:0,
  head:"대만 “中 해경선, 진먼 제한수역 작년 이후 89차례 진입”",
  sum:"대만 해순서는 중국 해경선이 지난해 46차례, 올해 이미 43차례 진먼다오 제한수역에 진입했다고 밝혔습니다. 동부 뤼다오·란위 인근에도 중국 해경선이 나타나 600t급 지안함(CG 607) 등을 급파해 감시 중입니다."},
-{id:"kyiv",cat:"conflict",place:"키이우",lat:50.4501,lng:30.5234,time:"12/1 13:22",src:"Fakty ICTV · mapofwars",url:"https://fakty.com.ua/ru/ukraine/20261201-karta-bojovyh-dij-na-1-grudnya-2026-sytuatsiya-na-fronti/",hot:1,
- head:"우크라이나 전선 24시간 교전 93건…야간 드론 139기",
- sum:"러시아군은 공습 40회, 유도폭탄 126발을 투하했습니다. 우크라이나 공군은 밤사이 공격용 드론 139기를 보고했습니다. 오레히우·콜로미이치 등 자포리자·드니프로 방향이 가장 치열하고, 하르키우 카자차 로판에서도 맞붙었습니다."},
+{id:"kyiv",cat:"conflict",place:"키이우",lat:50.4501,lng:30.5234,time:"12/1 18:36",src:"AP News",url:"https://www.union-bulletin.com/news/national/ap-news-summary-at-4-36-a-m-est/article_bf5e529f-4ff8-57cc-9d90-3f6622e64f2b.html",hot:1,
+ head:"러시아, 키이우·자포리자 공습…9개 주 정전 사태",
+ sum:"젤렌스키 대통령의 탄도미사일 경보 직후 키이우에서 폭발음이 들리고 러시아 드론 공습이 이어졌습니다. 자포리자에서 사망자가 나오고 오데사에서도 어린이를 포함한 부상자가 발생했으며, 에너지 시설 피격으로 9개 주에 정전이 발생했습니다."},
 {id:"sanfrancisco",cat:"tech",place:"샌프란시스코",lat:37.7749,lng:-122.4194,time:"12/1 17:40",src:"BBC News",url:"https://www.bbc.com/news/articles/c6y80vl349zko",hot:1,
  head:"앤트로픽 “최신 AI 모델, 세계 첨단 암호화 이론적 취약점 발견”",
  sum:"앤트로픽은 최신 AI 모델 중 하나가 세계 최첨단 암호화 기술의 잠재적 결함을 발견했다고 발표했습니다. 당장 오늘 보안 시스템에 실질 위협은 없지만, 기존 인터넷·금융 암호 안전성의 전제를 흔드는 연구 결과입니다."},
