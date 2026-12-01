@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-01 14:20 KST</span> · 출처: 연합뉴스 · KBS · CNA(로이터) · 대만 국방부 · 산업통상부</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-01 15:48 KST</span> · 출처: 연합뉴스 · BBC · 로이터 · KBS · 대만 해순서</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,12 +423,18 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
-{id:"beijing",cat:"diplo",place:"베이징",lat:39.9042,lng:116.4074,time:"12/1 11:01",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261201075400504",hot:1,
- head:"김정은, 첫 中 국빈방중…오늘 시진핑과 정상회담",
- sum:"김 위원장이 11/30 밤 전용열차로 평양을 출발해 12/1 오후 베이징에 도착할 예정입니다. 방문 기간 시진핑 주석과 회담·환영연회를 갖고 12/3 귀국합니다. 집권 후 7번째 방중이자 첫 국빈방문으로, 리설주 여사와 조용원·최선희가 동행했습니다."},
-{id:"madrid",cat:"diplo",place:"마드리드",lat:40.4168,lng:-3.7038,time:"11/30 22:20",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261130174400085",hot:1,
- head:"스페인 총선 우파 과반…산체스, 당 대표 사임",
- sum:"11/29 조기총선에서 국민당 132석·복스 52석으로 합계 184석, 과반(176석)을 넘겼습니다. 사회노동당은 116석에 그쳤고 페드로 산체스 총리는 당 대표와 의원직 사퇴를 발표했습니다. 8년 만의 정권 교체입니다."},
+{id:"beijing",cat:"diplo",place:"베이징",lat:39.9042,lng:116.4074,time:"12/1 13:21",src:"BBC News · 연합뉴스",url:"https://www.bbc.com/news/live/cxj0572756gyt",hot:1,
+ head:"김정은, 장갑열차로 베이징 도착…44년 만 첫 국빈방중",
+ sum:"김정은 북한 국무위원장이 단둥을 거쳐 베이징에 도착했습니다. 1982년 김일성 주석 이후 44년 만의 첫 국빈방중으로, 시진핑 주석과 정상회담 및 환영연회를 갖고 12/3 귀국할 예정입니다."},
+{id:"washington",cat:"diplo",place:"워싱턴 D.C.",lat:38.9072,lng:-77.0369,time:"12/1 13:05",src:"연합뉴스(로이터)",url:"https://www.yna.co.kr/view/MYH20261201013400038",hot:1,
+ head:"美, 미중정상회담 2주 앞두고 기업에 ‘中 주의보’ 발령",
+ sum:"미국 국무부·국토안보부·무역대표부(USTR)가 미중 정상회담을 2주 앞두고 중국 내 사업환경 악화를 경고하는 공동 주의보를 발령했습니다. 중국의 희토류 수출통제에 맞서 협상력을 확보하려는 조치로 해석됩니다."},
+{id:"singapore",cat:"tech",place:"싱가포르 · 동남아",lat:1.3521,lng:103.8198,time:"12/1 14:54",src:"연합뉴스(블룸버그)",url:"https://www.yna.co.kr/view/AKR20261201129400009",hot:1,
+ head:"모건스탠리 “美 AI칩 규제에 동남아 데이터센터 용량 15% 하향”",
+ sum:"모건스탠리는 미국의 새 AI칩 규제로 2027~28년 싱가포르·말레이시아·태국 성장률이 0.2%p 낮아지고 역내 데이터센터 용량도 15% 하향 조정될 것으로 전망했습니다. 다만 미국 하이퍼스케일러 수요로 아세안 주식 매수 기회라고 평가했습니다."},
+{id:"taipei",cat:"conflict",place:"타이베이 · 진먼다오",lat:25.0330,lng:121.5654,time:"12/1 15:22",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261201133800009",hot:0,
+ head:"대만 “中 해경선, 진먼 제한수역 작년 이후 89차례 진입”",
+ sum:"대만 해순서는 중국 해경선이 지난해 46차례, 올해 이미 43차례 진먼다오 제한수역에 진입했다고 밝혔습니다. 동부 뤼다오·란위 인근에도 중국 해경선이 나타나 600t급 지안함(CG 607) 등을 급파해 감시 중입니다."},
 {id:"kyiv",cat:"conflict",place:"키이우",lat:50.4501,lng:30.5234,time:"12/1 13:22",src:"Fakty ICTV · mapofwars",url:"https://fakty.com.ua/ru/ukraine/20261201-karta-bojovyh-dij-na-1-grudnya-2026-sytuatsiya-na-fronti/",hot:1,
  head:"우크라이나 전선 24시간 교전 93건…야간 드론 139기",
  sum:"러시아군은 공습 40회, 유도폭탄 126발을 투하했습니다. 우크라이나 공군은 밤사이 공격용 드론 139기를 보고했습니다. 오레히우·콜로미이치 등 자포리자·드니프로 방향이 가장 치열하고, 하르키우 카자차 로판에서도 맞붙었습니다."},
@@ -438,21 +444,15 @@ const NEWS = [
 {id:"tehran",cat:"conflict",place:"테헤란",lat:35.6892,lng:51.3890,time:"12/1 06:21",src:"KBS",url:"https://news.kbs.co.kr/news/pc/view/view.do?ncd=8726697",hot:1,
  head:"이란 “전쟁 재개되면 미 데이터센터 타격”…트럼프는 이스라엘에 자제 요구",
  sum:"모흐센 레자이 이란 최고국가안보회의 사무총장이 CNN 인터뷰에서 미국이 공격을 재개하면 역내 미 통신망·AI 데이터센터·석유회사를 타격하겠다고 경고했습니다. 트럼프 대통령은 이스라엘에 새 정부가 구성될 때까지 이란을 공격하지 말라고 했습니다."},
-{id:"hormuz",cat:"conflict",place:"호르무즈 해협",lat:26.5667,lng:56.2500,time:"12/1 10:44",src:"CNA(로이터)",url:"https://www.channelnewsasia.com/business/oil-edges-higher-mideast-disruptions-counter-supply-glut-concern-6594736",hot:0,
- head:"호르무즈 유조선 2척 기뢰 피격…후티는 사우디 가스시설 공격",
- sum:"이란 혁명수비대는 오만 카사브 북쪽에서 유조선 2척이 해상 기뢰에 닿아 폭발·화재했다고 밝혔습니다. 친이란 후티는 제다항과 사우디 동부주·하미스무샤이트 가스시설을 잇달아 공격했습니다. 걸프 수출은 오히려 늘어 유가 상승은 제한적입니다."},
-{id:"taipei",cat:"conflict",place:"타이베이",lat:25.0330,lng:121.5654,time:"12/1 06:00",src:"대만 국방부",url:"https://www.mnd.gov.tw/news/plaact/88384",hot:0,
- head:"대만해협, 하루 새 中共기 6架次·共艦 7척",
- sum:"대만 국방부는 11/30 06:00~12/1 06:00 사이 중국군 항공기 6대(중선 이월 4대), 함정 7척, 공무선 1척이 대만해협 주변에서 활동했다고 밝혔습니다. 대만군은 임무기·함정·지상 미사일로 감시·대응 중이라고 전했습니다."},
+{id:"hormuz",cat:"conflict",place:"호르무즈 해협",lat:26.5667,lng:56.2500,time:"12/1 14:35",src:"로이터",url:"https://www.msn.com/en-us/money/economy/oil-gains-over-1-as-mideast-disruptions-counter-supply-glut-concern/ar-AA2iBdRY",hot:0,
+ head:"호르무즈 유조선 2척 기뢰 피격…사우디 동부 순항미사일·드론 요격",
+ sum:"오만 카사브 북쪽에서 유조선 2척이 해상 기뢰에 피격된 데 이어 사우디 주도 연합군은 리야드 향발 후티 순항미사일 2기와 동부주 상공 드론 6기를 요격했다고 밝혔습니다. 걸프행 공선(空船) 공급은 8월 말 대비 40% 줄었습니다."},
 {id:"seoul",cat:"econ",place:"서울",lat:37.5665,lng:126.9780,time:"12/1 11:37",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261201034353003",hot:1,
  head:"11월 수출 1,216억 달러 사상 최대…반도체 629.8억 달러",
  sum:"산업통상부는 11월 수출이 1,216억4천만 달러로 전년 동월보다 100.2% 늘며 월간 역대 최대를 기록했다고 밝혔습니다. 반도체는 629억8천만 달러(+264.9%)로 전체의 51.8%, 처음으로 50%를 넘었습니다. 1~11월 누적 수출은 1조518억 달러입니다."},
-{id:"washington",cat:"econ",place:"워싱턴 D.C.",lat:38.9072,lng:-77.0369,time:"11/29 07:00",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261129007400009",hot:0,
- head:"12월 FOMC 25bp 인상 기정사실…젠슨 황, 이번 주 의회 출석",
- sum:"12/8~9 FOMC를 앞두고 시장은 25bp 인상을 기정사실로 반영하고 있습니다. 11월 고용보고서는 12/4 발표, 신규 고용은 8만 명 수준 둔화가 예상됩니다. 젠슨 황 엔비디아 CEO는 한국시간 12/2 하원 3개 위원회 비공개 인터뷰, 12/4 상원 은행위 공개 청문회에 나섭니다."},
-{id:"london",cat:"econ",place:"런던",lat:51.5074,lng:-0.1278,time:"12/1 10:44",src:"CNA(로이터)",url:"https://www.channelnewsasia.com/business/oil-edges-higher-mideast-disruptions-counter-supply-glut-concern-6594736",hot:0,
- head:"브렌트유 90.66달러…호르무즈 긴장에 소폭 반등",
- sum:"12/1 0100 GMT 브렌트유는 0.24% 오른 배럴당 90.66달러, WTI는 82.52달러를 기록했습니다. 11월 한 달 브렌트·WTI는 각각 19%·21% 하락해 6월 이후 첫 월간 하락이었습니다. 골드만삭스는 12월 브렌트 전망을 105달러로 올려 잡았습니다."},
+{id:"london",cat:"econ",place:"런던",lat:51.5074,lng:-0.1278,time:"12/1 14:35",src:"로이터",url:"https://www.msn.com/en-us/money/economy/oil-gains-over-1-as-mideast-disruptions-counter-supply-glut-concern/ar-AA2iBdRY",hot:0,
+ head:"브렌트유 91.96달러(+1.7%)…중동 수송 차질에 유가 반등",
+ sum:"12/1 0525 GMT 브렌트유는 1.7% 오른 배럴당 91.96달러, WTI는 83.80달러로 반등했습니다. 호르무즈 기뢰 피격과 후티의 사우디 에너지 시설 공격이 공급 과잉 우려를 상쇄했습니다."},
 {id:"berlin",cat:"tech",place:"베를린",lat:52.5200,lng:13.4050,time:"12/1 00:16",src:"CNA(로이터)",url:"https://www.channelnewsasia.com/business/german-cybersecurity-agency-examines-claim-rsa-2048-encryption-was-cracked-6593351",hot:0,
  head:"독일 BSI, ‘RSA-2048 해독’ 주장 집중 검토",
  sum:"독일 연방정보보안청(BSI)이 금융·전자서명의 기반인 RSA-2048이 해독됐다는 미확인 주장을 검토 중이라고 밝혔습니다. 아직 어떤 AI 연구소도 공개적으로 주장하지 않았고 증거도 없습니다. 비트콤은 “공개 RSA 챌린지로 증명된 바 없어 공황에 빠질 이유는 없다”고 했습니다."},
