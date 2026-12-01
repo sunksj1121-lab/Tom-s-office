@@ -5,6 +5,6 @@
 <iframe id="f-main" src="./index.html"></iframe>
 <script>
   var h = location.hash || '';
-  document.getElementById('f-main').src = './index.html' + h;
+  document.getElementById('f-main').src = './index.html?v=' + Date.now() + h;
 </script>
 </body></html>

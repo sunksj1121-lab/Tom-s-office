@@ -1,5 +1,5 @@
 /* STUDYVERSE service worker — network-first with offline fallback */
-const CACHE = 'studyverse-v1';
+const CACHE = 'studyverse-v2';
 const CORE = [
   './',
   './index.html',
@@ -33,8 +33,9 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  const fresh = req.mode === 'navigate' ? { cache: 'no-store' } : undefined;
   e.respondWith(
-    fetch(req)
+    fetch(req, fresh)
       .then((res) => {
         if (res && res.status === 200) {
           const copy = res.clone();
