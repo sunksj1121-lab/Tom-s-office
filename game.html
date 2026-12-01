@@ -987,10 +987,9 @@ function answer(btn, id, timedOut){
   if (R.hearts <= 0){
     R.dead = true;
     next.textContent = '결과 보기 →';
-    R.adv = setTimeout(function(){ if (R && R.dead) endRound(); }, 2600);
+    R.adv = 0;
   } else {
     next.textContent = (R.i + 1 >= R.qs.length) ? '결과 보기 →' : '다음 문제 →';
-    if (ok) R.adv = setTimeout(nextQ, 2200);
   }
   fb.hidden = false;
 }
