@@ -129,6 +129,8 @@ section{margin-top:20px}
   transition:.15s;
 }
 .tab.on{background:var(--sky-deep);border-color:var(--sky-deep);color:#fff;box-shadow:0 4px 10px rgba(62,147,201,.25)}
+.tabs4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;overflow:visible}
+.tabs4 .tab{width:100%;padding:8px 3px;font-size:11px;text-align:center;letter-spacing:-.2px}
 .panel{display:none}
 .panel.on{display:block;animation:fade .18s ease}
 @keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
@@ -494,11 +496,11 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
   <!-- ===== 데일리 ===== -->
   <section>
     <div class="h"><h2>📌 오늘의 데일리</h2><span>12/1 화</span></div>
-    <div class="tabs" role="tablist">
-      <button class="tab on" data-tab="mail" role="tab">📬 메일 회신</button>
-      <button class="tab" data-tab="words" role="tab">📖 용어 복습</button>
-      <button class="tab" data-tab="week" role="tab">🗓️ 주간 루틴</button>
-      <button class="tab" data-tab="flash" role="tab">⚡ 핵심 속보</button>
+    <div class="tabs tabs4" role="tablist">
+      <button class="tab on" data-tab="mail" role="tab">📬 메일</button>
+      <button class="tab" data-tab="words" role="tab">📖 복습</button>
+      <button class="tab" data-tab="week" role="tab">🗓️ 루틴</button>
+      <button class="tab" data-tab="flash" role="tab">⚡ 속보</button>
     </div>
 
     <div class="panel on" id="p-mail">
@@ -606,7 +608,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <footer>
     <div class="brand">🖥️ Tom's Office</div>
-    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-01 14:05 KST</span></div>
+    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-01 14:08 KST</span></div>
   </footer>
 </div>
 
