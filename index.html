@@ -380,6 +380,16 @@ details.pf-all[open] summary::after{content:"  ▴"}
 .wk7 .d7.train{border-color:#CDE6F7;background:var(--sky-soft)}
 .wk7 .d7.now{background:var(--sky-deep);border-color:var(--sky-deep);box-shadow:0 4px 10px rgba(62,147,201,.25)}
 .wk7 .d7.now .dw,.wk7 .d7.now .ds{color:#fff}
+.wk7 .d7 .mk{display:block;font-size:8px;font-weight:850;margin-top:3px;line-height:1;color:var(--muted)}
+.wk7 .d7.wk-done .mk{color:#15803D}
+.wk7 .d7.wk-skip .mk{color:#94A3B8}
+.wk7 .d7.now .mk{color:#fff}
+.wk-row{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid #EAE4D8;border-radius:10px;background:#FFFEFA}
+.wk-row .lbl{font-size:12px;font-weight:750;color:var(--ink)}
+.wk-seg{display:inline-flex;gap:4px}
+.wk-seg button{border:1px solid #E2DDD2;background:#FBF7EF;color:var(--muted);border-radius:7px;padding:4px 9px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit}
+.wk-seg button.on-done{background:#E8F7EF;border-color:#86EFAC;color:#15803D}
+.wk-seg button.on-skip{background:#F1F5F9;border-color:#CBD5E1;color:#475569}
 .pill.fire{background:#FDEEE9;color:#C8473B}
 
 /* ---------- 플래시카드 ---------- */
@@ -915,21 +925,27 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
     <div class="card" style="margin-top:10px" id="routine-card">
       <div class="card-head"><h3 id="rt-day">오늘 화요일</h3><span class="en" id="rt-kind">휴식일</span><span class="pill fire" id="streak">🔥 0일 연속</span></div>
       <div class="wk7" id="wk7">
-        <div class="d7" data-d="1"><span class="dw">월</span><span class="ds">가슴·삼두</span></div>
-        <div class="d7" data-d="2"><span class="dw">화</span><span class="ds">휴식</span></div>
-        <div class="d7" data-d="3"><span class="dw">수</span><span class="ds">이두·복근</span></div>
-        <div class="d7" data-d="4"><span class="dw">목</span><span class="ds">휴식</span></div>
-        <div class="d7" data-d="5"><span class="dw">금</span><span class="ds">휴식</span></div>
-        <div class="d7" data-d="6"><span class="dw">토</span><span class="ds">가슴·팔</span></div>
-        <div class="d7" data-d="0"><span class="dw">일</span><span class="ds">휴식</span></div>
+        <div class="d7" data-d="1"><span class="dw">월</span><span class="ds">가슴·삼두</span><span class="mk">·</span></div>
+        <div class="d7" data-d="2"><span class="dw">화</span><span class="ds">휴식</span><span class="mk">·</span></div>
+        <div class="d7" data-d="3"><span class="dw">수</span><span class="ds">이두·복근</span><span class="mk">·</span></div>
+        <div class="d7" data-d="4"><span class="dw">목</span><span class="ds">휴식</span><span class="mk">·</span></div>
+        <div class="d7" data-d="5"><span class="dw">금</span><span class="ds">휴식</span><span class="mk">·</span></div>
+        <div class="d7" data-d="6"><span class="dw">토</span><span class="ds">가슴·팔</span><span class="mk">·</span></div>
+        <div class="d7" data-d="0"><span class="dw">일</span><span class="ds">휴식</span><span class="mk">·</span></div>
       </div>
       <div class="routine">
         <label class="chk"><input type="checkbox" data-k="study" data-streak="1"><span class="box"></span><span class="lbl">순공 2시간</span></label>
         <label class="chk"><input type="checkbox" data-k="creatine" data-streak="1"><span class="box"></span><span class="lbl">크레아틴</span></label>
         <label class="chk"><input type="checkbox" data-k="water" data-streak="1"><span class="box"></span><span class="lbl">물 자주 마시기</span></label>
         <label class="chk"><input type="checkbox" data-k="sleep" data-streak="1"><span class="box"></span><span class="lbl">자정 전 취침</span></label>
-        <label class="chk"><input type="checkbox" data-k="workout" data-streak="1"><span class="box"></span><span class="lbl" id="rt-wk-lbl">운동</span></label>
-        <div class="chk" style="cursor:default"><span class="box" style="border-style:dashed;background:#FAFDFF"></span><span class="lbl" id="rt-nc">오늘 0 / 4</span></div>
+        <div class="wk-row" id="wk-row">
+          <span class="lbl" id="rt-wk-lbl">운동</span>
+          <div class="wk-seg">
+            <button type="button" data-wk="done">한 날</button>
+            <button type="button" data-wk="skip">안 한 날</button>
+          </div>
+        </div>
+        <div class="chk" style="cursor:default;grid-column:1 / -1"><span class="box" style="border-style:dashed;background:#FAFDFF"></span><span class="lbl" id="rt-nc">오늘 0 / 5</span></div>
       </div>
       <div class="note" id="streak-note"><b>스트릭</b> · 하루 항목을 다 채우면 연속 일수가 올라가요. 기록은 이 기기에만 남습니다.</div>
     </div>
@@ -1117,7 +1133,18 @@ window.addEventListener('load', function(){
   function dk(dt){ return dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + String(dt.getDate()).padStart(2,'0'); }
   function parse(s){ var p = s.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
   function train(wd){ return wd === 1 || wd === 3 || wd === 6; }
-  function need(s){ var wd = parse(s).getDay(); var r = ['study','creatine','water','sleep']; if (train(wd)) r.push('workout'); return r; }
+  function wkState(o){
+    if (!o) return '';
+    if (o.workout === 1 || o.workout === 'done') return 'done';
+    if (o.workout === 'skip') return 'skip';
+    return '';
+  }
+  function wkOk(s){
+    var o = days[s]; if (!o) return false;
+    var st = wkState(o), wd = parse(s).getDay();
+    return train(wd) ? st === 'done' : (st === 'done' || st === 'skip');
+  }
+  var baseNeed = ['study','creatine','water','sleep'];
   var now = new Date();
   var today = dk(now);
   if (!days[today]) days[today] = {};
@@ -1126,35 +1153,62 @@ window.addEventListener('load', function(){
     if (old) Object.keys(old).forEach(function(k){ if (days[today][k] === undefined) days[today][k] = old[k]; });
   } catch(e){}
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(days)); } catch(e){} }
-  function full(s){ var o = days[s]; if (!o) return false; return need(s).every(function(k){ return !!o[k]; }); }
+  function full(s){ var o = days[s]; if (!o) return false; return baseNeed.every(function(k){ return !!o[k]; }) && wkOk(s); }
   var wd = now.getDay();
   var names = ['일','월','화','수','목','금','토'];
   var plan = {1:'가슴·삼두·복근', 3:'이두·복근', 6:'가슴·팔·복근'};
-  document.querySelectorAll('#wk7 .d7').forEach(function(el){
-    var d = +el.getAttribute('data-d');
-    el.classList.toggle('now', d === wd);
-    el.classList.toggle('train', train(d));
-  });
+  var mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((wd + 6) % 7));
+  function weekKey(d){
+    var off = (d + 6) % 7;
+    var dt = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + off);
+    return dk(dt);
+  }
   var h = document.getElementById('rt-day'); if (h) h.textContent = '오늘 ' + names[wd] + '요일';
   var kd = document.getElementById('rt-kind'); if (kd) kd.textContent = train(wd) ? plan[wd] : '휴식일';
   var wl = document.getElementById('rt-wk-lbl'); if (wl) wl.textContent = train(wd) ? '운동 (' + plan[wd] + ')' : '운동 (휴식일)';
+  var wkBtns = document.querySelectorAll('#wk-row button[data-wk]');
   function sync(){
     var o = days[today] || (days[today] = {});
-    var req = need(today), done = 0;
-    req.forEach(function(k){ if (o[k]) done++; });
+    var done = 0;
+    baseNeed.forEach(function(k){ if (o[k]) done++; });
+    if (wkOk(today)) done++;
+    var st = wkState(o);
+    wkBtns.forEach(function(b){
+      var v = b.getAttribute('data-wk');
+      b.classList.toggle('on-done', v === 'done' && st === 'done');
+      b.classList.toggle('on-skip', v === 'skip' && st === 'skip');
+    });
+    document.querySelectorAll('#wk7 .d7').forEach(function(el){
+      var d = +el.getAttribute('data-d');
+      var k = weekKey(d);
+      var wst = wkState(days[k]);
+      el.classList.toggle('now', d === wd);
+      el.classList.toggle('train', train(d));
+      el.classList.toggle('wk-done', wst === 'done');
+      el.classList.toggle('wk-skip', wst === 'skip');
+      var mk = el.querySelector('.mk');
+      if (mk) mk.textContent = wst === 'done' ? '✓ 함' : (wst === 'skip' ? '— 안함' : '·');
+    });
     var n = 0, cur = parse(today);
     if (!full(today)) cur.setDate(cur.getDate() - 1);
     for (var i = 0; i < 400; i++){ var k2 = dk(cur); if (!full(k2)) break; n++; cur.setDate(cur.getDate() - 1); }
     var badge = document.getElementById('streak');
     if (badge) badge.textContent = n > 0 ? ('🔥 ' + n + '일 연속') : '🔥 스트릭 0';
-    var nc = document.getElementById('rt-nc'); if (nc) nc.textContent = '오늘 ' + done + ' / ' + req.length;
+    var nc = document.getElementById('rt-nc'); if (nc) nc.textContent = '오늘 ' + done + ' / 5';
     var note = document.getElementById('streak-note');
     if (note){
-      var left = req.length - done;
+      var left = 5 - done;
       note.innerHTML = '<b>스트릭</b> · ' + (left ? ('오늘 ' + left + '개 남았어요.') : '오늘 몫 완료!') +
-        (train(wd) ? '' : ' 휴식일이라 운동은 집계에서 빼요.') + ' 기록은 이 기기에만 남습니다.';
+        ' 휴식일도 운동 한 날/안 한 날을 구분해 기록해요.';
     }
   }
+  wkBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var v = b.getAttribute('data-wk');
+      days[today].workout = (wkState(days[today]) === v) ? 0 : v;
+      save(); sync();
+    });
+  });
   card.querySelectorAll('input[data-streak]').forEach(function(cb){
     if (days[today][cb.dataset.k]) cb.checked = true;
     cb.addEventListener('change', function(){
