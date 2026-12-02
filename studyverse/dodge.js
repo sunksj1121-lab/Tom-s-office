@@ -149,9 +149,9 @@
     G.ground = g;
 
     var ro = c.createLinearGradient(0, horizon, 0, H + 2);
-    ro.addColorStop(0, 'rgba(16,26,46,.55)');
-    ro.addColorStop(0.25, '#0d1526');
-    ro.addColorStop(1, '#0a101d');
+    ro.addColorStop(0, 'rgba(22,36,60,.75)');
+    ro.addColorStop(0.22, '#111c30');
+    ro.addColorStop(1, '#0c1424');
     G.road = ro;
 
     var sh = c.createLinearGradient(W / 2 - 60, horizon, W / 2 + 60, H);
@@ -454,6 +454,7 @@
       feverSec: game.feverTotal
     }) || {};
     res.time = game.t;
+    res.score = Math.round(game.score);
     res.maxCombo = Math.max(1, Math.floor(game.maxCombo));
     res.topGlyph = t ? t.glyph : '';
     res.topLabel = t ? t.label : '';
@@ -625,6 +626,8 @@
     if (game.state === 'over' || game.state === 'paused') {
       // keep sparks alive on the result screen
       updateParts(dt);
+      flash *= 0.9;
+      shake *= 0.9;
       return;
     }
 
@@ -857,7 +860,7 @@
     // moving floor bands
     var span = 2.4;
     var off = game.scroll % span;
-    c.fillStyle = 'rgba(120,190,255,.028)';
+    c.fillStyle = 'rgba(120,190,255,.05)';
     for (var z = Z_GONE + (span - off); z < Z_FAR; z += span) {
       quad(c, z, z + span * 0.5, -ROAD_HALF, ROAD_HALF);
       c.fill();
