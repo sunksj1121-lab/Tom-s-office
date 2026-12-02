@@ -228,6 +228,11 @@
     { id: 'en29', q: 'explicit', o: ['명백한', '암시적인', '애매한'], a: 0, n: '반대는 implicit(암묵적인).' }
   ];
 
+  /* subject tags + readable prompts */
+  CN.forEach(function (q) { q.s = 'cn'; });
+  MATH.forEach(function (q) { q.s = 'math'; });
+  ENG.forEach(function (q) { q.s = 'eng'; q.q = '「' + q.q + '」의 뜻으로 알맞은 것은?'; });
+
   /* ------------------------------------------------------------------ */
   /* 금융용어 — assets/finance-terms.js 의 96선으로 즉석 생성             */
   /* ------------------------------------------------------------------ */
