@@ -85,6 +85,9 @@
     break: function () { this.noise(0.14, 0.06, 2600); this.tone(300, 0.1, 'square', 0.03, 0, 160); },
     fever: function () { [523, 659, 784, 1046].forEach(function (f, i) { Sound.tone(f, 0.26, 'triangle', 0.05, i * 0.07); }); },
     over: function () { [392, 330, 262, 196].forEach(function (f, i) { Sound.tone(f, 0.34, 'sine', 0.055, i * 0.13); }); },
+    quizOk: function () { [659, 880, 1175].forEach(function (f, i) { Sound.tone(f, 0.16, 'triangle', 0.055, i * 0.055); }); Sound.tone(1568, 0.22, 'triangle', 0.03, 0.17); },
+    quizNo: function () { this.tone(330, 0.14, 'square', 0.035); this.tone(247, 0.22, 'square', 0.03, 0.11); },
+    gate: function () { this.tone(520, 0.1, 'sine', 0.04); this.tone(780, 0.16, 'sine', 0.035, 0.09); },
     start: function () { this.tone(392, 0.1, 'sine', 0.05); this.tone(587, 0.12, 'sine', 0.045, 0.1); this.tone(784, 0.18, 'sine', 0.04, 0.2); },
     ui: function () { this.tone(620, 0.05, 'triangle', 0.03); }
   };
@@ -248,6 +251,7 @@
           '</div>' +
           '<div class="dh-combo" id="dCombo"><b>x2</b> COMBO</div>' +
           '<div class="dh-fever" id="dFever"><span>FEVER</span><i></i></div>' +
+          '<div class="dh-boost" id="dBoost"><span>BOOST</span><i></i></div>' +
           '<div class="dh-foot">' +
             '<div class="dh-energy" id="dEnergy">⚡ 0</div>' +
             '<button class="ddash" id="dDash"><b>DASH</b><span>SPACE</span><i></i></button>' +
@@ -255,6 +259,15 @@
           '<div class="dh-hint" id="dHint">← → 이동 · 스와이프 · SPACE 대시</div>' +
         '</div>' +
         '<div class="dcount" id="dCount"></div>' +
+        '<div class="dquiz" id="dQuiz">' +
+          '<div class="dq-banner">' +
+            '<div class="dq-meta"><span id="dqTag">전체</span><span id="dqHint">정답 레인으로 이동</span></div>' +
+            '<div class="dq-q" id="dqQ"></div>' +
+            '<div class="dq-bar"><i id="dqBar"></i></div>' +
+          '</div>' +
+          '<div class="dq-opts" id="dqOpts"></div>' +
+          '<div class="dq-fb" id="dqFb"><b></b><span></span></div>' +
+        '</div>' +
         '<div class="dcard" id="dReady"><div class="dcard-in" id="dReadyIn"></div></div>' +
         '<div class="dcard" id="dOver"><div class="dcard-in" id="dOverIn"></div></div>' +
         '<div class="dcard" id="dPaused"><div class="dcard-in">' +
@@ -284,7 +297,15 @@
       readyIn: root.querySelector('#dReadyIn'),
       over: root.querySelector('#dOver'),
       overIn: root.querySelector('#dOverIn'),
-      paused: root.querySelector('#dPaused')
+      paused: root.querySelector('#dPaused'),
+      boost: root.querySelector('#dBoost'),
+      quiz: root.querySelector('#dQuiz'),
+      quizTag: root.querySelector('#dqTag'),
+      quizHint: root.querySelector('#dqHint'),
+      quizQ: root.querySelector('#dqQ'),
+      quizBar: root.querySelector('#dqBar'),
+      quizOpts: root.querySelector('#dqOpts'),
+      quizFb: root.querySelector('#dqFb')
     };
     layout();
   }
@@ -311,24 +332,52 @@
       noteCls = ' cyan';
     }
 
+    var qz = global.QUIZ;
+    var subj = qz ? qz.getSubject() : 'all';
+    var wrongN = qz ? qz.wrongCount() : 0;
+    var chips = '';
+    if (qz) {
+      chips = qz.SUBJECTS.map(function (s) {
+        return '<button data-subj="' + s.id + '" class="' + (s.id === subj ? 'on' : '') + '">' + s.name + '</button>';
+      }).join('');
+    }
+    var quizNote = '';
+    if (qz) {
+      quizNote = wrongN
+        ? '📕 오답 노트 ' + wrongN + '개 · 틀린 문제가 다음 게이트에 먼저 나옵니다'
+        : '🎯 12~16초마다 퀴즈 게이트 · 정답 레인을 통과하면 2초 부스트';
+    }
+
     ui.readyIn.innerHTML =
       '<button class="dclose" id="dExit" aria-label="닫기">' + svgIcon(ICON.close, 2.1) + '</button>' +
-      '<div class="dkicker"><i></i>PHASE 4 · ARCADE DISTRICT</div>' +
+      '<div class="dkicker"><i></i>PHASE 4.5 · QUIZ GATE</div>' +
       '<h2 class="dtitle">DODGE<span>RUNNER</span></h2>' +
-      '<p class="ddesc">졸음·폰 알림·딴짓·야식이 레인을 막습니다.<br>코인을 모아 콤보를 쌓고 FEVER를 터뜨리세요.</p>' +
+      '<p class="ddesc">졸음·폰 알림·딴짓·야식이 레인을 막습니다.<br>달리는 중 <b>퀴즈 게이트</b>가 열립니다. 정답 레인을 고르고 통과하세요.</p>' +
       '<div class="dstats">' +
         '<div><b>' + fmt(st.best || 0) + '</b><span>BEST</span></div>' +
         '<div><b>' + fmt(st.plays || 0) + '</b><span>RUNS</span></div>' +
         '<div><b>' + COST + '</b><span>ENERGY</span></div>' +
       '</div>' +
+      (chips ? '<div class="dpick-label">퀴즈 주제</div><div class="dpick" id="dPick">' + chips + '</div>' : '') +
       '<button class="dplay" id="dPlay">' + svgIcon(ICON.play, 2) +
         '<span>PLAY</span><small>' + (canPay ? '⚡ ' + COST : (!st.launchBonus ? '보너스 +30' : (freeLeft > 0 ? '무료 1회' : '⚡ ' + COST))) + '</small></button>' +
       '<div class="dkeys"><span><i>←</i><i>→</i> 레인 이동</span><span><i>SPACE</i> 대시</span><span><i>터치</i> 스와이프</span></div>' +
+      (quizNote ? '<div class="dnote cyan">' + quizNote + '</div>' : '') +
       '<div class="dnote' + noteCls + '">' + note + '</div>' +
       '<div class="dwallet"><span>⚡ ' + fmt(energy) + '</span><span>🪙 ' + fmt(st.coins || 0) + '</span></div>';
 
     ui.readyIn.querySelector('#dExit').addEventListener('click', function () { quit(); });
     ui.readyIn.querySelector('#dPlay').addEventListener('click', function () { Sound.ui(); begin(); });
+    var pick = ui.readyIn.querySelector('#dPick');
+    if (pick && qz) {
+      Array.prototype.forEach.call(pick.querySelectorAll('button'), function (b) {
+        b.addEventListener('click', function () {
+          Sound.ui();
+          qz.setSubject(b.getAttribute('data-subj'));
+          readyCard();
+        });
+      });
+    }
     ui.ready.classList.add('show');
     ui.over.classList.remove('show');
     ui.paused.classList.remove('show');
@@ -346,6 +395,19 @@
       '</div>';
     rows += '<div class="dmeta">생존 ' + Math.round(res.time) + '초 · 최고 콤보 <b>x' + res.maxCombo + '</b>' +
       (res.topLabel ? ' · 가장 많이 피한 것 <b>' + res.topGlyph + ' ' + res.topLabel + '</b>' : '') + '</div>';
+    if (res.quizTotal) {
+      rows += '<div class="dqres"><span>퀴즈 게이트</span><b>' + res.quizCorrect + ' / ' + res.quizTotal + '</b><em>정답</em></div>';
+    }
+    if (res.quizWrong && res.quizWrong.length) {
+      rows += '<div class="dreview"><h4>방금 틀린 문제 복습</h4>' +
+        res.quizWrong.map(function (w) {
+          return '<div class="dr"><small>' + (w.label || '퀴즈') + '</small>' +
+            '<b>' + w.q + '</b>' +
+            '<span>정답 · ' + w.correct + '</span>' +
+            (w.n ? '<em>' + w.n + '</em>' : '') + '</div>';
+        }).join('') +
+        '</div>';
+    }
     if (res.levelUps > 0) rows += '<div class="dlevel">✦ LEVEL UP · LV ' + res.level + '</div>';
     rows += '<div class="dacts">' +
       '<button class="dbtn ghost" id="dOut">나가기</button>' +
@@ -382,7 +444,9 @@
       shield: 0, magnet: 0, dashT: 0, dashCd: 0, dashGhost: [],
       obs: [], items: [], parts: [], pops: [],
       spawnT: 0.95, itemT: 9.5, dodges: 0, dodgedByType: {},
-      crashT: 0, death: false
+      crashT: 0, death: false,
+      gate: null, quizT: 10.5, boostT: 0,
+      quizStats: { answered: 0, correct: 0 }, runWrong: []
     };
   }
 
@@ -402,6 +466,8 @@
     ui.ready.classList.remove('show');
     ui.over.classList.remove('show');
     ui.paused.classList.remove('show');
+    if (ui.quiz) ui.quiz.classList.remove('show');
+    if (stage) stage.classList.remove('quiz-on');
     ui.count.textContent = '3';
     ui.count.classList.add('show');
     ui.dash.classList.add('ready');
@@ -418,6 +484,7 @@
     game.death = true;
     game.state = 'crash';
     game.crashT = 0.55;
+    hideQuiz();
     shake = 16;
     flash = 0.5;
     flashColor = '255,98,114';
@@ -435,6 +502,7 @@
 
   function finishRun() {
     game.state = 'over';
+    hideQuiz();
     var top = null, topN = 0;
     Object.keys(game.dodgedByType).forEach(function (k) {
       if (game.dodgedByType[k] > topN) { topN = game.dodgedByType[k]; top = k; }
@@ -454,6 +522,9 @@
     res.maxCombo = Math.max(1, Math.floor(game.maxCombo));
     res.topGlyph = t ? t.glyph : '';
     res.topLabel = t ? t.label : '';
+    res.quizTotal = game.quizStats.answered;
+    res.quizCorrect = game.quizStats.correct;
+    res.quizWrong = game.runWrong.slice(0, 6);
     overCard(res);
     if (global.navigator && global.navigator.vibrate) { try { global.navigator.vibrate([28, 40, 28]); } catch (e) {} }
   }
@@ -507,6 +578,178 @@
     game.maxCombo = Math.max(game.maxCombo, game.combo);
     game.comboT = 3.4;
     if (game.combo >= 12 && game.fever <= 0) addFever();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* quiz gate                                                           */
+  /* ------------------------------------------------------------------ */
+  var NUM = ['①', '②', '③'];
+  var LANE_COL = ['#4fe3ff', '#8b7bff', '#ff7a9c'];
+  var GATE_Z0 = 10.2;     // depth the gate is born at
+  var GATE_DUR = 4.0;     // seconds of slow-motion approach
+
+  function gateLaneIndex() { return clamp(Math.round(game.lane / LANE) + 1, 0, 2); }
+  function gateZ(g) { return Z_PLAYER + (GATE_Z0 - Z_PLAYER) * (1 - g.p); }
+  function shortText(s, n) {
+    s = String(s || '');
+    return s.length > n ? s.slice(0, n - 1) + '…' : s;
+  }
+  function clearOfObstacles() {
+    for (var i = 0; i < game.obs.length; i++) if (game.obs[i].z < 16) return false;
+    return true;
+  }
+
+  function moveToLane(idx) {
+    if (!game || game.state !== 'play') return;
+    idx = clamp(idx, 0, 2);
+    var to = (idx - 1) * LANE;
+    if (Math.abs(to - game.laneTo) < 0.001) return;
+    game.lean = (to > game.laneTo ? 1 : -1) * 0.16;
+    game.laneTo = to;
+    Sound.tone(520 + Math.random() * 40, 0.045, 'triangle', 0.022);
+  }
+
+  function markSel(idx) {
+    if (!ui.quizOpts) return;
+    Array.prototype.forEach.call(ui.quizOpts.querySelectorAll('button'), function (b, i) {
+      b.classList.toggle('sel', i === idx);
+    });
+  }
+
+  function markResult(chosen, correct) {
+    if (!ui.quizOpts) return;
+    Array.prototype.forEach.call(ui.quizOpts.querySelectorAll('button'), function (b, i) {
+      b.classList.remove('sel');
+      b.classList.add('done');
+      if (i === correct) b.classList.add('ok');
+      else if (i === chosen) b.classList.add('no');
+    });
+  }
+
+  function feedback(kind, big, sub) {
+    if (!ui.quizFb) return;
+    ui.quizFb.className = 'dq-fb show ' + kind;
+    ui.quizFb.querySelector('b').textContent = big;
+    ui.quizFb.querySelector('span').textContent = sub || '';
+  }
+
+  function showQuiz(q) {
+    if (!ui.quiz) return;
+    ui.quizQ.textContent = q.q;
+    ui.quizTag.textContent = q.label || '퀴즈';
+    ui.quizHint.textContent = '정답 레인으로 이동';
+    ui.quizBar.style.width = '100%';
+    ui.quizOpts.innerHTML = q.o.map(function (t, i) {
+      return '<button class="dq-opt" type="button" data-lane="' + (i - 1) + '" data-i="' + i + '">' +
+        '<span class="dq-num"><i>' + ['◀', '▲', '▶'][i] + '</i> ' + NUM[i] + '</span>' +
+        '<span class="dq-txt">' + t + '</span></button>';
+    }).join('');
+    Array.prototype.forEach.call(ui.quizOpts.querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!game || !game.gate || game.gate.done) return;
+        var idx = parseInt(b.getAttribute('data-i'), 10);
+        moveToLane(idx);
+        markSel(idx);
+      });
+    });
+    ui.quizFb.className = 'dq-fb';
+    ui.quizFb.querySelector('b').textContent = '';
+    ui.quizFb.querySelector('span').textContent = '';
+    ui.quiz.classList.add('show');
+    if (stage) stage.classList.add('quiz-on');
+    markSel(gateLaneIndex());
+  }
+
+  function startGate() {
+    var q = null;
+    if (global.QUIZ) { try { q = global.QUIZ.draw(); } catch (e) { q = null; } }
+    if (!q) { game.quizT = 12; return; }
+    // a clean stretch of road: nothing close enough to hit during the gate
+    game.obs = game.obs.filter(function (o) { return o.z > 18; });
+    game.gate = { q: q, t: 0, p: 0, dur: GATE_DUR, done: false, win: false, chosen: -1, after: 0, lane: gateLaneIndex() };
+    game.quizT = 9999;
+    game.spawnT = Math.max(game.spawnT, 1.4);
+    showQuiz(q);
+    Sound.gate();
+    burst(W / 2 + game.lane * PX, yPlayer - PX * 0.4, '#7de3ff', 10, 150);
+    pop('QUIZ GATE', '#7de3ff');
+  }
+
+  function resolveGate() {
+    var g = game.gate, q = g.q;
+    var idx = gateLaneIndex();
+    var ok = idx === q.a;
+    g.done = true;
+    g.win = ok;
+    g.chosen = idx;
+    g.p = 1;
+    game.quizStats.answered += 1;
+    if (global.QUIZ) { try { global.QUIZ.record(q, ok); } catch (e) {} }
+
+    if (ok) {
+      game.quizStats.correct += 1;
+      game.score += 120;
+      game.coins += 4;
+      bumpCombo(2);
+      game.boostT = 2;
+      game.shield = Math.max(game.shield, 2);
+      Sound.quizOk();
+      flash = 0.34; flashColor = '125,255,207';
+      shake = Math.max(shake, 6);
+      burst(W / 2 + game.lane * PX, yPlayer - PX * 0.5, '#7dffcf', 22, 260);
+      pop('정답! +부스트', '#7dffcf');
+      feedback('ok', '✓ 정답! +부스트', '+2 콤보 · 2초 무적 부스트');
+      if (ui.quizHint) ui.quizHint.textContent = '통과! 부스트 가동';
+    } else {
+      var hadShield = game.shield > 0;
+      if (hadShield) {
+        game.shield = 0;
+        pop('실드 소모', '#f5c15a');
+      } else {
+        game.combo = 0;
+        game.comboT = 0;
+        pop('콤보 초기화', '#ff8a9a');
+      }
+      Sound.quizNo();
+      flash = 0.3; flashColor = '255,98,114';
+      shake = Math.max(shake, 4);
+      game.runWrong.push({ label: q.label, q: q.q, correct: q.o[q.a], note: q.n });
+      feedback('no', '✗ 아쉽다', '정답 ' + NUM[q.a] + ' ' + shortText(q.o[q.a], 24));
+      if (ui.quizHint) ui.quizHint.textContent = '오답 노트에 저장됨';
+    }
+    markResult(idx, q.a);
+  }
+
+  function stepGate(dt) {
+    var g = game.gate;
+    if (!g) return;
+    if (g.done) {
+      g.after += dt;
+      if (g.after > 1.75) endGate();
+      return;
+    }
+    g.t += dt;
+    g.p = clamp(g.t / g.dur, 0, 1);
+    if (ui.quizBar) ui.quizBar.style.width = ((1 - g.p) * 100).toFixed(1) + '%';
+    var idx = gateLaneIndex();
+    if (idx !== g.lane) { g.lane = idx; markSel(idx); }
+    if (g.p >= 1) resolveGate();
+  }
+
+  function endGate() {
+    game.gate = null;
+    if (ui.quiz) ui.quiz.classList.remove('show');
+    if (stage) stage.classList.remove('quiz-on');
+    game.quizT = rnd(8.5, 12);
+    game.spawnT = Math.min(game.spawnT, 0.9);
+  }
+
+  function hideQuiz() {
+    if (ui.quiz) ui.quiz.classList.remove('show');
+    if (stage) stage.classList.remove('quiz-on');
+    if (game) game.gate = null;
   }
 
   function spawnWave() {
@@ -640,14 +883,24 @@
     game.speed = Math.min(13.2, 4.9 + game.t * 0.078);
     game.dashCd = Math.max(0, game.dashCd - dt);
     game.dashT = Math.max(0, game.dashT - dt);
+    game.boostT = Math.max(0, game.boostT - dt);
     game.shield = Math.max(0, game.shield - dt);
     game.magnet = Math.max(0, game.magnet - dt);
     game.fever = Math.max(0, game.fever - dt);
     if (game.dashCd <= 0) ui.dash.classList.add('ready'); else ui.dash.classList.remove('ready');
     ui.dash.style.setProperty('--cd', Math.min(1, 1 - game.dashCd / 5).toFixed(3));
 
-    var spam = (game.fever > 0 ? 1.14 : 1) * (game.dashT > 0 ? 1.9 : 1);
-    var sp = game.speed * spam;
+    // quiz gate: every 12~16s, only on a clean stretch of road
+    if (!game.gate) {
+      game.quizT -= dt;
+      if (game.quizT <= 0 && game.t > 5 && clearOfObstacles()) startGate();
+    } else {
+      stepGate(dt);
+    }
+
+    var slow = game.gate ? 0.4 : 1;
+    var spam = (game.fever > 0 ? 1.14 : 1) * (game.dashT > 0 ? 1.9 : 1) * (game.boostT > 0 ? 1.4 : 1);
+    var sp = game.speed * spam * slow;
     game.scroll += sp * dt;
     game.dist += sp * dt;
     game.score += sp * dt * (game.fever > 0 ? 2.4 : 1.15);
@@ -667,7 +920,7 @@
     // spawns
     game.spawnT -= dt;
     if (game.spawnT <= 0) {
-      spawnWave();
+      if (!game.gate) spawnWave();
       game.spawnT = Math.max(0.5, 1.02 - game.t * 0.0085) * rnd(0.86, 1.2);
     }
     game.itemT -= dt;
@@ -680,7 +933,10 @@
       if (!o.done && o.z <= Z_PLAYER) {
         o.done = true;
         if (Math.abs(o.lane - game.lane) < HIT_X) {
-          if (game.shield > 0 || game.dashT > 0) {
+          if (game.gate) {
+            // the quiz gate owns this stretch of road — no crash mid-question
+            o.dead = true;
+          } else if (game.shield > 0 || game.dashT > 0) {
             o.dead = true;
             game.score += 25;
             bumpCombo(1);
@@ -898,6 +1154,93 @@
         c.fillStyle = 'rgba(154,244,255,' + (a * 0.8).toFixed(3) + ')';
         c.beginPath(); c.arc(x, y0 - hgt, Math.max(1.2, 0.035 * k), 0, 6.2832); c.fill();
       }
+    }
+  }
+
+  function paintGateLane(c) {
+    var g = game.gate;
+    if (!g) return;
+    var idx = gateLaneIndex();
+    var lane = (idx - 1) * LANE;
+    var alpha = g.done ? clamp(1 - g.after / 1.1, 0, 1) : 1;
+    c.save();
+    c.globalAlpha = 0.55 * alpha;
+    c.fillStyle = hexA(g.done ? (g.win ? '#7dffcf' : '#ff6272') : LANE_COL[idx], 0.14);
+    quad(c, gateZ(g), Z_PLAYER, lane - LANE * 0.42, lane + LANE * 0.42);
+    c.fill();
+    c.restore();
+  }
+
+  function paintGate(c) {
+    var g = game.gate;
+    if (!g) return;
+    var z = gateZ(g);
+    if (z < Z_GONE) return;
+    var k = kAt(z);
+    var yg = horizon + k;
+    var alpha = g.done ? clamp(1 - g.after / 1.15, 0, 1) : clamp((Z_FAR - z) / 4, 0, 1);
+    var hgt = 0.52 * k;
+    var cur = gateLaneIndex();
+
+    c.save();
+    c.globalAlpha = alpha * 0.55;
+    c.strokeStyle = 'rgba(154,244,255,.6)';
+    c.lineWidth = Math.max(1, 0.012 * k);
+    c.beginPath();
+    c.moveTo(W / 2 - ROAD_HALF * k, yg);
+    c.lineTo(W / 2 + ROAD_HALF * k, yg);
+    c.stroke();
+    c.restore();
+
+    for (var i = 0; i < 3; i++) {
+      var x = W / 2 + (i - 1) * LANE * k;
+      var w = 0.225 * k;
+      var col = LANE_COL[i];
+      var state = '';
+      if (g.done) {
+        if (i === g.q.a) { col = '#7dffcf'; state = 'ok'; }
+        else if (i === g.chosen) { col = '#ff6272'; state = 'no'; }
+      }
+      var sel = !g.done && i === cur;
+
+      c.save();
+      c.globalAlpha = alpha;
+      var bg = c.createRadialGradient(x, yg, 1, x, yg, w * 1.5);
+      bg.addColorStop(0, hexA(col, 0.26));
+      bg.addColorStop(1, hexA(col, 0));
+      c.fillStyle = bg;
+      c.beginPath(); c.ellipse(x, yg, w * 1.5, w * 0.5, 0, 0, 6.2832); c.fill();
+
+      c.fillStyle = hexA(col, state === 'ok' ? 0.18 : state === 'no' ? 0.16 : sel ? 0.11 : 0.05);
+      c.beginPath();
+      c.moveTo(x - w / 2, yg);
+      c.lineTo(x - w / 2, yg - hgt);
+      c.lineTo(x + w / 2, yg - hgt);
+      c.lineTo(x + w / 2, yg);
+      c.closePath();
+      c.fill();
+
+      c.strokeStyle = hexA(col, sel || state ? 0.95 : 0.62);
+      c.lineWidth = Math.max(2, 0.02 * k) * (sel || state ? 1.5 : 1);
+      c.beginPath();
+      c.moveTo(x - w / 2, yg);
+      c.lineTo(x - w / 2, yg - hgt);
+      c.lineTo(x + w / 2, yg - hgt);
+      c.lineTo(x + w / 2, yg);
+      c.stroke();
+
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.font = '700 ' + Math.round(Math.min(hgt * 0.46, 70)) + 'px Rajdhani, sans-serif';
+      c.fillStyle = hexA(col, 0.95);
+      c.fillText(NUM[i], x, yg - hgt * 0.62);
+
+      if (state === 'ok') {
+        c.globalAlpha = alpha * 0.4;
+        c.fillStyle = hexA(col, 0.35);
+        c.fillRect(x - w * 0.1, yg - hgt, w * 0.2, hgt);
+      }
+      c.restore();
     }
   }
 
@@ -1264,6 +1607,13 @@
       c.fillRect(0, 0, W, H);
     }
 
+    // quiz boost tint
+    if (game.boostT > 0) {
+      var ba = Math.min(1, game.boostT / 0.6) * 0.15;
+      c.fillStyle = 'rgba(245,193,90,' + ba.toFixed(3) + ')';
+      c.fillRect(0, 0, W, H);
+    }
+
     // hit flash
     if (flash > 0.01) {
       c.fillStyle = 'rgba(' + flashColor + ',' + (flash * 0.42).toFixed(3) + ')';
@@ -1286,6 +1636,8 @@
     paintSky(c);
     paintGround(c);
     paintRoad(c);
+    paintGateLane(c);
+    paintGate(c);
 
     var ents = [];
     for (var i = 0; i < game.obs.length; i++) ents.push(game.obs[i]);
@@ -1324,6 +1676,12 @@
       lastHud.fever = fever;
     }
     if (fever) ui.fever.querySelector('i').style.width = (game.fever / 7.2 * 100).toFixed(1) + '%';
+    var boost = game.boostT > 0 && !fever;
+    if (lastHud.boost !== boost) {
+      if (ui.boost) ui.boost.classList.toggle('show', boost);
+      lastHud.boost = boost;
+    }
+    if (boost && ui.boost) ui.boost.querySelector('i').style.width = (game.boostT / 2 * 100).toFixed(1) + '%';
   }
 
   function loop(ts) {

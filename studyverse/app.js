@@ -14,7 +14,7 @@
   const pad2 = (n) => String(n).padStart(2, '0');
   const fmt = (n) => Math.round(n).toLocaleString('ko-KR');
 
-  const APP_VERSION = '0.3.8';
+  const APP_VERSION = '0.4.0';
   const STORE_KEY = 'studyverse.v1';
   const WEEK_LABELS = ['월', '화', '수', '목', '금', '토', '일'];
 
@@ -1239,7 +1239,7 @@
     {
       id: 'dodge', phase: 4, name: 'DODGE RUNNER', sub: 'Three-Lane Endless Dodge', glyph: '🐇',
       ga1: 'rgba(79,227,255,.32)', ga2: 'rgba(139,123,255,.28)', energy: 5, playable: true,
-      desc: '졸음·폰 알림·딴짓·야식이 3개 레인을 막습니다. 좌우로 피하고 코인을 모아 콤보를 쌓으면 FEVER가 터집니다. 1회 플레이에 에너지 5.',
+      desc: '졸음·폰 알림·딴짓·야식이 3개 레인을 막습니다. 좌우로 피하고 코인을 모아 콤보를 쌓으면 FEVER가 터집니다. 달리는 중 열리는 퀴즈 게이트에서 정답 레인을 통과하면 2초 무적 부스트. 1회 플레이에 에너지 5.',
       unlock: ''
     },
     {

@@ -1,11 +1,13 @@
 /* STUDYVERSE service worker — network-first with offline fallback */
-const CACHE = 'studyverse-v3';
+const CACHE = 'studyverse-v4';
 const CORE = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './dodge.js',
+  './quiz-bank.js',
+  '../assets/finance-terms.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
