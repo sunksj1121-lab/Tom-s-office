@@ -345,14 +345,14 @@
     if (qz) {
       quizNote = wrongN
         ? '📕 오답 노트 ' + wrongN + '개 · 틀린 문제가 다음 게이트에 먼저 나옵니다'
-        : '🎯 12~16초마다 퀴즈 게이트 · 정답 레인을 통과하면 2초 부스트';
+        : '🎯 첫 게이트는 시작 5초 뒤 · 이후 12~16초마다 열립니다';
     }
 
     ui.readyIn.innerHTML =
       '<button class="dclose" id="dExit" aria-label="닫기">' + svgIcon(ICON.close, 2.1) + '</button>' +
       '<div class="dkicker"><i></i>PHASE 4.5 · QUIZ GATE</div>' +
       '<h2 class="dtitle">DODGE<span>RUNNER</span></h2>' +
-      '<p class="ddesc">졸음·폰 알림·딴짓·야식이 레인을 막습니다.<br>달리는 중 <b>퀴즈 게이트</b>가 열립니다. 정답 레인을 고르고 통과하세요.</p>' +
+      '<p class="ddesc">졸음·폰 알림·딴짓·야식이 레인을 막습니다.<br>달리는 중 <b>퀴즈 게이트</b>가 열리면 도로가 잠시 정리됩니다. 정답 레인을 고르세요.</p>' +
       '<div class="dstats">' +
         '<div><b>' + fmt(st.best || 0) + '</b><span>BEST</span></div>' +
         '<div><b>' + fmt(st.plays || 0) + '</b><span>RUNS</span></div>' +
@@ -445,7 +445,7 @@
       obs: [], items: [], parts: [], pops: [],
       spawnT: 0.95, itemT: 9.5, dodges: 0, dodgedByType: {},
       crashT: 0, death: false,
-      gate: null, quizT: 10.5, boostT: 0,
+      gate: null, quizT: 5.2, boostT: 0,
       quizStats: { answered: 0, correct: 0 }, runWrong: []
     };
   }
@@ -594,10 +594,6 @@
     s = String(s || '');
     return s.length > n ? s.slice(0, n - 1) + '…' : s;
   }
-  function clearOfObstacles() {
-    for (var i = 0; i < game.obs.length; i++) if (game.obs[i].z < 16) return false;
-    return true;
-  }
 
   function moveToLane(idx) {
     if (!game || game.state !== 'play') return;
@@ -665,9 +661,13 @@
   function startGate() {
     var q = null;
     if (global.QUIZ) { try { q = global.QUIZ.draw(); } catch (e) { q = null; } }
-    if (!q) { game.quizT = 12; return; }
-    // a clean stretch of road: nothing close enough to hit during the gate
-    game.obs = game.obs.filter(function (o) { return o.z > 18; });
+    if (!q) { game.quizT = 6; return; }
+    // the quiz clears the road ahead — a calm zone to read the question in
+    for (var i = 0; i < game.obs.length; i++) {
+      var o = game.obs[i];
+      if (o.z < 18) burst(W / 2 + o.lane * PX, yPlayer - PX * 0.36, o.type.c1, 7, 130);
+    }
+    game.obs = game.obs.filter(function (o) { return o.z >= 18; });
     game.gate = { q: q, t: 0, p: 0, dur: GATE_DUR, done: false, win: false, chosen: -1, after: 0, lane: gateLaneIndex() };
     game.quizT = 9999;
     game.spawnT = Math.max(game.spawnT, 1.4);
@@ -890,10 +890,10 @@
     if (game.dashCd <= 0) ui.dash.classList.add('ready'); else ui.dash.classList.remove('ready');
     ui.dash.style.setProperty('--cd', Math.min(1, 1 - game.dashCd / 5).toFixed(3));
 
-    // quiz gate: every 12~16s, only on a clean stretch of road
+    // quiz gate: first one 5s in, then every 12~16s (it clears the road itself)
     if (!game.gate) {
       game.quizT -= dt;
-      if (game.quizT <= 0 && game.t > 5 && clearOfObstacles()) startGate();
+      if (game.quizT <= 0 && game.t > 4.5) startGate();
     } else {
       stepGate(dt);
     }

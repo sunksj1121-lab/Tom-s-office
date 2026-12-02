@@ -841,9 +841,9 @@ body.dodge-open .app,body.dodge-open .world,body.dodge-open .aurora{display:none
 
 /* subject picker on the start card */
 .dpick-label{margin:0 0 6px;font-size:8.5px;letter-spacing:.18em;font-weight:800;color:var(--muted-2)}
-.dpick{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-bottom:13px}
-.dpick button{padding:6px 9px;border-radius:9px;font-size:10px;font-weight:800;letter-spacing:.01em;
-  color:#9fb2d6;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.dpick{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:13px}
+.dpick button{padding:7px 2px;border-radius:9px;font-size:9px;font-weight:800;letter-spacing:-.01em;text-align:center;
+  color:#9fb2d6;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);white-space:nowrap}
 .dpick button.on{color:#03131c;background:linear-gradient(180deg,#7df0ff,#35b6ea);border-color:rgba(255,255,255,.45);
   box-shadow:0 8px 20px -14px rgba(79,227,255,.9)}
 
