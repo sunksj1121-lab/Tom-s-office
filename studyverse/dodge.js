@@ -857,7 +857,7 @@
     var span = 2.4;
     var off = game.scroll % span;
     c.fillStyle = 'rgba(120,190,255,.05)';
-    for (var z = Z_GONE + (span - off); z < Z_FAR; z += span) {
+    for (var z = 1.05 + (span - off); z < Z_FAR; z += span) {
       quad(c, z, z + span * 0.5, -ROAD_HALF, ROAD_HALF);
       c.fill();
     }
@@ -868,7 +868,7 @@
     c.fillStyle = 'rgba(154,244,255,.42)';
     for (var d = 0; d < 2; d++) {
       var lx = d === 0 ? -LANE / 2 : LANE / 2;
-      for (var z2 = Z_GONE + (dashSpan - doff); z2 < Z_FAR; z2 += dashSpan) {
+      for (var z2 = 1.02 + (dashSpan - doff); z2 < Z_FAR; z2 += dashSpan) {
         quad(c, z2, z2 + dashLen, lx - 0.006, lx + 0.006);
         c.fill();
       }
@@ -1032,16 +1032,22 @@
     // tail
     var wag = Math.sin(phase * 5.4) * s * 0.13;
     var tg = c.createLinearGradient(-s * 0.62, -s * 1.0, 0, -s * 0.4);
-    tg.addColorStop(0, '#e8f1ff');
-    tg.addColorStop(0.32, fur1);
+    tg.addColorStop(0, '#f4f9ff');
+    tg.addColorStop(0.40, '#cfdcf5');
+    tg.addColorStop(0.62, fur1);
     tg.addColorStop(1, fur2);
     c.beginPath();
     c.moveTo(-s * 0.08, -s * 0.44);
-    c.bezierCurveTo(-s * 0.42, -s * 0.42, -s * 0.64, -s * 0.66 + wag, -s * 0.56, -s * 1.02 + wag);
+    c.bezierCurveTo(-s * 0.40, -s * 0.44, -s * 0.62, -s * 0.68 + wag, -s * 0.55, -s * 1.0 + wag);
     c.bezierCurveTo(-s * 0.36, -s * 0.82 + wag * 0.6, -s * 0.16, -s * 0.62, -s * 0.01, -s * 0.58);
     c.closePath();
     c.fillStyle = tg;
     c.fill();
+    c.strokeStyle = rim;
+    c.globalAlpha = 0.30;
+    c.lineWidth = Math.max(1, s * 0.01);
+    c.stroke();
+    c.globalAlpha = 1;
 
     // legs
     var sw = Math.sin(phase * 7.5);
