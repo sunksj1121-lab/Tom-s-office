@@ -14,7 +14,7 @@
   const pad2 = (n) => String(n).padStart(2, '0');
   const fmt = (n) => Math.round(n).toLocaleString('ko-KR');
 
-  const APP_VERSION = '0.3.2';
+  const APP_VERSION = '0.3.3';
   const STORE_KEY = 'studyverse.v1';
   const WEEK_LABELS = ['월', '화', '수', '목', '금', '토', '일'];
 
@@ -1266,7 +1266,7 @@
     wrap.innerHTML = '';
     GAMES.forEach(function (g) {
       const d = document.createElement('div');
-      d.className = 'card hub-card';
+      d.className = 'card hub-card' + (g.playable ? ' play' : '');
       if (g.playable) {
         const freeLeft = gd.freeDay === dayKey() ? 0 : 1;
         d.innerHTML =

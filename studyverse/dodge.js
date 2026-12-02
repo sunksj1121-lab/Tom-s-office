@@ -1437,7 +1437,7 @@
     cv.width = w * d; cv.height = hh * d;
     var c = cv.getContext('2d');
     c.setTransform(d, 0, 0, d, 0, 0);
-    var hz = hh * 0.5, cx = w * 0.72, u = hh;
+    var hz = hh * 0.46, cx = w * 0.70, u = hh;
 
     c.fillStyle = '#070b14';
     c.fillRect(0, 0, w, hh);
@@ -1453,8 +1453,8 @@
     // road
     c.beginPath();
     c.moveTo(cx, hz);
-    c.lineTo(cx + u * 0.42, hh);
-    c.lineTo(cx - u * 0.42, hh);
+    c.lineTo(cx + u * 0.62, hh);
+    c.lineTo(cx - u * 0.62, hh);
     c.closePath();
     var rg = c.createLinearGradient(0, hz, 0, hh);
     rg.addColorStop(0, 'rgba(18,30,52,.95)');
@@ -1464,21 +1464,21 @@
     // rails + lane lines
     c.strokeStyle = 'rgba(79,227,255,.55)';
     c.lineWidth = 1.4;
-    c.beginPath(); c.moveTo(cx, hz); c.lineTo(cx + u * 0.42, hh); c.stroke();
-    c.beginPath(); c.moveTo(cx, hz); c.lineTo(cx - u * 0.42, hh); c.stroke();
+    c.beginPath(); c.moveTo(cx, hz); c.lineTo(cx + u * 0.62, hh); c.stroke();
+    c.beginPath(); c.moveTo(cx, hz); c.lineTo(cx - u * 0.62, hh); c.stroke();
     c.strokeStyle = 'rgba(154,244,255,.18)';
     c.lineWidth = 1;
     for (var s2 = -1; s2 <= 1; s2 += 2) {
       c.beginPath();
       c.moveTo(cx + s2 * u * 0.006, hz);
-      c.lineTo(cx + s2 * u * 0.22, hh);
+      c.lineTo(cx + s2 * u * 0.30, hh);
       c.stroke();
     }
 
     // obstacle panels
-    [[-0.24, 0.62, '📱', '#ff9ab5'], [0.20, 0.30, '😴', '#b39bff']].forEach(function (o) {
+    [[-0.34, 0.34, '📱', '#ff9ab5'], [0.34, 0.20, '😴', '#b39bff']].forEach(function (o) {
       var x = cx + o[0] * u, y = hz + (hh - hz) * o[1];
-      var sz = u * 0.20;
+      var sz = u * 0.26;
       c.fillStyle = 'rgba(9,14,26,.85)';
       roundRect(c, x - sz / 2, y - sz / 2, sz, sz, sz * 0.26);
       c.fill();
@@ -1490,29 +1490,29 @@
 
     // coin trail
     for (var i = 0; i < 3; i++) {
-      var cy = hz + (hh - hz) * (0.26 + i * 0.24);
-      var r = u * (0.022 + i * 0.010);
+      var cy = hz + (hh - hz) * (0.18 + i * 0.26);
+      var r = u * (0.026 + i * 0.012);
       c.fillStyle = '#f5c15a';
-      c.beginPath(); c.arc(cx - u * 0.06 - i * u * 0.02, cy, r, 0, 6.2832); c.fill();
+      c.beginPath(); c.arc(cx - u * 0.14 - i * u * 0.03, cy, r, 0, 6.2832); c.fill();
       c.strokeStyle = 'rgba(255,246,214,.75)'; c.lineWidth = 1; c.stroke();
     }
 
     // runner
     c.save();
-    c.translate(cx, hh * 1.0);
-    paintFox(c, u * 0.40, 0.4, {});
+    c.translate(cx, hh * 1.04);
+    paintFox(c, u * 0.60, 0.4, {});
     c.restore();
 
     // keep the card copy readable on the left
     var fade = c.createLinearGradient(0, 0, w, 0);
-    fade.addColorStop(0, 'rgba(9,14,24,.96)');
-    fade.addColorStop(0.46, 'rgba(9,14,24,.72)');
-    fade.addColorStop(0.72, 'rgba(9,14,24,0)');
+    fade.addColorStop(0, 'rgba(9,14,24,.97)');
+    fade.addColorStop(0.42, 'rgba(9,14,24,.80)');
+    fade.addColorStop(0.66, 'rgba(9,14,24,0)');
     c.fillStyle = fade;
     c.fillRect(0, 0, w, hh);
-    var fade2 = c.createLinearGradient(0, hh * 0.58, 0, hh);
+    var fade2 = c.createLinearGradient(0, hh * 0.66, 0, hh);
     fade2.addColorStop(0, 'rgba(9,14,24,0)');
-    fade2.addColorStop(1, 'rgba(9,14,24,.72)');
+    fade2.addColorStop(1, 'rgba(9,14,24,.55)');
     c.fillStyle = fade2;
     c.fillRect(0, 0, w, hh);
   }
