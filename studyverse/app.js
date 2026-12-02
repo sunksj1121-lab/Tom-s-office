@@ -14,7 +14,7 @@
   const pad2 = (n) => String(n).padStart(2, '0');
   const fmt = (n) => Math.round(n).toLocaleString('ko-KR');
 
-  const APP_VERSION = '0.4.2';
+  const APP_VERSION = '0.4.3';
   const STORE_KEY = 'studyverse.v1';
   const WEEK_LABELS = ['월', '화', '수', '목', '금', '토', '일'];
 
@@ -1552,6 +1552,7 @@
       emblem: '!', kicker: 'RESET ALL DATA', yes: '초기화', danger: true,
       onYes: function () {
         try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+        try { localStorage.removeItem('studyverse.quiz.v1'); } catch (e) {}
         state = defaults();
         save(true);
         selectedPreset = 25;

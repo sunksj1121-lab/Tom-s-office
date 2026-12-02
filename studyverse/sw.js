@@ -1,5 +1,5 @@
 /* STUDYVERSE service worker — network-first with offline fallback */
-const CACHE = 'studyverse-v6';
+const CACHE = 'studyverse-v7';
 const CORE = [
   './',
   './index.html',
