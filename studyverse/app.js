@@ -14,7 +14,7 @@
   const pad2 = (n) => String(n).padStart(2, '0');
   const fmt = (n) => Math.round(n).toLocaleString('ko-KR');
 
-  const APP_VERSION = '0.2.5';
+  const APP_VERSION = '0.3.0';
   const STORE_KEY = 'studyverse.v1';
   const WEEK_LABELS = ['월', '화', '수', '목', '금', '토', '일'];
 
@@ -143,7 +143,7 @@
         xp: 0,
         totalXp: 0,
         coins: 50,
-        energy: 20
+        energy: 50
       },
       settings: {
         dailyGoal: 120,
@@ -168,6 +168,10 @@
       sessions: [],
       timer: null,
       claims: { daily: {}, weekly: {}, missions: {} },
+      game: {
+        best: 0, plays: 0, coinsEarned: 0, xpEarned: 0,
+        freeDay: null, freeCount: 0, launchBonus: false, lastPlayed: 0
+      },
       meta: { firstRunDone: true }
     };
   }
@@ -196,6 +200,7 @@
     out.claims = Object.assign({ daily: {}, weekly: {}, missions: {} }, s.claims || {});
     out.subjects = Array.isArray(s.subjects) && s.subjects.length ? s.subjects : d.subjects;
     out.sessions = Array.isArray(s.sessions) ? s.sessions : [];
+    out.game = Object.assign(d.game, s.game || {});
     out.v = 1;
     return out;
   }
@@ -270,6 +275,106 @@
     const maxE = state.settings.energyMax;
     p.energy = clamp(p.energy + (r.energy || 0), 0, maxE);
     return gained;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* dodge runner — economy bridge (Phase 4)                             */
+  /* ------------------------------------------------------------------ */
+  const DODGE_COST = 5;
+  const DODGE_LAUNCH_BONUS = 30;
+
+  function gameData() {
+    if (!state.game || typeof state.game !== 'object') state.game = {};
+    const g = state.game;
+    if (typeof g.best !== 'number') g.best = 0;
+    if (typeof g.plays !== 'number') g.plays = 0;
+    if (typeof g.freeCount !== 'number') g.freeCount = 0;
+    if (g.freeDay === undefined) g.freeDay = null;
+    if (g.launchBonus === undefined) g.launchBonus = false;
+    return g;
+  }
+
+  function dodgeStatus() {
+    const g = gameData();
+    return {
+      best: g.best,
+      plays: g.plays,
+      energy: state.profile.energy,
+      coins: state.profile.coins,
+      cost: DODGE_COST,
+      freeLeft: g.freeDay === dayKey() ? 0 : 1,
+      launchBonus: !!g.launchBonus,
+      muted: !state.settings.sound
+    };
+  }
+
+  // 1) pay energy → 2) one-time launch bonus (only when short) → 3) one free run per day
+  function dodgeDeduct() {
+    const g = gameData(), p = state.profile;
+    if (p.energy >= DODGE_COST) {
+      p.energy -= DODGE_COST;
+      save(true);
+      return { ok: true, via: 'energy' };
+    }
+    if (!g.launchBonus) {
+      const add = Math.min(DODGE_LAUNCH_BONUS, Math.max(0, state.settings.energyMax - p.energy));
+      p.energy += add;
+      g.launchBonus = true;
+      p.energy = Math.max(0, p.energy - DODGE_COST);
+      save(true);
+      renderAll();
+      toast('🎁 런칭 보너스 +' + add + ' 에너지 · 바로 플레이!', 'gold', 3200);
+      return { ok: true, via: 'bonus', bonus: add };
+    }
+    if (g.freeDay !== dayKey()) {
+      g.freeDay = dayKey();
+      g.freeCount += 1;
+      save(true);
+      renderAll();
+      toast('오늘의 무료 플레이 1회 사용', 'good', 2400);
+      return { ok: true, via: 'free' };
+    }
+    return { ok: false, message: '⚡ 에너지가 부족합니다. STUDY 탭에서 타이머를 돌려 에너지를 모아 보세요.' };
+  }
+
+  function dodgeFinish(res) {
+    const g = gameData(), p = state.profile;
+    const score = Math.max(0, Math.round(res.score || 0));
+    g.plays += 1;
+    g.lastPlayed = Date.now();
+    const newBest = score > g.best;
+    if (newBest) g.best = score;
+    const coins = clamp(Math.round((res.coins || 0) + score / 120), 0, 60);
+    const xp = clamp(Math.round(score / 60) + (res.feverSec >= 4 ? 2 : 0), 0, 25);
+    const levels = grantRewards({ coins: coins, xp: xp, energy: 0 });
+    pendingLevel += levels;
+    g.coinsEarned = (g.coinsEarned || 0) + coins;
+    g.xpEarned = (g.xpEarned || 0) + xp;
+    save(true);
+    renderAll();
+    return { coins: coins, xp: xp, best: g.best, newBest: newBest, energy: p.energy, levelUps: levels, level: p.level };
+  }
+
+  function openDodge() {
+    if (!window.DODGE) { toast('게임 모듈을 불러오지 못했습니다', 'bad'); return; }
+    gameData();
+    Sfx.click();
+    window.DODGE.open({
+      status: dodgeStatus,
+      muted: !state.settings.sound,
+      onDeduct: dodgeDeduct,
+      onFinish: dodgeFinish,
+      onSound: function (muted) {
+        state.settings.sound = !muted;
+        Sfx.enabled = !muted;
+        save(true);
+        renderChrome();
+      },
+      onExit: function () {
+        renderAll();
+        if (pendingLevel > 0) { const lv = pendingLevel; pendingLevel = 0; showLevelUp(lv); }
+      }
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -402,6 +507,14 @@
 
   let pendingLevel = 0;
 
+  function showLevelUp(n) {
+    const lv = state.profile.level;
+    $('levelTitle').textContent = 'LEVEL ' + lv;
+    $('levelSub').textContent = rankTitle(lv) + ' · 새로운 단계에 진입했습니다';
+    $('levelDetail').innerHTML = '<b>+' + n + ' 레벨</b> 상승. XP <b>' + fmt(state.profile.totalXp) + '</b> 누적 · 다음 레벨까지 <b>' + fmt(needXp(lv) - state.profile.xp) + ' XP</b> 남았습니다.';
+    setTimeout(function () { $('levelModal').classList.add('show'); Sfx.level(); sparkle($('levelModal').querySelector('.reward-emblem')); }, 260);
+  }
+
   function showRewardModal(o) {
     $('rewardEmblem').textContent = o.emblem || '⚔️';
     $('rewardEmblem').className = 'reward-emblem ' + (o.cyan ? 'cyan' : '');
@@ -419,12 +532,9 @@
   function closeRewardModal() {
     $('rewardModal').classList.remove('show');
     if (pendingLevel > 0) {
-      const lv = state.profile.level;
-      $('levelTitle').textContent = 'LEVEL ' + lv;
-      $('levelSub').textContent = rankTitle(lv) + ' · 새로운 단계에 진입했습니다';
-      $('levelDetail').innerHTML = '<b>+' + pendingLevel + ' 레벨</b> 상승. XP <b>' + fmt(state.profile.totalXp) + '</b> 누적 · 다음 레벨까지 <b>' + fmt(needXp(lv) - state.profile.xp) + ' XP</b> 남았습니다.';
+      const lv = pendingLevel;
       pendingLevel = 0;
-      setTimeout(function () { $('levelModal').classList.add('show'); Sfx.level(); sparkle($('levelModal').querySelector('.reward-emblem')); }, 260);
+      showLevelUp(lv);
     }
   }
 
@@ -632,7 +742,7 @@
   }
 
   const HOME_GAMES = [
-    { id: 'dodge', phase: 4, name: 'DODGE RUNNER', glyph: '🐇', ga1: 'rgba(79,227,255,.30)', ga2: 'rgba(139,123,255,.26)', energy: 5 },
+    { id: 'dodge', phase: 4, name: 'DODGE RUNNER', glyph: '🐇', ga1: 'rgba(79,227,255,.30)', ga2: 'rgba(139,123,255,.26)', energy: 5, playable: true },
     { id: 'kingdom', phase: 5, name: 'IDLE KINGDOM', glyph: '🏰', ga1: 'rgba(53,224,161,.28)', ga2: 'rgba(245,193,90,.22)', energy: 0 },
     { id: 'rpg', phase: 6, name: 'RPG ASCENSION', glyph: '🗡️', ga1: 'rgba(245,193,90,.26)', ga2: 'rgba(255,122,156,.24)', energy: 10 }
   ];
@@ -646,14 +756,18 @@
       b.innerHTML =
         '<div class="game-art" style="--ga1:' + g.ga1 + ';--ga2:' + g.ga2 + '">' +
         '<div class="game-phase">PHASE ' + g.phase + '</div>' +
-        '<div class="game-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10.5" width="14" height="9" rx="2"/><path d="M8.4 10.5V8a3.6 3.6 0 0 1 7.2 0v2.5"/></svg></div>' +
+        (g.playable
+          ? '<div class="game-lock" style="background:linear-gradient(180deg,#7df0ff,#35b6ea);color:#04131d;border:0">' +
+            '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 4.8 19 12 7.5 19.2V4.8Z"/></svg></div>'
+          : '<div class="game-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10.5" width="14" height="9" rx="2"/><path d="M8.4 10.5V8a3.6 3.6 0 0 1 7.2 0v2.5"/></svg></div>') +
         '<div class="game-glyph">' + g.glyph + '</div></div>' +
         '<div class="game-body"><div class="game-name">' + g.name + '</div>' +
-        '<div class="game-meta"><span class="pill">오픈 예정</span>' +
+        '<div class="game-meta">' + (g.playable ? '<span class="pill" style="color:#03131c;background:linear-gradient(180deg,#9af4ff,#4fe3ff);border:0">PLAY</span>' : '<span class="pill">오픈 예정</span>') +
         (g.energy ? '<span class="energy">⚡ ' + g.energy + ' / 회</span>' : '<span>상시 운영</span>') +
         '</div></div>';
       b.addEventListener('click', function () {
         Sfx.click();
+        if (g.playable) { openDodge(); return; }
         switchView('games');
         toast(g.name + ' — Phase ' + g.phase + '에서 실제 플레이가 열립니다', 'gold');
       });
@@ -1123,46 +1237,69 @@
   /* ------------------------------------------------------------------ */
   const GAMES = [
     {
-      id: 'dodge', phase: 4, name: 'DODGE RUNNER', sub: 'Three-Lane Endless Runner', glyph: '🐇',
-      ga1: 'rgba(79,227,255,.32)', ga2: 'rgba(139,123,255,.28)', energy: 5,
-      desc: '오리지널 동물 캐릭터가 3개 레인을 달립니다. 스와이프로 장애물을 피하고 코인을 모으며 난이도가 점점 올라갑니다. 공부로 얻은 에너지 5로 1회 플레이.',
-      stats: [['ENERGY', '5 / 회'], ['LANES', '3'], ['HIGH SCORE', '—']],
-      unlock: 'Phase 4 · 엔드리스 러너 엔진 연동'
+      id: 'dodge', phase: 4, name: 'DODGE RUNNER', sub: 'Three-Lane Endless Dodge', glyph: '🐇',
+      ga1: 'rgba(79,227,255,.32)', ga2: 'rgba(139,123,255,.28)', energy: 5, playable: true,
+      desc: '졸음·폰 알림·딴짓·야식이 3개 레인을 막습니다. 좌우로 피하고 코인을 모아 콤보를 쌓으면 FEVER가 터집니다. 1회 플레이에 에너지 5.',
+      unlock: ''
     },
     {
       id: 'kingdom', phase: 5, name: 'IDLE KINGDOM', sub: 'Persistent Kingdom Builder', glyph: '🏰',
       ga1: 'rgba(53,224,161,.32)', ga2: 'rgba(245,193,90,.24)', energy: 0,
       desc: '집·농장·상점·성을 짓고 업그레이드합니다. 거주민이 자동으로 자원을 생산하고 오프라인 진행이 이어집니다. 왕국 성장은 실제 공부 성과에 비례합니다.',
-      stats: [['STATUS', '잠김'], ['BUILDINGS', '0 / 4'], ['RESIDENTS', '0']],
+      stats: [['BUILDINGS', '0 / 4'], ['RESIDENTS', '0'], ['STATUS', '준비 중']],
       unlock: 'Phase 5 · 왕국 건설 & 오프라인 생산'
     },
     {
       id: 'rpg', phase: 6, name: 'RPG ASCENSION', sub: 'Character Progression', glyph: '🗡️',
       ga1: 'rgba(245,193,90,.30)', ga2: 'rgba(255,122,156,.26)', energy: 10,
       desc: '캐릭터 커스터마이즈, 장비·의상, 펫, 스킬, 퀘스트, 업적 수집. 공부가 캐릭터 성장으로 직결됩니다. 딥 포커스 퀘스트 1회에 에너지 10.',
-      stats: [['ENERGY', '10 / 회'], ['SKILLS', '0'], ['OUTFITS', '0']],
+      stats: [['SKILLS', '0'], ['OUTFITS', '0'], ['STATUS', '준비 중']],
       unlock: 'Phase 6 · 캐릭터 성장 & 장비 시스템'
     }
   ];
 
   function renderGames() {
     renderChrome();
+    const gd = gameData();
     $('gamesEnergy').textContent = fmt(state.profile.energy);
     const wrap = $('gamesHub');
     wrap.innerHTML = '';
     GAMES.forEach(function (g) {
       const d = document.createElement('div');
       d.className = 'card hub-card';
+      if (g.playable) {
+        const freeLeft = gd.freeDay === dayKey() ? 0 : 1;
+        d.innerHTML =
+          '<div class="hub-top" style="--ga1:' + g.ga1 + ';--ga2:' + g.ga2 + '">' +
+          '<canvas class="hub-preview"></canvas>' +
+          '<div class="hub-badge"><span class="badge play">PHASE ' + g.phase + '</span><span class="badge play">PLAYABLE</span></div>' +
+          '<div class="hub-overlay"></div>' +
+          '<div class="hub-name"><h3>' + g.name + '</h3><p>' + g.sub + '</p></div></div>' +
+          '<div class="hub-body"><p class="hub-desc">' + g.desc + '</p>' +
+          '<div class="hub-stats">' +
+            '<span class="hub-stat">BEST <b>' + fmt(gd.best) + '</b></span>' +
+            '<span class="hub-stat">RUNS <b>' + fmt(gd.plays) + '</b></span>' +
+            '<span class="hub-stat">ENERGY <b>' + g.energy + '</b> / 회</span>' +
+          '</div>' +
+          '<div class="hub-play"><button class="btn btn-primary" id="dodgePlay">PLAY</button>' +
+            '<span class="hub-live"><i></i>' + (freeLeft ? '무료 1회 가능' : '바로 플레이') + '</span></div>' +
+          '</div>';
+        wrap.appendChild(d);
+        const btn = d.querySelector('#dodgePlay');
+        btn.addEventListener('click', openDodge);
+        const pv = d.querySelector('.hub-preview');
+        if (window.DODGE && pv) { try { window.DODGE.preview(pv); } catch (e) {} }
+        return;
+      }
       d.innerHTML =
         '<div class="hub-top" style="--ga1:' + g.ga1 + ';--ga2:' + g.ga2 + '">' +
-        '<div class="hub-badge"><span class="badge lock">PHASE ' + g.phase + '</span><span class="badge">LOCKED</span></div>' +
+        '<div class="hub-badge"><span class="badge lock">PHASE ' + g.phase + '</span><span class="badge">COMING SOON</span></div>' +
         '<div class="hub-glyph">' + g.glyph + '</div><div class="hub-overlay"></div>' +
         '<div class="hub-name"><h3>' + g.name + '</h3><p>' + g.sub + '</p></div></div>' +
         '<div class="hub-body"><p class="hub-desc">' + g.desc + '</p>' +
-        '<div class="hub-stats">' + g.stats.map(function (s) { return '<span class="hub-stat">' + s[0] + ' <b>' + s[1] + '</b></span>'; }).join('') + '</div>' +
-        '<div class="integ"><div class="integ-label"><span>통합 진행도</span><span>0%</span></div><div class="integ-track"><div class="integ-fill" style="width:0%"></div></div></div>' +
+        '<div class="hub-stats">' + (g.stats || []).map(function (s) { return '<span class="hub-stat">' + s[0] + ' <b>' + s[1] + '</b></span>'; }).join('') + '</div>' +
         '<div class="hub-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="10.5" width="14" height="9" rx="2"/><path d="M8.4 10.5V8a3.6 3.6 0 0 1 7.2 0v2.5"/></svg>' +
-        '<span>' + g.unlock + ' · 아직 플레이할 수 없습니다. Phase 1·2 공부 기록과 보유 자원은 그대로 이어집니다.</span></div>' +
+        '<span>준비 중입니다 · ' + g.unlock + '. 지금 모은 코인·XP·에너지는 그대로 이어집니다.</span></div>' +
         '</div>';
       wrap.appendChild(d);
     });

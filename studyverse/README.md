@@ -1,9 +1,11 @@
-# STUDYVERSE — Phase 1 · 2
+# STUDYVERSE — Phase 1 · 2 · 4
 
 실제 공부 시간이 게임 속 세계를 성장시키는 프리미엄 학습 게임(PWA).
-이 폴더는 **Phase 1(메인 UI·5탭 내비게이션)** 과 **Phase 2(공부 타이머·통합 보상 경제·localStorage 영속성)** 구현입니다.
+이 폴더는 **Phase 1(메인 UI·5탭 내비게이션)**, **Phase 2(공부 타이머·통합 보상 경제·localStorage 영속성)**,
+**Phase 4(Dodge Runner 엔드리스 러너 + 경제 연동)** 구현입니다.
 
 - 앱: https://sunksj1121-lab.github.io/Tom-s-office/studyverse/
+- 게임: 앱 → GAMES 탭 → **DODGE RUNNER → PLAY** (홈의 게임 카드에서도 바로 실행)
 - 폰 홈 화면에 추가하면 standalone 앱으로 열립니다(다크 테마 `#0b0f1a`).
 
 ## 화면
@@ -11,9 +13,28 @@
 |---|---|
 | **Home** | 아바타·레벨·XP 바, 코인/에너지/연속일, 오늘 목표 링, 일일 미션 3종, 목표 보상, 게임 카드, 주간 막대 차트 |
 | **Study** | 25분·50분·커스텀 타이머(시작/일시정지/재개/완료/취소), 과목 선택·추가, 오늘·주간 통계, 세션 히스토리, 보상 규칙 |
-| **Games** | Dodge Runner · Idle Kingdom · RPG 허브. Phase 4–6 **오픈 예정** 상태와 에너지 비용만 표시(미완성 게임을 플레이 가능한 척하지 않음) |
+| **Games** | **Dodge Runner(플레이 가능)** + Idle Kingdom·RPG 허브는 COMING SOON 상태 |
 | **Kingdom** | Phase 5 연동 대기 상태, 누적 공부 기반 개발 진행도 프리뷰 |
 | **Profile** | 아바타, 레벨/XP, 자원, 업적 8종, 일일·주간 목표, 보상 수치, 효과음, 이름, 백업/복원/초기화 |
+
+## Dodge Runner (Phase 4)
+3레인 엔드리스 피하기 러너. HTML5 Canvas 2D, 60fps(requestAnimationFrame + 가변 dt), 의존성 없음.
+
+- **장애물 테마**: 😴 졸음 · 📱 폰 알림 · 🎮 딴짓 · 🍜 야식 (홀로그램 패널이 1~2레인을 막습니다)
+- **아이템**: 🪙 코인(콤보), 🧲 자석(8초 코인 흡인), 🛡️ 실드(6.5초 무적)
+- **콤보/FEVER**: 코인·회피로 콤보가 쌓이고 12 도달 시 FEVER 7.2초(점수 2.4배, 코인 2배)
+- **대시**: Space 또는 우측 하단 DASH 버튼, 쿨다운 5초(0.42초 무적 돌진), 화면 흔들림·파티클
+- **난이도**: 시간에 따라 속도 4.9 → 13.2, 스폰 간격 축소
+- **조작**: PC ←/→·A/D 이동, Space 대시, Esc 일시정지 / 모바일 탭(좌·우 절반) 또는 스와이프, 중앙 탭 = 대시
+- **사운드**: Web Audio 합성음(코인·대시·피버·피격), HUD 음소거 토글이 앱 설정과 연동
+- **일시정지**: 화면을 벗어나면 자동 일시정지, 이어서 달리기/그만 두기
+
+## 게임 경제
+- 1회 플레이 **에너지 5** 소모. 신규 유저 초기 에너지 **50**.
+- 에너지가 부족하면 ① **런칭 보너스 +30 에너지**(1회, 계정당) ② **일일 무료 플레이 1회** 순서로 즉시 플레이 가능.
+- 게임 종료 시 **코인 = 획득 코인 + 점수/120(최대 60)**, **XP = 점수/60 + 피버 보너스(최대 25)** 가 메인 계정에 합산되고 즉시 저장됩니다.
+- 최고 기록(Best)·플레이 횟수·누적 획득량은 `studyverse.v1`의 `game` 필드에 영속화됩니다.
+- 게임 오버 카드: 점수, 최고 기록(NEW RECORD), 획득 코인/XP, 남은 에너지, 생존 시간·최고 콤보·가장 많이 피한 장애물, 다시 하기/나가기.
 
 ## 보상 규칙 (Profile에서 조정 가능)
 - 25분 이상 검증: **25C · 25XP · 10E**
@@ -31,18 +52,19 @@
 - 서버 검증은 Phase 3에서 추가됩니다.
 
 ## 데이터
-- `localStorage` 키: `studyverse.v1` (프로필·세션·일일/주간 통계·미션 수령 상태)
+- `localStorage` 키: `studyverse.v1` (프로필·세션·일일/주간 통계·미션 수령 상태·게임 기록)
 - Profile → 데이터 백업(JSON 내보내기) / 복원 / 전체 초기화
 
 ## 구조
 ```
 studyverse/
   index.html      화면 마크업
-  styles.css      다크 3D 게임 로비 UI
-  app.js          상태·타이머·보상·렌더링 (의존성 없음)
+  styles.css      다크 3D 게임 로비 UI + 아케이드 레이어
+  app.js          상태·타이머·보상·렌더·게임 경제 브리지 (의존성 없음)
+  dodge.js        Dodge Runner 엔진 (Canvas 2D · Web Audio · 입력)
   manifest.json   PWA 매니페스트
   sw.js           서비스 워커(오프라인 캐시, network-first)
   icons/          앱 아이콘 192·512·maskable·apple
 ```
 
-다음 단계: Phase 3 계정 동기화 → Phase 4 Dodge Runner → Phase 5 Idle Kingdom → Phase 6 RPG.
+다음 단계: Phase 3 계정 동기화 → Phase 5 Idle Kingdom → Phase 6 RPG.
