@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-03 05:49 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-03 06:46 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,12 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
-{id:"beijing",cat:"diplo",place:"베이징 · 톈진",lat:39.9042,lng:116.4074,time:"12/3 00:50",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261203001200009",hot:1,
- head:"김정은, 中 톈진서 귀국길 오른 듯…첫 국빈방중 마무리",
- sum:"시진핑 주석과의 정상회담 및 오찬을 마친 뒤 톈진으로 이동했던 김정은 위원장이 전용열차로 귀국길에 오른 것으로 보입니다. 첫 국빈방중을 마치면서 일대 열차 지연과 교통 통제도 순차 해제됐습니다."},
-{id:"beirut",cat:"conflict",place:"베이루트",lat:33.8938,lng:35.5018,time:"12/2 04:28",src:"연합뉴스 · 알자지라",url:"https://www.yna.co.kr/view/AKR20261202006700079",hot:1,
- head:"헤즈볼라, ‘폭발물 밀수’ 특별재판 회부에 반발…베이루트 마비",
- sum:"레바논 내각이 헤즈볼라 폭발물 밀반입 사건을 단심제 국가안보 특별재판부에 넘기자 지지자들이 도로와 공항 진입로를 점거했습니다. 충돌 과정에서 레바논 군인 1명이 사망해 무장해제 갈등이 고조되고 있습니다."},
+{id:"beijing",cat:"diplo",place:"베이징 · 톈진",lat:39.9042,lng:116.4074,time:"12/3 06:12",src:"연합뉴스 · YTN",url:"https://www.ytn.co.kr/_ln/0104_202612030545572602",hot:1,
+ head:"김정은 톈진 시찰 뒤 귀국…美 “트럼프, 북미회담 간절하진 않지만 용의”",
+ sum:"김정은 위원장이 시진핑 주석과 오찬·중앙당교 방문 뒤 톈진 시찰을 거쳐 귀국길에 올랐습니다. 루비오 미 국무장관은 “트럼프 대통령이 회담에 절박하진 않지만 기회가 오면 만날 의향이 있다”며 선을 그었습니다."},
+{id:"gaza",cat:"conflict",place:"가자",lat:31.5017,lng:34.4668,time:"12/3 05:54",src:"ABC News",url:"https://www.abc.net.au/news/2026-12-03/gaza-palestine-floods-displacement-camps-hospital-tents/107454798",hot:1,
+ head:"가자 폭우에 피란민 텐트 2만여 동·병원 병동 침수…겨울 구호 난항",
+ sum:"휴전 1년 넘게 이어지는 가자지구에 폭우와 강풍이 덮쳐 피란민 텐트 2만여 동과 병원 병동·학교가 침수됐습니다. 국제사회는 이스라엘에 겨울용 임시 거처와 구호물자 반입 확대를 압박하고 있습니다."},
 {id:"siliconvalley",cat:"tech",place:"미국 · 실리콘밸리",lat:37.3875,lng:-122.0575,time:"12/2 10:48",src:"연합뉴스 · 로이터",url:"https://www.yna.co.kr/view/AKR20261202080000009",hot:1,
  head:"미 하원, 발전소·데이터센터 ‘인허가 단축법’ 가결…트럼프 서명만 남아",
  sum:"미 연방하원이 발전소·송전선·데이터센터 승인 절차를 간소화하는 BAAJA 법안을 찬성 249표로 가결했습니다. 인허가 병목이 완화되는 대신 빅테크가 향후 10년간 약 350억 달러의 송전망 구축비를 직접 부담하게 됩니다."},
@@ -444,15 +444,15 @@ const NEWS = [
 {id:"tallinn",cat:"sec",place:"탈린",lat:59.4370,lng:24.7536,time:"12/2 08:52",src:"Reuters",url:"https://www.devdiscourse.com/article/international/4014919-reuters-world-news-summary",hot:1,
  head:"에스토니아, 사보타주 의혹에 러 남부 국경 6개월 완전 봉쇄",
  sum:"에스토니아군이 방산기업 사보타주 공격 배후로 러시아를 지목한 뒤 영하의 날씨 속에 남부 러시아 국경에 콘크리트 블록과 철조망을 설치했습니다. 국경 폐쇄는 최소 6개월간 유지됩니다."},
-{id:"kyiv",cat:"conflict",place:"키이우 · 하르키우",lat:50.4501,lng:30.5234,time:"12/3 04:46",src:"AP · The Guardian",url:"https://www.theguardian.com/world/2026/dec/02/germany-rejects-call-nato-shoot-down-russian-missiles-over-ukraine",hot:1,
- head:"러시아, 키이우 주독일 대사관 인근·하르키우 공습…총 14명 사망",
- sum:"러시아군 드론 공습이 키이우 독일 대사관 입구 인근을 타격해 8명이 숨졌고, 하르키우 버스터미널 미사일 공습으로도 6명이 사망해 하루 새 우크라이나 양대 도시에서 14명이 숨졌습니다. 폴란드는 나토에 영공 밖 러 미사일 요격을 요청했습니다."},
-{id:"madrid",cat:"diplo",place:"마드리드",lat:40.4168,lng:-3.7038,time:"12/2 08:00",src:"The Guardian · BBC",url:"https://www.theonlinecitizen.com/2026/12/02/spain-s-right-wins-majority-as-sanchez-quits-with-vox-poised-to-enter-government",hot:1,
- head:"스페인 총선 우파 PP·극우 복스 184석 과반…산체스 8년 집권 막 내려",
- sum:"스페인 총선에서 국민당(PP) 132석과 극우 복스(Vox) 52석이 합계 184석으로 과반을 확보해 산체스 총리가 대표직 사퇴를 선언했습니다. 1975년 프랑코 사후 처음으로 극우 정당의 중앙정부 연정 참여가 가시화됐습니다."},
-{id:"hormuz",cat:"conflict",place:"호르무즈 해협 · 테헤란",lat:26.5667,lng:56.2500,time:"12/2 05:51",src:"연합뉴스 · 로이터",url:"https://www.yna.co.kr/view/AKR20261202009100072",hot:1,
- head:"호르무즈 유조선 3척 기뢰 피격에 유가 5% 급등…WTI $86.41",
- sum:"호르무즈 해협에서 유조선 3척이 기뢰에 피격되고 사우디가 리야드·동부주 향한 후티 순항미사일 2기·드론 6대를 요격하며 국제유가가 5% 가까이 급등했습니다. 트럼프 대통령도 이란과 합의를 원치 않는다고 못 박았습니다."},
+{id:"kyiv",cat:"conflict",place:"키이우 · 하르키우",lat:50.4501,lng:30.5234,time:"12/3 05:57",src:"AFP",url:"https://www.afp.com/en/russian-strikes-ukraine-leave-24-dead-german-embassy-hit",hot:1,
+ head:"러시아 우크라 전역 공습 사망자 24명으로 증가…독일 대사관도 파손",
+ sum:"러시아군 드론·미사일 공습으로 키이우 10명·하르키우 6명 등 우크라이나 전역에서 최소 24명이 숨졌습니다. 키이우 주재 독일 대사관 창문이 파손되자 독일 외무장관은 “푸틴의 이중성”을 강하게 규탄했습니다."},
+{id:"damascus",cat:"diplo",place:"다마스쿠스",lat:33.5138,lng:36.2765,time:"12/3 05:22",src:"Al Jazeera · Reuters",url:"https://www.aljazeera.com/news/2026/12/2/trump-administration-clears-syria-to-receive-military-assistance",hot:1,
+ head:"트럼프 행정부, 시리아에 美 군사 원조 자격 공식 부여",
+ sum:"트럼프 대통령이 시리아에 미국 방산물자·군사 지원을 제공할 법적 요건을 충족했다고 공식 선언했습니다. 아사드 정권 붕괴와 미군 철수 이후 대테러 협력 등을 명분으로 1979년 제재를 대폭 완화한 조치입니다."},
+{id:"hormuz",cat:"conflict",place:"호르무즈 해협 · 테헤란",lat:26.5667,lng:56.2500,time:"12/3 06:20",src:"Reuters · JPost",url:"https://www.jpost.com/middle-east/iran-news/article-916911",hot:1,
+ head:"이란군 총참모장 “에너지 시설 공격 시 중동 모든 원유 터미널 파괴”",
+ sum:"알리 압돌라히 이란군 총참모장은 이란 발전소·정유소가 타격받으면 “역내 원유 터미널을 모두 파괴해 호르무즈 해협을 봉쇄할 필요조차 없게 만들겠다”고 경고했습니다. 이란 외무부도 미군 항구 봉쇄에 자위권을 시사했습니다."},
 {id:"taipei",cat:"diplo",place:"타이베이",lat:25.0330,lng:121.5654,time:"12/2 08:52",src:"Reuters",url:"https://www.devdiscourse.com/article/international/4014919-reuters-world-news-summary",hot:0,
  head:"美 국무부 “대만, 중국 협박 없이 민주주의 행사해야”…지방선거 축하",
  sum:"미국 국무부가 대만 지방선거에서 여당 민진당이 시·현 장악 지역을 두 배로 늘린 결과를 축하하며, 대만인이 중국의 압박과 협박 없이 민주적 권리를 행사할 수 있어야 한다고 밝혔습니다."},
