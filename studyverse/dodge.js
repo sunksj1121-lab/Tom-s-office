@@ -869,7 +869,7 @@
     // lane dashes
     var dashSpan = 2.1, dashLen = 0.95;
     var doff = game.scroll % dashSpan;
-    c.fillStyle = 'rgba(154,244,255,.30)';
+    c.fillStyle = 'rgba(154,244,255,.42)';
     for (var d = 0; d < 2; d++) {
       var lx = d === 0 ? -LANE / 2 : LANE / 2;
       for (var z2 = Z_GONE + (dashSpan - doff); z2 < Z_FAR; z2 += dashSpan) {
@@ -896,11 +896,11 @@
         var y0 = horizon + k;
         var hgt = 0.52 * k;
         var a = clamp(1 - z3 / 26, 0.06, 0.75);
-        c.strokeStyle = 'rgba(154,244,255,' + (a * 0.55).toFixed(3) + ')';
-        c.lineWidth = Math.max(1, 0.035 * k);
+        c.strokeStyle = 'rgba(154,244,255,' + (a * 0.5).toFixed(3) + ')';
+        c.lineWidth = Math.max(1, 0.018 * k);
         c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y0 - hgt); c.stroke();
         c.fillStyle = 'rgba(154,244,255,' + (a * 0.8).toFixed(3) + ')';
-        c.beginPath(); c.arc(x, y0 - hgt, Math.max(1.4, 0.05 * k), 0, 6.2832); c.fill();
+        c.beginPath(); c.arc(x, y0 - hgt, Math.max(1.2, 0.035 * k), 0, 6.2832); c.fill();
       }
     }
   }
@@ -909,9 +909,9 @@
     var k = kAt(o.z);
     var x = W / 2 + o.lane * k;
     var yg = horizon + k;
-    var w = 0.205 * k, hgt = 0.265 * k;
-    var bob = Math.sin(game.runPhase * 3 + o.phase) * hgt * 0.06;
-    var cy = yg - hgt * 0.72 - bob;
+    var w = 0.19 * k, hgt = 0.235 * k;
+    var bob = Math.sin(game.runPhase * 3 + o.phase) * hgt * 0.05;
+    var cy = yg - hgt * 0.74 - bob;
     var alpha = clamp((Z_FAR - o.z) / 3.4, 0, 1);
     var t = o.type;
 
@@ -926,31 +926,30 @@
     // base ring
     var pr = 0.6 + 0.4 * Math.sin(game.runPhase * 6 + o.phase);
     c.strokeStyle = t.c1;
-    c.globalAlpha = alpha * 0.35 * pr;
-    c.lineWidth = Math.max(1, k * 0.012);
+    c.globalAlpha = alpha * 0.32 * pr;
+    c.lineWidth = Math.max(1, k * 0.010);
     c.beginPath();
-    c.ellipse(x, yg - 1, w * 0.62, w * 0.21, 0, 0, 6.2832);
+    c.ellipse(x, yg - 1, w * 0.64, w * 0.21, 0, 0, 6.2832);
     c.stroke();
     c.globalAlpha = alpha;
 
-    // holo panel
-    var r = Math.max(3, w * 0.16);
+    // holo card
+    var r = Math.max(3, w * 0.18);
     roundRect(c, x - w / 2, cy - hgt / 2, w, hgt, r);
-    c.fillStyle = hexA(t.c2, 0.30);
+    c.fillStyle = 'rgba(8,13,24,.82)';
     c.fill();
-    c.lineWidth = Math.max(1.2, k * 0.011);
-    c.strokeStyle = hexA(t.c1, 0.95);
+    c.lineWidth = Math.max(2.2, k * 0.016);
+    c.strokeStyle = hexA(t.c1, 0.14);
     c.stroke();
-    c.lineWidth = Math.max(2.4, k * 0.022);
-    c.strokeStyle = hexA(t.c1, 0.16);
+    c.lineWidth = Math.max(1.2, k * 0.008);
+    c.strokeStyle = hexA(t.c1, 0.95);
     c.stroke();
 
     // glyph
-    c.globalAlpha = alpha;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.font = Math.round(Math.min(hgt * 1.55, k * 0.19)) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-    c.fillText(t.glyph, x, cy + hgt * 0.02);
+    c.font = Math.round(Math.min(hgt * 1.05, 62)) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    c.fillText(t.glyph, x, cy + hgt * 0.01);
     c.globalAlpha = 1;
   }
 
