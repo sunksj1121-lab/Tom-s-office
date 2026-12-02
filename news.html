@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-02 11:47 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-03 04:48 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,9 +423,9 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
-{id:"beijing",cat:"diplo",place:"베이징",lat:39.9042,lng:116.4074,time:"12/2 09:02",src:"연합뉴스 · 조선중앙통신",url:"https://www.yna.co.kr/view/AKR20261202018851504",hot:1,
- head:"북중 정상 “주권·안보 공동 수호” 합의…비핵화 언급은 빠져",
- sum:"시진핑 주석과 김정은 위원장이 베이징 정상회담에서 전략적 소통 강화와 주권·안보 공동 수호에 합의했다고 조선중앙통신이 보도했습니다. 양측 모두 비핵화 언급을 빼면서 북한 핵보유 묵인 해석이 나옵니다."},
+{id:"beijing",cat:"diplo",place:"베이징 · 톈진",lat:39.9042,lng:116.4074,time:"12/3 00:16",src:"연합뉴스",url:"https://www.yna.co.kr/view/MYH20261203000200038",hot:1,
+ head:"김정은, 베이징·톈진 일정 마치고 귀국길…일대 열차 지연",
+ sum:"시진핑 주석과 오찬을 마친 뒤 톈진으로 이동했던 김정은 위원장이 밤사이 귀국길에 오르면서 일대 열차가 지연됐습니다. 톈진 호텔 예약이 재개되고 주변 교통 통제도 해제되면서 방중 일정 마무리 수순에 들어갔습니다."},
 {id:"beirut",cat:"conflict",place:"베이루트",lat:33.8938,lng:35.5018,time:"12/2 04:28",src:"연합뉴스 · 알자지라",url:"https://www.yna.co.kr/view/AKR20261202006700079",hot:1,
  head:"헤즈볼라, ‘폭발물 밀수’ 특별재판 회부에 반발…베이루트 마비",
  sum:"레바논 내각이 헤즈볼라 폭발물 밀반입 사건을 단심제 국가안보 특별재판부에 넘기자 지지자들이 도로와 공항 진입로를 점거했습니다. 충돌 과정에서 레바논 군인 1명이 사망해 무장해제 갈등이 고조되고 있습니다."},
@@ -438,15 +438,15 @@ const NEWS = [
 {id:"riyadh",cat:"sec",place:"리야드",lat:24.7136,lng:46.6753,time:"12/2 09:00",src:"Al Jazeera",url:"https://www.aljazeera.com/news/liveblog/2026/12/2/iran-war-live-saudi-arabia-qatar-sign-defence-pact-for-joint-coordination",hot:1,
  head:"사우디아라비아·카타르, 이란전 긴장 속 공동 방위 협정 체결",
  sum:"이란과 미국·이스라엘 간 무력 충돌 및 후티 공습이 이어지는 가운데 사우디아라비아와 카타르가 방위 협정을 맺었습니다. 카타르 국방장관은 양국 방위 파트너십과 합동 대응 체계가 한층 공고해질 것이라고 밝혔습니다."},
-{id:"paris",cat:"econ",place:"파리 · 브뤼셀",lat:48.8566,lng:2.3522,time:"12/2 02:54",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261202004800085?section=international%2Fcorrespondents%2Findex",hot:1,
- head:"프랑스, EU ‘유럽산 우대’ 법안에 韓·日 포함 반대…저지 경고",
- sum:"세바스티앵 마르탱 프랑스 산업장관이 아일랜드 의장국의 산업가속화법 수정안에 한국·일본 자동차 부품이 포함되면 반대표를 던지겠다고 밝혔습니다. EU 내 소수 차단 세력을 결집해 법안을 막을 수 있다고 경고했습니다."},
+{id:"omaha",cat:"econ",place:"미국 · 오마하",lat:41.2565,lng:-95.9345,time:"12/2 20:34",src:"연합뉴스",url:"https://www.yna.co.kr/view/MYH20261202024400038",hot:1,
+ head:"‘투자의 전설’ 워런 버핏 버크셔 명예회장 별세…향년 96세",
+ sum:"‘오마하의 현인’으로 불리며 가치투자의 시대를 이끈 워런 버핏 버크셔 해서웨이 명예회장이 향년 96세로 별세했습니다. 글로벌 금융시장과 빅테크·재계 인사들의 추모가 이어지고 있습니다."},
 {id:"tallinn",cat:"sec",place:"탈린",lat:59.4370,lng:24.7536,time:"12/2 08:52",src:"Reuters",url:"https://www.devdiscourse.com/article/international/4014919-reuters-world-news-summary",hot:1,
  head:"에스토니아, 사보타주 의혹에 러 남부 국경 6개월 완전 봉쇄",
  sum:"에스토니아군이 방산기업 사보타주 공격 배후로 러시아를 지목한 뒤 영하의 날씨 속에 남부 러시아 국경에 콘크리트 블록과 철조망을 설치했습니다. 국경 폐쇄는 최소 6개월간 유지됩니다."},
-{id:"kyiv",cat:"conflict",place:"키이우",lat:50.4501,lng:30.5234,time:"12/2 11:44",src:"Xinhua · 키이우시",url:"https://english.news.cn/20261202/cd611d7cdde64b8db23d6cb37598c613/c.html",hot:1,
- head:"러시아 드론·탄도미사일 키이우 공습…4명 사망·20명 부상",
- sum:"러시아군이 우크라이나 수도 키이우를 겨냥해 드론과 탄도미사일 공습을 감행해 최소 4명이 숨지고 20명이 다쳤습니다. 키이우 시장은 아파트와 행정·의료·교육시설이 파손됐다고 밝혔습니다."},
+{id:"kyiv",cat:"conflict",place:"키이우",lat:50.4501,lng:30.5234,time:"12/3 02:12",src:"The Guardian",url:"https://www.theguardian.com/world/2026/dec/02/germany-rejects-call-nato-shoot-down-russian-missiles-over-ukraine",hot:1,
+ head:"러 샤헤드 드론, 키이우 주독일 대사관 인근 타격…8명 사망·34명 부상",
+ sum:"러시아군의 대대적인 샤헤드 드론 공습으로 키이우 내 독일 대사관 입구 인근이 파손되고 최소 8명이 숨졌습니다. 전날 영국 대사관저 파편 피해에 이어 서방 외교공관 인근 피격이 잇따르고 있습니다."},
 {id:"madrid",cat:"diplo",place:"마드리드",lat:40.4168,lng:-3.7038,time:"12/2 08:00",src:"The Guardian · BBC",url:"https://www.theonlinecitizen.com/2026/12/02/spain-s-right-wins-majority-as-sanchez-quits-with-vox-poised-to-enter-government",hot:1,
  head:"스페인 총선 우파 PP·극우 복스 184석 과반…산체스 8년 집권 막 내려",
  sum:"스페인 총선에서 국민당(PP) 132석과 극우 복스(Vox) 52석이 합계 184석으로 과반을 확보해 산체스 총리가 대표직 사퇴를 선언했습니다. 1975년 프랑코 사후 처음으로 극우 정당의 중앙정부 연정 참여가 가시화됐습니다."},
@@ -456,12 +456,12 @@ const NEWS = [
 {id:"taipei",cat:"diplo",place:"타이베이",lat:25.0330,lng:121.5654,time:"12/2 08:52",src:"Reuters",url:"https://www.devdiscourse.com/article/international/4014919-reuters-world-news-summary",hot:0,
  head:"美 국무부 “대만, 중국 협박 없이 민주주의 행사해야”…지방선거 축하",
  sum:"미국 국무부가 대만 지방선거에서 여당 민진당이 시·현 장악 지역을 두 배로 늘린 결과를 축하하며, 대만인이 중국의 압박과 협박 없이 민주적 권리를 행사할 수 있어야 한다고 밝혔습니다."},
-{id:"brussels",cat:"sec",place:"브뤼셀",lat:50.8503,lng:4.3517,time:"12/2 06:20",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261202011200071?section=international%2Fcorrespondents%2Findex",hot:1,
- head:"루비오 “유럽 주둔 미군 감축·재배치 검토 결과 곧 나올 것”",
- sum:"루비오 미 국무장관이 나토 회의 출국 전 8만 명 규모 유럽 주둔 미군 전력태세 검토 결과가 곧 나온다고 밝혔습니다. 방위비 부담과 이란전 협조 여부에 따른 감축·재배치는 주한미군 조정에도 시사점을 줄 전망입니다."},
-{id:"ankara",cat:"diplo",place:"앙카라 · 워싱턴",lat:39.9334,lng:32.8597,time:"12/2 04:58",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261202006600071",hot:1,
- head:"트럼프 “한중일 생산시 엄청난 관세”…튀르키예 S-400 폐기·아제르 제재 해제",
- sum:"트럼프 대통령이 백악관에서 한중일 생산품에 대한 고율 관세 효과를 재차 강조했습니다. 동시에 튀르키예가 러시아제 S-400 폐기에 합의해 F-35 판매가 가능해졌으며 아제르바이잔 30년 제재도 영구 해제에 착수했다고 밝혔습니다."}
+{id:"brussels",cat:"sec",place:"브뤼셀",lat:50.8503,lng:4.3517,time:"12/3 02:20",src:"연합뉴스",url:"https://news.nate.com/view/20261203n00823",hot:1,
+ head:"루비오 “유럽 미군 태세 변경은 나토 현대화…놀랄 일 없을 것”",
+ sum:"나토 외교장관회의 참석차 브뤼셀을 찾은 루비오 미 국무장관은 유럽 주둔 미군 태세 검토가 나토 약화나 철수가 아니라고 밝혔습니다. 부유한 동맹국들이 재래식 방어 책임을 더 맡는 방향으로 협의 중이라고 강조했습니다."},
+{id:"abudhabi",cat:"diplo",place:"아부다비 · 카르툼",lat:24.4539,lng:54.3773,time:"12/3 04:10",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261202176451079?section=international%2Fmiddleeast-africa",hot:1,
+ head:"UAE, 수단 내전 중재 ‘쿼드’ 전격 탈퇴…“평화 해법 이견”",
+ sum:"아랍에미리트(UAE)가 미국·사우디·이집트와 함께 참여하던 수단 내전 4자 중재 협의체 ‘쿼드’에서 즉각 탈퇴를 선언했습니다. 준군사조직 RSF 지원 의혹 속에 핵심 중재국이 빠지면서 수단 평화 협상이 난항을 겪게 됐습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
