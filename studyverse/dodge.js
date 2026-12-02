@@ -419,7 +419,7 @@
     game.state = 'crash';
     game.crashT = 0.55;
     shake = 16;
-    flash = 0.7;
+    flash = 0.5;
     flashColor = '255,98,114';
     Sound.hit();
     for (var i = 0; i < 26; i++) {
@@ -1266,7 +1266,7 @@
 
     // hit flash
     if (flash > 0.01) {
-      c.fillStyle = 'rgba(' + flashColor + ',' + (flash * 0.55).toFixed(3) + ')';
+      c.fillStyle = 'rgba(' + flashColor + ',' + (flash * 0.42).toFixed(3) + ')';
       c.fillRect(0, 0, W, H);
     }
 
