@@ -762,9 +762,9 @@ body.dodge-open .app,body.dodge-open .world,body.dodge-open .aurora{display:none
 .dgain .c1 b{color:var(--gold-2)}
 .dgain .c2 b{color:var(--cyan-2)}
 .dgain .c3 b{color:var(--emerald-2)}
-.dmeta{font-size:10px;color:var(--muted);line-height:1.6;padding:9px 10px;border-radius:10px;background:rgba(0,0,0,.28);
-  border:1px solid rgba(255,255,255,.06)}
-.dmeta b{color:#e6eeff}
+.dmeta{font-size:10.5px;color:#b9c7e4;line-height:1.5;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.32);
+  border:1px solid rgba(255,255,255,.08)}
+.dmeta b{color:#fff}
 .dlevel{margin-top:9px;font-family:var(--font-display);font-size:11px;letter-spacing:.16em;font-weight:700;color:var(--gold-2)}
 .dacts{display:flex;gap:8px;margin-top:15px}
 .dbtn{flex:1;padding:13px 10px;border-radius:14px;font-size:13px;font-weight:800;letter-spacing:.02em;

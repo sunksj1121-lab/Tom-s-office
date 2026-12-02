@@ -322,7 +322,7 @@
         '<div><b>' + COST + '</b><span>ENERGY</span></div>' +
       '</div>' +
       '<button class="dplay" id="dPlay">' + svgIcon(ICON.play, 2) +
-        '<span>PLAY</span><small>' + (canPay ? '⚡ ' + COST : (freeLeft > 0 ? '무료 1회' : '⚡ ' + COST)) + '</small></button>' +
+        '<span>PLAY</span><small>' + (canPay ? '⚡ ' + COST : (!st.launchBonus ? '보너스 +30' : (freeLeft > 0 ? '무료 1회' : '⚡ ' + COST))) + '</small></button>' +
       '<div class="dkeys"><span><i>←</i><i>→</i> 레인 이동</span><span><i>SPACE</i> 대시</span><span><i>터치</i> 스와이프</span></div>' +
       '<div class="dnote' + noteCls + '">' + note + '</div>' +
       '<div class="dwallet"><span>⚡ ' + fmt(energy) + '</span><span>🪙 ' + fmt(st.coins || 0) + '</span></div>';
@@ -356,11 +356,6 @@
     ui.overIn.querySelector('#dOut').addEventListener('click', function () { Sound.ui(); quit(); });
     ui.overIn.querySelector('#dAgain').addEventListener('click', function () {
       Sound.ui();
-      var st = cfg.status ? cfg.status() : {};
-      if ((st.energy || 0) < COST && !(st.freeLeft > 0) && st.launchBonus) {
-        ui.overIn.querySelector('#dAgainNote').innerHTML = '⚡ 에너지가 부족합니다 · STUDY 탭에서 충전하세요';
-        return;
-      }
       begin();
     });
     ui.over.classList.add('show');
@@ -394,15 +389,16 @@
   function begin() {
     var r = cfg.onDeduct ? cfg.onDeduct() : { ok: true };
     if (!r || !r.ok) {
-      if (r && r.message && ui.readyIn.querySelector('.dnote')) {
-        ui.readyIn.querySelector('.dnote').innerHTML = r.message;
-      }
+      var msg = (r && r.message) || '에너지가 부족합니다';
+      var liveNote = ui.over.classList.contains('show') ? ui.overIn.querySelector('#dAgainNote') : ui.readyIn.querySelector('.dnote');
+      if (liveNote) liveNote.innerHTML = msg;
       Sound.tone(180, 0.16, 'square', 0.03);
       return;
     }
     updateWallet();
-    if (r.toast) cfg.onToast && cfg.onToast(r.toast);
     game = newGame();
+    if (r.via === 'free') pop('FREE PLAY', '#7de3ff');
+    else if (r.via === 'bonus') pop('+' + (r.bonus || 30) + ' ⚡ BONUS', '#ffd76a');
     ui.ready.classList.remove('show');
     ui.over.classList.remove('show');
     ui.paused.classList.remove('show');
