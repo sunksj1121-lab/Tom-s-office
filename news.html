@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-04 04:46 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-04 05:47 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,9 +423,9 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
-{id:"tehran_islamabad",cat:"diplo",place:"테헤란 · 이슬라마바드",lat:35.6892,lng:51.3890,time:"12/3 19:30",src:"Al Jazeera · CBS",url:"https://www.cbsnews.com/live-updates/iran-war-trump-no-need-peace-deal-strait-of-hormuz-attacks-continue/",hot:1,
- head:"파키스탄 총리 내일 이란 전격 방문…이란, 겨울철 가스 생산 2/3 미복구 비상",
- sum:"미국·이란 중재에 나선 파키스탄 샤리프 총리가 4일 ECO 정상회의 참석차 이란을 방문해 페제시키안 대통령과 회담합니다. 한편 이란은 전쟁 피해 가스 생산능력 3분의 2를 복구하지 못해 겨울철 일일 4.8억㎥ 부족에 직면했습니다."},
+{id:"brussels_rubio",cat:"diplo",place:"브뤼셀 · 워싱턴",lat:50.8503,lng:4.3517,time:"12/4 05:32",src:"연합뉴스 · WSJ",url:"https://www.yna.co.kr/view/AKR20261204005800071",hot:1,
+ head:"루비오 미 국무 “러, 평화협상에 진지하지 않아”…트럼프와 엇박자 속 우크라 지원 촉구",
+ sum:"마코 루비오 미국 국무장관이 나토 외교장관회의에서 푸틴 대통령의 종전 협상 의도에 의문을 제기하며 유럽에 우크라이나 지원 강화를 촉구했습니다. 푸틴을 긍정적으로 평가해 온 트럼프 대통령의 기조와 뚜렷한 엇박자를 보였습니다."},
 {id:"odesa",cat:"conflict",place:"오데사 · 하르키우",lat:46.4825,lng:30.7233,time:"12/3 22:22",src:"Reuters · Just Security",url:"https://www.justsecurity.org/166729/early-edition-december-3-2026/",hot:1,
  head:"러 “오데사 남서 흑해서 우크라 무기 수송선 2척 타격”…하르키우 공습 9명 부상",
  sum:"러시아 국방부가 오데사 남서부 흑해 해상에서 우크라이나군 무기와 군수품을 실은 화물선 2척을 타격했다고 발표했습니다. 한편 하르키우시 공습으로 민간인 9명이 다쳤고 젤렌스키 대통령은 패트리엇 요격미사일 지원을 재차 호소했습니다."},
@@ -459,9 +459,9 @@ const NEWS = [
 {id:"yerevan",cat:"diplo",place:"예레반 · 모스크바",lat:40.1792,lng:44.4991,time:"12/3 23:26",src:"뉴스1 · Interfax",url:"https://www.fnnews.com/hotissue/5797",hot:1,
  head:"아르메니아, 자국 내 러 국경수비대 2029년까지 철수 확정…친서방 행보 가속",
  sum:"친서방 노선을 걷는 남캅카스의 옛 소련 국가 아르메니아가 튀르키예·이란 접경지에 배치된 러시아 국경수비대 병력을 2029년까지 내보내기로 했습니다. 서방과의 관계를 강화하며 러시아 군사 의존도를 줄이는 행보로 풀이됩니다."},
-{id:"copenhagen",cat:"sec",place:"코펜하겐 · 파리",lat:55.6761,lng:12.5683,time:"12/3 18:57",src:"Reuters · SBS",url:"https://news.sbs.co.kr/news/newsFlash.do?pageDate=20261203",hot:1,
- head:"덴마크, 프랑스 주도 유럽 ‘핵우산’ 공식 합류…러 위협 속 안보 결속",
- sum:"덴마크 총리실이 프랑스 주도의 유럽 핵억지력 확장 계획에 공식 참여한다고 밝혔습니다. 프레데릭센 덴마크 총리는 파리에서 마크롱 프랑스 대통령과 만나 핵억지 협력 의향서에 서명할 예정으로, 러시아 위협에 맞선 유럽의 독자 핵안보 행보가 빨라지고 있습니다."}
+{id:"tehran_icbm",cat:"sec",place:"테헤란 · 모스크바",lat:35.6892,lng:51.3890,time:"12/4 03:23",src:"글로벌이코노믹 · WSJ",url:"https://www.g-enews.com/article/Global-Biz/2026/12/2026120403204795720990b2dc5_1",hot:1,
+ head:"러시아, 이란에 ICBM 로켓 엔진 기술 지원…미 본토 사정권 위협 확대",
+ sum:"러시아 국영 우주기업 엔지니어들이 이란의 장거리 미사일 개발을 돕기 위해 소련제 RD-250 액체 로켓 엔진 기술을 제공하고 있다고 WSJ가 보도했습니다. 이란의 탄도미사일 사거리 2,000km 제한 철폐와 맞물려 확산 우려가 커지고 있습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
