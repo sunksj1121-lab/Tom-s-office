@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-04 12:46 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-04 13:47 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,9 +423,9 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
-{id:"brussels_rubio",cat:"diplo",place:"브뤼셀 · 워싱턴",lat:50.8503,lng:4.3517,time:"12/4 05:32",src:"연합뉴스 · WSJ",url:"https://www.yna.co.kr/view/AKR20261204005800071",hot:1,
- head:"루비오 미 국무 “러, 평화협상에 진지하지 않아”…트럼프와 엇박자 속 우크라 지원 촉구",
- sum:"마코 루비오 미국 국무장관이 나토 외교장관회의에서 푸틴 대통령의 종전 협상 의도에 의문을 제기하며 유럽에 우크라이나 지원 강화를 촉구했습니다. 푸틴을 긍정적으로 평가해 온 트럼프 대통령의 기조와 뚜렷한 엇박자를 보였습니다."},
+{id:"paris_shadow",cat:"diplo",place:"파리 · 런던",lat:48.8566,lng:2.3522,time:"12/4 12:49",src:"Euronews",url:"https://www.euronews.com/2026/12/04/russias-shadow-fleet-france-and-britain-rally-the-eu-and-allies-to-step-up-pressure-on-mos",hot:1,
+ head:"프랑스·영국 주도 40개국 파리 회의…러시아 ‘그림자 선단’ 차단 및 22차 제재 압박",
+ sum:"프랑스와 영국이 공동 주최한 40개국 장관급 회의가 파리에서 열려 러시아 해상 원유 수출의 약 3분의 2를 나르는 ‘그림자 선단’ 단속과 해운·보험망 차단을 논의했습니다. 프랑스는 EU 22차 대러 제재의 신속한 채택을 촉구했습니다."},
 {id:"pyongyang_bj",cat:"diplo",place:"평양 · 베이징",lat:39.0392,lng:125.7625,time:"12/4 07:30",src:"연합뉴스 · 조선중앙통신",url:"https://www.yna.co.kr/view/AKR20261204011300504",hot:1,
  head:"김정은, 방중 마치고 오늘 새벽 귀국…왕후닝 환송 속 톈진 출발",
  sum:"김정은 북한 국무위원장이 중국 국빈 방문 일정을 마치고 전날 왕후닝 정협 주석 등의 환송을 받으며 톈진에서 전용열차로 출발해 오늘 새벽 북한에 귀국했습니다. G20을 앞둔 북·중 밀착 행보가 주목됩니다."},
@@ -453,9 +453,9 @@ const NEWS = [
 {id:"seoul_jcs",cat:"sec",place:"서울 · 한반도",lat:37.5665,lng:126.9780,time:"12/4 10:17",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261204042251504",hot:1,
  head:"김규하 합참의장 후보자 “북·중·러 안보협력 심각…한미훈련 변화·중러 소통채널 모색”",
  sum:"김규하 합동참모의장 후보자가 북·중·러 군사 밀착을 매우 심각하게 주시하고 있다며 우발 충돌 방지를 위한 중·러 군사채널 모색과 한미 연합훈련 방식 변화를 언급했습니다. 전작권 전환은 합의 시 큰 제약이 없을 것이라 밝혔습니다."},
-{id:"nyc",cat:"econ",place:"뉴욕 · 워싱턴",lat:40.7128,lng:-74.0060,time:"12/4 07:12",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261204014100009",hot:1,
- head:"골드만삭스 ‘마이크론 매수’ 상향에 필라델피아 반도체지수 +3.9%…1만 선 회복",
- sum:"골드만삭스가 D램 수급 긴장을 근거로 마이크론 투자의견을 매수로 상향하자 필라델피아 반도체지수가 +3.9%(10,002.3) 급반등하며 1만 선을 되찾았습니다. 마이크론(+5.8%)과 SK하이닉스 ADR(+6.9%) 등 메모리주가 강세를 보였습니다."},
+{id:"sv_openai",cat:"econ",place:"실리콘밸리 · 뉴욕",lat:37.7749,lng:-122.4194,time:"12/4 13:15",src:"WSJ · Investing",url:"https://www.investing.com/news/stock-market-news/openai-falls-short-of-q4-revenue-targets-amid-gpt62-slowdown-wsj-5065995",hot:1,
+ head:"“오픈AI 4분기 매출 목표 20% 미달”…GPT-6.2 부진에 나스닥 선물·아시아 증시 급락",
+ sum:"WSJ는 오픈AI의 11월 말 연환산 매출이 500억 달러로 두 달째 정체되며 내부 목표를 약 20% 밑돌았다고 보도했습니다. AI 성장 둔화 우려로 나스닥100 선물(-1.9%)과 코스피·반도체주가 장중 급락 전환했습니다."},
 {id:"gaza_rafah",cat:"conflict",place:"가자 · 라파",lat:31.2969,lng:34.2435,time:"12/4 07:00",src:"VOA · Al Jazeera",url:"https://www.voakorea.com/z/2698",hot:1,
  head:"미군 사령관 “60일 내 가자 국제평화유지군 선발대 500명 라파 배치”",
  sum:"가자지구 국제평화유지 임무를 이끄는 재스퍼 제퍼스 미군 사령관이 트럼프 대통령의 평화 계획에 따라 두 달 안에 최대 500명 규모의 선발대를 가자 남부 라파 구역에 배치해 비무장화 지원을 시작한다고 밝혔습니다."},
