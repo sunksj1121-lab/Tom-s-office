@@ -1473,7 +1473,11 @@ window.__hd = {
   close: closePanel,
   state: state,
   timer: timer,
-  hand: handMode
+  hand: handMode,
+  camera: function(){ return camera; },
+  controls: function(){ return controls; },
+  world: function(){ return world; },
+  fit: applyViewport
 };
 </script>
 </body>
