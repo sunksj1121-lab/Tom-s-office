@@ -1407,7 +1407,7 @@ function animate(){
 
   /* 3D 수학 모드: 자동 회전 · 손 제스처 */
   if (math.mode === 'math' && mathReady){
-    if (math.auto && math.view === 'unit') setAngle(math.angle + dt * 34, false);
+    if (math.auto && math.view === 'unit') setAngle(math.angle + dt * 34, true);
     const mhy = handMode.on ? handTarget.yaw : 0;
     const mhp = handMode.on ? handTarget.pitch : 0;
     mathRoot.rotation.y += (mhy - mathRoot.rotation.y) * 0.07;
@@ -1904,7 +1904,10 @@ function setAngle(v, syncSlider){
   if (now - hudStamp > 110){ hudStamp = now; updateMathHUD(); }
   if (syncSlider !== false){
     const sl = $('#angle');
-    if (sl && document.activeElement !== sl) sl.value = String(Math.round(math.angle));
+    if (sl && document.activeElement !== sl){
+      const rv = String(Math.round(math.angle));
+      if (sl.value !== rv) sl.value = rv;
+    }
   }
 }
 
