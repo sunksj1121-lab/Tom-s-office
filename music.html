@@ -1112,7 +1112,7 @@ function buildPulse(){
 
 function buildWave(){
   const g = new THREE.Group();
-  const N = 64, SIZE = 15.5;
+  const N = 64, SIZE = 21;
   const geo = new THREE.PlaneGeometry(SIZE, SIZE, N, N);
   geo.rotateX(-Math.PI / 2);
   const pos = geo.attributes.position;
@@ -1129,7 +1129,7 @@ function buildWave(){
   W.geo = geo; W.base = base; W.colors = colors; W.count = pos.count; W.mesh = mesh;
 
   /* 바닥 그림자 같은 두 번째 격자 */
-  const geo2 = new THREE.PlaneGeometry(SIZE * 1.05, SIZE * 1.05, 32, 32);
+  const geo2 = new THREE.PlaneGeometry(SIZE * 1.06, SIZE * 1.06, 34, 34);
   geo2.rotateX(-Math.PI / 2);
   const pos2 = geo2.attributes.position;
   const base2 = new Float32Array(pos2.array.length);
@@ -1143,7 +1143,7 @@ function buildWave(){
   W.tGeo = geo2; W.tBase = base2;
 
   const horizon = new THREE.Mesh(
-    new THREE.TorusGeometry(SIZE * 0.51, 0.012, 6, 200),
+    new THREE.TorusGeometry(SIZE * 0.485, 0.012, 6, 220),
     themed(new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false }), 1)
   );
   horizon.rotation.x = Math.PI / 2;
@@ -1154,9 +1154,9 @@ function buildWave(){
   const N2 = 280;
   const pp = new Float32Array(N2 * 3);
   for (let i = 0; i < N2; i++){
-    pp[i * 3] = (Math.random() - 0.5) * 15;
-    pp[i * 3 + 1] = Math.random() * 4.6 + 0.1;
-    pp[i * 3 + 2] = (Math.random() - 0.5) * 15;
+    pp[i * 3] = (Math.random() - 0.5) * 20;
+    pp[i * 3 + 1] = Math.random() * 5.2 + 0.1;
+    pp[i * 3 + 2] = (Math.random() - 0.5) * 20;
   }
   const pg = new THREE.BufferGeometry();
   pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
@@ -1175,7 +1175,7 @@ function buildRing(){
   const specs = [
     { r: 2.05, tiltX: 1.18, tiltZ: 0.18, speed: 0.22, bars: 64, tube: 0.013, op: 0.5 },
     { r: 2.68, tiltX: 0.52, tiltZ: -0.42, speed: -0.16, bars: 76, tube: 0.015, op: 0.42 },
-    { r: 3.26, tiltX: 1.45, tiltZ: 0.86, speed: 0.11, bars: 84, tube: 0.011, op: 0.34 },
+    { r: 3.05, tiltX: 1.45, tiltZ: 0.86, speed: 0.11, bars: 84, tube: 0.011, op: 0.34 },
     { r: 1.48, tiltX: 0.24, tiltZ: 0.0, speed: 0.38, bars: 48, tube: 0.018, op: 0.6 }
   ];
   const barMat = themed(new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false }), 1);
@@ -1408,7 +1408,7 @@ function animateRing(t, dt){
     for (let i = 0; i < n; i++){
       const v = freqAt(i / n);
       const idle = 0.06 + 0.025 * Math.sin(t * 2.4 + ri + i * 0.3);
-      R.bars[i].scale.y = idle + v * (0.9 + ri * 0.12);
+      R.bars[i].scale.y = idle + v * (0.62 + ri * 0.08);
     }
   });
 
