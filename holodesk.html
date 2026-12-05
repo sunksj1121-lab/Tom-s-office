@@ -1149,7 +1149,7 @@ function applyViewport(){
     world.position.y = aspect < 0.72 ? 2.2 : 0;
   }
   if (controls && camera){
-    const base = aspect < 0.72 ? 24 : (aspect < 1 ? 22.5 : 19.9);
+    const base = aspect < 0.72 ? 25.5 : (aspect < 1 ? 22.5 : 19.9);
     const cur = camera.position.distanceTo(controls.target);
     if (!fitDist){
       const el = (aspect < 0.72 ? 34 : 26) * Math.PI / 180;
