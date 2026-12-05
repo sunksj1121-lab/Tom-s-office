@@ -316,6 +316,8 @@ header.top > *{pointer-events:auto}
   #hand-btn{padding:6px 9px}
   #hand-btn .hb-t{display:none}
   #cam{width:124px;bottom:auto;top:calc(58px + env(safe-area-inset-top));left:10px}
+  #toast{top:auto;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px)}
+  #toast.show{transform:translate(-50%,0)}
   #hint{bottom:calc(80px + env(safe-area-inset-bottom));font-size:10px;padding:5px 10px}
   #dock button{min-width:48px;padding:6px 4px 5px}
   #dock button i{font-size:15px}
@@ -391,7 +393,7 @@ header.top > *{pointer-events:auto}
 @media (max-width:720px){
   #modeswitch{top:calc(54px + env(safe-area-inset-top))}
   #modeswitch button{font-size:10.5px;padding:5px 11px}
-  #mathhud{left:auto;right:8px;top:calc(94px + env(safe-area-inset-top));width:164px;padding:8px 9px}
+  #mathhud{left:auto;right:8px;top:calc(112px + env(safe-area-inset-top));width:164px;padding:8px 9px}
   #mathhud .mh-row{font-size:9.5px;margin-top:3px}
   #mathhud .mh-f{font-size:8px;line-height:1.5;margin-top:7px;padding-top:6px}
   #mathhud .mh-f b{font-size:8.5px}
@@ -1730,6 +1732,7 @@ function buildUnitViewer(){
   /* 3D 파동 */
   const N = 140;
   unitParts.N = N;
+  unitParts.X1 = 7.4;
   unitParts.waveSin = lineDyn(0xffb84d, 0.9, N); mathUnit.add(unitParts.waveSin);
   unitParts.waveCos = lineDyn(0x00f0ff, 0.75, N); mathUnit.add(unitParts.waveCos);
 
@@ -1759,7 +1762,7 @@ function updateUnit(){
   }
   setLine(unitParts.arc, arcPts);
 
-  const x0 = CX + R + 0.8, x1 = 7.4, k = 1.96;
+  const x0 = CX + R + 0.8, x1 = unitParts.X1 || 7.4, k = 1.96;
   const N = unitParts.N;
   const pS = unitParts.waveSin.geometry.attributes.position.array;
   const pC = unitParts.waveCos.geometry.attributes.position.array;
@@ -1922,8 +1925,10 @@ function applyMathView(){
   const aspect = window.innerWidth / window.innerHeight;
   const portrait = aspect < 0.8;
   if (math.view === 'unit'){
-    mathRoot.scale.setScalar(portrait ? 0.7 : 1.18);
-    const tx = 0.4 * mathRoot.scale.x;
+    mathRoot.scale.setScalar(portrait ? 0.66 : 1.18);
+    unitParts.X1 = portrait ? 4.6 : 7.4;
+    updateUnit();
+    const tx = (portrait ? -0.45 : 0.4) * mathRoot.scale.x;
     controls.target.set(tx, 3.0, 0);
     camera.position.set(tx, 5.1, portrait ? 16 : 14.5);
   } else {
