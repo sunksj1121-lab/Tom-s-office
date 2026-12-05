@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-06 00:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-06 03:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -429,9 +429,9 @@ const NEWS = [
 {id:"kyiv_ballistic",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/5 18:59",src:"Reuters · AP",url:"https://www.investing.com/news/world-news/four-killed-by-russian-attacks-on-ukraine-zelenskiy-says-5068777",hot:1,
  head:"러시아, 키이우·카니우 댐 탄도미사일 공습…사망자 4명으로 증가·도로 폐쇄",
  sum:"러시아가 밤사이 순항미사일 25발·드론 123대와 탄도미사일을 동원해 키이우와 드니프로강 카니우 댐 일대를 타격했습니다. 젤렌스키 대통령은 최소 4명이 숨졌고 카니우 댐 도로가 폐쇄됐다고 밝혔습니다."},
-{id:"tsmc_az",cat:"tech",place:"피닉스 · 워싱턴",lat:33.4484,lng:-112.0740,time:"12/5 04:47",src:"CNBC · Reuters",url:"https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html",hot:1,
- head:"TSMC 애리조나 5공장 착공·$1,000억 추가 투자…트럼프·애플·AMD·브로드컴 총출동",
- sum:"TSMC가 피닉스 애리조나 캠퍼스 5단계 착공식에서 1,000억 달러 추가 투자(총 2,650억 달러)를 발표했습니다. 트럼프 대통령과 팀 쿡·리사 수·혹 탄 CEO가 참석한 가운데(젠슨 황 불참), 첨단 패키징 팹 최소 2개를 포함해 총 12개 시설을 구축하기로 했습니다."},
+{id:"us_china_nvda",cat:"tech",place:"워싱턴 · 베이징",lat:38.9072,lng:-77.0369,time:"12/6 00:27",src:"연합뉴스 · WSJ",url:"https://www.yna.co.kr/view/AKR20261206000400071",hot:1,
+ head:"엔비디아 사태로 美 의회 ‘대중 강경론’ 부상…NDAA 수출통제·대만 무기 공급 쟁점",
+ sum:"젠슨 황 CEO 관련 국가안보 논란을 계기로 미국 여야가 국방수권법(NDAA)에 AI 반도체 수출 제한과 위치 추적 의무화를 담는 대중 규제를 추진하고 있습니다. 민주당이 보류된 140억 달러 규모 대만 무기 공급까지 쟁점화하면서 이달 G20 미·중 정상회담을 앞두고 무역 휴전이 시험대에 올랐습니다."},
 {id:"doha_forum",cat:"diplo",place:"도하 · 카타르",lat:25.2854,lng:51.5310,time:"12/5 19:30",src:"AP News",url:"https://apnews.com/article/doha-forum-gaza-israel-iran-us-war-1923daae07f4336cf22c9d811961d856",hot:1,
  head:"도하 포럼, 미·이란 전쟁 출구전략 부재 우려…카타르 총리 “중재 난항”",
  sum:"카타르 도하 포럼에 모인 중동·국제 지도자들이 미국-이란 전쟁의 출구전략이 보이지 않는 교착 상태와 가자지구 공습 지속에 강한 우려를 표했습니다. 카타르 총리는 종전 중재 노력이 큰 난관에 부딪혔다고 밝혔습니다."},
@@ -447,9 +447,9 @@ const NEWS = [
 {id:"match_asml",cat:"tech",place:"네덜란드 · 워싱턴",lat:52.3676,lng:4.9041,time:"12/5 12:31",src:"연합뉴스 · 메가경제",url:"https://www.yna.co.kr/view/AKR20261205022700009?section=market-plus%2Fall",hot:1,
  head:"美 상원 대중 반도체 규제 ‘MATCH Act’ 국방수권법 편입…네덜란드 “ASML 완화안도 거부”",
  sum:"미국 상원 은행위원장이 ASML DUV 노광장비 대중국 수출·유지보수를 막는 매치법(MATCH Act)의 국방수권법 편입에 동의했습니다. 네덜란드 정부는 완화안마저 거부하며 총리 명의 반대 서한 발송을 예고했습니다."},
-{id:"riyadh_houthi",cat:"conflict",place:"리야드 · 사나",lat:24.7136,lng:46.6753,time:"12/5 03:34",src:"AP · 홍콩한타임즈",url:"https://www.hkhantimes.com/news/34201",hot:1,
- head:"후티 반군 사우디 기지 타격·리야드 상공 미사일 요격…중동 군사 긴장 고조",
- sum:"예멘 친이란 후티 반군이 사우디아라비아 내 군사기지를 공격해 시리아 해군사령관과 장교 3명이 숨졌습니다. 사우디 주도 연합군은 수도 리야드 상공으로 날아온 후티 순항미사일을 요격하고 단호한 대응을 예고했습니다."},
+{id:"tehran_london",cat:"diplo",place:"테헤란 · 런던",lat:35.6892,lng:51.3890,time:"12/6 01:30",src:"파이낸셜뉴스 · 텔레그래프",url:"https://www.fnnews.com/news/202612060125149010",hot:1,
+ head:"이란, 美 종전협상 교착에 영국에 중재 요청…英 총리실은 중재 관여 부인",
+ sum:"이란이 아랍국 중재의 한계를 이유로 조너선 파월 영국 국가안보보좌관에게 미국과의 종전협상 재개 도움을 요청했다고 영국 텔레그래프가 보도했습니다. 파월 보좌관은 방미해 트럼프 협상팀·밴스 부통령과 접촉했으나 영국 총리실은 협상 관여를 부인했습니다."},
 {id:"mercosur_kr",cat:"econ",place:"몬테비데오 · 서울",lat:-34.9011,lng:-56.1645,time:"12/5 08:16",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261205018500003",hot:1,
  head:"한-메르코수르 무역협정 협상 5년 만에 재개…남미 핵심광물 조달 다변화",
  sum:"우루과이 몬테비데오 제69차 메르코수르 정상회의에서 한-메르코수르 무역협정(TA) 협상을 5년 만에 재개하기로 결정했습니다. 브라질·아르헨티나 등 남미 거대 경제권과의 시장 다변화와 리튬·니오븀 등 핵심광물 공급망 협력이 기대됩니다."},
