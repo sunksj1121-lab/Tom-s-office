@@ -391,10 +391,10 @@ header.top > *{pointer-events:auto}
 @media (max-width:720px){
   #modeswitch{top:calc(54px + env(safe-area-inset-top))}
   #modeswitch button{font-size:10.5px;padding:5px 11px}
-  #mathhud{left:auto;right:10px;top:calc(96px + env(safe-area-inset-top));width:178px;padding:9px 10px}
-  #mathhud .mh-row{font-size:10px;margin-top:4px}
-  #mathhud .mh-f{font-size:8.5px;line-height:1.55}
-  #mathhud .mh-f b{font-size:9px}
+  #mathhud{left:auto;right:8px;top:calc(94px + env(safe-area-inset-top));width:164px;padding:8px 9px}
+  #mathhud .mh-row{font-size:9.5px;margin-top:3px}
+  #mathhud .mh-f{font-size:8px;line-height:1.5;margin-top:7px;padding-top:6px}
+  #mathhud .mh-f b{font-size:8.5px}
   #mathbar{bottom:calc(8px + env(safe-area-inset-bottom));padding:8px 9px 10px}
   .mbtabs button{font-size:10px;padding:6px 4px}
   .mbbtns button{font-size:9.5px;padding:5px 8px}
@@ -1922,10 +1922,10 @@ function applyMathView(){
   const aspect = window.innerWidth / window.innerHeight;
   const portrait = aspect < 0.8;
   if (math.view === 'unit'){
-    mathRoot.scale.setScalar(portrait ? 0.52 : 1.18);
+    mathRoot.scale.setScalar(portrait ? 0.7 : 1.18);
     const tx = 0.4 * mathRoot.scale.x;
     controls.target.set(tx, 3.0, 0);
-    camera.position.set(tx, 5.1, portrait ? 16.5 : 14.5);
+    camera.position.set(tx, 5.1, portrait ? 16 : 14.5);
   } else {
     mathRoot.scale.setScalar(portrait ? 0.72 : 1);
     controls.target.set(0, 3.0, 0);
