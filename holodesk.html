@@ -1766,13 +1766,13 @@ function updateUnit(){
   for (let i = 0; i < N; i++){
     const x = x0 + (x1 - x0) * i / (N - 1);
     const ph = rad - k * (x - x0);
-    pS[i*3] = x; pS[i*3+1] = R * Math.sin(ph); pS[i*3+2] = 0.55;
-    pC[i*3] = x; pC[i*3+1] = R * Math.cos(ph); pC[i*3+2] = -0.55;
+    pS[i*3] = x; pS[i*3+1] = R * Math.sin(ph); pS[i*3+2] = 0.95;
+    pC[i*3] = x; pC[i*3+1] = R * Math.cos(ph); pC[i*3+2] = -0.95;
   }
   unitParts.waveSin.geometry.attributes.position.needsUpdate = true;
   unitParts.waveCos.geometry.attributes.position.needsUpdate = true;
-  unitParts.startSin.position.set(x0, R * Math.sin(rad), 0.55);
-  unitParts.startCos.position.set(x0, R * Math.cos(rad), -0.55);
+  unitParts.startSin.position.set(x0, R * Math.sin(rad), 0.95);
+  unitParts.startCos.position.set(x0, R * Math.cos(rad), -0.95);
 }
 
 /* ---------- 입체도형 ---------- */
@@ -1929,7 +1929,8 @@ function applyMathView(){
   } else {
     mathRoot.scale.setScalar(portrait ? 0.72 : 1);
     controls.target.set(0, 3.0, 0);
-    camera.position.set(0, 4.2, portrait ? 13 : 10.5);
+    if (portrait) camera.position.set(3.4, 5.6, 11.5);
+    else camera.position.set(5.2, 6.4, 9.6);
   }
   controls.minDistance = 4;
   controls.maxDistance = 44;
