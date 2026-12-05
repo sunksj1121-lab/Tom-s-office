@@ -273,7 +273,7 @@ header.top > *{pointer-events:auto}
   background:radial-gradient(circle at 50% 44%, #081a2e 0%, #040814 68%);
   transition:opacity .7s ease;
 }
-#boot.done{opacity:0;pointer-events:none}
+#boot.done{opacity:0;visibility:hidden;pointer-events:none}
 .boot-in{text-align:center;padding:0 24px}
 .boot-ring{
   width:72px;height:72px;margin:0 auto 18px;border-radius:50%;
@@ -860,10 +860,32 @@ function initScene(){
   /* ---- 바닥 그리드 ---- */
   const grid = new THREE.GridHelper(120, 60, 0x00f0ff, 0x0a3550);
   grid.material.transparent = true;
-  grid.material.opacity = 0.28;
+  grid.material.opacity = 0.14;
   grid.material.depthWrite = false;
   grid.position.y = 0;
   world.add(grid);
+
+  /* ---- 극좌표 홀로그램 바닥 ---- */
+  (function polarGrid(){
+    const pts = [];
+    for (let rr = 2; rr <= 24; rr += 2){
+      const seg = 128;
+      for (let i = 0; i < seg; i++){
+        const a1 = i / seg * Math.PI * 2;
+        const a2 = (i + 1) / seg * Math.PI * 2;
+        pts.push(Math.cos(a1) * rr, 0, Math.sin(a1) * rr, Math.cos(a2) * rr, 0, Math.sin(a2) * rr);
+      }
+    }
+    for (let a = 0; a < 360; a += 15){
+      const rad = a * Math.PI / 180;
+      pts.push(Math.cos(rad) * 3, 0, Math.sin(rad) * 3, Math.cos(rad) * 24, 0, Math.sin(rad) * 24);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    const m = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color:0x00b8e0, transparent:true, opacity:0.17, depthWrite:false }));
+    m.position.y = 0.015;
+    world.add(m);
+  })();
 
   const grid2 = new THREE.GridHelper(120, 12, 0x3b82f6, 0x123a63);
   grid2.material.transparent = true;
@@ -1100,7 +1122,7 @@ function applyViewport(){
     camera.updateProjectionMatrix();
   }
   if (world){
-    const s = aspect < 0.9 ? clamp(aspect / 0.98, 0.6, 1) : 1;
+    const s = aspect < 0.9 ? clamp(aspect / 1.02, 0.62, 1) : 1;
     world.scale.setScalar(s);
   }
   if (controls && camera){
@@ -1217,13 +1239,18 @@ function placeLabels(){
     n.group.getWorldPosition(projV);
     projV.y -= 1.5;
     projV.project(camera);
-    const x = (projV.x * 0.5 + 0.5) * w;
-    const y = (-projV.y * 0.5 + 0.5) * h;
-    if (projV.z > 1 || x < -120 || x > w + 120 || y < -60 || y > h + 60){
+    let x = (projV.x * 0.5 + 0.5) * w;
+    let y = (-projV.y * 0.5 + 0.5) * h;
+    if (projV.z > 1 || x < -160 || x > w + 160 || y < -80 || y > h + 80){
       el.style.opacity = '0';
       el.style.pointerEvents = 'none';
       return;
     }
+    if (!el._hw) el._hw = el.offsetWidth / 2;
+    if (!el._hh) el._hh = el.offsetHeight / 2;
+    const hw = el._hw, hh = el._hh;
+    if (w > hw * 2 + 12) x = clamp(x, hw + 6, w - hw - 6);
+    y = clamp(y, hh + 56, h - hh - 78);
     el.style.opacity = '1';
     el.style.pointerEvents = 'auto';
     el.style.transform = 'translate(-50%,-50%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
