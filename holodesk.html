@@ -318,6 +318,9 @@ header.top > *{pointer-events:auto}
   #cam{width:124px;bottom:auto;top:calc(58px + env(safe-area-inset-top));left:10px}
   #toast{top:auto;bottom:calc(118px + env(safe-area-inset-bottom));transform:translate(-50%,12px)}
   #toast.show{transform:translate(-50%,0)}
+  /* 패널(바텀시트)이 열려 있을 때는 토스트를 우측 상단으로 */
+  #toast.up{top:calc(96px + env(safe-area-inset-top));bottom:auto;left:auto;right:9px;transform:translateY(-10px);max-width:calc(100vw - 152px);text-align:right}
+  #toast.up.show{transform:none}
   #hint{bottom:calc(80px + env(safe-area-inset-bottom));font-size:10px;padding:5px 10px}
   #dock button{min-width:48px;padding:6px 4px 5px}
   #dock button i{font-size:15px}
@@ -402,6 +405,144 @@ header.top > *{pointer-events:auto}
   .mbbtns button{font-size:9.5px;padding:5px 8px}
   .mbnote{display:none}
 }
+
+/* ---------- 🔄 가로 · 📸 스캔 버튼 ---------- */
+#rot-btn,#scan-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  border:1px solid rgba(0,240,255,.28);background:rgba(0,240,255,.07);color:#cdf6ff;
+  border-radius:999px;padding:6px 10px;font-size:11px;font-weight:800;font-family:inherit;cursor:pointer;
+  transition:background .2s,border-color .2s,box-shadow .2s;white-space:nowrap;
+}
+#rot-btn:hover,#scan-btn:hover{background:rgba(0,240,255,.14)}
+#rot-btn .rb-i,#scan-btn .sb-i{font-size:12px;line-height:1}
+#rot-btn.on{background:linear-gradient(135deg,rgba(255,184,77,.92),rgba(255,120,60,.85));color:#1a0c02;border-color:transparent;box-shadow:0 0 20px rgba(255,184,77,.45)}
+#scan-btn.on{background:linear-gradient(135deg,rgba(0,240,255,.9),rgba(59,130,246,.85));color:#02121c;border-color:transparent;box-shadow:0 0 20px rgba(0,240,255,.45)}
+
+/* ---------- ✋ 제스처 게이지 (캠 HUD 안) ---------- */
+#cam .ghud{
+  display:flex;align-items:center;gap:5px;padding:3px 7px 4px;font-family:var(--mono);
+  font-size:8.5px;letter-spacing:.3px;color:var(--ink-2);background:rgba(0,20,32,.9);
+  border-top:1px solid rgba(0,240,255,.12);white-space:nowrap;
+}
+#cam .ghud b{color:var(--amber);font-weight:800;font-size:10px;font-variant-numeric:tabular-nums}
+#cam .gbar{flex:1;height:4px;border-radius:3px;background:rgba(0,240,255,.16);overflow:hidden}
+#cam .gbar em{display:block;height:100%;width:0%;border-radius:3px;background:linear-gradient(90deg,#00f0ff,#ffb84d);box-shadow:0 0 8px rgba(0,240,255,.7)}
+#cam .ghud.hit b{color:#7dffd4}
+
+/* ---------- 📸 홀로그램 스캔 HUD ---------- */
+#scanhud{
+  position:fixed;left:50%;transform:translate(-50%,-10px);top:calc(64px + env(safe-area-inset-top));z-index:26;
+  display:flex;align-items:center;gap:9px;padding:7px 9px 7px 13px;border-radius:999px;
+  background:rgba(2,20,32,.94);border:1px solid rgba(0,240,255,.42);color:#d8fbff;
+  box-shadow:0 12px 34px rgba(0,0,0,.55), 0 0 26px -10px rgba(0,240,255,.8);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s, transform .25s, visibility .25s;
+  max-width:calc(100vw - 24px);
+}
+#scanhud.show{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}
+#scanhud .sc-t{font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:1.6px;color:var(--cyan)}
+#scanhud .sc-s{font-size:10.5px;font-weight:700;color:var(--ink-2);max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scanhud button{
+  border:1px solid rgba(0,240,255,.3);background:rgba(0,240,255,.1);color:#cdf6ff;border-radius:999px;
+  padding:4px 10px;font-size:10px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap;
+}
+#scanhud button:hover{background:rgba(0,240,255,.2)}
+
+@media (max-width:480px){
+  header.top{gap:6px;padding:calc(7px + env(safe-area-inset-top)) 10px 9px}
+  .brand{gap:7px}
+  .brand > span{min-width:0;overflow:hidden}
+  .brand .mark{width:19px;height:19px;flex:0 0 19px}
+  .brand b{font-size:10px;letter-spacing:1.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .clock{font-size:12px}
+  .clockwrap em{display:none}
+  #rot-btn,#scan-btn{padding:5px 8px;font-size:10px;gap:4px}
+  #rot-btn .rb-i,#scan-btn .sb-i{font-size:11px}
+  #hand-btn{padding:5px 8px}
+}
+
+/* =========================================================
+   가로(짧은 화면) 컴팩트 레이아웃 — html.land (JS가 붙임)
+   네이티브 가로 회전과 90° 회전 폴백 모두에 적용됩니다.
+   ========================================================= */
+html.land header.top{padding:calc(4px + env(safe-area-inset-top)) 10px 7px;gap:8px}
+html.land .brand .mark{width:17px;height:17px;flex:0 0 17px}
+html.land .brand b{font-size:10px;letter-spacing:1.6px}
+html.land .brand small,html.land .live,html.land .cdate{display:none}
+html.land .clock{font-size:11.5px}
+html.land .clockwrap em{font-size:7px;letter-spacing:1px}
+html.land #rot-btn,html.land #scan-btn,html.land #hand-btn{padding:4px 8px;font-size:10px;gap:4px}
+html.land #rot-btn .rb-i,html.land #scan-btn .sb-i,html.land #hand-btn .hb-i{font-size:11px}
+html.land #hand-btn .hb-t{display:none}
+
+html.land #modeswitch{left:9px;transform:none;top:calc(36px + env(safe-area-inset-top));padding:2px;gap:2px}
+html.land #modeswitch button{font-size:9.5px;padding:4px 9px}
+
+html.land #cam{width:92px;left:9px;top:calc(68px + env(safe-area-inset-top));bottom:auto;border-radius:9px}
+html.land #cam .hud{font-size:7px;padding:3px 5px;gap:3px;letter-spacing:.2px}
+html.land #cam .ghud{font-size:7px;padding:2px 5px 3px;gap:3px}
+html.land #cam .ghud b{font-size:8px}
+
+html.land #hint{display:none}
+html.land #dock{left:9px;transform:none;bottom:calc(7px + env(safe-area-inset-bottom));padding:4px;gap:2px;border-radius:13px}
+html.land #dock button{min-width:46px;padding:4px 5px 3px;gap:1px}
+html.land #dock button i{font-size:13px}
+html.land #dock button span{font-size:7.5px}
+
+html.land #panel{
+  top:calc(36px + env(safe-area-inset-top));right:9px;left:auto;bottom:auto;
+  width:min(330px, calc(100% - 280px));max-height:calc(100% - 52px);
+  padding:9px 12px 12px;border-radius:14px;
+  transform:translateX(calc(100% + 30px));
+}
+html.land #panel.open{transform:none}
+html.land .grab{display:none}
+html.land #panel::-webkit-scrollbar{display:block}
+html.land #panel{scrollbar-width:thin}
+
+html.land #mathhud{left:auto;right:9px;top:calc(36px + env(safe-area-inset-top));width:152px;padding:7px 9px}
+html.land #mathhud .mh-t{font-size:8px;letter-spacing:1.1px}
+html.land #mathhud .mh-row{font-size:9px;margin-top:2px}
+html.land #mathhud .mh-f{font-size:7.5px;line-height:1.45;margin-top:6px;padding-top:5px}
+html.land #mathhud .mh-f b{font-size:8px}
+
+html.land #mathbar{
+  left:9px;right:172px;width:auto;transform:none;bottom:calc(7px + env(safe-area-inset-bottom));
+  padding:6px 8px 8px;border-radius:13px;
+}
+html.land .mbtabs{margin-bottom:5px;gap:4px}
+html.land .mbtabs button{font-size:9.5px;padding:4px 5px}
+html.land .mbrow{margin-bottom:5px;gap:7px}
+html.land .mbrow .mbl{font-size:8.5px}
+html.land .mbrow b{font-size:10.5px;min-width:36px}
+html.land .mbbtns{gap:4px}
+html.land .mbbtns button{font-size:9px;padding:4px 7px}
+html.land .mbnote{display:none}
+
+html.land #toast{
+  top:calc(66px + env(safe-area-inset-top));bottom:auto;left:174px;right:auto;
+  transform:translateY(-8px);font-size:10.5px;padding:7px 12px;max-width:calc(100% - 545px);text-align:left;
+}
+html.land #toast.show{transform:none}
+html.land #scanhud{top:auto;bottom:calc(9px + env(safe-area-inset-bottom));padding:5px 7px 5px 11px}
+html.land #scanhud .sc-s{max-width:28vw}
+
+/* =========================================================
+   🔄 90° 가로 회전 폴백 — html.rl (orientation.lock 불가 환경)
+   body를 90° 돌려 논리 뷰포트를 100dvh × 100dvw로 만듭니다.
+   ========================================================= */
+html.rl{height:100%;overflow:hidden;background:var(--bg)}
+html.rl body{
+  position:fixed;left:0;top:0;right:auto;bottom:auto;
+  width:100vh;height:100vw;
+  width:100dvh;height:100dvw;
+  transform-origin:0 0;
+  transform:rotate(90deg) translateY(-100%);
+  overflow:hidden;overscroll-behavior:none;
+}
+html.rl #scene{touch-action:none}
+@media (prefers-reduced-motion:reduce){
+  html.rl body{will-change:auto}
+}
 </style>
 </head>
 <body>
@@ -420,8 +561,11 @@ header.top > *{pointer-events:auto}
     <span class="clock" id="kst-clock">--:--:--</span><em>KST</em>
     <span class="cdate" id="kst-date"></span>
   </div>
+  <button id="rot-btn" type="button" aria-pressed="false" aria-label="가로 화면으로 보기"><span class="rb-i">🔄</span><span class="rb-t">가로</span></button>
+  <button id="scan-btn" type="button" aria-pressed="false" aria-label="사진 홀로그램 스캔"><span class="sb-i">📸</span><span class="sb-t">스캔</span></button>
   <button id="hand-btn" type="button" aria-pressed="false"><span class="hb-i">✋</span><span class="hb-t">핸드 트래킹 켜기</span></button>
 </header>
+<input type="file" id="scan-file" accept="image/*" capture="environment" hidden>
 
 <!-- 🛸/📐 모드 전환 -->
 <div id="modeswitch" role="tablist" aria-label="홀로데스크 모드 전환">
@@ -503,11 +647,17 @@ header.top > *{pointer-events:auto}
   <canvas id="cam-canvas" width="160" height="120"></canvas>
   <video id="cam-video" playsinline muted autoplay></video>
   <div class="hud"><i></i><span id="cam-state">HAND · WAIT</span><b id="cam-pinch">‑</b></div>
+  <div class="ghud"><b id="gh-count">–</b><span id="gh-lbl">손가락 1~5 · 주먹</span><i class="gbar"><em id="gh-bar"></em></i></div>
 </div>
 
 <nav id="dock" aria-label="홀로데스크 노드 바로가기"></nav>
 <div id="hint">드래그로 회전 · 스크롤/핀치로 줌 · 노드를 눌러 열기</div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="scanhud" aria-live="polite" aria-hidden="true">
+  <span class="sc-t">HOLO SCAN</span>
+  <span class="sc-s" id="scan-name">—</span>
+  <button type="button" id="scan-close">✕ 닫기</button>
+</div>
 
 <div id="boot">
   <div class="boot-in">
@@ -552,6 +702,18 @@ const $$ = function(sel, root){ return Array.prototype.slice.call((root || docum
 const KST = 'Asia/Seoul';
 const clamp = function(v, a, b){ return Math.min(b, Math.max(a, v)); };
 
+/* ---------- 화면 방향 상태 (뷰포트 계산에 쓰이므로 가장 먼저 선언) ----------
+   ORIENT.css = 90° 회전 폴백이 켜진 상태 (논리 뷰포트의 가로/세로가 뒤바뀜) */
+const ORIENT = { css:false, native:false, busy:false };
+function vw(){ return ORIENT.css ? window.innerHeight : window.innerWidth; }
+function vh(){ return ORIENT.css ? window.innerWidth : window.innerHeight; }
+function physWide(){ return window.innerWidth > window.innerHeight + 24; }
+function escHTML(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){
+    return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[m];
+  });
+}
+
 function kstDay(){
   return new Intl.DateTimeFormat('en-CA', { timeZone: KST, year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
 }
@@ -584,6 +746,9 @@ setInterval(tickClock, 1000);
 let toastTimer = 0;
 function toast(msg, ms){
   const el = $('#toast');
+  const land = document.documentElement.classList.contains('land');
+  const sheet = !land && !!$('#panel') && $('#panel').classList.contains('open');
+  el.classList.toggle('up', sheet);
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toastTimer);
@@ -1002,12 +1167,12 @@ function wireMat(hex, op){
 function initScene(){
   renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias:true, alpha:true, powerPreference:'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight, false);
+  renderer.setSize(vw(), vh(), false);
 
   scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x040814, 0.016);
 
-  camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 300);
+  camera = new THREE.PerspectiveCamera(52, vw() / vh(), 0.1, 300);
 
   world = new THREE.Group();
   scene.add(world);
@@ -1140,13 +1305,11 @@ function initScene(){
   coreSpin.add(graticule);
   coreParts.graticule = graticule;
 
-  const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(3.05, 1), wireMat(0x00f0ff, 0.52));
-  coreSpin.add(ico);
-  coreParts.ico = ico;
-
-  const dodeca = new THREE.Mesh(new THREE.DodecahedronGeometry(3.55, 0), wireMat(0xffb84d, 0.16));
-  coreSpin.add(dodeca);
-  coreParts.dodeca = dodeca;
+  /* ---- 🌍 홀로그램 지구본 (기존 다각형 코어를 대체) ---- */
+  buildGlobe(coreSpin);
+  /* 옛 다각형 와이어프레임 대신 지구본을 씁니다 (이름은 디버그 호환용으로 남김) */
+  coreParts.ico = null;
+  coreParts.dodeca = null;
 
   /* 코어 점 구름 */
   const dotGeo = new THREE.BufferGeometry();
@@ -1252,7 +1415,7 @@ function initScene(){
 
   /* ---- 카메라 · 컨트롤 ---- */
   camera.position.set(0, 12.4, 18.6);
-  controls = new OrbitControls(camera, renderer.domElement);
+  controls = new OrbitControls(camera, inputPad);
   controls.target.set(0, 3.4, 0);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
@@ -1269,9 +1432,7 @@ function initScene(){
 
   applyViewport();
 
-  canvas.addEventListener('pointerdown', onPointerDown);
-  canvas.addEventListener('pointerup', onPointerUp);
-  canvas.addEventListener('pointercancel', function(){ pointer.down = false; });
+  bindInput();
 
   initMath();
 
@@ -1281,7 +1442,7 @@ function initScene(){
 /* ---------- 뷰포트 맞춤 ---------- */
 let fitDist = 0;
 function applyViewport(force){
-  const w = window.innerWidth, h = window.innerHeight;
+  const w = vw(), h = vh();
   const aspect = w / h;
   if (camera){
     camera.aspect = aspect;
@@ -1312,30 +1473,126 @@ function applyViewport(force){
 }
 applyViewport();
 
-/* ---------- 레이캐스트 ---------- */
+/* ---------- 입력 어댑터 (회전 모드에서도 드래그·핀치가 자연스럽게) ----------
+   OrbitControls는 domElement로부터 raw clientX/clientY를 받습니다.
+   body가 90° 돌아간 상태에서는 그 좌표가 회전된 화면 좌표이므로,
+   가상 element를 OrbitControls에 넘기고 이벤트를 논리 좌표로 바꾸어 전달합니다.
+   같은 경로로 탭(레이캐스트)도 처리합니다. ---------- */
 const raycaster = new THREE.Raycaster();
 const pointerNDC = new THREE.Vector2();
-const pointer = { down:false, x:0, y:0 };
-function onPointerDown(e){
-  pointer.down = true;
-  pointer.x = e.clientX;
-  pointer.y = e.clientY;
+
+/* 화면 좌표 → 논리(컨테이너) 좌표 */
+function localPoint(e){
+  if (!ORIENT.css) return { x: e.clientX, y: e.clientY };
+  return { x: e.clientY, y: window.innerWidth - e.clientX };
 }
-function onPointerUp(e){
-  if (!pointer.down) return;
-  pointer.down = false;
-  const dx = e.clientX - pointer.x;
-  const dy = e.clientY - pointer.y;
-  if (Math.sqrt(dx*dx + dy*dy) > 8) return;
+
+const inputPad = {
+  listeners: {},
+  style: {},
+  get clientWidth(){ return vw(); },
+  get clientHeight(){ return vh(); },
+  getBoundingClientRect: function(){
+    return { x:0, y:0, left:0, top:0, width:vw(), height:vh(), right:vw(), bottom:vh() };
+  },
+  addEventListener: function(t, fn){
+    const a = inputPad.listeners[t] || (inputPad.listeners[t] = []);
+    if (a.indexOf(fn) < 0) a.push(fn);
+  },
+  removeEventListener: function(t, fn){
+    const a = inputPad.listeners[t];
+    if (!a) return;
+    const i = a.indexOf(fn);
+    if (i >= 0) a.splice(i, 1);
+  },
+  setPointerCapture: function(){},
+  releasePointerCapture: function(){},
+  dispatchEvent: function(){ return true; }
+};
+
+function routePointer(type, e){
+  const list = inputPad.listeners[type];
+  if (!list || !list.length) return;
+  const p = localPoint(e);
+  const ev = {
+    type: type, target: inputPad, currentTarget: inputPad,
+    clientX: p.x, clientY: p.y, pageX: p.x, pageY: p.y, x: p.x, y: p.y,
+    pointerId: e.pointerId, pointerType: e.pointerType || 'mouse',
+    button: e.button, buttons: e.buttons, isPrimary: e.isPrimary !== false,
+    shiftKey: !!e.shiftKey, ctrlKey: !!e.ctrlKey, altKey: !!e.altKey, metaKey: !!e.metaKey,
+    preventDefault: function(){ try { e.preventDefault(); } catch (err) {} },
+    stopPropagation: function(){}, stopImmediatePropagation: function(){}
+  };
+  list.slice().forEach(function(fn){
+    try { fn(ev); } catch (err) { window.__hdErrors.push('input: ' + err); }
+  });
+}
+
+const activePtr = new Set();
+const tapTrack = { id:null, x:0, y:0 };
+
+function pickAt(lx, ly){
   if (!renderer || !camera) return;
-  pointerNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
-  pointerNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  pointerNDC.x = (lx / vw()) * 2 - 1;
+  pointerNDC.y = -(ly / vh()) * 2 + 1;
   raycaster.setFromCamera(pointerNDC, camera);
-  const hits = raycaster.intersectObjects(nodeObjs.map(function(n){ return n.octa; }), false);
-  if (hits.length && hits[0].object.userData.nodeId){
-    openNode(hits[0].object.userData.nodeId);
+  const targets = [];
+  if (world && world.visible && !SCAN.on){
+    nodeObjs.forEach(function(n){ targets.push(n.octa); });
+    globePins.forEach(function(p){ targets.push(p.hit); });
   }
+  if (!targets.length) return;
+  const hits = raycaster.intersectObjects(targets, false);
+  if (!hits.length) return;
+  const o = hits[0].object;
+  if (o.userData.newsId) openNews(o.userData.newsId);
+  else if (o.userData.nodeId) openNode(o.userData.nodeId);
 }
+
+function bindInput(){
+  window.addEventListener('pointerdown', function(e){
+    if (e.target !== canvas) return;
+    activePtr.add(e.pointerId);
+    const p = localPoint(e);
+    if (tapTrack.id === null){ tapTrack.id = e.pointerId; tapTrack.x = p.x; tapTrack.y = p.y; }
+    routePointer('pointerdown', e);
+  }, true);
+
+  window.addEventListener('pointermove', function(e){
+    if (!activePtr.has(e.pointerId)) return;
+    routePointer('pointermove', e);
+  }, true);
+
+  window.addEventListener('pointerup', function(e){
+    if (!activePtr.has(e.pointerId)) return;
+    activePtr.delete(e.pointerId);
+    routePointer('pointerup', e);
+    if (tapTrack.id === e.pointerId){
+      const p = localPoint(e);
+      const dx = p.x - tapTrack.x, dy = p.y - tapTrack.y;
+      tapTrack.id = null;
+      if (Math.sqrt(dx*dx + dy*dy) <= 9) pickAt(p.x, p.y);
+    }
+  }, true);
+
+  window.addEventListener('pointercancel', function(e){
+    if (!activePtr.has(e.pointerId)) return;
+    activePtr.delete(e.pointerId);
+    routePointer('pointercancel', e);
+    if (tapTrack.id === e.pointerId) tapTrack.id = null;
+  }, true);
+
+  window.addEventListener('wheel', function(e){
+    if (e.target !== canvas) return;
+    routePointer('wheel', e);
+  }, { capture:true, passive:false });
+
+  window.addEventListener('contextmenu', function(e){
+    if (e.target !== canvas) return;
+    routePointer('contextmenu', e);
+  }, true);
+}
+
 
 /* ---------- 애니메이션 ---------- */
 const mainClock = new THREE.Clock();
@@ -1356,12 +1613,10 @@ function animate(){
 
     /* 자체 회전은 안쪽 그룹에서 */
     coreParts.spin.rotation.y += dt * 0.17;
-    coreParts.ico.rotation.y -= dt * 0.21;
-    coreParts.ico.rotation.x += dt * 0.05;
-    coreParts.dodeca.rotation.y += dt * 0.15;
-    coreParts.dodeca.rotation.z += dt * 0.05;
-    coreParts.graticule.rotation.y += dt * 0.09;
-    coreParts.dots.rotation.y += dt * 0.06;
+    if (coreParts.ico){ coreParts.ico.rotation.y -= dt * 0.21; coreParts.ico.rotation.x += dt * 0.05; }
+    if (coreParts.dodeca){ coreParts.dodeca.rotation.y += dt * 0.15; coreParts.dodeca.rotation.z += dt * 0.05; }
+    if (coreParts.graticule) coreParts.graticule.rotation.y += dt * 0.09;
+    if (coreParts.dots) coreParts.dots.rotation.y += dt * 0.06;
   }
 
   ringGroup.forEach(function(r){
@@ -1414,6 +1669,30 @@ function animate(){
     mathRoot.rotation.x += (mhp - mathRoot.rotation.x) * 0.07;
   }
 
+  /* 🌍 뉴스 핀 반짝임 */
+  for (let pi = 0; pi < globePins.length; pi++){
+    const p = globePins[pi];
+    const k = 0.5 + Math.sin(elapsed * 2.4 + p.phase) * 0.5;
+    if (p.head) p.head.scale.setScalar(0.82 + k * 0.5);
+    if (p.halo) p.halo.material.opacity = 0.35 + k * 0.5;
+    if (p.beam) p.beam.material.opacity = 0.18 + k * 0.32;
+  }
+
+  /* 📸 홀로그램 스캔 연출 */
+  if (SCAN.on && SCAN.group){
+    SCAN.group.rotation.y += dt * 0.42;
+    const t = (elapsed * 0.55) % 1;
+    if (SCAN.beam){
+      SCAN.beam.position.y = (0.5 - t) * SCAN.h * 1.04;
+      SCAN.beam.material.opacity = 0.55 + Math.sin(t * Math.PI) * 0.4;
+    }
+    if (SCAN.beamGlow){
+      SCAN.beamGlow.position.y = SCAN.beam ? SCAN.beam.position.y : 0;
+      SCAN.beamGlow.material.opacity = 0.1 + Math.sin(t * Math.PI) * 0.26;
+    }
+    if (SCAN.dots) SCAN.dots.rotation.y -= dt * 0.08;
+  }
+
   if (controls) controls.update();
   if (renderer && scene && camera) renderer.render(scene, camera);
   placeLabels();
@@ -1422,7 +1701,11 @@ function animate(){
 /* ---------- 레이블 투영 ---------- */
 function placeLabels(){
   if (!camera) return;
-  const w = window.innerWidth, h = window.innerHeight;
+  const w = vw(), h = vh();
+  const compact = h < 520;
+  const topM = compact ? 42 : 56;
+  const botM = compact ? 54 : 78;
+  const panelOpen = function(){ return !!$('#panel') && $('#panel').classList.contains('open'); };
   nodeObjs.forEach(function(n){
     const el = labelEls[n.def.id];
     if (!el) return;
@@ -1439,8 +1722,9 @@ function placeLabels(){
     if (!el._hw) el._hw = el.offsetWidth / 2;
     if (!el._hh) el._hh = el.offsetHeight / 2;
     const hw = el._hw, hh = el._hh;
-    if (w > hw * 2 + 12) x = clamp(x, hw + 6, w - hw - 6);
-    y = clamp(y, hh + 56, h - hh - 78);
+    const xMax = (compact && panelOpen()) ? Math.max(hw + 10, w - 352) : w - hw - 6;
+    if (w > hw * 2 + 12) x = clamp(x, hw + 6, Math.max(hw + 6, xMax));
+    y = clamp(y, hh + topM, h - hh - botM);
     el.style.opacity = '1';
     el.style.pointerEvents = 'auto';
     el.style.transform = 'translate(-50%,-50%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
@@ -1601,6 +1885,7 @@ function onHandResults(res){
   const list = (res.multiHandLandmarks && res.multiHandLandmarks.length) ? res.multiHandLandmarks : null;
   const lm = list ? list[0] : null;
   drawCam(lm);
+  updateGesture(countFingers(lm));
 
   if (!lm){
     handMode.locked = false;
@@ -1925,7 +2210,7 @@ function setMathView(v){
 
 function applyMathView(){
   if (!camera || !controls || !mathRoot) return;
-  const aspect = window.innerWidth / window.innerHeight;
+  const aspect = vw() / vh();
   const portrait = aspect < 0.8;
   if (math.view === 'unit'){
     mathRoot.scale.setScalar(portrait ? 0.66 : 1.18);
@@ -2014,18 +2299,630 @@ function bindMathUI(){
 }
 
 /* =========================================================
-   7. 시작 · 부팅 화면
+   6.6 화면 방향 — [🔄 가로] 토글 · 90° 회전 폴백
    ========================================================= */
-window.addEventListener('resize', function(){
+const rotBtn = $('#rot-btn');
+let lastVW = 0, lastVH = 0;
+
+function paintRotBtn(){
+  if (!rotBtn) return;
+  const on = ORIENT.css || ORIENT.native;
+  rotBtn.classList.toggle('on', on);
+  rotBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  const i = rotBtn.querySelector('.rb-i'), t = rotBtn.querySelector('.rb-t');
+  if (i) i.textContent = on ? '↩️' : '🔄';
+  if (t) t.textContent = on ? '세로' : '가로';
+  rotBtn.setAttribute('aria-label', on ? '세로 화면으로 돌아가기' : '가로 화면으로 보기');
+  rotBtn.title = on ? '세로 화면으로 돌아가기' : '가로 화면으로 보기';
+}
+
+function syncLayout(force){
+  document.documentElement.classList.toggle('land', vh() < 540 && vw() > vh() * 1.15);
+  lastVW = vw(); lastVH = vh();
   if (!renderer) return;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight, false);
-  if (math.mode === 'math' && mathReady) applyMathView();
-  else applyViewport();
+  renderer.setSize(vw(), vh(), false);
+  if (camera){ camera.aspect = vw() / vh(); camera.updateProjectionMatrix(); }
+  Object.keys(labelEls).forEach(function(k){ labelEls[k]._hw = 0; labelEls[k]._hh = 0; });
+  if (SCAN.on) applyScanView();
+  else if (math.mode === 'math' && mathReady) applyMathView();
+  else applyViewport(force === true);
+}
+
+function onViewportChange(){
+  if (ORIENT.css && physWide()){
+    ORIENT.css = false;
+    document.documentElement.classList.remove('rl');
+    toast('기기가 가로로 돌아가 네이티브 가로로 전환했어요', 2000);
+  }
+  const changed = (vw() !== lastVW || vh() !== lastVH);
+  syncLayout(changed);
+  paintRotBtn();
+}
+
+function setRotateCSS(on){
+  if (ORIENT.css === on) return;
+  ORIENT.css = on;
+  document.documentElement.classList.toggle('rl', on);
+  syncLayout(true);
+}
+
+function waitUntil(fn, ms){
+  return new Promise(function(resolve){
+    const t0 = Date.now();
+    (function tick(){
+      if (fn()) return resolve(true);
+      if (Date.now() - t0 >= ms) return resolve(false);
+      setTimeout(tick, 60);
+    })();
+  });
+}
+
+async function enterLandscape(){
+  if (physWide()){
+    toast('이미 가로 화면이에요 · 세로 화면에서 눌러 주세요', 2400);
+    return;
+  }
+  /* 1) 네이티브 시도: 전체화면 + orientation.lock('landscape') */
+  try {
+    const de = document.documentElement;
+    if (!document.fullscreenElement && de.requestFullscreen){
+      try { await de.requestFullscreen({ navigationUI:'hide' }); } catch(e){}
+    }
+    if (screen.orientation && typeof screen.orientation.lock === 'function'){
+      try { await screen.orientation.lock('landscape'); } catch(e){}
+    }
+  } catch(e){}
+
+  const native = await waitUntil(physWide, 900);
+  if (native){
+    ORIENT.native = true;
+    ORIENT.css = false;
+    document.documentElement.classList.remove('rl');
+    paintRotBtn();
+    syncLayout(true);
+    toast('가로 화면 · 다시 누르면 세로', 2000);
+    return;
+  }
+  /* 2) 폴백: 90° 회전 뷰포트 (인앱 브라우저·회전 잠금) */
+  ORIENT.native = false;
+  setRotateCSS(true);
+  paintRotBtn();
+  toast('가로 화면으로 돌렸어요 · 다시 누르면 세로', 2400);
+}
+
+async function exitLandscape(){
+  setRotateCSS(false);
+  ORIENT.native = false;
+  try {
+    if (screen.orientation && typeof screen.orientation.unlock === 'function') screen.orientation.unlock();
+  } catch(e){}
+  if (document.fullscreenElement){
+    try { await document.exitFullscreen(); } catch(e){}
+  }
+  paintRotBtn();
+  syncLayout(true);
+  toast('세로 화면으로 돌아왔어요', 1800);
+}
+
+async function toggleLandscape(){
+  if (ORIENT.busy) return;
+  ORIENT.busy = true;
+  try {
+    if (ORIENT.css || ORIENT.native) await exitLandscape();
+    else await enterLandscape();
+  } catch(e){
+    window.__hdErrors.push('orient: ' + e);
+    if (!ORIENT.css && !ORIENT.native){ ORIENT.css = true; document.documentElement.classList.add('rl'); }
+  } finally {
+    ORIENT.busy = false;
+    paintRotBtn();
+  }
+}
+
+if (rotBtn) rotBtn.addEventListener('click', toggleLandscape);
+document.addEventListener('fullscreenchange', function(){ setTimeout(onViewportChange, 90); });
+paintRotBtn();
+
+/* =========================================================
+   6.7 🌍 홀로그램 지구본 · 뉴스 핀
+   ========================================================= */
+const GLOBE_R = 2.62;
+const NEWS_CAT = { diplo:'#7ee0ff', conflict:'#ff5d62', econ:'#ffb84d', tech:'#33e6c9', sec:'#a78bfa' };
+const NEWS_CATNAME = { diplo:'외교·정치', conflict:'분쟁·군사', econ:'경제·금융', tech:'기술·보안', sec:'안보' };
+
+/* news.html을 읽지 못했을 때(오프라인·file://) 쓰는 스냅샷 */
+const GLOBE_NEWS_FALLBACK = [
+  { id:'paris_shadow', cat:'diplo', place:'파리 · 런던', lat:48.8566, lng:2.3522, time:'12/4 19:30', src:'Reuters', head:'파리 40개국 회의, 대러 ‘역해상서비스 금지’ 추진', sum:'프랑스·영국 주도 파리 회의에서 러시아 원유 수출선과 러시아로 유류를 실어 나르는 제3국 선박까지 제재하는 방안이 추진됩니다.' },
+  { id:'pyongyang_bj', cat:'diplo', place:'평양 · 베이징', lat:39.0392, lng:125.7625, time:'12/4 17:08', src:'연합뉴스', head:'G20 앞두고 북·중 밀착…발표문서 ‘비핵화’ 빠져', sum:'김정은 위원장 방중 이후 세 차례 북·중 정상회담 발표에서 한반도 비핵화 표현이 연속 제외됐습니다.' },
+  { id:'seoul_jcs', cat:'sec', place:'서울 · 한반도', lat:37.5665, lng:126.9780, time:'12/4 12:07', src:'연합뉴스', head:'브런슨 “한·미, 중·러 개입 차단 TF 가동”', sum:'주한미군사령관이 한반도 유사시 중국·러시아 개입을 차단하는 한미 연합 대응팀 운영을 공식화했습니다.' },
+  { id:'ny_btc_crypto', cat:'econ', place:'워싱턴 · 뉴욕', lat:40.7128, lng:-74.0060, time:'12/5 09:10', src:'AP · CNBC', head:'엔비디아 10-Q 제출 연기·내부통제 결함…나스닥 2.37%↓', sum:'엔비디아가 SEC 마감시한을 넘기며 내부통제 중대 결함과 이해상충 조사를 공식화했습니다.' },
+  { id:'tsmc_az', cat:'tech', place:'피닉스 · 워싱턴', lat:33.4484, lng:-112.0740, time:'12/5 04:47', src:'CNBC', head:'TSMC 애리조나 5공장 착공·1,000억 달러 추가 투자', sum:'TSMC가 피닉스 캠퍼스 5단계 착공식에서 1,000억 달러 추가 투자를 발표했습니다.' },
+  { id:'hormuz_iran', cat:'conflict', place:'테헤란 · 호르무즈', lat:26.5667, lng:56.2500, time:'12/4 18:10', src:'Al Jazeera', head:'이란 “호르무즈 기뢰에 유조선 3척 피격”', sum:'IRGC 해군은 호르무즈 해협에서 유조선 3척이 기뢰에 부딪혔다고 밝혔습니다.' }
+];
+let GLOBE_NEWS = GLOBE_NEWS_FALLBACK.slice();
+const globePins = [];
+let globeGroup = null;
+
+function latLngToVec(lat, lng, r){
+  const phi = (90 - lat) * Math.PI / 180;
+  const theta = (lng + 180) * Math.PI / 180;
+  return new THREE.Vector3(
+    -r * Math.sin(phi) * Math.cos(theta),
+     r * Math.cos(phi),
+     r * Math.sin(phi) * Math.sin(theta)
+  );
+}
+
+function buildGlobe(parent){
+  globeGroup = new THREE.Group();
+  parent.add(globeGroup);
+
+  /* 경위선 */
+  const grat = new THREE.Mesh(new THREE.SphereGeometry(GLOBE_R, 36, 24), wireMat(0x00f0ff, 0.09));
+  globeGroup.add(grat);
+
+  /* 대륙 (equirectangular 마스크) */
+  const loader = new THREE.TextureLoader();
+  loader.setCrossOrigin('anonymous');
+  const apply = function(tex){
+    if (tex){ tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 2; }
+    const mat = tex
+      ? new THREE.MeshBasicMaterial({ map:tex, color:0x3fe3ff, transparent:true, opacity:0.55, blending:THREE.AdditiveBlending, depthWrite:false })
+      : new THREE.MeshBasicMaterial({ color:0x1b6a86, transparent:true, opacity:0.16, depthWrite:false });
+    const shell = new THREE.Mesh(new THREE.SphereGeometry(GLOBE_R * 1.004, 64, 40), mat);
+    globeGroup.add(shell);
+    if (tex && tex.image) buildContinentDots(tex.image);
+  };
+  loader.load('assets/world-mask.png', apply, undefined, function(){ apply(null); });
+
+  buildNewsPins();
+  loadGlobeNews();
+}
+
+function buildContinentDots(img){
+  try {
+    const W = 512, H = 256;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+    ctx.drawImage(img, 0, 0, W, H);
+    const data = ctx.getImageData(0, 0, W, H).data;
+    const pos = [], col = [];
+    const step = 3;
+    for (let y = 0; y < H; y += step){
+      for (let x = 0; x < W; x += step){
+        const a = data[(y * W + x) * 4] / 255;
+        if (a < 0.38) continue;
+        const lat = 90 - (y + 0.5) / H * 180;
+        const lng = (x + 0.5) / W * 360 - 180;
+        const v = latLngToVec(lat, lng, GLOBE_R * 1.012);
+        pos.push(v.x, v.y, v.z);
+        const k = 0.4 + a * 0.6;
+        col.push(0.22 * k, 0.92 * k, 1.0 * k);
+      }
+    }
+    if (!pos.length) return;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    const pts = new THREE.Points(geo, new THREE.PointsMaterial({
+      size:0.035, vertexColors:true, transparent:true, opacity:0.9,
+      depthWrite:false, sizeAttenuation:true, blending:THREE.AdditiveBlending
+    }));
+    globeGroup.add(pts);
+  } catch(e){ window.__hdErrors.push('globe dots: ' + e); }
+}
+
+function clearNewsPins(){
+  globePins.slice().forEach(function(p){
+    if (p.group && p.group.parent) p.group.parent.remove(p.group);
+    if (p.group) p.group.traverse(function(o){
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) o.material.dispose();   /* 공유 글로우 텍스처는 그대로 둡니다 */
+    });
+  });
+  globePins.length = 0;
+}
+
+function buildNewsPins(){
+  if (!globeGroup) return;
+  clearNewsPins();
+  GLOBE_NEWS.forEach(function(n, i){
+    const cstr = NEWS_CAT[n.cat] || '#00f0ff';
+    const hex = parseInt(cstr.slice(1), 16);
+    const dir = latLngToVec(n.lat, n.lng, 1).normalize();
+    const g = new THREE.Group();
+    g.position.copy(dir.clone().multiplyScalar(GLOBE_R * 1.012));
+    g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+
+    const head = new THREE.Mesh(new THREE.OctahedronGeometry(0.19, 0), new THREE.MeshBasicMaterial({ color:hex }));
+    head.position.y = 0.16;
+    g.add(head);
+
+    const beam = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.016, 0.016, 0.4, 5, 1, true),
+      new THREE.MeshBasicMaterial({ color:hex, transparent:true, opacity:0.45, depthWrite:false, blending:THREE.AdditiveBlending })
+    );
+    beam.position.y = 0.2;
+    g.add(beam);
+
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: makeGlow(hex), color:hex, transparent:true, opacity:0.9,
+      blending:THREE.AdditiveBlending, depthWrite:false
+    }));
+    halo.scale.set(1.9, 1.9, 1);
+    halo.position.y = 0.16;
+    g.add(halo);
+
+    const hit = new THREE.Mesh(
+      new THREE.SphereGeometry(0.3, 8, 6),
+      new THREE.MeshBasicMaterial({ transparent:true, opacity:0, depthWrite:false })
+    );
+    hit.position.y = 0.16;
+    hit.userData.newsId = n.id;
+    g.add(hit);
+
+    globeGroup.add(g);
+    globePins.push({ id:n.id, group:g, head:head, halo:halo, beam:beam, hit:hit, phase:i * 0.8 });
+  });
+}
+
+function loadGlobeNews(){
+  if (window.__hdNoFetch) return;
+  fetch('news.html', { cache:'no-store' }).then(function(r){ return r.text(); }).then(function(t){
+    const arrText = extractArray(t, 'const NEWS = [\n') || extractArray(t, 'const NEWS = [');
+    if (!arrText) return;
+    let arr = null;
+    try { arr = (new Function('return ' + arrText))(); } catch(e){ window.__hdErrors.push('news parse: ' + e); return; }
+    if (!Array.isArray(arr) || !arr.length) return;
+    const list = arr.filter(function(x){ return x && x.id && x.lat != null && x.lng != null && x.head; });
+    if (!list.length) return;
+    GLOBE_NEWS = list;
+    buildNewsPins();
+  }).catch(function(){});
+}
+
+/* 텍스트에서 marker 뒤의 [...] 배열을 괄호·문자열 상태를 따라가며 정확히 잘라냅니다 */
+function extractArray(text, marker){
+  const at = text.lastIndexOf(marker);
+  if (at < 0) return null;
+  const i = text.indexOf('[', at);
+  if (i < 0) return null;
+  let depth = 0, inStr = false, q = '', esc = false;
+  for (let j = i; j < text.length; j++){
+    const c = text[j];
+    if (inStr){
+      if (esc){ esc = false; continue; }
+      if (c === '\\'){ esc = true; continue; }
+      if (c === q) inStr = false;
+      continue;
+    }
+    if (c === '"' || c === "'" || c === '`'){ inStr = true; q = c; continue; }
+    if (c === '[') depth++;
+    else if (c === ']'){
+      depth--;
+      if (depth === 0) return text.slice(i, j + 1);
+    }
+  }
+  return null;
+}
+
+function openNews(id){
+  const n = GLOBE_NEWS.filter(function(x){ return x.id === id; })[0];
+  if (!n) return;
+  state.selected = null;
+  const c = NEWS_CAT[n.cat] || '#00f0ff';
+  let h = '<div class="ph" style="--c:' + c + '">' +
+    '<span class="em" aria-hidden="true">📍</span>' +
+    '<div><h2 id="panel-title">' + escHTML(n.place) + '</h2><p>' + escHTML(NEWS_CATNAME[n.cat] || '뉴스') + ' · ' + escHTML(n.time || '') + '</p></div>' +
+    '<button class="x" id="panel-x" type="button" aria-label="패널 닫기">✕</button></div>';
+  h += '<div class="rows"><div class="row hot"><div class="n">' + escHTML(n.head) +
+       '<em>' + escHTML(n.src || '') + '</em></div></div></div>';
+  h += '<div class="note" style="font-size:10.5px;line-height:1.62;color:var(--ink-2)">' + escHTML(n.sum || '') + '</div>';
+  h += '<div class="acts"><a class="btn pri" href="news.html">🌍 뉴스 지도에서 보기</a>' +
+       (n.url ? '<a class="btn" href="' + escHTML(n.url) + '" target="_blank" rel="noopener">↗ 원문</a>' : '') + '</div>';
+  h += '<div class="note"><b>지구본 핀</b> · 뉴스 지도(news.html)의 위·경도 좌표를 그대로 사용합니다.</div>';
+  $('#panel-body').innerHTML = h;
+  $('#panel').classList.add('open');
+  $('#panel').setAttribute('aria-hidden', 'false');
+  $$('.nl').forEach(function(el){ el.classList.remove('on'); });
+  $$('#dock button').forEach(function(el){ el.classList.remove('on'); });
+  if (controls) controls.autoRotate = false;
+  $('#panel-x').addEventListener('click', closePanel);
+  hideHint();
+}
+
+/* =========================================================
+   6.8 ✋ 손가락 제스처 — 1~5 유지 시 패널 · 주먹은 닫기
+   ========================================================= */
+const GESTURE = { count:-1, t0:0, fired:false, progress:0, hold:700 };
+
+function countFingers(lm){
+  if (!lm) return -1;
+  const d = function(a, b){
+    const dx = a.x - b.x, dy = a.y - b.y, dz = (a.z || 0) - (b.z || 0);
+    return Math.sqrt(dx*dx + dy*dy + dz*dz);
+  };
+  const wrist = lm[0];
+  let n = 0;
+  [[5,6,8],[9,10,12],[13,14,16],[17,18,20]].forEach(function(f){
+    const mcp = lm[f[0]], pip = lm[f[1]], tip = lm[f[2]];
+    if (d(tip, wrist) > d(pip, wrist) && d(tip, mcp) > d(pip, mcp) * 1.2) n++;
+  });
+  if (d(lm[4], lm[17]) > d(lm[3], lm[17]) * 1.2) n++;
+  return clamp(n, 0, 5);
+}
+
+function paintGesture(n, p){
+  const cnt = $('#gh-count'), bar = $('#gh-bar'), lbl = $('#gh-lbl'), box = $('#cam .ghud');
+  if (!cnt) return;
+  cnt.textContent = (n < 0) ? '–' : (n === 0 ? '✊ 0' : '✋ ' + n);
+  if (bar) bar.style.width = Math.round(clamp(p, 0, 1) * 100) + '%';
+  if (lbl) lbl.textContent = (n >= 1) ? (NODES[n-1] ? NODES[n-1].name : '패널') : (n === 0 ? '패널 닫기' : '손 보이기');
+  if (box) box.classList.toggle('hit', p >= 1);
+}
+
+function updateGesture(n){
+  const now = performance.now();
+  if (n !== GESTURE.count){
+    GESTURE.count = n;
+    GESTURE.t0 = now;
+    GESTURE.fired = false;
+  }
+  const p = (n < 0) ? 0 : clamp((now - GESTURE.t0) / GESTURE.hold, 0, 1);
+  GESTURE.progress = p;
+  paintGesture(n, p);
+  if (p >= 1 && !GESTURE.fired){
+    GESTURE.fired = true;
+    fireGesture(n);
+  }
+}
+
+function fireGesture(n){
+  if (SCAN.on) return;
+  if (n >= 1 && n <= 5){
+    const node = NODES[n - 1];
+    if (!node) return;
+    if (math.mode === 'math') setMode('hub');
+    openNode(node.id);
+    toast(n + '손가락 · ' + node.name + ' 열기', 1700);
+  } else if (n === 0){
+    if ($('#panel').classList.contains('open')){
+      closePanel();
+      toast('주먹 · 패널 닫기', 1500);
+    }
+  }
+}
+
+/* =========================================================
+   6.9 📸 사진 홀로그램 스캔
+   ========================================================= */
+const SCAN = { on:false, group:null, tex:null, beam:null, beamGlow:null, dots:null, w:0, h:0, name:'' };
+const scanBtn = $('#scan-btn');
+const scanFile = $('#scan-file');
+
+function applyModeChrome(){
+  const m = SCAN.on ? 'scan' : math.mode;
+  const labels = $('#labels'), dock = $('#dock'), hint = $('#hint');
+  if (labels) labels.style.display = (m === 'hub') ? '' : 'none';
+  if (dock) dock.style.display = (m === 'hub') ? 'flex' : 'none';
+  if (hint) hint.style.display = (m === 'hub') ? '' : 'none';
+  $('#mathbar').classList.toggle('on', m === 'math');
+  $('#mathhud').classList.toggle('on', m === 'math');
+  const ms = $('#modeswitch');
+  if (ms) ms.style.display = (m === 'scan') ? 'none' : '';
+  const sh = $('#scanhud');
+  if (sh){
+    sh.classList.toggle('show', m === 'scan');
+    sh.setAttribute('aria-hidden', (m === 'scan') ? 'false' : 'true');
+  }
+  if (scanBtn){
+    scanBtn.classList.toggle('on', SCAN.on);
+    scanBtn.setAttribute('aria-pressed', SCAN.on ? 'true' : 'false');
+  }
+}
+
+function applyScanView(){
+  if (!SCAN.group || !camera || !controls) return;
+  const aspect = vw() / vh();
+  const tanV = Math.tan(26 * Math.PI / 180);
+  const tanH = tanV * aspect;
+  const needW = SCAN.w * 1.22 + 0.8;
+  const needH = SCAN.h * 1.22 + 1.0;
+  const D = Math.max(needW / (2 * tanH), needH / (2 * tanV), 4.0);
+  controls.target.set(0, 3.3, 0);
+  camera.position.set(0, 3.3, D);
+  controls.minDistance = 3;
+  controls.maxDistance = 44;
+  controls.update();
+}
+
+function buildScan(img, name){
+  stopScan(true);
+  const MAX = 720;
+  const iw = img.naturalWidth || img.width || 1;
+  const ih = img.naturalHeight || img.height || 1;
+  const sc = Math.min(1, MAX / Math.max(iw, ih));
+  const w = Math.max(2, Math.round(iw * sc));
+  const h = Math.max(2, Math.round(ih * sc));
+
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d');
+  ctx.drawImage(img, 0, 0, w, h);
+  const src = ctx.getImageData(0, 0, w, h);
+  const d = src.data;
+  for (let y = 0; y < h; y++){
+    for (let x = 0; x < w; x++){
+      const i = (y * w + x) * 4;
+      const lum = (d[i] * 0.299 + d[i+1] * 0.587 + d[i+2] * 0.114) / 255;
+      const a = Math.pow(lum, 0.8);
+      d[i]   = Math.round(30 + a * 70);
+      d[i+1] = Math.round(190 + a * 65);
+      d[i+2] = Math.round(228 + a * 27);
+      d[i+3] = Math.round(26 + a * 205);
+      if (y % 3 === 0) d[i+3] = Math.round(d[i+3] * 0.62);   /* 스캔라인 */
+    }
+  }
+  ctx.putImageData(src, 0, 0);
+
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  SCAN.tex = tex;
+
+  const PW = 4.4, PH = PW * h / w;
+  SCAN.w = PW; SCAN.h = PH; SCAN.name = name || 'photo';
+
+  const g = new THREE.Group();
+  g.position.set(0, 3.3, 0);
+
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshBasicMaterial({
+    map:tex, transparent:true, opacity:0.88, depthWrite:false, side:THREE.DoubleSide
+  }));
+  g.add(plane);
+
+  /* 와이어프레임 프레임 */
+  const frame = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.BoxGeometry(PW * 1.07, PH * 1.07, 0.16)),
+    new THREE.LineBasicMaterial({ color:0x00f0ff, transparent:true, opacity:0.6, depthWrite:false })
+  );
+  g.add(frame);
+
+  /* 모서리 브래킷 */
+  const tickMat = new THREE.LineBasicMaterial({ color:0x9ef4ff, transparent:true, opacity:0.85, depthWrite:false });
+  const tx = PW * 0.535, ty = PH * 0.535, len = Math.min(PW, PH) * 0.16;
+  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(s){
+    const ax = s[0] * tx, ay = s[1] * ty;
+    g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(ax, ay, 0.09), new THREE.Vector3(ax - s[0] * len, ay, 0.09)
+    ]), tickMat));
+    g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(ax, ay, 0.09), new THREE.Vector3(ax, ay - s[1] * len, 0.09)
+    ]), tickMat));
+  });
+
+  /* 포인트 클라우드 (깊이 흔들림) */
+  const pos = [], col = [];
+  const target = 2400;
+  const stride = Math.max(1, Math.floor(Math.sqrt((w * h) / target)));
+  for (let y = 0; y < h; y += stride){
+    for (let x = 0; x < w; x += stride){
+      const i = (y * w + x) * 4;
+      const a = d[i+3] / 255;
+      if (a < 0.3) continue;
+      pos.push(
+        (x / w - 0.5) * PW * (1 + (Math.random() - 0.5) * 0.01),
+        (0.5 - y / h) * PH,
+        (Math.random() - 0.5) * 0.34
+      );
+      const k = 0.45 + a * 0.55;
+      col.push(0.25 * k, 0.95 * k, 1.0 * k);
+    }
+  }
+  if (pos.length){
+    const pg = new THREE.BufferGeometry();
+    pg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    pg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    const dots = new THREE.Points(pg, new THREE.PointsMaterial({
+      size:0.022, vertexColors:true, transparent:true, opacity:0.85,
+      depthWrite:false, sizeAttenuation:true, blending:THREE.AdditiveBlending
+    }));
+    g.add(dots);
+    SCAN.dots = dots;
+  }
+
+  /* 스캔 레이저 */
+  const beam = new THREE.Mesh(
+    new THREE.PlaneGeometry(PW * 1.16, Math.max(0.03, PH * 0.012)),
+    new THREE.MeshBasicMaterial({ color:0xbdf7ff, transparent:true, opacity:0.9, blending:THREE.AdditiveBlending, depthWrite:false, side:THREE.DoubleSide })
+  );
+  beam.position.z = 0.18;
+  g.add(beam);
+  SCAN.beam = beam;
+
+  const beamGlow = new THREE.Mesh(
+    new THREE.PlaneGeometry(PW * 1.04, Math.max(0.12, PH * 0.09)),
+    new THREE.MeshBasicMaterial({ map: makeGlow(0x00f0ff), transparent:true, opacity:0.25, blending:THREE.AdditiveBlending, depthWrite:false, side:THREE.DoubleSide })
+  );
+  beamGlow.position.z = 0.17;
+  g.add(beamGlow);
+  SCAN.beamGlow = beamGlow;
+
+  scene.add(g);
+  SCAN.group = g;
+  SCAN.on = true;
+
+  if (world) world.visible = false;
+  if (mathRoot) mathRoot.visible = false;
+  if (controls) controls.autoRotate = false;
+  applyModeChrome();
+  applyScanView();
+
+  const nm = $('#scan-name');
+  if (nm) nm.textContent = SCAN.name;
+  toast('홀로그램 스캔 · 화면을 돌려 360°로 볼 수 있어요', 2600);
+}
+
+function stopScan(silent){
+  if (SCAN.group){
+    scene.remove(SCAN.group);
+    SCAN.group.traverse(function(o){
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) o.material.dispose();
+    });
+    SCAN.group = null;
+  }
+  if (SCAN.tex){ SCAN.tex.dispose(); SCAN.tex = null; }
+  SCAN.beam = null; SCAN.beamGlow = null; SCAN.dots = null;
+  const was = SCAN.on;
+  SCAN.on = false;
+  if (!was) return;
+  if (globeGroup) globeGroup.visible = true;
+  if (world) world.visible = (math.mode === 'hub');
+  if (mathRoot) mathRoot.visible = (math.mode === 'math');
+  if (controls) controls.autoRotate = (math.mode === 'hub' && !state.selected);
+  applyModeChrome();
+  syncLayout(true);
+  if (!silent) toast('스캔을 닫았어요', 1600);
+}
+
+function scanFromFile(file){
+  if (!file) return;
+  if (!/^image\//.test(file.type || '')){ toast('이미지 파일만 스캔할 수 있어요', 2400); return; }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = function(){
+    try { buildScan(img, file.name || 'photo'); }
+    catch(e){ window.__hdErrors.push('scan: ' + e); toast('스캔 연출을 만들지 못했어요', 2600); }
+    URL.revokeObjectURL(url);
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); toast('사진을 읽지 못했어요', 2400); };
+  img.src = url;
+}
+
+if (scanBtn) scanBtn.addEventListener('click', function(){
+  if (SCAN.on){ stopScan(false); return; }
+  if (scanFile) scanFile.click();
 });
+if (scanFile) scanFile.addEventListener('change', function(){
+  const f = scanFile.files && scanFile.files[0];
+  scanFile.value = '';
+  scanFromFile(f);
+});
+const scanClose = $('#scan-close');
+if (scanClose) scanClose.addEventListener('click', function(){ stopScan(false); });
+
+/* =========================================================
+   7. 시작 · 부팅 화면
+   ========================================================= */
+window.addEventListener('resize', function(){ syncLayout(); });
+window.addEventListener('orientationchange', function(){ setTimeout(syncLayout, 120); });
 
 try {
   initScene();
+  syncLayout(true);
+  paintGesture(-1, 0);
   window.__hdReady = true;
   setTimeout(function(){ $('#boot').classList.add('done'); }, 420);
   setTimeout(function(){ window.__hdReady = 'settled'; }, 1400);
@@ -2050,7 +2947,25 @@ window.__hd = {
   setMode: setMode,
   setAngle: setAngle,
   setView: setMathView,
-  buildSolid: buildSolidViewer
+  buildSolid: buildSolidViewer,
+  /* 가로 모드 */
+  vw: vw, vh: vh, physWide: physWide, orient: ORIENT,
+  rotate: toggleLandscape,
+  local: localPoint,
+  syncLayout: syncLayout,
+  /* 지구본·뉴스 */
+  news: function(){ return GLOBE_NEWS; },
+  pins: function(){ return globePins; },
+  openNews: openNews,
+  /* 제스처 */
+  gesture: GESTURE,
+  countFingers: countFingers,
+  fireGesture: fireGesture,
+  feedHand: function(lm){ updateGesture(countFingers(lm)); },
+  /* 스캔 */
+  scan: SCAN,
+  openScan: scanFromFile,
+  closeScan: function(){ stopScan(false); }
 };
 </script>
 </body>
