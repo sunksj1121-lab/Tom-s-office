@@ -307,6 +307,8 @@ header.top > *{pointer-events:auto}
     box-shadow:0 -10px 60px rgba(0,0,0,.7), 0 0 46px -16px rgba(0,240,255,.5);
   }
   #panel.open{transform:none}
+  #panel::-webkit-scrollbar{display:none}
+  #panel{scrollbar-width:none}
   .grab{display:block;width:36px;height:3px;border-radius:3px;background:rgba(0,240,255,.35);margin:0 auto 10px}
   .ph .x{margin-left:auto}
   .brand b{font-size:11.5px;letter-spacing:2.4px}
@@ -1124,11 +1126,17 @@ function applyViewport(){
   if (world){
     const s = aspect < 0.9 ? clamp(aspect / 1.02, 0.62, 1) : 1;
     world.scale.setScalar(s);
+    world.position.y = aspect < 0.72 ? 2.2 : 0;
   }
   if (controls && camera){
-    const base = aspect < 0.72 ? 26 : (aspect < 1 ? 22.5 : 19.9);
+    const base = aspect < 0.72 ? 24 : (aspect < 1 ? 22.5 : 19.9);
     const cur = camera.position.distanceTo(controls.target);
-    if (!fitDist || Math.abs(cur - fitDist) < 0.8){
+    if (!fitDist){
+      const el = (aspect < 0.72 ? 34 : 26) * Math.PI / 180;
+      const tgtY = aspect < 0.72 ? 3.2 : 3.4;
+      controls.target.set(0, tgtY, 0);
+      camera.position.set(0, tgtY + Math.sin(el) * base, Math.cos(el) * base);
+    } else if (Math.abs(cur - fitDist) < 0.8){
       const dir = camera.position.clone().sub(controls.target).normalize();
       camera.position.copy(controls.target).addScaledVector(dir, base);
     }
