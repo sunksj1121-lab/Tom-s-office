@@ -952,8 +952,8 @@ function initScene(){
   }
   starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
   const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({
-    map: makeGlow(0x9ef4ff), color:0x6fd7ff, size:1.6, transparent:true, opacity:0.55,
-    depthWrite:false, sizeAttenuation:true, blending:THREE.AdditiveBlending
+    map: makeGlow(0x9ef4ff), color:0x6fd7ff, size:2.4, transparent:true, opacity:0.55,
+    depthWrite:false, sizeAttenuation:false, blending:THREE.AdditiveBlending
   }));
   world.add(stars);
 
@@ -1006,8 +1006,8 @@ function initScene(){
   }
   dotGeo.setAttribute('position', new THREE.BufferAttribute(dotPos, 3));
   const dots = new THREE.Points(dotGeo, new THREE.PointsMaterial({
-    map: makeGlow(0x9ef4ff), color:0x9ef4ff, size:0.13, transparent:true, opacity:0.8,
-    depthWrite:false, blending:THREE.AdditiveBlending
+    map: makeGlow(0x9ef4ff), color:0x9ef4ff, size:2.0, transparent:true, opacity:0.8,
+    depthWrite:false, sizeAttenuation:false, blending:THREE.AdditiveBlending
   }));
   coreSpin.add(dots);
   coreParts.dots = dots;
