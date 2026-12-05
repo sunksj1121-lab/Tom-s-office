@@ -328,6 +328,78 @@ header.top > *{pointer-events:auto}
 @media (prefers-reduced-motion:reduce){
   .fx.beam{animation:none;opacity:0}
 }
+
+/* ---------- 🛸/📐 모드 전환 · 3D 수학 공부 ---------- */
+#modeswitch{
+  position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:21;
+  display:flex;gap:3px;padding:3px;border-radius:999px;
+  background:rgba(4,12,24,.92);border:1px solid var(--line);
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+}
+#modeswitch button{
+  border:0;background:none;color:var(--ink-2);font-family:inherit;font-size:11px;font-weight:800;
+  padding:6px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s;
+}
+#modeswitch button.on{background:linear-gradient(135deg,#00d9ea,#3b82f6);color:#02121c;box-shadow:0 0 18px -4px rgba(0,240,255,.85)}
+
+#mathhud{
+  position:fixed;left:16px;top:calc(104px + env(safe-area-inset-top));z-index:19;
+  width:214px;padding:11px 12px 12px;border-radius:14px;display:none;
+  background:rgba(5,16,29,.93);border:1px solid var(--line);
+  box-shadow:0 12px 34px rgba(0,0,0,.55);
+}
+#mathhud.on{display:block}
+#mathhud .mh-t{font-size:9px;font-weight:900;letter-spacing:1.5px;color:var(--cyan)}
+#mathhud .mh-row{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--ink-2);margin-top:5px}
+#mathhud .mh-row b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:800}
+#mathhud .mh-f{margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,240,255,.14);font-size:9.5px;line-height:1.65;color:var(--muted)}
+#mathhud .mh-f b{display:block;color:var(--amber);font-weight:800;font-size:10px}
+
+#mathbar{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:23;
+  width:min(560px, calc(100vw - 18px));padding:10px 12px 12px;border-radius:16px;display:none;
+  background:rgba(4,12,24,.95);border:1px solid var(--line);
+  box-shadow:0 14px 40px rgba(0,0,0,.55);
+}
+#mathbar.on{display:block}
+.mbtabs{display:flex;gap:5px;margin-bottom:9px}
+.mbtabs button{
+  flex:1;padding:7px 6px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:var(--ink-2);font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;
+}
+.mbtabs button.on{background:rgba(0,240,255,.14);color:#dffbff;border-color:rgba(0,240,255,.45)}
+.mbrow{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.mbrow .mbl{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.4px}
+.mbrow input[type=range]{
+  flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:rgba(0,240,255,.22);outline:none;
+}
+.mbrow input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 12px rgba(0,240,255,.9);cursor:pointer;border:0;
+}
+.mbrow input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#00f0ff;cursor:pointer}
+.mbrow b{font-size:12px;font-variant-numeric:tabular-nums;min-width:46px;text-align:right;color:var(--cyan)}
+.mbbtns{display:flex;gap:5px;flex-wrap:wrap}
+.mbbtns button{
+  padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:var(--ink-2);font-family:inherit;font-size:10.5px;font-weight:800;cursor:pointer;
+}
+.mbbtns button.on{background:rgba(0,240,255,.16);color:#dffbff;border-color:rgba(0,240,255,.45)}
+.mbbtns button.amb.on{background:rgba(255,184,77,.16);color:#ffe0a8;border-color:rgba(255,184,77,.5)}
+.mbnote{font-size:9.5px;color:var(--muted);align-self:center;margin-left:2px}
+
+@media (max-width:720px){
+  #modeswitch{top:calc(54px + env(safe-area-inset-top))}
+  #modeswitch button{font-size:10.5px;padding:5px 11px}
+  #mathhud{left:auto;right:10px;top:calc(96px + env(safe-area-inset-top));width:178px;padding:9px 10px}
+  #mathhud .mh-row{font-size:10px;margin-top:4px}
+  #mathhud .mh-f{font-size:8.5px;line-height:1.55}
+  #mathhud .mh-f b{font-size:9px}
+  #mathbar{bottom:calc(8px + env(safe-area-inset-bottom));padding:8px 9px 10px}
+  .mbtabs button{font-size:10px;padding:6px 4px}
+  .mbbtns button{font-size:9.5px;padding:5px 8px}
+  .mbnote{display:none}
+}
 </style>
 </head>
 <body>
@@ -348,6 +420,75 @@ header.top > *{pointer-events:auto}
   </div>
   <button id="hand-btn" type="button" aria-pressed="false"><span class="hb-i">✋</span><span class="hb-t">핸드 트래킹 켜기</span></button>
 </header>
+
+<!-- 🛸/📐 모드 전환 -->
+<div id="modeswitch" role="tablist" aria-label="홀로데스크 모드 전환">
+  <button type="button" data-mode="hub" class="on" role="tab" aria-selected="true">🛸 허브</button>
+  <button type="button" data-mode="math" role="tab" aria-selected="false">📐 3D 수학</button>
+</div>
+
+<!-- 📐 3D 수학 HUD -->
+<div id="mathhud" aria-live="off">
+  <div id="mh-unit">
+    <div class="mh-t">TRIG · UNIT CIRCLE</div>
+    <div class="mh-row"><span>각도 θ</span><b id="mh-a">35°</b></div>
+    <div class="mh-row"><span>sin θ</span><b id="mh-s">0.574</b></div>
+    <div class="mh-row"><span>cos θ</span><b id="mh-c">0.819</b></div>
+    <div class="mh-row"><span>tan θ</span><b id="mh-tan">0.700</b></div>
+    <div class="mh-row"><span>위치</span><b id="mh-q">1사분면</b></div>
+    <div class="mh-f">
+      <b>sin(-x) = -sin(x)</b>
+      <b>cos(-x) = cos(x)</b>
+      <b>tan(-x) = -tan(x)</b>
+      앰버 = sin · 시안 = cos · 3D 파동은 각도에 따라 흐릅니다
+    </div>
+  </div>
+  <div id="mh-solid" hidden>
+    <div class="mh-t">3D SOLID</div>
+    <div class="mh-row"><span>도형</span><b id="mh-name">정육면체</b></div>
+    <div class="mh-row"><span>면 · 모서리 · 꼭짓점</span><b id="mh-nums">6 · 12 · 8</b></div>
+    <div class="mh-f" style="color:var(--ink-2)">
+      <b id="mh-vol">부피 = 모서리 × 모서리 × 모서리</b>
+      <span id="mh-note">앰버 선 = 공간대각선 · 면대각선</span>
+    </div>
+  </div>
+</div>
+
+<!-- 📐 3D 수학 조작 바 -->
+<div id="mathbar">
+  <div class="mbtabs" role="tablist" aria-label="수학 뷰 선택">
+    <button type="button" data-view="unit" class="on" role="tab">📐 삼각함수 단위원</button>
+    <button type="button" data-view="solid" role="tab">🧊 입체도형</button>
+  </div>
+  <div id="mb-unit">
+    <div class="mbrow">
+      <span class="mbl">각도</span>
+      <input id="angle" type="range" min="0" max="360" step="1" value="35" aria-label="각도 조절">
+      <b id="angleval">35°</b>
+    </div>
+    <div class="mbbtns">
+      <button type="button" id="autorot">▶ 자동 회전</button>
+      <button type="button" id="anglezero">0°</button>
+      <button type="button" id="angle90">90°</button>
+      <button type="button" id="angle180">180°</button>
+      <button type="button" id="angle270">270°</button>
+    </div>
+  </div>
+  <div id="mb-solid" hidden>
+    <div class="mbbtns" id="shapebtns">
+      <button type="button" data-shape="cube" class="on">정육면체</button>
+      <button type="button" data-shape="tetra">정사면체</button>
+      <button type="button" data-shape="cone">원뿔</button>
+      <button type="button" data-shape="cylinder">원기둥</button>
+      <button type="button" data-shape="sphere">구</button>
+    </div>
+    <div class="mbbtns" style="margin-top:7px">
+      <button type="button" id="fillbtn" class="on">반투명</button>
+      <button type="button" id="wirebtn">와이어</button>
+      <span class="mbnote">손으로 돌려 대각선·단면을 확인하세요</span>
+    </div>
+  </div>
+</div>
 
 <div id="labels"></div>
 
@@ -925,7 +1066,7 @@ function initScene(){
   /* ---- 바닥 글로우 ---- */
   const floorGlow = new THREE.Mesh(
     new THREE.PlaneGeometry(44, 44),
-    new THREE.MeshBasicMaterial({ map: makeGlow(0x0a6f96), transparent:true, opacity:0.45, blending:THREE.AdditiveBlending, depthWrite:false })
+    new THREE.MeshBasicMaterial({ map: makeGlow(0x0a6f96), transparent:true, opacity:0.3, blending:THREE.AdditiveBlending, depthWrite:false })
   );
   floorGlow.rotation.x = -Math.PI / 2;
   floorGlow.position.y = 0.05;
@@ -1052,7 +1193,7 @@ function initScene(){
   coreParts.scanRing = scanRing;
 
   /* 코어 글로우 (카메라를 향하는 평면) */
-  const coreGlow = makeGlowPlane(0x00b8e0, 12.5, 0.7, false);
+  const coreGlow = makeGlowPlane(0x00b8e0, 11, 0.55, false);
   coreGroup.add(coreGlow);
   coreParts.glow = coreGlow;
 
@@ -1130,12 +1271,14 @@ function initScene(){
   canvas.addEventListener('pointerup', onPointerUp);
   canvas.addEventListener('pointercancel', function(){ pointer.down = false; });
 
+  initMath();
+
   animate();
 }
 
 /* ---------- 뷰포트 맞춤 ---------- */
 let fitDist = 0;
-function applyViewport(){
+function applyViewport(force){
   const w = window.innerWidth, h = window.innerHeight;
   const aspect = w / h;
   if (camera){
@@ -1151,7 +1294,7 @@ function applyViewport(){
   if (controls && camera){
     const base = aspect < 0.72 ? 25.5 : (aspect < 1 ? 22.5 : 19.9);
     const cur = camera.position.distanceTo(controls.target);
-    if (!fitDist){
+    if (!fitDist || force){
       const el = (aspect < 0.72 ? 34 : 26) * Math.PI / 180;
       const tgtY = aspect < 0.72 ? 3.2 : 3.4;
       controls.target.set(0, tgtY, 0);
@@ -1258,6 +1401,15 @@ function animate(){
     const want = clamp(handMode.baseDist * handTarget.zoom, controls.minDistance, controls.maxDistance);
     const next = dist + (want - dist) * 0.09;
     camera.position.copy(controls.target).addScaledVector(dir, next);
+  }
+
+  /* 3D 수학 모드: 자동 회전 · 손 제스처 */
+  if (math.mode === 'math' && mathReady){
+    if (math.auto && math.view === 'unit') setAngle(math.angle + dt * 34, false);
+    const mhy = handMode.on ? handTarget.yaw : 0;
+    const mhp = handMode.on ? handTarget.pitch : 0;
+    mathRoot.rotation.y += (mhy - mathRoot.rotation.y) * 0.07;
+    mathRoot.rotation.x += (mhp - mathRoot.rotation.x) * 0.07;
   }
 
   if (controls) controls.update();
@@ -1482,6 +1634,375 @@ handBtn.addEventListener('click', function(){
 
 window.addEventListener('beforeunload', function(){ if (handMode.stream) stopHand(true); });
 
+
+/* =========================================================
+   6.5 3D 수학 공부 모드 (삼각함수 단위원 · 입체도형)
+   ========================================================= */
+const math = { mode:'hub', view:'unit', angle:35, auto:false, shape:'cube', fill:true };
+let mathRoot, mathUnit, mathSolid;
+let mathReady = false;
+const unitParts = {};
+const solidParts = {};
+let solidMeta = null;
+let hudStamp = 0;
+
+function lineDyn(hex, op, vcount){
+  const n = vcount || 2;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color:hex, transparent:true, opacity:op, depthWrite:false }));
+  l.frustumCulled = false;
+  return l;
+}
+function setLine(line, pts){
+  const pos = line.geometry.attributes.position;
+  const arr = pos.array;
+  for (let i = 0; i < pts.length; i++){
+    arr[i*3] = pts[i].x; arr[i*3+1] = pts[i].y; arr[i*3+2] = pts[i].z;
+  }
+  pos.needsUpdate = true;
+  line.geometry.setDrawRange(0, pts.length);
+}
+function quadrantLabel(a){
+  const d = ((a % 360) + 360) % 360;
+  if (d === 0 || d === 90 || d === 180 || d === 270) return '경계';
+  if (d < 90) return '1사분면';
+  if (d < 180) return '2사분면';
+  if (d < 270) return '3사분면';
+  return '4사분면';
+}
+
+function initMath(){
+  mathRoot = new THREE.Group();
+  mathRoot.visible = false;
+  scene.add(mathRoot);
+
+  buildUnitViewer();
+
+  mathSolid = new THREE.Group();
+  mathRoot.add(mathSolid);
+  buildSolidViewer('cube');
+
+  updateUnit();
+  updateMathHUD();
+  bindMathUI();
+  mathReady = true;
+}
+
+/* ---------- 단위원 + 파동 ---------- */
+function buildUnitViewer(){
+  mathUnit = new THREE.Group();
+  mathRoot.add(mathUnit);
+
+  const R = 1.8, CX = -4.2;
+  unitParts.R = R; unitParts.CX = CX;
+
+  /* 원 */
+  const circlePts = [];
+  for (let i = 0; i <= 128; i++){
+    const a = i / 128 * Math.PI * 2;
+    circlePts.push(new THREE.Vector3(CX + Math.cos(a) * R, Math.sin(a) * R, 0));
+  }
+  mathUnit.add(new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(circlePts),
+    new THREE.LineBasicMaterial({ color:0x00f0ff, transparent:true, opacity:0.5, depthWrite:false })
+  ));
+
+  /* 축 */
+  mathUnit.add(new THREE.LineSegments(
+    new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(CX - R - 0.6, 0, 0), new THREE.Vector3(CX + R + 0.6, 0, 0),
+      new THREE.Vector3(CX, -R - 0.6, 0), new THREE.Vector3(CX, R + 0.6, 0)
+    ]),
+    new THREE.LineBasicMaterial({ color:0x3b82f6, transparent:true, opacity:0.32, depthWrite:false })
+  ));
+
+  /* 반지름 · sin · cos · 호 */
+  unitParts.radius = lineDyn(0x9ef4ff, 0.95); mathUnit.add(unitParts.radius);
+  unitParts.sin = lineDyn(0xffb84d, 0.95); mathUnit.add(unitParts.sin);
+  unitParts.cos = lineDyn(0x3b82f6, 0.95); mathUnit.add(unitParts.cos);
+  unitParts.arc = lineDyn(0xffb84d, 0.55, 130); mathUnit.add(unitParts.arc);
+
+  unitParts.tip = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 12), new THREE.MeshBasicMaterial({ color:0x9ef4ff }));
+  mathUnit.add(unitParts.tip);
+
+  /* 3D 파동 */
+  const N = 140;
+  unitParts.N = N;
+  unitParts.waveSin = lineDyn(0xffb84d, 0.9, N); mathUnit.add(unitParts.waveSin);
+  unitParts.waveCos = lineDyn(0x00f0ff, 0.75, N); mathUnit.add(unitParts.waveCos);
+
+  unitParts.startSin = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 10), new THREE.MeshBasicMaterial({ color:0xffb84d }));
+  unitParts.startCos = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 10), new THREE.MeshBasicMaterial({ color:0x00f0ff }));
+  mathUnit.add(unitParts.startSin);
+  mathUnit.add(unitParts.startCos);
+}
+
+function updateUnit(){
+  if (!unitParts.waveSin) return;
+  const R = unitParts.R, CX = unitParts.CX;
+  const rad = math.angle * Math.PI / 180;
+  const px = CX + Math.cos(rad) * R;
+  const py = Math.sin(rad) * R;
+
+  setLine(unitParts.radius, [new THREE.Vector3(CX, 0, 0), new THREE.Vector3(px, py, 0)]);
+  setLine(unitParts.sin, [new THREE.Vector3(px, 0, 0), new THREE.Vector3(px, py, 0)]);
+  setLine(unitParts.cos, [new THREE.Vector3(CX, 0, 0), new THREE.Vector3(px, 0, 0)]);
+  unitParts.tip.position.set(px, py, 0);
+
+  const arcPts = [];
+  const seg = 48, total = Math.max(0.001, rad);
+  for (let i = 0; i <= seg; i++){
+    const a = total * i / seg;
+    arcPts.push(new THREE.Vector3(CX + Math.cos(a) * 0.52, Math.sin(a) * 0.52, 0));
+  }
+  setLine(unitParts.arc, arcPts);
+
+  const x0 = CX + R + 0.8, x1 = 7.4, k = 1.96;
+  const N = unitParts.N;
+  const pS = unitParts.waveSin.geometry.attributes.position.array;
+  const pC = unitParts.waveCos.geometry.attributes.position.array;
+  for (let i = 0; i < N; i++){
+    const x = x0 + (x1 - x0) * i / (N - 1);
+    const ph = rad - k * (x - x0);
+    pS[i*3] = x; pS[i*3+1] = R * Math.sin(ph); pS[i*3+2] = 0.55;
+    pC[i*3] = x; pC[i*3+1] = R * Math.cos(ph); pC[i*3+2] = -0.55;
+  }
+  unitParts.waveSin.geometry.attributes.position.needsUpdate = true;
+  unitParts.waveCos.geometry.attributes.position.needsUpdate = true;
+  unitParts.startSin.position.set(x0, R * Math.sin(rad), 0.55);
+  unitParts.startCos.position.set(x0, R * Math.cos(rad), -0.55);
+}
+
+/* ---------- 입체도형 ---------- */
+function buildSolidViewer(kind){
+  math.shape = kind;
+  while (mathSolid.children.length){
+    const c = mathSolid.children.pop();
+    c.traverse(function(o){
+      if (o.geometry) o.geometry.dispose();
+      if (o.material){
+        if (Array.isArray(o.material)) o.material.forEach(function(m){ m.dispose(); });
+        else o.material.dispose();
+      }
+    });
+  }
+
+  const fillMat = new THREE.MeshBasicMaterial({ color:0x0d5b80, transparent:true, opacity:0.22, side:THREE.DoubleSide, depthWrite:false });
+  const edgeMat = new THREE.LineBasicMaterial({ color:0x9ef4ff, transparent:true, opacity:0.95 });
+  const ambMat = new THREE.LineBasicMaterial({ color:0xffb84d, transparent:true, opacity:0.95 });
+  const softMat = new THREE.LineBasicMaterial({ color:0x3b82f6, transparent:true, opacity:0.4 });
+
+  const seg = function(a, b, mat){
+    mathSolid.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), mat));
+  };
+  const ring = function(radius, y, mat, plane){
+    const pts = [];
+    for (let i = 0; i <= 96; i++){
+      const t = i / 96 * Math.PI * 2;
+      if (plane === 'xy') pts.push(new THREE.Vector3(Math.cos(t) * radius, Math.sin(t) * radius, 0));
+      else if (plane === 'yz') pts.push(new THREE.Vector3(0, Math.cos(t) * radius, Math.sin(t) * radius));
+      else pts.push(new THREE.Vector3(Math.cos(t) * radius, y, Math.sin(t) * radius));
+    }
+    mathSolid.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
+  };
+
+  let geo;
+  if (kind === 'cube'){
+    geo = new THREE.BoxGeometry(3.4, 3.4, 3.4);
+    solidMeta = { name:'정육면체', nums:'6 · 12 · 8', vol:'부피 = 모서리 × 모서리 × 모서리', note:'앰버 선 = 공간대각선 · 면대각선' };
+  } else if (kind === 'tetra'){
+    geo = new THREE.TetrahedronGeometry(2.2);
+    solidMeta = { name:'정사면체', nums:'4 · 6 · 4', vol:'부피 = 밑넓이 × 높이 ÷ 3', note:'앰버 선 = 꼭짓점에서 무게중심까지' };
+  } else if (kind === 'cone'){
+    geo = new THREE.ConeGeometry(1.85, 3.6, 44);
+    solidMeta = { name:'원뿔', nums:'2 · 1 · 1', vol:'부피 = 밑넓이 × 높이 ÷ 3', note:'앰버 선 = 높이(축)' };
+  } else if (kind === 'cylinder'){
+    geo = new THREE.CylinderGeometry(1.7, 1.7, 3.4, 44);
+    solidMeta = { name:'원기둥', nums:'3 · 2 · 0', vol:'부피 = 밑넓이 × 높이', note:'앰버 선 = 높이(축)' };
+  } else {
+    geo = new THREE.SphereGeometry(2.1, 36, 24);
+    solidMeta = { name:'구', nums:'1 · 0 · 0', vol:'부피 = 반지름 × 반지름 × 반지름 × 3.14 × 4 ÷ 3', note:'앰버 선 = 반지름 · 시안 원 = 대원' };
+  }
+
+  const fill = new THREE.Mesh(geo, fillMat);
+  fill.visible = math.fill;
+  mathSolid.add(fill);
+  solidParts.fill = fill;
+
+  if (kind === 'sphere'){
+    ring(2.1, 0, edgeMat, 'xz');
+    ring(2.1, 0, edgeMat, 'xy');
+    ring(2.1, 0, edgeMat, 'yz');
+    seg(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 2.1, 0), ambMat);
+  } else if (kind === 'cone'){
+    ring(1.85, -1.8, edgeMat, 'xz');
+    for (let i = 0; i < 12; i++){
+      const a = i / 12 * Math.PI * 2;
+      seg(new THREE.Vector3(0, 1.8, 0), new THREE.Vector3(Math.cos(a) * 1.85, -1.8, Math.sin(a) * 1.85), softMat);
+    }
+    seg(new THREE.Vector3(0, -1.8, 0), new THREE.Vector3(0, 1.8, 0), ambMat);
+  } else if (kind === 'cylinder'){
+    ring(1.7, 1.7, edgeMat, 'xz');
+    ring(1.7, -1.7, edgeMat, 'xz');
+    for (let i = 0; i < 12; i++){
+      const a = i / 12 * Math.PI * 2;
+      seg(new THREE.Vector3(Math.cos(a) * 1.7, 1.7, Math.sin(a) * 1.7),
+          new THREE.Vector3(Math.cos(a) * 1.7, -1.7, Math.sin(a) * 1.7), softMat);
+    }
+    seg(new THREE.Vector3(0, -1.7, 0), new THREE.Vector3(0, 1.7, 0), ambMat);
+  } else {
+    mathSolid.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat));
+    if (kind === 'cube'){
+      seg(new THREE.Vector3(-1.7, -1.7, -1.7), new THREE.Vector3(1.7, 1.7, 1.7), ambMat);
+      seg(new THREE.Vector3(-1.7, -1.7, 1.7), new THREE.Vector3(1.7, 1.7, 1.7), ambMat);
+    } else {
+      const p = geo.attributes.position;
+      seg(new THREE.Vector3(0, 0, 0), new THREE.Vector3(p.getX(0), p.getY(0), p.getZ(0)), ambMat);
+    }
+  }
+
+  mathSolid.visible = math.view !== 'unit';
+  updateMathHUD();
+}
+
+/* ---------- HUD ---------- */
+function updateMathHUD(){
+  const u = $('#mh-unit'), sd = $('#mh-solid');
+  if (!u || !sd) return;
+  if (math.view === 'unit'){
+    u.hidden = false; sd.hidden = true;
+    const rad = math.angle * Math.PI / 180;
+    const sv = Math.sin(rad), cv = Math.cos(rad);
+    $('#mh-a').textContent = Math.round(math.angle) + '°';
+    $('#mh-s').textContent = sv.toFixed(3);
+    $('#mh-c').textContent = cv.toFixed(3);
+    $('#mh-tan').textContent = Math.abs(cv) < 0.0005 ? '정의 안 됨' : (sv / cv).toFixed(3);
+    $('#mh-q').textContent = quadrantLabel(math.angle);
+    const av = $('#angleval');
+    if (av) av.textContent = Math.round(math.angle) + '°';
+  } else {
+    u.hidden = true; sd.hidden = false;
+    if (solidMeta){
+      $('#mh-name').textContent = solidMeta.name;
+      $('#mh-nums').textContent = solidMeta.nums;
+      $('#mh-vol').textContent = solidMeta.vol;
+      $('#mh-note').textContent = solidMeta.note;
+    }
+  }
+}
+
+/* ---------- 조작 ---------- */
+function setAngle(v, syncSlider){
+  math.angle = ((v % 360) + 360) % 360;
+  if (unitParts.waveSin) updateUnit();
+  const now = performance.now();
+  if (now - hudStamp > 110){ hudStamp = now; updateMathHUD(); }
+  if (syncSlider !== false){
+    const sl = $('#angle');
+    if (sl && document.activeElement !== sl) sl.value = String(Math.round(math.angle));
+  }
+}
+
+function setMathView(v){
+  math.view = v;
+  if (mathUnit) mathUnit.visible = (v === 'unit');
+  if (mathSolid) mathSolid.visible = (v !== 'unit');
+  $$('.mbtabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.view === v); });
+  const mbU = $('#mb-unit'), mbS = $('#mb-solid');
+  if (mbU) mbU.hidden = (v !== 'unit');
+  if (mbS) mbS.hidden = (v !== 'solid');
+  if (math.mode === 'math') applyMathView();
+  updateMathHUD();
+}
+
+function applyMathView(){
+  if (!camera || !controls || !mathRoot) return;
+  const aspect = window.innerWidth / window.innerHeight;
+  const portrait = aspect < 0.8;
+  if (math.view === 'unit'){
+    mathRoot.scale.setScalar(portrait ? 0.52 : 0.95);
+    const tx = 0.4 * mathRoot.scale.x;
+    controls.target.set(tx, 3.0, 0);
+    camera.position.set(tx, 5.1, portrait ? 16.5 : 15);
+  } else {
+    mathRoot.scale.setScalar(portrait ? 0.72 : 1);
+    controls.target.set(0, 3.0, 0);
+    camera.position.set(0, 4.2, portrait ? 13 : 10.5);
+  }
+  controls.minDistance = 4;
+  controls.maxDistance = 44;
+  controls.update();
+}
+
+function setMode(m){
+  if (math.mode === m) return;
+  math.mode = m;
+  const isMath = (m === 'math');
+  if (isMath) closePanel();
+  if (world) world.visible = !isMath;
+  if (mathRoot) mathRoot.visible = isMath;
+  $('#labels').style.display = isMath ? 'none' : '';
+  $('#dock').style.display = isMath ? 'none' : 'flex';
+  $('#hint').style.display = isMath ? 'none' : '';
+  $('#mathbar').classList.toggle('on', isMath);
+  $('#mathhud').classList.toggle('on', isMath);
+  $$('#modeswitch button').forEach(function(b){
+    const on = (b.dataset.mode === m);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  if (isMath){
+    if (controls) controls.autoRotate = false;
+    setMathView(math.view);
+  } else {
+    applyViewport(true);
+    if (controls) controls.autoRotate = !state.selected;
+  }
+  toast(isMath ? '📐 3D 수학 공부 모드' : '🛸 홀로데스크 허브 모드', 1800);
+}
+
+function bindMathUI(){
+  $$('#modeswitch button').forEach(function(b){
+    b.addEventListener('click', function(){ setMode(b.dataset.mode); });
+  });
+  $$('.mbtabs button').forEach(function(b){
+    b.addEventListener('click', function(){ setMathView(b.dataset.view); });
+  });
+  const slider = $('#angle');
+  if (slider){
+    slider.addEventListener('input', function(){ setAngle(Number(slider.value), false); });
+    slider.addEventListener('change', function(){ setAngle(Number(slider.value)); });
+  }
+  const autoBtn = $('#autorot');
+  if (autoBtn) autoBtn.addEventListener('click', function(){
+    math.auto = !math.auto;
+    autoBtn.classList.toggle('on', math.auto);
+    autoBtn.textContent = math.auto ? '⏸ 자동 회전 중' : '▶ 자동 회전';
+  });
+  [['anglezero', 0], ['angle90', 90], ['angle180', 180], ['angle270', 270]].forEach(function(pair){
+    const b = $('#' + pair[0]);
+    if (b) b.addEventListener('click', function(){ setAngle(pair[1]); });
+  });
+  $$('#shapebtns button').forEach(function(b){
+    b.addEventListener('click', function(){
+      $$('#shapebtns button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      buildSolidViewer(b.dataset.shape);
+    });
+  });
+  const fillBtn = $('#fillbtn'), wireBtn = $('#wirebtn');
+  if (fillBtn) fillBtn.addEventListener('click', function(){
+    math.fill = true;
+    if (solidParts.fill) solidParts.fill.visible = true;
+    fillBtn.classList.add('on'); wireBtn.classList.remove('on');
+  });
+  if (wireBtn) wireBtn.addEventListener('click', function(){
+    math.fill = false;
+    if (solidParts.fill) solidParts.fill.visible = false;
+    wireBtn.classList.add('on'); fillBtn.classList.remove('on');
+  });
+}
+
 /* =========================================================
    7. 시작 · 부팅 화면
    ========================================================= */
@@ -1489,7 +2010,8 @@ window.addEventListener('resize', function(){
   if (!renderer) return;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
-  applyViewport();
+  if (math.mode === 'math' && mathReady) applyMathView();
+  else applyViewport();
 });
 
 try {
@@ -1513,7 +2035,12 @@ window.__hd = {
   camera: function(){ return camera; },
   controls: function(){ return controls; },
   world: function(){ return world; },
-  fit: applyViewport
+  fit: applyViewport,
+  math: math,
+  setMode: setMode,
+  setAngle: setAngle,
+  setView: setMathView,
+  buildSolid: buildSolidViewer
 };
 </script>
 </body>
