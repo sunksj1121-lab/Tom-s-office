@@ -919,15 +919,25 @@ function initScene(){
   floorGlow.position.y = 0.05;
   world.add(floorGlow);
 
-  /* ---- 레이더 스윕 ---- */
-  const sweep = new THREE.Mesh(
-    new THREE.RingGeometry(0.6, 15.6, 64, 1, 0, Math.PI * 0.16),
-    new THREE.MeshBasicMaterial({ color:0x00f0ff, transparent:true, opacity:0.05, side:THREE.DoubleSide, depthWrite:false, blending:THREE.AdditiveBlending })
-  );
-  sweep.rotation.x = -Math.PI / 2;
+  /* ---- 레이더 스윕 (얇은 스포크 + 림 호) ---- */
+  const sweep = new THREE.Group();
   sweep.position.y = 0.06;
+  const spokeGeo = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(1.4, 0, 0),
+    new THREE.Vector3(15.4, 0, 0)
+  ]);
+  const spoke = new THREE.Line(spokeGeo, new THREE.LineBasicMaterial({
+    color:0x00f0ff, transparent:true, opacity:0.34, depthWrite:false, blending:THREE.AdditiveBlending
+  }));
+  sweep.add(spoke);
+  const rimArc = new THREE.Mesh(
+    new THREE.RingGeometry(15.1, 15.22, 24, 1, 0, 0.12),
+    new THREE.MeshBasicMaterial({ color:0x00f0ff, transparent:true, opacity:0.4, side:THREE.DoubleSide, depthWrite:false, blending:THREE.AdditiveBlending })
+  );
+  rimArc.rotation.x = -Math.PI / 2;
+  sweep.add(rimArc);
   world.add(sweep);
-  ringGroup.push({ obj:sweep, spin:0.18, axis:'z' });
+  ringGroup.push({ obj:sweep, spin:0.42, axis:'y' });
 
   /* ---- 별 ---- */
   const starGeo = new THREE.BufferGeometry();
@@ -1204,7 +1214,9 @@ function animate(){
   }
 
   ringGroup.forEach(function(r){
-    if (r.obj) r.obj.rotation.z += dt * r.spin;
+    if (!r.obj) return;
+    if (r.axis === 'y') r.obj.rotation.y += dt * r.spin;
+    else r.obj.rotation.z += dt * r.spin;
   });
 
   /* 코어 스캔 링 상하 이동 */
