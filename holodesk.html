@@ -439,7 +439,7 @@ header.top > *{pointer-events:auto}
   max-width:calc(100vw - 24px);
 }
 #scanhud.show{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}
-#scanhud .sc-t{font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:1.6px;color:var(--cyan)}
+#scanhud .sc-t{font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:1.6px;color:var(--cyan);white-space:nowrap}
 #scanhud .sc-s{font-size:10.5px;font-weight:700;color:var(--ink-2);max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #scanhud button{
   border:1px solid rgba(0,240,255,.3);background:rgba(0,240,255,.1);color:#cdf6ff;border-radius:999px;
@@ -2728,8 +2728,8 @@ function applyScanView(){
   const aspect = vw() / vh();
   const tanV = Math.tan(26 * Math.PI / 180);
   const tanH = tanV * aspect;
-  const needW = SCAN.w * 1.22 + 0.8;
-  const needH = SCAN.h * 1.22 + 1.0;
+  const needW = SCAN.w * 1.12 + 0.7;
+  const needH = SCAN.h * 1.12 + 0.9;
   const D = Math.max(needW / (2 * tanH), needH / (2 * tanV), 4.0);
   controls.target.set(0, 3.3, 0);
   camera.position.set(0, 3.3, D);
