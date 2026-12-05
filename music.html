@@ -575,7 +575,7 @@ let bassAvg = 0, lastKick = 0;
 
 function analyse(dt, now){
   let b = 0, m = 0, tr = 0;
-  const live = E.analyser && (S.src === 'mic' || (S.src === 'file' && S.playing));
+  const live = !!E.analyser && (S.src === 'mic' || ((S.src === 'file' || S.src === 'demo') && S.playing));
   if (live){
     E.analyser.getByteFrequencyData(E.freq);
     const binHz = (E.ctx.sampleRate / 2) / E.freq.length;
