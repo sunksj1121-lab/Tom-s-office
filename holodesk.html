@@ -933,7 +933,7 @@ function initScene(){
   const starGeo = new THREE.BufferGeometry();
   const starPos = new Float32Array(520 * 3);
   for (let i = 0; i < 520; i++){
-    const rr = 34 + Math.random() * 52;
+    const rr = 58 + Math.random() * 70;
     const th = Math.random() * Math.PI * 2;
     const ph = Math.acos(2 * Math.random() - 1);
     starPos[i*3]   = Math.sin(ph) * Math.cos(th) * rr;
@@ -941,7 +941,10 @@ function initScene(){
     starPos[i*3+2] = Math.sin(ph) * Math.sin(th) * rr;
   }
   starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color:0x6fd7ff, size:0.42, transparent:true, opacity:0.5, depthWrite:false, sizeAttenuation:true }));
+  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({
+    map: makeGlow(0x9ef4ff), color:0x6fd7ff, size:1.6, transparent:true, opacity:0.55,
+    depthWrite:false, sizeAttenuation:true, blending:THREE.AdditiveBlending
+  }));
   world.add(stars);
 
   /* ---- 코어 ---- */
@@ -992,7 +995,10 @@ function initScene(){
     dotPos[i*3+2] = rr * Math.sin(th) * Math.sin(ph);
   }
   dotGeo.setAttribute('position', new THREE.BufferAttribute(dotPos, 3));
-  const dots = new THREE.Points(dotGeo, new THREE.PointsMaterial({ color:0x9ef4ff, size:0.055, transparent:true, opacity:0.75, depthWrite:false }));
+  const dots = new THREE.Points(dotGeo, new THREE.PointsMaterial({
+    map: makeGlow(0x9ef4ff), color:0x9ef4ff, size:0.13, transparent:true, opacity:0.8,
+    depthWrite:false, blending:THREE.AdditiveBlending
+  }));
   coreSpin.add(dots);
   coreParts.dots = dots;
 
