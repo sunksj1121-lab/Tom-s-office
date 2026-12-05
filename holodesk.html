@@ -1675,6 +1675,7 @@ function quadrantLabel(a){
 function initMath(){
   mathRoot = new THREE.Group();
   mathRoot.visible = false;
+  mathRoot.position.set(0, 3.0, 0);
   scene.add(mathRoot);
 
   buildUnitViewer();
@@ -1921,10 +1922,10 @@ function applyMathView(){
   const aspect = window.innerWidth / window.innerHeight;
   const portrait = aspect < 0.8;
   if (math.view === 'unit'){
-    mathRoot.scale.setScalar(portrait ? 0.52 : 0.95);
+    mathRoot.scale.setScalar(portrait ? 0.52 : 1.18);
     const tx = 0.4 * mathRoot.scale.x;
     controls.target.set(tx, 3.0, 0);
-    camera.position.set(tx, 5.1, portrait ? 16.5 : 15);
+    camera.position.set(tx, 5.1, portrait ? 16.5 : 14.5);
   } else {
     mathRoot.scale.setScalar(portrait ? 0.72 : 1);
     controls.target.set(0, 3.0, 0);
