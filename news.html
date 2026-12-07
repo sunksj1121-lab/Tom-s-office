@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-08 00:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-08 03:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,9 +423,9 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
-{id:"hormuz_brent_92",cat:"econ",place:"호르무즈 · 페르시아만",lat:26.2000,lng:56.5000,time:"12/7 20:26",src:"GLOBE KOREA · energynews",url:"https://www.globekoreanews.com/news/ko/live/iran-us/",hot:1,
- head:"호르무즈 긴장 고조에 브렌트유 92달러 돌파…미군 “봉쇄 위반 LPG선 차단”",
- sum:"호르무즈 해협에서 선박 기뢰 피격 주장이 잇따르고 미군이 오만만에서 대이란 봉쇄를 위반한 LPG 유조선 1척을 운항 불능 상태로 만들면서 브렌트유가 배럴당 92달러를 넘어섰습니다. 이란 측은 쿠웨이트 드론 공격 관여를 부인하며 아락치 외무장관의 수요일 이라크 방문을 예고했습니다."},
+{id:"oman_fogas_strike",cat:"econ",place:"오만만 · 호르무즈",lat:25.1000,lng:58.2000,time:"12/8 02:03",src:"뉴스핌 · CENTCOM",url:"https://newspim.com/news/view/20261208000014",hot:1,
+ head:"미 중부사령부, 대이란 봉쇄 돌파 앙골라 유조선 ‘포가스’ 정밀 타격 무력화",
+ sum:"미 중부사령부(CENTCOM)가 오만만에서 대이란 해상 봉쇄를 돌파하려던 앙골라 국적 유조선 ‘포가스(M/T Fogas)’에 경고 뒤 정밀유도탄을 발사해 무력화했습니다. 7월 봉쇄 재개 이후 166척 항로 변경·7척 무력화로 350억 달러 이상의 이란 원유 수출이 차단됐습니다."},
 {id:"london_storm_shadow",cat:"conflict",place:"런던 · 영국",lat:51.5074,lng:-0.1278,time:"12/8 00:02",src:"Kyiv Independent · AP",url:"https://kyivindependent.com/uk-to-supply-ukraine-with-new-storm-shadow-missiles-from-january-burnham-says/",hot:1,
  head:"영국, 내년 1월부터 우크라에 스톰섀도우 순항미사일 대규모 공급 발표",
  sum:"앤디 버넘 영국 총리가 런던을 깜짝 방문한 젤렌스키 우크라이나 대통령과 회담 뒤 2027년 1월부터 스톰섀도우 장거리 순항미사일을 대규모 추가 공급하겠다고 밝혔습니다. 젤렌스키 대통령은 겨울철 러시아 탄도미사일 공습을 막기 위한 패트리엇 요격미사일 추가 지원을 거듭 요청했습니다."},
@@ -450,15 +450,15 @@ const NEWS = [
 {id:"beijing_space_intercept",cat:"conflict",place:"주취안 · 베이징",lat:40.9600,lng:100.2900,time:"12/7 14:47",src:"연합뉴스TV",url:"https://www.yna.co.kr/view/MYH20261207012100038",hot:1,
  head:"中, 세계 첫 저궤도 위성 미사일 요격 시험…미·중 군비경쟁 우주로 확대",
  sum:"중국이 지난 10월 고도 500㎞ 저궤도 실험위성 ‘스옌-33호’에서 발사체를 쏴 지상발사 미사일을 요격하는 우주무기 시험을 실시한 것으로 전해졌습니다. 미국 역시 최대 1조 2천억 달러 규모 ‘골든돔’ 우주 방어망 구축에 속도를 내며 우주 패권 경쟁이 격화하고 있습니다."},
-{id:"jerusalem_eisenkot_gov",cat:"diplo",place:"예루살렘 · 이스라엘",lat:31.7683,lng:35.2137,time:"12/7 20:49",src:"Times of Israel · 10 Things",url:"https://www.10things.news/p/10-things-global-news-7th-december",hot:1,
- head:"이스라엘 아이젠코트, 38대 비상정부 구성 통보…크네세트 신임투표 앞두고 공방",
- sum:"가디 아이젠코트 총리 후보가 시한 직전 헤르초그 대통령에게 38대 비상정부 구성을 통보해 이번 주 크네세트 신임투표가 예정됐습니다. 카츠 국방장관이 “대이란 공격 저지용”이라며 견제하자 아이젠코트 측은 미국·이스라엘의 대이란 공조를 지지한다며 반박했습니다."},
+{id:"jerusalem_eisenkot_gov",cat:"diplo",place:"예루살렘 · 이스라엘",lat:31.7683,lng:35.2137,time:"12/8 01:32",src:"AP News",url:"https://apnews.com/article/iran-israel-eisenkot-houthis-december-7-2026-beb844aaa3dc06103923d0bf7f5aec91",hot:1,
+ head:"이스라엘 크네세트, 14일까지 아이젠코트 새 연정 신임투표 돌입",
+ sum:"이스라엘 마탄 카하나 의장이 가디 아이젠코트 총리 후보의 정부 구성 준비 완료를 크네세트에 공식 통보하면서 법에 따라 12월 14일 전 신임투표가 치러지게 됐습니다. 아이젠코트 측은 네타냐후 정권 교체를 노리고 있으나 아직 과반 61석에는 소폭 못 미치는 상태입니다."},
 {id:"beijing_poland_germany",cat:"diplo",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/7 11:16",src:"아주경제",url:"https://www.ajunews.com/view/20261207104604927",hot:1,
  head:"폴란드 총리·독일 외무장관 동시 방중…우크라전·EU 무역갈등 담판",
  sum:"도날트 투스크 폴란드 총리와 요한 바데풀 독일 외무장관이 7일 나란히 중국을 방문해 시진핑 주석·리창 총리·왕이 외교부장과 회담합니다. 유럽 주요국 수장들은 우크라이나 전쟁에 대한 중국의 역할과 중국·EU 간 통상 갈등 해소를 집중 논의할 예정입니다."},
-{id:"us_iran_shutdown",cat:"diplo",place:"워싱턴 · 미국",lat:38.9072,lng:-77.0369,time:"12/7 06:40",src:"연합뉴스",url:"https://www.fnnews.com/news/202612070640549632",hot:1,
- head:"美민주, ‘이란戰 예산에 러 제재·우크라 무기 직접판매 연계’ 패키지딜 추진",
- sum:"오는 11일 연방정부 예산 시한을 앞두고 미국 민주당이 이란전쟁 방어용 추가예산 편성에 대러시아 추가 제재와 우크라이나 무기 직접판매 허용을 묶는 패키지딜을 추진하고 있습니다. 공화당 군사위 소속 일부 의원들도 백악관 상대 지렛대 차원에서 수용 가능성을 내비쳤습니다."},
+{id:"newyork_trilateral_fm",cat:"diplo",place:"뉴욕 · 미국",lat:40.7128,lng:-74.0060,time:"12/8 02:30",src:"華橋時報",url:"https://sinobridgetimes.com/art_0922_hl-trilateral-fm-newyork.html",hot:1,
+ head:"미·중 회담 앞둔 한·미·일 외교장관, 뉴욕서 공동성명…“대만해협·공급망·경제강압 공동대응”",
+ sum:"시진핑 중국 국가주석의 워싱턴 국빈 방문을 사흘 앞두고 조현·루비오·모테기 한·미·일 외교장관이 뉴욕 유엔총회 계기에 만나 공동성명을 발표했습니다. 세 나라는 대만해협 평화·안정과 핵심 광물·반도체 공급망 보호, 자의적 수출 제한·과잉생산 등 경제적 강압에 공동 대응하기로 뜻을 모았습니다."},
 {id:"hormuz_mine_refinery",cat:"econ",place:"호르무즈 · 페르시아만",lat:26.3500,lng:56.8000,time:"12/8 00:06",src:"Reuters · SETN",url:"https://www.devdiscourse.com/article/international/4017824-irans-navy-says-oil-tanker-catches-fire-after-hitting-mine-in-hormuz",hot:1,
  head:"이란 “동부 호르무즈 기뢰 피격 유조선 화재”…걸프 정유 20곳 피폭에 하루 230만 배럴 차질",
  sum:"이란 해군은 동부 호르무즈 해협에서 유조선 1척이 기뢰에 부딪혀 화재가 발생했다고 파르스 통신을 통해 밝혔습니다. 한편 페르시아만 일대 약 20개 정유시설이 전쟁 여파로 파손되면서 하루 230만 배럴 이상의 정유 생산 차질이 빚어지고 있다고 외신들이 전했습니다."}
