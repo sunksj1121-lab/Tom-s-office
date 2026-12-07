@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-07 17:19 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-07 21:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,15 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
-{id:"oman_tanker_fogas",cat:"conflict",place:"오만만 · 아라비아해",lat:24.5000,lng:58.5000,time:"12/7 05:32",src:"연합뉴스 · AP",url:"https://www.yna.co.kr/view/AKR20261207003800071",hot:1,
- head:"美중부사령부 “오만만서 ‘이란 봉쇄 위반’ 유조선 1척 무력화”…7월 이후 7척째",
- sum:"미군 중부사령부가 이란 항구를 출항해 해상 봉쇄와 추적을 회피하려던 앙골라 국적 유조선 ‘M/T 포가스호’를 정밀 유도무기로 무력화했습니다. 미군은 7월 이후 166척을 우회시키고 7척을 무력화하며 이란의 350억 달러 상당 원유 수출을 저지했다고 밝혔습니다."},
+{id:"hormuz_brent_92",cat:"econ",place:"호르무즈 · 페르시아만",lat:26.2000,lng:56.5000,time:"12/7 20:26",src:"GLOBE KOREA · energynews",url:"https://www.globekoreanews.com/news/ko/live/iran-us/",hot:1,
+ head:"호르무즈 긴장 고조에 브렌트유 92달러 돌파…미군 “봉쇄 위반 LPG선 차단”",
+ sum:"호르무즈 해협에서 선박 기뢰 피격 주장이 잇따르고 미군이 오만만에서 대이란 봉쇄를 위반한 LPG 유조선 1척을 운항 불능 상태로 만들면서 브렌트유가 배럴당 92달러를 넘어섰습니다. 이란 측은 쿠웨이트 드론 공격 관여를 부인하며 아락치 외무장관의 수요일 이라크 방문을 예고했습니다."},
 {id:"london_zelensky_uk",cat:"diplo",place:"런던 · 영국",lat:51.5074,lng:-0.1278,time:"12/7 05:30",src:"Reuters",url:"https://theprint.in/world/ukraines-zelenskiy-in-britain-for-talks-with-pm-meeting-of-crimea-platform/3119418/",hot:1,
  head:"젤렌스키 영국 방문…버넘 총리와 방공망·드론 기술협정 및 크림 플랫폼 회담",
  sum:"볼로디미르 젤렌스키 우크라이나 대통령이 영국에 도착해 앤디 버넘 총리와의 정상회담 및 제5차 크림 플랫폼 의회 정상회의에 참석합니다. 양국은 러시아의 에너지·도시 인프라 공습에 맞서 대탄도 방공망 지원과 드론 기술·생산 협력 협정 체결을 추진 중입니다."},
-{id:"us_kr_ncg_meeting",cat:"diplo",place:"워싱턴 · 미국",lat:38.9072,lng:-77.0369,time:"12/7 05:20",src:"연합뉴스",url:"https://www.yna.co.kr/view/MYH20261207000400038",hot:1,
- head:"한미, 오늘 美서 제7차 핵협의그룹(NCG) 회의…‘북한 비핵화’ 명시 여부 주목",
- sum:"한미 국방 당국이 오늘부터 이틀간 미국 워싱턴 D.C.에서 제7차 핵협의그룹(NCG) 회의를 열고 핵·재래식 통합(CNI) 고도화와 확장억제 방안을 협의합니다. 최근 북중 정상회담 이후 중국의 북핵 묵인 관측 속에 공동성명에 ‘북한 비핵화’ 목표가 담길지 주목됩니다."},
+{id:"beijing_politburo_2027",cat:"econ",place:"베이징 · 중국",lat:39.9200,lng:116.4200,time:"12/7 19:44",src:"산요신문 · 아시아엔",url:"https://kor.theasian.asia/archives/424360",hot:1,
+ head:"中 중앙정치국, 2027년 ‘내수·완화적 통화정책’ 결정…장궈칭 상하이 당서기 겸임",
+ sum:"시진핑 주석 주재 중국공산당 중앙정치국 회의가 내년 경제정책으로 내수 확대·고용 우선 및 완화적 통화정책 유지를 확정했습니다. 한편 신화사는 장궈칭 부총리가 상하이시 당서기를 겸임하게 됐다고 전하며 지도부 인사 변화를 공식화했습니다."},
 {id:"hormuz_f16_friendly",cat:"conflict",place:"호르무즈 · 페르시아만",lat:26.5667,lng:56.2500,time:"12/7 06:15",src:"France 24",url:"https://www.france24.com/en/live/20261206-middle-east-live-israel-says-it-killed-hamas-military-chief-in-gaza-strike",hot:1,
  head:"美중부사령부 “호르무즈 인근 F-16 추락, 아군 항공기 오인 표적 지정 탓”",
  sum:"미군 중부사령부는 지난주 호르무즈 해협 인근에서 발생한 미 공군 F-16 전투기 추락 사고가 다른 미군 항공기의 잘못된 표적 지정 때문이라는 1차 조사 결과를 발표했습니다. 당시 이란 혁명수비대의 드론·미사일 위협이 동시다발로 발생하던 상황이었으며 조종사는 비상 탈출해 무사한 상태입니다."},
@@ -450,9 +450,9 @@ const NEWS = [
 {id:"beijing_space_intercept",cat:"conflict",place:"주취안 · 베이징",lat:40.9600,lng:100.2900,time:"12/7 14:47",src:"연합뉴스TV",url:"https://www.yna.co.kr/view/MYH20261207012100038",hot:1,
  head:"中, 세계 첫 저궤도 위성 미사일 요격 시험…미·중 군비경쟁 우주로 확대",
  sum:"중국이 지난 10월 고도 500㎞ 저궤도 실험위성 ‘스옌-33호’에서 발사체를 쏴 지상발사 미사일을 요격하는 우주무기 시험을 실시한 것으로 전해졌습니다. 미국 역시 최대 1조 2천억 달러 규모 ‘골든돔’ 우주 방어망 구축에 속도를 내며 우주 패권 경쟁이 격화하고 있습니다."},
-{id:"gaza_hamas_sobaih",cat:"conflict",place:"가자시티 · 가자지구",lat:31.5017,lng:34.4668,time:"12/6 23:38",src:"AP",url:"https://apnews.com/article/israel-gaza-iran-houthis-december-6-2026-a6899749279cb2e7559f0537c5798c50",hot:1,
- head:"이스라엘, 공습으로 하마스 군사수장 나피즈 소바이 사살…하마스 사망 공식 확인",
- sum:"이스라엘군이 가자시티 아파트를 새벽 공습해 하마스 군사조직 수장 나피즈 소바이를 사살했고 하마스 고위 관계자도 사망을 확인했습니다. 이번 작전으로 최소 6명이 숨지고 8명이 다쳤으며, 2024년 신와르 제거 이후 세 번째 최고 군사지휘관 사살입니다."},
+{id:"jerusalem_eisenkot_gov",cat:"diplo",place:"예루살렘 · 이스라엘",lat:31.7683,lng:35.2137,time:"12/7 20:49",src:"Times of Israel · 10 Things",url:"https://www.10things.news/p/10-things-global-news-7th-december",hot:1,
+ head:"이스라엘 아이젠코트, 38대 비상정부 구성 통보…크네세트 신임투표 앞두고 공방",
+ sum:"가디 아이젠코트 총리 후보가 시한 직전 헤르초그 대통령에게 38대 비상정부 구성을 통보해 이번 주 크네세트 신임투표가 예정됐습니다. 카츠 국방장관이 “대이란 공격 저지용”이라며 견제하자 아이젠코트 측은 미국·이스라엘의 대이란 공조를 지지한다며 반박했습니다."},
 {id:"beijing_poland_germany",cat:"diplo",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/7 11:16",src:"아주경제",url:"https://www.ajunews.com/view/20261207104604927",hot:1,
  head:"폴란드 총리·독일 외무장관 동시 방중…우크라전·EU 무역갈등 담판",
  sum:"도날트 투스크 폴란드 총리와 요한 바데풀 독일 외무장관이 7일 나란히 중국을 방문해 시진핑 주석·리창 총리·왕이 외교부장과 회담합니다. 유럽 주요국 수장들은 우크라이나 전쟁에 대한 중국의 역할과 중국·EU 간 통상 갈등 해소를 집중 논의할 예정입니다."},
