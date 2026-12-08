@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-08 21:19 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-09 06:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"us_shutdown_ukraine_halt",cat:"conflict",place:"워싱턴 · 미국",lat:38.9072,lng:-77.0369,time:"12/9 05:15",src:"TV조선 · AP",url:"https://news.tvchosun.com/site/data/html_dir/2026/12/09/2026120990002.html",hot:1,
+ head:"트럼프 행정부, 11일 셧다운 시 우크라 지원 전면 중단·유럽 미군 철수 계획",
+ sum:"미 국방부가 연방정부 셧다운(11일 시한) 시 우크라이나 지원 활동을 전면 중단하고 유럽에서 병력을 철수하는 내부 문건을 마련했다고 AP통신이 보도했습니다. 트럼프 대통령은 앞서 셧다운 시 한국·일본·유럽 주둔 미군 이동과 대외 지원 중단을 경고한 바 있습니다."},
+{id:"bessent_iran_oil_zero",cat:"econ",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/9 05:36",src:"VOA 뉴스",url:"https://www.voakorea.com/a/us-iran/8232620.html",hot:1,
+ head:"베선트 美재무 “앞으로 100일간 대이란 경제 압박 정밀 강화…해상 운송 이란 원유 0”",
+ sum:"스콧 베선트 미 재무장관이 대이란 경제 고립 작전의 향후 100일간 제재 강도를 높이겠다며 현재 해상에 운송 중인 이란산 원유가 한 방울도 없다고 밝혔습니다. 또한 이란이 미군·동맹국을 공격할 경우 파괴적 대응에 직면할 것이라고 경고했습니다."},
+{id:"chernihiv_blackout_stormshadow",cat:"conflict",place:"체르니히우 · 우크라이나",lat:51.4982,lng:31.2893,time:"12/9 00:36",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-trump-putin-zelensky-uk-storm-shadow-missiles-b3098496.html",hot:1,
+ head:"러 공습에 우크라 체르니히우 28만 5천 가구 정전…영국, 스톰 섀도 추가 지원",
+ sum:"러시아군이 우크라이나 전력망과 크리비리흐 광산·피브덴니 항만을 공습해 체르니히우 지역 약 28만 5천 가구의 전기가 끊겼습니다. 영국은 내년 1월부터 우크라이나에 스톰 섀도 장거리 미사일을 추가 공급하기로 했으며, EU도 겨울철 인도적 지원 3,700만 유로를 배정했습니다."},
 {id:"moscow_us_plane",cat:"diplo",place:"모스크바 · 러시아",lat:55.7558,lng:37.6173,time:"12/8 23:52",src:"뉴스1 · AFP",url:"https://www.fnnews.com/news/202612082352322788",hot:1,
  head:"美정부 항공기 사흘 새 두 번째 모스크바행…고위급 방러·수감자 교환 관측",
  sum:"미 법무부 소속 보잉 757 항공기가 6일에 이어 8일에도 리가를 거쳐 모스크바 브누코보 공항에 착륙한 뒤 상트페테르부르크를 거쳐 이륙했습니다. 백악관과 크렘린궁이 침묵하는 가운데 종전 협상이나 수감자 교환과 관련됐을 가능성이 주목받고 있습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"도널드 트럼프 미국 대통령이 8~9일 올해 마지막 FOMC 정례회의(0.25%p 인상 유력)를 앞두고 연준이 금리를 올리면 “불쾌하게 대응할 것”이라며 대폭 인하를 촉구했습니다. 한편 11일 예산안 시한을 앞두고 셧다운 시 한국·일본 주둔군에도 영향이 갈 수 있다고 언급해 시장 경계감이 커졌습니다."},
 {id:"qingdao_venezuela_oil",cat:"econ",place:"칭다오 · 중국",lat:36.0671,lng:120.3826,time:"12/8 13:01",src:"연합뉴스 · Bloomberg",url:"https://www.yna.co.kr/view/AKR20261208097600009",hot:1,
  head:"中, 마두로 축출 후 베네수 원유 첫 수입…“미중 갈등 완화 신호 주목”",
- sum:"중국이 올해 1월 니콜라스 마두로 베네수엘라 대통령 축출 이후 처음으로 베네수엘라산 원유 130만 배럴(유조선 2척)을 다음 주 칭다오항으로 인도받습니다. 블룸버그는 미국 통제하의 베네수 원유 구매가 이란 전쟁으로 줄어든 재고 보충과 미중 관계 완화 조짐을 시사한다고 분석했습니다."},
-{id:"tehran_centcom_exit",cat:"diplo",place:"테헤란 · 워싱턴",lat:35.6892,lng:51.3890,time:"12/8 14:57",src:"CNN · 서울신문",url:"https://www.seoul.co.kr/news/international/USA-amrica/2026/12/08/20261208500150",hot:1,
- head:"이란 외무 “미국과 직접 접촉 중단”…美중부사령부 ‘역산 출구전략’ 검토",
- sum:"아바스 아라그치 이란 외무장관은 이란이 미국과의 직접 접촉을 중단했다고 밝혔습니다. 한편 장기전 피로가 누적된 미 중부사령부(CENTCOM)에서는 브래드 쿠퍼 사령관이 백악관의 ‘승리 기준’을 역산해 군사 시나리오를 검토하도록 지시했다고 CNN이 전했습니다."},
-{id:"uae_tankers_brent",cat:"conflict",place:"UAE 앞바다 · 걸프",lat:25.2048,lng:55.2708,time:"12/8 14:30",src:"Ships & Ports · Gulf News",url:"https://www.globekoreanews.com/news/ko/live/iran-us/",hot:1,
- head:"UAE 앞바다 유조선 5척 피격·선원 6명 부상…브렌트유는 4거래일째 하락",
- sum:"해운 전문 매체 Ships & Ports는 이란과 연계된 공격으로 아랍에미리트(UAE) 앞바다에서 유조선 5척이 피격돼 선원 6명이 부상했다고 보도했습니다. 다만 글로벌 원유 공급 개선 신호에 브렌트유는 0.61% 내린 89.34달러로 4거래일 연속 하락세를 이어갔습니다."},
-{id:"beijing_germany_talks",cat:"diplo",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/8 11:05",src:"뉴시스 · SCMP",url:"https://www.newsis.com/view/NISX20261208_0003899569",hot:1,
- head:"중·독 외교·안보 전략대화…獨 “중국이 러시아 설득해 우크라전 끝내야”",
- sum:"왕이 중국 외교부장과 요한 바데풀 독일 외무장관이 베이징에서 제9차 중·독 외교·안보 전략대화를 열었습니다. 독일 측은 중국이 대러 영향력을 행사해 우크라이나 전쟁을 끝내 달라고 촉구했고, 양측은 유럽의 미래에 관한 협상에 유럽이 반드시 참여해야 한다는 데 의견을 같이했습니다."}
+ sum:"중국이 올해 1월 니콜라스 마두로 베네수엘라 대통령 축출 이후 처음으로 베네수엘라산 원유 130만 배럴(유조선 2척)을 다음 주 칭다오항으로 인도받습니다. 블룸버그는 미국 통제하의 베네수 원유 구매가 이란 전쟁으로 줄어든 재고 보충과 미중 관계 완화 조짐을 시사한다고 분석했습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
