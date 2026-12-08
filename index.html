@@ -911,7 +911,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <!-- ===== 세계 뉴스 지도 ===== -->
   <section id="sec-news">
-    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/8 09:20</span></div>
+    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/8 12:18</span></div>
     <div class="wn-card">
       <div class="wn-head">
         <span class="wn-title"><i></i>GLOBAL INTELLIGENCE</span>
@@ -1131,7 +1131,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <footer>
     <div class="brand">🖥️ Tom's Office</div>
-    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-08 09:20 KST</span></div>
+    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-08 12:18 KST</span></div>
   </footer>
 </div>
 
@@ -1525,8 +1525,10 @@ window.addEventListener('load', function(){
 /* ---------- 🌍 세계 뉴스 지도 (news.html 과 같은 소재를 축약) ---------- */
 (function(){
   var WN = [
+    {p:'워싱턴 · 미국',la:38.8719,ln:-77.0563,c:'conflict',cat:'분쟁',d:'12/8 10:20',s:'연합뉴스 · WSJ',hot:1,u:'https://www.yna.co.kr/view/AKR20261208040800009',h:'美국방, 셧다운 시 “우크라 지원 전면 중단·유럽 미군 철수” 지시 공문 초안',w:'피트 헤그세스 미 국방장관이 11일 연방정부 셧다운 시 정보 공유·군수 지원을 포함한 대우크라이나 지원을 전면 중단하고 유럽 주둔 미군 수천 명을 철수시키는 지시 공문 초안을 마련했다고 WSJ이 보도했습니다. 장관은 아직 서명하지 않았으나 셧다운 발효 즉시 서명할 계획인 것으로 전해졌습니다.'},
+    {p:'베이징 · 중국',la:39.9042,ln:116.4074,c:'diplo',cat:'외교',d:'12/8 11:05',s:'뉴시스 · SCMP',hot:1,u:'https://www.newsis.com/view/NISX20261208_0003899569',h:'중·독 외교·안보 전략대화…獨 “중국이 러시아 설득해 우크라전 끝내야”',w:'왕이 중국 외교부장과 요한 바데풀 독일 외무장관이 베이징에서 제9차 중·독 외교·안보 전략대화를 열었습니다. 독일 측은 중국이 대러 영향력을 행사해 우크라이나 전쟁을 끝내 달라고 촉구했고, 양측은 유럽의 미래에 관한 협상에 유럽이 반드시 참여해야 한다는 데 의견을 같이했습니다.'},
+    {p:'테헤란 · 이란',la:35.6892,ln:51.3890,c:'diplo',cat:'외교',d:'12/8 08:15',s:'Xinhua · Fars',hot:1,u:'https://english.news.cn/20261208/ff54865c8a914304a418917b26b088f2/c.html',h:'이란 원자력청장 “최고지도자 하메네이, 미국과 핵 협상 승인한 적 없어”',w:'모하마드 에슬라미 이란 원자력청장(AEOI)이 테헤란 대학생들과의 간담회에서 최고지도자 모즈타바 하메네이가 미국과의 핵 협상을 허가한 적이 없다고 밝혔습니다. 미·이란 간 긴장이 이어지는 가운데 이란 지도부가 공식 핵 협상 선을 그은 발언으로 풀이됩니다.'},
     {p:'오만만 · 호르무즈',la:25.1000,ln:58.2000,c:'econ',cat:'경제',d:'12/8 02:03',s:'뉴스핌 · CENTCOM',hot:1,u:'https://newspim.com/news/view/20261208000014',h:'미 중부사령부, 대이란 봉쇄 돌파 앙골라 유조선 ‘포가스’ 정밀 타격 무력화',w:'미 중부사령부(CENTCOM)가 오만만에서 대이란 해상 봉쇄를 돌파하려던 앙골라 국적 유조선 ‘포가스(M/T Fogas)’에 경고 뒤 정밀유도탄을 발사해 무력화했습니다. 7월 봉쇄 재개 이후 166척 항로 변경·7척 무력화로 350억 달러 이상의 이란 원유 수출이 차단됐습니다.'},
-    {p:'런던 · 영국',la:51.5074,ln:-0.1278,c:'conflict',cat:'분쟁',d:'12/8 00:02',s:'Kyiv Independent · AP',hot:1,u:'https://kyivindependent.com/uk-to-supply-ukraine-with-new-storm-shadow-missiles-from-january-burnham-says/',h:'영국, 내년 1월부터 우크라에 스톰섀도우 순항미사일 대규모 공급 발표',w:'앤디 버넘 영국 총리가 런던을 깜짝 방문한 젤렌스키 우크라이나 대통령과 회담 뒤 2027년 1월부터 스톰섀도우 장거리 순항미사일을 대규모 추가 공급하겠다고 밝혔습니다. 젤렌스키 대통령은 겨울철 러시아 탄도미사일 공습을 막기 위한 패트리엇 요격미사일 추가 지원을 거듭 요청했습니다.'},
     {p:'모스크바 · 러시아',la:55.7558,ln:37.6173,c:'diplo',cat:'외교',d:'12/8 00:05',s:'Kyiv Post · TASS',hot:1,u:'https://www.kyivpost.com/post/92289',h:'크렘린궁 “연내 우크라 3자 평화협상 일정 없어”…독일 표적좌표 제공설엔 경고',w:'드미트리 페스코프 크렘린궁 대변인은 연말 전 우크라이나 종전 3자 협상 일정이 잡힌 것이 없다고 밝혔습니다. 아울러 독일이 우크라이나에 러시아 본토 표적 좌표를 제공하려 한다는 보도를 정보당국이 확인 중이며 사실일 경우 상황 성격이 크게 달라질 것이라고 경고했습니다.'},
     {p:'호르무즈 · 페르시아만',la:26.3500,ln:56.8000,c:'econ',cat:'경제',d:'12/8 00:06',s:'Reuters · SETN',hot:1,u:'https://www.devdiscourse.com/article/international/4017824-irans-navy-says-oil-tanker-catches-fire-after-hitting-mine-in-hormuz',h:'이란 “동부 호르무즈 기뢰 피격 유조선 화재”…걸프 정유 20곳 피폭에 하루 230만 배럴 차질',w:'이란 해군은 동부 호르무즈 해협에서 유조선 1척이 기뢰에 부딪혀 화재가 발생했다고 파르스 통신을 통해 밝혔습니다. 한편 페르시아만 일대 약 20개 정유시설이 전쟁 여파로 파손되면서 하루 230만 배럴 이상의 정유 생산 차질이 빚어지고 있다고 외신들이 전했습니다.'},
     {p:'리야드 · 사우디아라비아',la:24.6905,ln:46.6853,c:'conflict',cat:'분쟁',d:'12/8 08:58',s:'Al Jazeera · MEE',hot:1,u:'https://www.aljazeera.com/news/liveblog/2026/12/8/iran-war-live-tehran-wants-real-peace-deal-missile-downed-over-riyadh',h:'리야드 알파이살리아 타워 드론 피격·후티 탄도미사일 요격…美 “이란 석유수입 0원 만들 것”',w:'친이란 후티 반군 드론이 사우디 리야드 알파이살리아 타워를 타격한 데 이어 사우디 연합군이 리야드행 후티 탄도미사일을 요격했습니다. 스콧 베선트 미 재무장관은 이달 말까지 이란 정권의 석유 수입을 47년 만에 처음으로 전면 차단하겠다고 밝혔습니다.'},
@@ -1535,8 +1537,6 @@ window.addEventListener('load', function(){
     {p:'하삽 · 오만',la:26.1799,ln:56.2477,c:'conflict',cat:'분쟁',d:'12/8 06:52',s:'Times of India · UKMTO',hot:1,u:'https://timesofindia.indiatimes.com/india/latest-india-world-news-live-updates-today-breaking-news-december-8/liveblog/136540150.cms',h:'호르무즈 출구서 LNG선 발사체 피격 화재…미군 “F-16 추락은 오인 표적 지정”',w:'영국 해사무역기구(UKMTO)는 오만 하삽 북동쪽 해상에서 호르무즈 해협을 빠져나가던 LNG선이 미상 발사체에 맞아 화재가 발생했으며 선원은 무사하다고 밝혔습니다. 한편 미 중부사령부는 호르무즈 인근 F-16 추락이 다른 미군기의 잘못된 표적 지정 때문이었다는 예비조사 결과를 내놨습니다.'},
     {p:'워싱턴 · 미국',la:38.8949,ln:-77.0480,c:'tech',cat:'기술',d:'12/8 07:41',s:'Times of India · NBC',hot:1,u:'https://timesofindia.indiatimes.com/india/latest-india-world-news-live-updates-today-breaking-news-december-8/liveblog/136540150.cms',h:'美 국무부 해외 대금 지급 시스템 ‘SHIFTS’ 해킹 피해…시스템 긴급 차단',w:'미 국무부가 전 세계 재외공관 임대료·학비 등 대금 송금에 쓰는 보안 파일전송 시스템(SHIFTS)이 해킹 침해를 당해 가동을 전면 중단했다고 NBC 뉴스가 보도했습니다. 국무부는 취약점 패치가 완료될 때까지 시스템을 오프라인 상태로 유지하고 있습니다.'},
     {p:'예루살렘 · 이스라엘',la:31.7683,ln:35.2137,c:'diplo',cat:'외교',d:'12/8 01:32',s:'AP News',hot:1,u:'https://apnews.com/article/iran-israel-eisenkot-houthis-december-7-2026-beb844aaa3dc06103923d0bf7f5aec91',h:'이스라엘 크네세트, 14일까지 아이젠코트 새 연정 신임투표 돌입',w:'이스라엘 마탄 카하나 의장이 가디 아이젠코트 총리 후보의 정부 구성 준비 완료를 크네세트에 공식 통보하면서 법에 따라 12월 14일 전 신임투표가 치러지게 됐습니다. 아이젠코트 측은 네타냐후 정권 교체를 노리고 있으나 아직 과반 61석에는 소폭 못 미치는 상태입니다.'},
-    {p:'상하이 · 중국',la:31.2304,ln:121.4737,c:'econ',cat:'경제',d:'12/7 23:23',s:'SCMP · DiploLab',hot:1,u:'https://blogs.shu.edu/diplolab/2026/12/07/monday-december-7-2026/',h:'中 법원, 사상 첫 ‘데이터 주권’ 내세워 7,000만 달러 美 중재 판정 집행 차단',w:'중국 법원이 사상 처음으로 ‘데이터 주권’을 근거로 7,000만 달러 규모의 미국 중재 판정 집행을 불허했다고 사우스차이나모닝포스트(SCMP)가 보도했습니다. 이번 판결은 미·중 기술·통상 갈등 속에서 국경 간 데이터·기술 분쟁의 새로운 선례가 될 전망입니다.'},
-    {p:'베이징 · 중국',la:39.9200,ln:116.4200,c:'econ',cat:'경제',d:'12/7 19:44',s:'산요신문 · 아시아엔',hot:1,u:'https://kor.theasian.asia/archives/424360',h:'中 중앙정치국, 2027년 ‘내수·완화적 통화정책’ 결정…장궈칭 상하이 당서기 겸임',w:'시진핑 주석 주재 중국공산당 중앙정치국 회의가 내년 경제정책으로 내수 확대·고용 우선 및 완화적 통화정책 유지를 확정했습니다. 한편 신화사는 장궈칭 부총리가 상하이시 당서기를 겸임하게 됐다고 전하며 지도부 인사 변화를 공식화했습니다.'},
     {p:'뉴욕 · 미국',la:40.7128,ln:-74.0060,c:'diplo',cat:'외교',d:'12/8 02:30',s:'華橋時報',hot:1,u:'https://sinobridgetimes.com/art_0922_hl-trilateral-fm-newyork.html',h:'미·중 회담 앞둔 한·미·일 외교장관, 뉴욕서 공동성명…“대만해협·공급망·경제강압 공동대응”',w:'시진핑 중국 국가주석의 워싱턴 국빈 방문을 사흘 앞두고 조현·루비오·모테기 한·미·일 외교장관이 뉴욕 유엔총회 계기에 만나 공동성명을 발표했습니다. 세 나라는 대만해협 평화·안정과 핵심 광물·반도체 공급망 보호, 자의적 수출 제한·과잉생산 등 경제적 강압에 공동 대응하기로 뜻을 모았습니다.'}
   ];
   var host = document.getElementById('wnmap');
