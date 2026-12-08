@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-08 12:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-08 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"qingdao_venezuela_oil",cat:"econ",place:"칭다오 · 중국",lat:36.0671,lng:120.3826,time:"12/8 13:01",src:"연합뉴스 · Bloomberg",url:"https://www.yna.co.kr/view/AKR20261208097600009",hot:1,
+ head:"中, 마두로 축출 후 베네수 원유 첫 수입…“미중 갈등 완화 신호 주목”",
+ sum:"중국이 올해 1월 니콜라스 마두로 베네수엘라 대통령 축출 이후 처음으로 베네수엘라산 원유 130만 배럴(유조선 2척)을 다음 주 칭다오항으로 인도받습니다. 블룸버그는 미국 통제하의 베네수 원유 구매가 이란 전쟁으로 줄어든 재고 보충과 미중 관계 완화 조짐을 시사한다고 분석했습니다."},
+{id:"tehran_centcom_exit",cat:"diplo",place:"테헤란 · 워싱턴",lat:35.6892,lng:51.3890,time:"12/8 14:57",src:"CNN · 서울신문",url:"https://www.seoul.co.kr/news/international/USA-amrica/2026/12/08/20261208500150",hot:1,
+ head:"이란 외무 “미국과 직접 접촉 중단”…美중부사령부 ‘역산 출구전략’ 검토",
+ sum:"아바스 아라그치 이란 외무장관은 이란이 미국과의 직접 접촉을 중단했다고 밝혔습니다. 한편 장기전 피로가 누적된 미 중부사령부(CENTCOM)에서는 브래드 쿠퍼 사령관이 백악관의 ‘승리 기준’을 역산해 군사 시나리오를 검토하도록 지시했다고 CNN이 전했습니다."},
+{id:"uae_tankers_brent",cat:"conflict",place:"UAE 앞바다 · 걸프",lat:25.2048,lng:55.2708,time:"12/8 14:30",src:"Ships & Ports · Gulf News",url:"https://www.globekoreanews.com/news/ko/live/iran-us/",hot:1,
+ head:"UAE 앞바다 유조선 5척 피격·선원 6명 부상…브렌트유는 4거래일째 하락",
+ sum:"해운 전문 매체 Ships & Ports는 이란과 연계된 공격으로 아랍에미리트(UAE) 앞바다에서 유조선 5척이 피격돼 선원 6명이 부상했다고 보도했습니다. 다만 글로벌 원유 공급 개선 신호에 브렌트유는 0.61% 내린 89.34달러로 4거래일 연속 하락세를 이어갔습니다."},
 {id:"pentagon_shutdown_ukraine",cat:"conflict",place:"워싱턴 · 미국",lat:38.8719,lng:-77.0563,time:"12/8 10:20",src:"연합뉴스 · WSJ",url:"https://www.yna.co.kr/view/AKR20261208040800009",hot:1,
  head:"美국방, 셧다운 시 “우크라 지원 전면 중단·유럽 미군 철수” 지시 공문 초안",
  sum:"피트 헤그세스 미 국방장관이 11일 연방정부 셧다운 시 정보 공유·군수 지원을 포함한 대우크라이나 지원을 전면 중단하고 유럽 주둔 미군 수천 명을 철수시키는 지시 공문 초안을 마련했다고 WSJ이 보도했습니다. 장관은 아직 서명하지 않았으나 셧다운 발효 즉시 서명할 계획인 것으로 전해졌습니다."},
@@ -435,9 +444,6 @@ const NEWS = [
 {id:"oman_fogas_strike",cat:"econ",place:"오만만 · 호르무즈",lat:25.1000,lng:58.2000,time:"12/8 02:03",src:"뉴스핌 · CENTCOM",url:"https://newspim.com/news/view/20261208000014",hot:1,
  head:"미 중부사령부, 대이란 봉쇄 돌파 앙골라 유조선 ‘포가스’ 정밀 타격 무력화",
  sum:"미 중부사령부(CENTCOM)가 오만만에서 대이란 해상 봉쇄를 돌파하려던 앙골라 국적 유조선 ‘포가스(M/T Fogas)’에 경고 뒤 정밀유도탄을 발사해 무력화했습니다. 7월 봉쇄 재개 이후 166척 항로 변경·7척 무력화로 350억 달러 이상의 이란 원유 수출이 차단됐습니다."},
-{id:"moscow_no_talks_2026",cat:"diplo",place:"모스크바 · 러시아",lat:55.7558,lng:37.6173,time:"12/8 00:05",src:"Kyiv Post · TASS",url:"https://www.kyivpost.com/post/92289",hot:1,
- head:"크렘린궁 “연내 우크라 3자 평화협상 일정 없어”…독일 표적좌표 제공설엔 경고",
- sum:"드미트리 페스코프 크렘린궁 대변인은 연말 전 우크라이나 종전 3자 협상 일정이 잡힌 것이 없다고 밝혔습니다. 아울러 독일이 우크라이나에 러시아 본토 표적 좌표를 제공하려 한다는 보도를 정보당국이 확인 중이며 사실일 경우 상황 성격이 크게 달라질 것이라고 경고했습니다."},
 {id:"riyadh_drone_missile",cat:"conflict",place:"리야드 · 사우디아라비아",lat:24.6905,lng:46.6853,time:"12/8 08:58",src:"Al Jazeera · MEE",url:"https://www.aljazeera.com/news/liveblog/2026/12/8/iran-war-live-tehran-wants-real-peace-deal-missile-downed-over-riyadh",hot:1,
  head:"리야드 알파이살리아 타워 드론 피격·후티 탄도미사일 요격…美 “이란 석유수입 0원 만들 것”",
  sum:"친이란 후티 반군 드론이 사우디 리야드 알파이살리아 타워를 타격한 데 이어 사우디 연합군이 리야드행 후티 탄도미사일을 요격했습니다. 스콧 베선트 미 재무장관은 이달 말까지 이란 정권의 석유 수입을 47년 만에 처음으로 전면 차단하겠다고 밝혔습니다."},
@@ -453,15 +459,9 @@ const NEWS = [
 {id:"washington_shifts_breach",cat:"tech",place:"워싱턴 · 미국",lat:38.8949,lng:-77.0480,time:"12/8 07:41",src:"Times of India · NBC",url:"https://timesofindia.indiatimes.com/india/latest-india-world-news-live-updates-today-breaking-news-december-8/liveblog/136540150.cms",hot:1,
  head:"美 국무부 해외 대금 지급 시스템 ‘SHIFTS’ 해킹 피해…시스템 긴급 차단",
  sum:"미 국무부가 전 세계 재외공관 임대료·학비 등 대금 송금에 쓰는 보안 파일전송 시스템(SHIFTS)이 해킹 침해를 당해 가동을 전면 중단했다고 NBC 뉴스가 보도했습니다. 국무부는 취약점 패치가 완료될 때까지 시스템을 오프라인 상태로 유지하고 있습니다."},
-{id:"jerusalem_eisenkot_gov",cat:"diplo",place:"예루살렘 · 이스라엘",lat:31.7683,lng:35.2137,time:"12/8 01:32",src:"AP News",url:"https://apnews.com/article/iran-israel-eisenkot-houthis-december-7-2026-beb844aaa3dc06103923d0bf7f5aec91",hot:1,
- head:"이스라엘 크네세트, 14일까지 아이젠코트 새 연정 신임투표 돌입",
- sum:"이스라엘 마탄 카하나 의장이 가디 아이젠코트 총리 후보의 정부 구성 준비 완료를 크네세트에 공식 통보하면서 법에 따라 12월 14일 전 신임투표가 치러지게 됐습니다. 아이젠코트 측은 네타냐후 정권 교체를 노리고 있으나 아직 과반 61석에는 소폭 못 미치는 상태입니다."},
 {id:"newyork_trilateral_fm",cat:"diplo",place:"뉴욕 · 미국",lat:40.7128,lng:-74.0060,time:"12/8 02:30",src:"華橋時報",url:"https://sinobridgetimes.com/art_0922_hl-trilateral-fm-newyork.html",hot:1,
  head:"미·중 회담 앞둔 한·미·일 외교장관, 뉴욕서 공동성명…“대만해협·공급망·경제강압 공동대응”",
- sum:"시진핑 중국 국가주석의 워싱턴 국빈 방문을 사흘 앞두고 조현·루비오·모테기 한·미·일 외교장관이 뉴욕 유엔총회 계기에 만나 공동성명을 발표했습니다. 세 나라는 대만해협 평화·안정과 핵심 광물·반도체 공급망 보호, 자의적 수출 제한·과잉생산 등 경제적 강압에 공동 대응하기로 뜻을 모았습니다."},
-{id:"hormuz_mine_refinery",cat:"econ",place:"호르무즈 · 페르시아만",lat:26.3500,lng:56.8000,time:"12/8 00:06",src:"Reuters · SETN",url:"https://www.devdiscourse.com/article/international/4017824-irans-navy-says-oil-tanker-catches-fire-after-hitting-mine-in-hormuz",hot:1,
- head:"이란 “동부 호르무즈 기뢰 피격 유조선 화재”…걸프 정유 20곳 피폭에 하루 230만 배럴 차질",
- sum:"이란 해군은 동부 호르무즈 해협에서 유조선 1척이 기뢰에 부딪혀 화재가 발생했다고 파르스 통신을 통해 밝혔습니다. 한편 페르시아만 일대 약 20개 정유시설이 전쟁 여파로 파손되면서 하루 230만 배럴 이상의 정유 생산 차질이 빚어지고 있다고 외신들이 전했습니다."}
+ sum:"시진핑 중국 국가주석의 워싱턴 국빈 방문을 사흘 앞두고 조현·루비오·모테기 한·미·일 외교장관이 뉴욕 유엔총회 계기에 만나 공동성명을 발표했습니다. 세 나라는 대만해협 평화·안정과 핵심 광물·반도체 공급망 보호, 자의적 수출 제한·과잉생산 등 경제적 강압에 공동 대응하기로 뜻을 모았습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
