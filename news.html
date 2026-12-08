@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-08 18:19 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-08 21:19 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"doha_lng_retaliation",cat:"conflict",place:"도하 · 카타르",lat:25.2854,lng:51.5310,time:"12/8 20:50",src:"Iran International · Caspian Post",url:"https://www.iranintl.com/en/liveblog/202612052272",hot:1,
+ head:"카타르, 자국 LNG선 피격 규탄 “대응 가능성”…사우디 가스시설 드론 공격 4명 부상",
+ sum:"카타르가 자국 LNG 운반선 ‘움 살랄호’ 공격을 규탄하며 대응 가능성을 공식 언급했습니다. 같은 날 사우디아라비아 남서부 카미스 무샤이트 가스시설이 친이란 후티 반군 드론 공격을 받아 4명이 부상하는 등 걸프 지역 에너지 시설 위협이 확산하고 있습니다."},
+{id:"beijing_trade_surplus",cat:"econ",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/8 20:37",src:"Reuters · Tickmill",url:"https://finance.yahoo.com/economy/policy/articles/morning-bid-failure-launch-113742515.html",hot:1,
+ head:"중국 11월 수출 +30.2%·수입 +41.8%…원유 수입 급증 속 역대 최대 무역흑자 경신 임박",
+ sum:"중국 해관총서 집계 결과 11월 수출이 전년 대비 30.2%, 수입이 41.8% 급증하며 월간 무역흑자 1,175억 달러를 기록했습니다. 관세 변화에 앞선 선제 물량과 원유 수입 급증이 맞물리면서 올해 연간 무역흑자가 사상 최대치를 넘어설 전망입니다."},
+{id:"beijing_wang_shoigu",cat:"diplo",place:"베이징 · 중국",lat:39.9142,lng:116.4174,time:"12/8 19:35",src:"연합뉴스 · 뉴스1",url:"https://www.yna.co.kr/view/AKR20261208180500083",hot:1,
+ head:"中 왕이·러 쇼이구 베이징서 전략안보 회동…“서방 견제·다극화 공동 대응”",
+ sum:"왕이 중국 외교부장과 세르게이 쇼이구 러시아 국가안보회의 서기가 베이징에서 제21차 중·러 전략안보협상을 주재하고 국제 현안에 대한 광범위한 합의를 이뤘습니다. 폴란드 총리 방중 기간과 북·중 정상회담 직후 성사된 이번 회동에서 양국은 외부 도전 공동 대응과 다극화 추진을 재확인했습니다."},
 {id:"tehran_chinese_experts",cat:"sec",place:"테헤란 · 이란",lat:35.6892,lng:51.3890,time:"12/8 17:36",src:"뉴스1 · Reuters",url:"https://www.news1.kr/world/usa-canada/6380196",hot:1,
  head:"“中, 美제재 대상 이란군 연계기업에 전문가 파견…설비 지원”",
  sum:"로이터는 중국 엔지니어 5명이 지난 1월 미국의 제재 대상인 이란 항공우주 기업 ‘터빈 엔지니어링 매뉴팩처링(TEM)’ 공장에 파견돼 정밀 기계 설치와 생산능력 복구를 도왔다고 보도했습니다. 이란 고위 당국자는 미국의 압박 속에서도 중국의 군사·설비 지원이 이어지고 있다고 밝혔습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"모하마드 에슬라미 이란 원자력청장(AEOI)이 테헤란 대학생들과의 간담회에서 최고지도자 모즈타바 하메네이가 미국과의 핵 협상을 허가한 적이 없다고 밝혔습니다. 미·이란 간 긴장이 이어지는 가운데 이란 지도부가 공식 핵 협상 선을 그은 발언으로 풀이됩니다."},
 {id:"oman_fogas_strike",cat:"econ",place:"오만만 · 호르무즈",lat:25.1000,lng:58.2000,time:"12/8 02:03",src:"뉴스핌 · CENTCOM",url:"https://newspim.com/news/view/20261208000014",hot:1,
  head:"미 중부사령부, 대이란 봉쇄 돌파 앙골라 유조선 ‘포가스’ 정밀 타격 무력화",
- sum:"미 중부사령부(CENTCOM)가 오만만에서 대이란 해상 봉쇄를 돌파하려던 앙골라 국적 유조선 ‘포가스(M/T Fogas)’에 경고 뒤 정밀유도탄을 발사해 무력화했습니다. 7월 봉쇄 재개 이후 166척 항로 변경·7척 무력화로 350억 달러 이상의 이란 원유 수출이 차단됐습니다."},
-{id:"riyadh_drone_missile",cat:"conflict",place:"리야드 · 사우디아라비아",lat:24.6905,lng:46.6853,time:"12/8 08:58",src:"Al Jazeera · MEE",url:"https://www.aljazeera.com/news/liveblog/2026/12/8/iran-war-live-tehran-wants-real-peace-deal-missile-downed-over-riyadh",hot:1,
- head:"리야드 알파이살리아 타워 드론 피격·후티 탄도미사일 요격…美 “이란 석유수입 0원 만들 것”",
- sum:"친이란 후티 반군 드론이 사우디 리야드 알파이살리아 타워를 타격한 데 이어 사우디 연합군이 리야드행 후티 탄도미사일을 요격했습니다. 스콧 베선트 미 재무장관은 이달 말까지 이란 정권의 석유 수입을 47년 만에 처음으로 전면 차단하겠다고 밝혔습니다."},
-{id:"washington_shutdown_troops",cat:"diplo",place:"워싱턴 · 미국",lat:38.9072,lng:-77.0369,time:"12/8 04:22",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261208005500071?section=international%2Fnorth-america",hot:1,
- head:"트럼프 “野, 셧다운 강행 땐 아시아·유럽 미군 이동·해외원조 중단” 경고",
- sum:"도널드 트럼프 미국 대통령이 11일 임시예산안 만료를 앞두고 민주당의 이란전쟁 예산 차단 시도에 맞서 연방정부 셧다운 시 아시아(주한미군 포함)·우크라이나·나토 등 해외 주둔 미군을 이동시키고 우크라 등 해외 원조를 중단하겠다고 경고했습니다."},
-{id:"telaviv_trump_netanyahu",cat:"diplo",place:"텔아비브 · 워싱턴",lat:32.0853,lng:34.7818,time:"12/8 05:51",src:"YTN · 채널12",url:"https://www.ytn.co.kr/_ln/0104_202612080551319917",hot:1,
- head:"트럼프, 네타냐후 통화 요청 거부…“전쟁 꾸미려는 듯” 조기 타격 선 그어",
- sum:"트럼프 미국 대통령이 이스라엘 연정 구성 시한을 앞두고 네타냐후 총리의 통화 요청을 거부했다고 이스라엘 채널12가 보도했습니다. 백악관 보좌진은 네타냐후가 전쟁을 꾸미려는 듯하다며 새 정부 출범 전 대이란 합동 타격 가능성에 선을 그었고, 아이젠코트 야사르당 대표는 공격 저지설을 부인했습니다."}
+ sum:"미 중부사령부(CENTCOM)가 오만만에서 대이란 해상 봉쇄를 돌파하려던 앙골라 국적 유조선 ‘포가스(M/T Fogas)’에 경고 뒤 정밀유도탄을 발사해 무력화했습니다. 7월 봉쇄 재개 이후 166척 항로 변경·7척 무력화로 350억 달러 이상의 이란 원유 수출이 차단됐습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
