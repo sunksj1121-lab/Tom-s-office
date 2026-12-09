@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-09 12:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-09 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"zelensky_us_troops_europe",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/9 13:52",src:"파이낸셜뉴스 · Guardian",url:"https://www.fnnews.com/news/202612091352464795",hot:1,
+ head:"트럼프 셧다운 철군·지원 중단 위협에…젤렌스키 “미군은 유럽에 남아야”",
+ sum:"도널드 트럼프 미국 대통령이 연방정부 셧다운 시 해외 주둔 미군 재배치와 우크라이나 지원 중단을 경고하자 젤렌스키 대통령이 미국은 유럽과 우크라이나 편에 남아야 한다고 촉구했습니다. 젤렌스키 대통령은 서방 인접국 공군이 우크라 서부 상공의 러시아 미사일을 요격해 달라고도 요청했습니다."},
+{id:"eu_ukraine_loan_sanctions22",cat:"diplo",place:"브뤼셀 · 벨기에",lat:50.8503,lng:4.3517,time:"12/9 14:31",src:"POLITICO",url:"https://www.politico.eu/newsletter/brussels-playbook/zelenskyy-i-dont-see-the-will-in-washington/",hot:1,
+ head:"EU, 우크라 최대 3,950억 유로 장기 대출·22차 대러 제재 추진…미 공백 대비",
+ sum:"유럽연합이 차기 7개년 예산안에서 위기 대응 기금을 활용해 우크라이나에 최대 3,950억 유로 규모의 추가 대출을 제공하는 방안을 검토하고 있습니다. 또한 오늘 에너지·가상자산 등을 겨냥한 22차 대러 제재 패키지 합의와 대중·대미 무역 방어책 발표를 추진 중입니다."},
+{id:"bessent_china_iran_g20",cat:"econ",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/9 13:01",src:"아주경제 · SCMP",url:"https://www.ajunews.com/view/20261209130150584",hot:1,
+ head:"美재무 “대이란 돈줄 차단에 중국 협력” 강조…다음 주 마이애미 G20 미중 정상회담",
+ sum:"스콧 베선트 미 재무장관이 이란 원유 수출 차단 작전 100일을 맞아 중국이 매우 좋은 파트너로 협력해 왔다고 밝혔습니다. 한편 미 재무부는 이란산 메탄올을 운송한 홍콩 선사를 추가 제재했으며, 트럼프 대통령과 시진핑 주석은 다음 주 마이애미 G20에서 다시 만날 예정입니다."},
 {id:"london_centcom_shipping",cat:"conflict",place:"런던 · 영국",lat:51.5072,lng:-0.1276,time:"12/9 10:13",src:"YTN · Bloomberg",url:"https://www.ytn.co.kr/_ln/0104_202612091013287012",hot:1,
  head:"미군 중부사령부, 런던서 산유국·해운업계 긴급 소집…중동 원유 수송로 확보 논의",
  sum:"미군 중부사령부가 9일부터 이틀간 영국 런던에서 산유국·원유 거래업계·해운업계를 긴급 소집해 중동 에너지 수송로 확보와 유가 상승 대응 방안을 논의합니다. 최근 2주간 이란의 오만만 선박 공격과 호르무즈 LNG선 피격이 이어지며 해상 위협 수준이 ‘상당함’으로 상향됐습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"러시아군이 우크라이나 전력망과 크리비리흐 광산·피브덴니 항만을 공습해 체르니히우 지역 약 28만 5천 가구의 전기가 끊겼습니다. 영국은 내년 1월부터 우크라이나에 스톰 섀도 장거리 미사일을 추가 공급하기로 했으며, EU도 겨울철 인도적 지원 3,700만 유로를 배정했습니다."},
 {id:"moscow_us_plane",cat:"diplo",place:"모스크바 · 러시아",lat:55.7558,lng:37.6173,time:"12/8 23:52",src:"뉴스1 · AFP",url:"https://www.fnnews.com/news/202612082352322788",hot:1,
  head:"美정부 항공기 사흘 새 두 번째 모스크바행…고위급 방러·수감자 교환 관측",
- sum:"미 법무부 소속 보잉 757 항공기가 6일에 이어 8일에도 리가를 거쳐 모스크바 브누코보 공항에 착륙한 뒤 상트페테르부르크를 거쳐 이륙했습니다. 백악관과 크렘린궁이 침묵하는 가운데 종전 협상이나 수감자 교환과 관련됐을 가능성이 주목받고 있습니다."},
-{id:"us_sanctions_baranskyi",cat:"econ",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/8 23:56",src:"AP · Arab News",url:"https://apnews.com/article/iran-oil-russia-treasury-bessent-4320ba3cca0e468421aa5a514b46f512",hot:1,
- head:"美재무부, 이란산 석유 수출 조력 ‘바란스키 네트워크’ 전면 제재",
- sum:"스콧 베센트 미 재무장관이 이란 혁명수비대(IRGC) 관련 원유 선적을 도운 전 우크라이나 의원 빅토르 바란스키와 영국·홍콩·몰도바 유령회사들을 제재했습니다. 미 재무부는 해상봉쇄와 맞물려 이란의 자금줄을 완전히 끊겠다고 강조했습니다."},
-{id:"iran_gas_holiday",cat:"econ",place:"테헤란 · 이란",lat:35.6892,lng:51.3890,time:"12/8 22:15",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261208189900079?section=international%2Fcorrespondents%2Findex",hot:1,
- head:"‘가스부국’ 이란, 난방 연료 아끼려 9일 임시공휴일…美봉쇄에 달러·에너지 가뭄",
- sum:"이란 정부가 지난 2월 전쟁으로 인한 가스 시설 파손과 한파가 겹치자 난방 연료 절약을 위해 9일 수요일을 전국 공휴일로 선포했습니다. 미국의 해상봉쇄와 제재로 원유 수출이 막히면서 설비 보수 자금난까지 심화하고 있습니다."},
-{id:"doha_lng_retaliation",cat:"conflict",place:"도하 · 카타르",lat:25.2854,lng:51.5310,time:"12/8 20:50",src:"Iran International · Caspian Post",url:"https://www.iranintl.com/en/liveblog/202612052272",hot:1,
- head:"카타르, 자국 LNG선 피격 규탄 “대응 가능성”…사우디 가스시설 드론 공격 4명 부상",
- sum:"카타르가 자국 LNG 운반선 ‘움 살랄호’ 공격을 규탄하며 대응 가능성을 공식 언급했습니다. 같은 날 사우디아라비아 남서부 카미스 무샤이트 가스시설이 친이란 후티 반군 드론 공격을 받아 4명이 부상하는 등 걸프 지역 에너지 시설 위협이 확산하고 있습니다."}
+ sum:"미 법무부 소속 보잉 757 항공기가 6일에 이어 8일에도 리가를 거쳐 모스크바 브누코보 공항에 착륙한 뒤 상트페테르부르크를 거쳐 이륙했습니다. 백악관과 크렘린궁이 침묵하는 가운데 종전 협상이나 수감자 교환과 관련됐을 가능성이 주목받고 있습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
