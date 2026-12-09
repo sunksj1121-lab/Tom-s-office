@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-09 18:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-09 21:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"apple_eu_spotify_fine_appeal",cat:"tech",place:"룩셈부르크 · EU",lat:49.6116,lng:6.1319,time:"12/9 18:00",src:"Reuters · Times of India",url:"https://timesofindia.indiatimes.com/india/latest-india-world-news-live-updates-today-breaking-news-december-9-2026/liveblog/136571639.cms",hot:1,
+ head:"애플, EU 스포티파이 반독점 과징금 20억 달러 불복 소송 변론…“전례 없는 법 왜곡”",
+ sum:"애플이 유럽일반법원 심리에서 스포티파이 등 음악 스트리밍 경쟁사 제한을 이유로 부과된 18.4억 유로(약 20억 달러) 반독점 과징금에 불복했습니다. 애플 측은 EU 집행위가 공정성 개념을 무리하게 확장했으며 스포티파이가 애플 플랫폼에 무임승차하고 있다고 반박했습니다."},
+{id:"afghan_pakistan_balochistan_strikes",cat:"conflict",place:"발루치스탄 · 파키스탄",lat:29.3956,lng:66.0402,time:"12/9 17:10",src:"Times of India · Reuters",url:"https://timesofindia.indiatimes.com/india/latest-india-world-news-live-updates-today-breaking-news-december-9-2026/liveblog/136571639.cms",hot:1,
+ head:"아프간, 파키스탄 발루치스탄 보복 공습 주장…국경 교전 격화",
+ sum:"아프가니스탄 국방부가 파키스탄의 아프간 님로즈주 공습에 대한 보복으로 파키스탄 발루치스탄주를 공습해 정보·군 인력 24명을 사상시켰다고 주장했습니다. 앞서 파키스탄은 레코디크 구리·금 광산 공격 배후를 겨냥한 공습으로 무장대원 36명 이상을 사살했다고 밝힌 바 있습니다."},
+{id:"nk_ballistic_missiles_dec9",cat:"conflict",place:"도쿄 · 일본",lat:35.6762,lng:139.6503,time:"12/9 16:43",src:"Kyodo News",url:"https://english.kyodonews.net/articles/-/93907",hot:1,
+ head:"북한, 동해상으로 탄도미사일 2발 발사…일본 EEZ 밖 낙하 추정",
+ sum:"일본 방위성은 북한이 9일 오후 4시 27분과 43분경 동쪽 방향으로 탄도미사일 최소 2발을 발사했다고 발표했습니다. 미사일은 최고 고도 약 50~60km로 각각 530km와 870km를 비행한 뒤 일본 배타적경제수역(EEZ) 밖에 떨어진 것으로 추정되며 피해는 보고되지 않았습니다."},
 {id:"eu_diversify_china_trade",cat:"econ",place:"브뤼셀 · 벨기에",lat:50.8503,lng:4.3517,time:"12/9 16:30",src:"Euronews",url:"https://www.euronews.com/2026/12/09/brussels-makes-its-move-to-rebalance-trade-with-china",hot:1,
  head:"EU, 대중 무역 방어 패키지 ‘DiversifyEU’ 공개…비상 차단 ‘킬 스위치’ 도입",
  sum:"유럽연합 집행위원회가 하루 10억 유로에 달하는 대중 무역적자를 줄이기 위해 고위험 공급망 의존을 관세·쿼터·수출제한으로 즉시 차단할 수 있는 ‘DiversifyEU’ 패키지를 공개했습니다. 경제적 강압 시 단일시장 접근을 막는 킬 스위치와 민감 지역 커넥티드카 원격 차단 의무도 포함됐습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"독일 작센안할트 주의회 표결에서 극우 정당 ‘독일을 위한 대안(AfD)’의 울리히 지그문트 후보가 44표를 얻어 주총리로 선출됐습니다. 제2차 세계대전 이후 극우 정당이 독일 주정부를 이끄는 첫 사례로, 반이민·우크라이나 군사지원 중단 기조가 유럽 정치에 파장을 일으키고 있습니다."},
 {id:"riyadh_houthi_missile",cat:"conflict",place:"리야드 · 사우디아라비아",lat:24.7136,lng:46.6753,time:"12/9 09:00",src:"Al Jazeera · Reuters",url:"https://www.aljazeera.com/news/liveblog/2026/12/9/iran-war-live-us-tightens-sanctions-houthi-missile-hits-tower-in-riyadh",hot:1,
  head:"예멘 후티 반군, 사우디 수도 리야드 고층 빌딩 미사일 타격…걸프 안보 위기 고조",
- sum:"예멘의 친이란 후티 반군이 사우디아라비아 수도 리야드를 향해 탄도·순항미사일을 발사해 도심 주요 타워 인근에 굉음과 함께 연기가 치솟았습니다. 전날 사우디 남부 가스시설 드론 피격(4명 부상)에 이은 수도 타격으로 걸프 지역 에너지·안보 긴장이 급격히 높아지고 있습니다."},
-{id:"us_megaspeed_nvidia_indict",cat:"tech",place:"워싱턴 · 미국",lat:38.9072,lng:-77.0369,time:"12/9 07:28",src:"Reuters · 연합뉴스",url:"https://www.devdiscourse.com/article/international/4018582-reuters-world-news-summary",hot:1,
- head:"美검찰, 싱가포르 ‘메가스피드’ 통해 엔비디아 AI 칩 중국 우회 반출한 기업인 기소",
- sum:"미 연방검찰이 싱가포르 클라우드 기업 메가스피드를 거쳐 수출통제 대상 엔비디아 AI 서버를 중국으로 불법 반출한 혐의로 중국계 기업인을 기소했습니다. NYT는 메가스피드 경영진 다수가 중국 국가안전부(MSS)와 접촉했다는 미 정보보고서 내용도 함께 보도했습니다."},
-{id:"us_house_stopgap_wi_visit",cat:"diplo",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/9 08:30",src:"Reuters · 연합뉴스",url:"https://www.devdiscourse.com/article/international/4018532-us-house-tees-up-wednesday-vote-to-extend-government-funding-and-avert-shutdown",hot:1,
- head:"美하원 오늘 셧다운 방지 임시예산 표결…위성락 안보실장 방미해 ‘핵잠·전작권’ 협의",
- sum:"미 의회가 11일 자정 셧다운 시한을 앞두고 오늘 하원에서 내년 3월 19일까지의 임시예산 연장안을 표결합니다. 한편 워싱턴에 도착한 위성락 국가안보실장은 한미 대북 정보공유 제한 해제에 맞춰 핵추진잠수함과 핵연료 농축·전작권 전환 논의를 본격화하겠다고 밝혔습니다."},
-{id:"us_shutdown_ukraine_halt",cat:"conflict",place:"워싱턴 · 미국",lat:38.9072,lng:-77.0369,time:"12/9 05:15",src:"TV조선 · AP",url:"https://news.tvchosun.com/site/data/html_dir/2026/12/09/2026120990002.html",hot:1,
- head:"트럼프 행정부, 11일 셧다운 시 우크라 지원 전면 중단·유럽 미군 철수 계획",
- sum:"미 국방부가 연방정부 셧다운(11일 시한) 시 우크라이나 지원 활동을 전면 중단하고 유럽에서 병력을 철수하는 내부 문건을 마련했다고 AP통신이 보도했습니다. 트럼프 대통령은 앞서 셧다운 시 한국·일본·유럽 주둔 미군 이동과 대외 지원 중단을 경고한 바 있습니다."}
+ sum:"예멘의 친이란 후티 반군이 사우디아라비아 수도 리야드를 향해 탄도·순항미사일을 발사해 도심 주요 타워 인근에 굉음과 함께 연기가 치솟았습니다. 전날 사우디 남부 가스시설 드론 피격(4명 부상)에 이은 수도 타격으로 걸프 지역 에너지·안보 긴장이 급격히 높아지고 있습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
