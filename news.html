@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-09 06:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-09 09:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"riyadh_houthi_missile",cat:"conflict",place:"리야드 · 사우디아라비아",lat:24.7136,lng:46.6753,time:"12/9 09:00",src:"Al Jazeera · Reuters",url:"https://www.aljazeera.com/news/liveblog/2026/12/9/iran-war-live-us-tightens-sanctions-houthi-missile-hits-tower-in-riyadh",hot:1,
+ head:"예멘 후티 반군, 사우디 수도 리야드 고층 빌딩 미사일 타격…걸프 안보 위기 고조",
+ sum:"예멘의 친이란 후티 반군이 사우디아라비아 수도 리야드를 향해 탄도·순항미사일을 발사해 도심 주요 타워 인근에 굉음과 함께 연기가 치솟았습니다. 전날 사우디 남부 가스시설 드론 피격(4명 부상)에 이은 수도 타격으로 걸프 지역 에너지·안보 긴장이 급격히 높아지고 있습니다."},
+{id:"us_megaspeed_nvidia_indict",cat:"tech",place:"워싱턴 · 미국",lat:38.9072,lng:-77.0369,time:"12/9 07:28",src:"Reuters · 연합뉴스",url:"https://www.devdiscourse.com/article/international/4018582-reuters-world-news-summary",hot:1,
+ head:"美검찰, 싱가포르 ‘메가스피드’ 통해 엔비디아 AI 칩 중국 우회 반출한 기업인 기소",
+ sum:"미 연방검찰이 싱가포르 클라우드 기업 메가스피드를 거쳐 수출통제 대상 엔비디아 AI 서버를 중국으로 불법 반출한 혐의로 중국계 기업인을 기소했습니다. NYT는 메가스피드 경영진 다수가 중국 국가안전부(MSS)와 접촉했다는 미 정보보고서 내용도 함께 보도했습니다."},
+{id:"us_house_stopgap_wi_visit",cat:"diplo",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/9 08:30",src:"Reuters · 연합뉴스",url:"https://www.devdiscourse.com/article/international/4018532-us-house-tees-up-wednesday-vote-to-extend-government-funding-and-avert-shutdown",hot:1,
+ head:"美하원 오늘 셧다운 방지 임시예산 표결…위성락 안보실장 방미해 ‘핵잠·전작권’ 협의",
+ sum:"미 의회가 11일 자정 셧다운 시한을 앞두고 오늘 하원에서 내년 3월 19일까지의 임시예산 연장안을 표결합니다. 한편 워싱턴에 도착한 위성락 국가안보실장은 한미 대북 정보공유 제한 해제에 맞춰 핵추진잠수함과 핵연료 농축·전작권 전환 논의를 본격화하겠다고 밝혔습니다."},
 {id:"us_shutdown_ukraine_halt",cat:"conflict",place:"워싱턴 · 미국",lat:38.9072,lng:-77.0369,time:"12/9 05:15",src:"TV조선 · AP",url:"https://news.tvchosun.com/site/data/html_dir/2026/12/09/2026120990002.html",hot:1,
  head:"트럼프 행정부, 11일 셧다운 시 우크라 지원 전면 중단·유럽 미군 철수 계획",
  sum:"미 국방부가 연방정부 셧다운(11일 시한) 시 우크라이나 지원 활동을 전면 중단하고 유럽에서 병력을 철수하는 내부 문건을 마련했다고 AP통신이 보도했습니다. 트럼프 대통령은 앞서 셧다운 시 한국·일본·유럽 주둔 미군 이동과 대외 지원 중단을 경고한 바 있습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"왕이 중국 외교부장과 세르게이 쇼이구 러시아 국가안보회의 서기가 베이징에서 제21차 중·러 전략안보협상을 주재하고 국제 현안에 대한 광범위한 합의를 이뤘습니다. 폴란드 총리 방중 기간과 북·중 정상회담 직후 성사된 이번 회동에서 양국은 외부 도전 공동 대응과 다극화 추진을 재확인했습니다."},
 {id:"tehran_chinese_experts",cat:"sec",place:"테헤란 · 이란",lat:35.6892,lng:51.3890,time:"12/8 17:36",src:"뉴스1 · Reuters",url:"https://www.news1.kr/world/usa-canada/6380196",hot:1,
  head:"“中, 美제재 대상 이란군 연계기업에 전문가 파견…설비 지원”",
- sum:"로이터는 중국 엔지니어 5명이 지난 1월 미국의 제재 대상인 이란 항공우주 기업 ‘터빈 엔지니어링 매뉴팩처링(TEM)’ 공장에 파견돼 정밀 기계 설치와 생산능력 복구를 도왔다고 보도했습니다. 이란 고위 당국자는 미국의 압박 속에서도 중국의 군사·설비 지원이 이어지고 있다고 밝혔습니다."},
-{id:"hormuz_mine_cable",cat:"conflict",place:"호르무즈 · 이란",lat:26.5667,lng:56.2500,time:"12/8 16:50",src:"Iran International · CNBC",url:"https://www.iranintl.com/en/liveblog/202612052272",hot:1,
- head:"이란 해군 “호르무즈 동쪽 유조선 기뢰 피격 화재”…의회 “해저 광케이블 절단 검토 완료”",
- sum:"이란 해군은 호르무즈 해협 동쪽 통행금지 구역에서 유조선 1척이 기뢰에 부딪혀 화재가 발생했다고 발표했습니다. 같은 날 이란 의회 국가안보위원회는 경제 봉쇄가 해제되지 않으면 호르무즈 해협의 해저 광케이블을 절단할 수 있다는 종합 평가를 마쳤다고 경고했습니다."},
-{id:"washington_fomc_trump",cat:"econ",place:"워싱턴 · 미국",lat:38.9072,lng:-77.0369,time:"12/8 16:01",src:"이투데이 · 연합뉴스",url:"https://www.etoday.co.kr/news/view/2658370",hot:1,
- head:"트럼프, FOMC 개막 앞두고 연준에 이틀 연속 금리 인하 압박…“인상 시 불쾌하게 대응”",
- sum:"도널드 트럼프 미국 대통령이 8~9일 올해 마지막 FOMC 정례회의(0.25%p 인상 유력)를 앞두고 연준이 금리를 올리면 “불쾌하게 대응할 것”이라며 대폭 인하를 촉구했습니다. 한편 11일 예산안 시한을 앞두고 셧다운 시 한국·일본 주둔군에도 영향이 갈 수 있다고 언급해 시장 경계감이 커졌습니다."},
-{id:"qingdao_venezuela_oil",cat:"econ",place:"칭다오 · 중국",lat:36.0671,lng:120.3826,time:"12/8 13:01",src:"연합뉴스 · Bloomberg",url:"https://www.yna.co.kr/view/AKR20261208097600009",hot:1,
- head:"中, 마두로 축출 후 베네수 원유 첫 수입…“미중 갈등 완화 신호 주목”",
- sum:"중국이 올해 1월 니콜라스 마두로 베네수엘라 대통령 축출 이후 처음으로 베네수엘라산 원유 130만 배럴(유조선 2척)을 다음 주 칭다오항으로 인도받습니다. 블룸버그는 미국 통제하의 베네수 원유 구매가 이란 전쟁으로 줄어든 재고 보충과 미중 관계 완화 조짐을 시사한다고 분석했습니다."}
+ sum:"로이터는 중국 엔지니어 5명이 지난 1월 미국의 제재 대상인 이란 항공우주 기업 ‘터빈 엔지니어링 매뉴팩처링(TEM)’ 공장에 파견돼 정밀 기계 설치와 생산능력 복구를 도왔다고 보도했습니다. 이란 고위 당국자는 미국의 압박 속에서도 중국의 군사·설비 지원이 이어지고 있다고 밝혔습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
