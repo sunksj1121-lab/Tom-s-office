@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-09 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-09 18:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"eu_diversify_china_trade",cat:"econ",place:"브뤼셀 · 벨기에",lat:50.8503,lng:4.3517,time:"12/9 16:30",src:"Euronews",url:"https://www.euronews.com/2026/12/09/brussels-makes-its-move-to-rebalance-trade-with-china",hot:1,
+ head:"EU, 대중 무역 방어 패키지 ‘DiversifyEU’ 공개…비상 차단 ‘킬 스위치’ 도입",
+ sum:"유럽연합 집행위원회가 하루 10억 유로에 달하는 대중 무역적자를 줄이기 위해 고위험 공급망 의존을 관세·쿼터·수출제한으로 즉시 차단할 수 있는 ‘DiversifyEU’ 패키지를 공개했습니다. 경제적 강압 시 단일시장 접근을 막는 킬 스위치와 민감 지역 커넥티드카 원격 차단 의무도 포함됐습니다."},
+{id:"brussels_ukraine_security_talks",cat:"diplo",place:"브뤼셀 · 벨기에",lat:50.8503,lng:4.3517,time:"12/9 15:40",src:"Firstpost · Euronews",url:"https://www.firstpost.com/world/globe-at-a-glance-from-ukraine-security-talks-to-trumps-communications-shake-up-14065348.html",hot:1,
+ head:"美·우크라·유럽 군 대표 브뤼셀서 전후 안보협의…유럽, 1억 유로 추가 지원",
+ sum:"재러드 쿠슈너 미국 특사는 미국·우크라이나·영국·프랑스·독일·EU·NATO 군 대표들이 조만간 브뤼셀에 모여 전후 우크라이나 안보 보장 방안을 논의한다고 밝혔습니다. 한편 헬싱키에서 유럽 국가·국제기구 연합은 우크라이나 민방위 지원 1억 유로 이상을 약정했습니다."},
+{id:"us_syria_export_controls",cat:"diplo",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/9 15:35",src:"Anadolu Agency",url:"https://www.aa.com.tr/en/world/morning-briefing-dec-9-2026/4152609",hot:1,
+ head:"美상무부, 시리아 테러지원·무기금수 수출통제 해제…교역 제한 완화",
+ sum:"미국 상무부가 시리아를 테러지원국 및 무기금수 수출통제 범주에서 제외하고 규제가 완화된 B국가군(Country Group B)으로 편입하는 최종 규칙을 발표했습니다. 10일 관보에 정식 게재될 예정으로, 시리아와의 일반 교역 제한이 대폭 풀리게 됩니다."},
 {id:"zelensky_us_troops_europe",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/9 13:52",src:"파이낸셜뉴스 · Guardian",url:"https://www.fnnews.com/news/202612091352464795",hot:1,
  head:"트럼프 셧다운 철군·지원 중단 위협에…젤렌스키 “미군은 유럽에 남아야”",
  sum:"도널드 트럼프 미국 대통령이 연방정부 셧다운 시 해외 주둔 미군 재배치와 우크라이나 지원 중단을 경고하자 젤렌스키 대통령이 미국은 유럽과 우크라이나 편에 남아야 한다고 촉구했습니다. 젤렌스키 대통령은 서방 인접국 공군이 우크라 서부 상공의 러시아 미사일을 요격해 달라고도 요청했습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"미 의회가 11일 자정 셧다운 시한을 앞두고 오늘 하원에서 내년 3월 19일까지의 임시예산 연장안을 표결합니다. 한편 워싱턴에 도착한 위성락 국가안보실장은 한미 대북 정보공유 제한 해제에 맞춰 핵추진잠수함과 핵연료 농축·전작권 전환 논의를 본격화하겠다고 밝혔습니다."},
 {id:"us_shutdown_ukraine_halt",cat:"conflict",place:"워싱턴 · 미국",lat:38.9072,lng:-77.0369,time:"12/9 05:15",src:"TV조선 · AP",url:"https://news.tvchosun.com/site/data/html_dir/2026/12/09/2026120990002.html",hot:1,
  head:"트럼프 행정부, 11일 셧다운 시 우크라 지원 전면 중단·유럽 미군 철수 계획",
- sum:"미 국방부가 연방정부 셧다운(11일 시한) 시 우크라이나 지원 활동을 전면 중단하고 유럽에서 병력을 철수하는 내부 문건을 마련했다고 AP통신이 보도했습니다. 트럼프 대통령은 앞서 셧다운 시 한국·일본·유럽 주둔 미군 이동과 대외 지원 중단을 경고한 바 있습니다."},
-{id:"bessent_iran_oil_zero",cat:"econ",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/9 05:36",src:"VOA 뉴스",url:"https://www.voakorea.com/a/us-iran/8232620.html",hot:1,
- head:"베선트 美재무 “앞으로 100일간 대이란 경제 압박 정밀 강화…해상 운송 이란 원유 0”",
- sum:"스콧 베선트 미 재무장관이 대이란 경제 고립 작전의 향후 100일간 제재 강도를 높이겠다며 현재 해상에 운송 중인 이란산 원유가 한 방울도 없다고 밝혔습니다. 또한 이란이 미군·동맹국을 공격할 경우 파괴적 대응에 직면할 것이라고 경고했습니다."},
-{id:"chernihiv_blackout_stormshadow",cat:"conflict",place:"체르니히우 · 우크라이나",lat:51.4982,lng:31.2893,time:"12/9 00:36",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-trump-putin-zelensky-uk-storm-shadow-missiles-b3098496.html",hot:1,
- head:"러 공습에 우크라 체르니히우 28만 5천 가구 정전…영국, 스톰 섀도 추가 지원",
- sum:"러시아군이 우크라이나 전력망과 크리비리흐 광산·피브덴니 항만을 공습해 체르니히우 지역 약 28만 5천 가구의 전기가 끊겼습니다. 영국은 내년 1월부터 우크라이나에 스톰 섀도 장거리 미사일을 추가 공급하기로 했으며, EU도 겨울철 인도적 지원 3,700만 유로를 배정했습니다."},
-{id:"moscow_us_plane",cat:"diplo",place:"모스크바 · 러시아",lat:55.7558,lng:37.6173,time:"12/8 23:52",src:"뉴스1 · AFP",url:"https://www.fnnews.com/news/202612082352322788",hot:1,
- head:"美정부 항공기 사흘 새 두 번째 모스크바행…고위급 방러·수감자 교환 관측",
- sum:"미 법무부 소속 보잉 757 항공기가 6일에 이어 8일에도 리가를 거쳐 모스크바 브누코보 공항에 착륙한 뒤 상트페테르부르크를 거쳐 이륙했습니다. 백악관과 크렘린궁이 침묵하는 가운데 종전 협상이나 수감자 교환과 관련됐을 가능성이 주목받고 있습니다."}
+ sum:"미 국방부가 연방정부 셧다운(11일 시한) 시 우크라이나 지원 활동을 전면 중단하고 유럽에서 병력을 철수하는 내부 문건을 마련했다고 AP통신이 보도했습니다. 트럼프 대통령은 앞서 셧다운 시 한국·일본·유럽 주둔 미군 이동과 대외 지원 중단을 경고한 바 있습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
