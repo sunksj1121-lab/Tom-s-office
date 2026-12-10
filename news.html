@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-10 09:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-10 12:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"us_ai_unemployment_cyberattack_dec10",cat:"tech",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/10 10:00",src:"AP News",url:"https://apnews.com/article/unemployment-systems-offline-cyberattacks-dcaa6e2515043c3442e8b0be5e305b6e",hot:1,
+ head:"AI 사이버 공격, 美 17개 주 실업급여 시스템 강타…최소 7개 주 포털 중단",
+ sum:"인공지능(AI)을 활용한 대규모 사이버 공격이 최근 엿새간 미국 최소 17개 주의 실업급여 시스템을 타격해 최소 7개 주가 온라인 포털을 긴급 차단했습니다. 사망자 명의 허위 청구와 비정상 트래픽이 급증하면서 미 노동부와 각 주정부가 긴급 대응에 나섰습니다."},
+{id:"canada_north_star_foreign_policy_dec10",cat:"diplo",place:"오타와 · 캐나다",lat:45.4215,lng:-75.6972,time:"12/10 09:30",src:"연합뉴스 · Guardian",url:"https://www.yna.co.kr/view/AKR20261210048500009",hot:1,
+ head:"캐나다, 20년 만에 새 외교전략 ‘북극성’ 발표…美 의존 낮추고 유럽·중국 협력 강화",
+ sum:"캐나다 정부가 트럼프 행정부의 관세 압박과 ‘51번째 주’ 발언 등 동맹 갈등 속에 20여 년 만에 외교정책을 전면 개편한 ‘북극성(North Star)’ 전략을 발표했습니다. 2035년까지 비미국 수출을 두 배로 늘리고 유럽·중국·인도와 실용 협력을 확대해 전략적 자율성을 높인다는 구상입니다."},
+{id:"eu_diversify_kill_switch_dec10",cat:"econ",place:"브뤼셀 · 벨기에",lat:50.8503,lng:4.3517,time:"12/10 02:21",src:"KBS · EU",url:"https://news.kbs.co.kr/news/pc/view/view.do?ncd=8734796",hot:1,
+ head:"EU, 미·중 통상 위협 겨냥 ‘킬 스위치’·공급망 다변화 대책 공개",
+ sum:"유럽연합(EU) 집행위원회가 중국 의존도가 높은 영구자석·인버터·리튬 배터리·반도체 설계 소프트웨어 등의 공급망을 다변화하는 ‘DiversifyEU’ 대책을 발표했습니다. 아울러 제3국의 통상 압박 시 가중 다수결 반대만 없으면 관세·쿼터·지재권 제한을 즉각 발동하는 ‘킬 스위치’ 도입도 추진합니다."},
 {id:"taiwan_nvidia_indictment_10q",cat:"tech",place:"타이베이 · 대만",lat:25.0330,lng:121.5654,time:"12/10 09:03",src:"Lianhe Zaobao · Reuters",url:"https://www.zaobao.com.sg/en/news/world/nvidia-faces-potential-hefty-fines-over-chip-deliveries-taiwan-customer",hot:1,
  head:"대만 검찰, 엔비디아 직원 등 9명 기소…엔비디아 10-Q서 “거액 과징금 우려”",
  sum:"대만 지룽지검이 수출통제 대상인 엔비디아 B300 AI 서버 74대를 중국으로 불법 반출한 혐의로 엔비디아 직원과 전 슈퍼마이크로 직원 등 9명을 기소했습니다. 엔비디아도 분기보고서(10-Q)에서 대만 고객사 대상 통제 품목 인도 건과 관련해 미국 정부로부터 거액의 과징금을 부과받을 수 있다고 첫 공식 경고했습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"애플이 유럽일반법원 심리에서 스포티파이 등 음악 스트리밍 경쟁사 제한을 이유로 부과된 18.4억 유로(약 20억 달러) 반독점 과징금에 불복했습니다. 애플 측은 EU 집행위가 공정성 개념을 무리하게 확장했으며 스포티파이가 애플 플랫폼에 무임승차하고 있다고 반박했습니다."},
 {id:"afghan_pakistan_balochistan_strikes",cat:"conflict",place:"발루치스탄 · 파키스탄",lat:29.3956,lng:66.0402,time:"12/9 17:10",src:"Times of India · Reuters",url:"https://timesofindia.indiatimes.com/india/latest-india-world-news-live-updates-today-breaking-news-december-9-2026/liveblog/136571639.cms",hot:1,
  head:"아프간, 파키스탄 발루치스탄 보복 공습 주장…국경 교전 격화",
- sum:"아프가니스탄 국방부가 파키스탄의 아프간 님로즈주 공습에 대한 보복으로 파키스탄 발루치스탄주를 공습해 정보·군 인력 24명을 사상시켰다고 주장했습니다. 앞서 파키스탄은 레코디크 구리·금 광산 공격 배후를 겨냥한 공습으로 무장대원 36명 이상을 사살했다고 밝힌 바 있습니다."},
-{id:"nk_ballistic_missiles_dec9",cat:"conflict",place:"도쿄 · 일본",lat:35.6762,lng:139.6503,time:"12/9 16:43",src:"Kyodo News",url:"https://english.kyodonews.net/articles/-/93907",hot:1,
- head:"북한, 동해상으로 탄도미사일 2발 발사…일본 EEZ 밖 낙하 추정",
- sum:"일본 방위성은 북한이 9일 오후 4시 27분과 43분경 동쪽 방향으로 탄도미사일 최소 2발을 발사했다고 발표했습니다. 미사일은 최고 고도 약 50~60km로 각각 530km와 870km를 비행한 뒤 일본 배타적경제수역(EEZ) 밖에 떨어진 것으로 추정되며 피해는 보고되지 않았습니다."},
-{id:"eu_diversify_china_trade",cat:"econ",place:"브뤼셀 · 벨기에",lat:50.8503,lng:4.3517,time:"12/9 16:30",src:"Euronews",url:"https://www.euronews.com/2026/12/09/brussels-makes-its-move-to-rebalance-trade-with-china",hot:1,
- head:"EU, 대중 무역 방어 패키지 ‘DiversifyEU’ 공개…비상 차단 ‘킬 스위치’ 도입",
- sum:"유럽연합 집행위원회가 하루 10억 유로에 달하는 대중 무역적자를 줄이기 위해 고위험 공급망 의존을 관세·쿼터·수출제한으로 즉시 차단할 수 있는 ‘DiversifyEU’ 패키지를 공개했습니다. 경제적 강압 시 단일시장 접근을 막는 킬 스위치와 민감 지역 커넥티드카 원격 차단 의무도 포함됐습니다."},
-{id:"brussels_ukraine_security_talks",cat:"diplo",place:"브뤼셀 · 벨기에",lat:50.8503,lng:4.3517,time:"12/9 15:40",src:"Firstpost · Euronews",url:"https://www.firstpost.com/world/globe-at-a-glance-from-ukraine-security-talks-to-trumps-communications-shake-up-14065348.html",hot:1,
- head:"美·우크라·유럽 군 대표 브뤼셀서 전후 안보협의…유럽, 1억 유로 추가 지원",
- sum:"재러드 쿠슈너 미국 특사는 미국·우크라이나·영국·프랑스·독일·EU·NATO 군 대표들이 조만간 브뤼셀에 모여 전후 우크라이나 안보 보장 방안을 논의한다고 밝혔습니다. 한편 헬싱키에서 유럽 국가·국제기구 연합은 우크라이나 민방위 지원 1억 유로 이상을 약정했습니다."}
+ sum:"아프가니스탄 국방부가 파키스탄의 아프간 님로즈주 공습에 대한 보복으로 파키스탄 발루치스탄주를 공습해 정보·군 인력 24명을 사상시켰다고 주장했습니다. 앞서 파키스탄은 레코디크 구리·금 광산 공격 배후를 겨냥한 공습으로 무장대원 36명 이상을 사살했다고 밝힌 바 있습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
