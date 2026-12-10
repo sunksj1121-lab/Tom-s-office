@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-10 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-10 18:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"nk_srbm_second_day_dec10",cat:"conflict",place:"평양 · 북한",lat:39.0392,lng:125.7625,time:"12/10 17:28",src:"연합뉴스 · AP",url:"https://www.yna.co.kr/view/AKR20261210161851504",hot:1,
+ head:"북한, 이틀 연속 동해상으로 단거리 탄도미사일 발사…한미 NCG·G20 앞두고 도발",
+ sum:"북한이 10일 오후 평양 일대에서 동해상으로 단거리 탄도미사일(SRBM) 수 발을 이틀 연속 발사했습니다. 한미 핵협의그룹(NCG)의 확장억제 재확인 성명 직후이자 미국 마이애미 G20 정상회의를 앞두고 무력시위에 나선 것으로 풀이됩니다."},
+{id:"rubio_nvidia_chip_smuggling_probe_dec10",cat:"tech",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/10 17:31",src:"매일경제 · WSJ",url:"https://www.mk.co.kr/news/it/12231232",hot:1,
+ head:"루비오 美국무 “AI 반도체 中 밀반출 철저 조사”…대중 수출통제 위반 책임 추궁",
+ sum:"마코 루비오 미국 국무장관이 연말 기자회견에서 엔비디아 등 첨단 AI 반도체의 중국 밀반출 사건에 대한 철저한 조사와 책임 추궁을 촉구했습니다. 루비오 장관은 일부 국가와 직통 연락망이 없어 위기 시 오해와 긴장이 고조될 수 있다는 점도 우려했습니다."},
+{id:"us_iran_oil_network_sanctions_dec10",cat:"econ",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/10 15:10",src:"AP News",url:"https://jamaica-gleaner.com/article/world-news/20261210/global-network-accused-moving-iranian-oil-hit-sanctions",hot:1,
+ head:"美 재무부, 이란 원유 밀수출 글로벌 네트워크 제재…“호르무즈 봉쇄 돌파 차단”",
+ sum:"스콧 베선트 미 재무장관이 수억 달러 규모 이란산 원유를 불법 운송하고 호르무즈 해협 봉쇄 돌파를 시도한 빅토르 바란스키 등 글로벌 유령회사 네트워크를 제재했습니다. 미국은 튀르키예·유럽·중앙아시아 파트너들과 공조해 이란의 해외 자금줄 차단을 강화하고 있습니다."},
 {id:"eu_digital_euro_deal_dec10",cat:"econ",place:"브뤼셀 · 벨기에",lat:50.8503,lng:4.3517,time:"12/10 14:16",src:"Reuters",url:"https://www.investing.com/news/economy-news/eu-institutions-agree-on-legal-framework-for-digital-euro-5078076",hot:1,
  head:"EU, ‘디지털 유로’ 법적 틀 정치적 합의…美 비자·마스터카드 의존 축소",
  sum:"유럽연합(EU) 이사회와 유럽의회가 디지털 유로 도입과 현금 결제 보호 법안에 정치적으로 합의했습니다. 유럽중앙은행(ECB)은 개인 보유 한도를 약 3,000유로로 제한하고 2027년 시범 운영을 거쳐 2029년 발행을 목표로 미국 결제망 의존도를 낮출 계획입니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"네덜란드 ASML이 미 의회 국방수권법(NDAA)에 포함된 초당적 ‘MATCH Act’ 조항이 대중 반도체 장비 규제를 DUV(심자외선) 노광장비까지 확대해 공급망 전반에 타격을 줄 수 있다고 경고했습니다. 네덜란드 통상장관도 워싱턴을 직접 찾아 동맹국 기업에 대한 미국 단독 규제에 반대 입장을 전달했습니다."},
 {id:"rubio_zelensky_sweden_patriot",cat:"diplo",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/10 06:01",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-trump-putin-zelensky-nato-uk-b3099277.html",hot:1,
  head:"루비오 美국무 “젤렌스키 배은망덕”…스웨덴, 폴란드 국경에 패트리어트 첫 배치",
- sum:"마코 루비오 미국 국무장관이 G20 초청 불발을 비판한 젤렌스키 대통령을 향해 “미국 지원 없인 우크라이나도 없었다”며 배은망덕하다고 직격했습니다. 한편 스웨덴은 NATO 동부 방공 강화를 위해 폴란드 제슈프 물류 거점에 패트리어트 방공망을 사상 처음 해외 배치했습니다."},
-{id:"ukraine_us_eu_security_talks_dec10",cat:"diplo",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/10 05:12",src:"Reuters · Euronews",url:"https://www.investing.com/news/world-news/ukraine-us-and-european-negotiators-discuss-further-peace-talks-security-guarantees-5077304",hot:1,
- head:"美·우크라·유럽, 종전협상·전후 안보보장 화상 합의…포로교환 조율",
- sum:"미국·우크라이나·유럽 협상단이 화상 회의에서 종전 협상 추진 방향과 전후 안전보장 문서 초안, ‘우크라이나 번영 계획’에 합의했습니다. 쿠슈너·위트코프 특사는 러시아 우샤코프 보좌관과 접촉해 대규모 포로 교환 타결도 논의했습니다."},
-{id:"fomc_dec_2026_hike",cat:"econ",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/10 04:00",src:"CNBC · CBS News",url:"https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",hot:1,
- head:"연준 FOMC, 기준금리 25bp 인상(4.00~4.25%) 만장일치 결정…내년 2회 추가 인상 시사",
- sum:"미국 연방준비제도가 12월 FOMC에서 기준금리를 0.25%포인트 인상해 4.00~4.25%로 올렸습니다. 점도표에서 위원들은 2027년 말 금리를 4.6%로 전망하며 내년 최소 2회 추가 인상을 시사했고, 케빈 워시 의장은 인플레이션이 여전히 너무 높다고 강조했습니다."},
-{id:"indonesia_catl_battery_dec10",cat:"econ",place:"카라왕 · 인도네시아",lat:-6.3227,lng:107.3376,time:"12/10 00:21",src:"Reuters · MINING.COM",url:"https://www.mining.com/web/indonesias-prabowo-launches-battery-cell-plant-backed-by-catl-consortium/",hot:1,
- head:"인도네시아, 中 CATL 합작 배터리 셀 공장 가동…23억 달러 소재 투자 착공",
- sum:"프라보워 수비안토 인도네시아 대통령이 서자바 카라왕에서 중국 CATL 컨소시엄과 합작한 연 6.9GWh 규모 전기차 배터리 셀 공장 가동을 선포했습니다. 니켈 제련소와 양극재 공장 등 23억 4,000만 달러 규모 배터리 소재 프로젝트도 동시 착공했습니다."}
+ sum:"마코 루비오 미국 국무장관이 G20 초청 불발을 비판한 젤렌스키 대통령을 향해 “미국 지원 없인 우크라이나도 없었다”며 배은망덕하다고 직격했습니다. 한편 스웨덴은 NATO 동부 방공 강화를 위해 폴란드 제슈프 물류 거점에 패트리어트 방공망을 사상 처음 해외 배치했습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
