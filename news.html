@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-10 18:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-10 21:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"us_treasury_curve_flattening_dec10",cat:"econ",place:"뉴욕 · 미국",lat:40.7128,lng:-74.0060,time:"12/10 15:05",src:"Reuters",url:"https://www.investing.com/news/economy-news/analysisinvestors-brace-for-growth-risks-as-fed-signals-more-rate-hikes-5078209",hot:1,
+ head:"美 2·10년 국채 금리차 2년 만에 최저(13bp)…채권시장 “추가 긴축·AI 투자 둔화 우려”",
+ sum:"미 연준이 기준금리를 4.00~4.25%로 인상하고 추가 긴축을 시사하면서 미국 2년·10년물 국채 금리차가 13bp까지 좁혀졌고 2·5년물은 장중 일시 역전됐습니다. 채권시장은 고금리 장기화가 2027년 성장 둔화와 AI 설비투자 위축으로 이어질 위험을 경계하고 있습니다."},
+{id:"eu_xi_g20_miami_talks_dec10",cat:"diplo",place:"마이애미 · 미국",lat:25.7617,lng:-80.1918,time:"12/10 17:56",src:"한국일보 · SCMP",url:"https://www.hankookilbo.com/news/article/A2026121010540005920",hot:1,
+ head:"EU 지도부, G20서 시진핑과 1년 5개월 만에 별도 회동 조율…대중 무역흑자 31% 급증",
+ sum:"중국의 대EU 무역흑자가 올해 1~11월 3,500억 달러로 31% 급증하고 EU가 ‘킬 스위치’ 통상 방어 입법에 나서면서, 폰데어라이엔 집행위원장 등 EU 지도부가 13일 마이애미 G20 정상회의 전 시진핑 주석과의 별도 회동을 조율 중입니다."},
+{id:"us_senate_shutdown_vote_fails_dec10",cat:"diplo",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/10 17:30",src:"AA · Reuters",url:"https://www.aa.com.tr/en/world/morning-briefing-dec-10-2026/4153846",hot:1,
+ head:"美 상원, 12/11 셧다운 시한 앞두고 임시예산안 절차표결 부결(45-50)…폐쇄 위기",
+ sum:"미국 연방정부 부분 셧다운 시한(11일 자정)을 하루 앞두고 상원이 임시예산안(CR) 토론 종결 표결에서 찬성 45표 대 반대 50표로 정족수(60표)를 채우지 못했습니다. 여야 막판 타협이 불발되면 연말 연방기관 업무 차질이 현실화할 수 있습니다."},
 {id:"nk_srbm_second_day_dec10",cat:"conflict",place:"평양 · 북한",lat:39.0392,lng:125.7625,time:"12/10 17:28",src:"연합뉴스 · AP",url:"https://www.yna.co.kr/view/AKR20261210161851504",hot:1,
  head:"북한, 이틀 연속 동해상으로 단거리 탄도미사일 발사…한미 NCG·G20 앞두고 도발",
  sum:"북한이 10일 오후 평양 일대에서 동해상으로 단거리 탄도미사일(SRBM) 수 발을 이틀 연속 발사했습니다. 한미 핵협의그룹(NCG)의 확장억제 재확인 성명 직후이자 미국 마이애미 G20 정상회의를 앞두고 무력시위에 나선 것으로 풀이됩니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"유럽연합(EU) 집행위원회가 중국 의존도가 높은 영구자석·인버터·리튬 배터리·반도체 설계 소프트웨어 등의 공급망을 다변화하는 ‘DiversifyEU’ 대책을 발표했습니다. 아울러 제3국의 통상 압박 시 가중 다수결 반대만 없으면 관세·쿼터·지재권 제한을 즉각 발동하는 ‘킬 스위치’ 도입도 추진합니다."},
 {id:"taiwan_nvidia_indictment_10q",cat:"tech",place:"타이베이 · 대만",lat:25.0330,lng:121.5654,time:"12/10 09:03",src:"Lianhe Zaobao · Reuters",url:"https://www.zaobao.com.sg/en/news/world/nvidia-faces-potential-hefty-fines-over-chip-deliveries-taiwan-customer",hot:1,
  head:"대만 검찰, 엔비디아 직원 등 9명 기소…엔비디아 10-Q서 “거액 과징금 우려”",
- sum:"대만 지룽지검이 수출통제 대상인 엔비디아 B300 AI 서버 74대를 중국으로 불법 반출한 혐의로 엔비디아 직원과 전 슈퍼마이크로 직원 등 9명을 기소했습니다. 엔비디아도 분기보고서(10-Q)에서 대만 고객사 대상 통제 품목 인도 건과 관련해 미국 정부로부터 거액의 과징금을 부과받을 수 있다고 첫 공식 경고했습니다."},
-{id:"trump_ai_cyber_meeting_dec10",cat:"tech",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/10 07:50",src:"Reuters · Straits Times",url:"https://www.straitstimes.com/world/united-states/trump-meets-ai-advisers-corporate-executives-about-ai-powered-hacks",hot:1,
- head:"트럼프 대통령, AI 해킹 대응 긴급회의…JP모건·골드만 CEO 등 소집",
- sum:"도널드 트럼프 미국 대통령이 백악관에서 JD 밴스 부통령, 제이미 다이먼 JP모건 CEO, 데이비드 솔로몬 골드만삭스 CEO 등과 긴급 회의를 열고 AI 자동화 해킹 위협 대응책을 논의했습니다. 미 정보당국은 금융·에너지·응급망 등 핵심 인프라에 대한 AI 사이버 공격 발생 시 정부와의 즉각적인 공유를 촉구했습니다."},
-{id:"asml_match_act_warning_dec10",cat:"econ",place:"벨트호벤 · 네덜란드",lat:51.4186,lng:5.4050,time:"12/10 07:30",src:"Reuters · AP",url:"https://enewsglobal.com/article.php?slug=asml-warns-of-wider-impact-from-proposed-u-s-chip-equipment-curbs-2bb50d91",hot:1,
- head:"ASML, 美 국방수권법 대중 반도체 장비 추가 규제 경고…네덜란드 장관 워싱턴 로비",
- sum:"네덜란드 ASML이 미 의회 국방수권법(NDAA)에 포함된 초당적 ‘MATCH Act’ 조항이 대중 반도체 장비 규제를 DUV(심자외선) 노광장비까지 확대해 공급망 전반에 타격을 줄 수 있다고 경고했습니다. 네덜란드 통상장관도 워싱턴을 직접 찾아 동맹국 기업에 대한 미국 단독 규제에 반대 입장을 전달했습니다."},
-{id:"rubio_zelensky_sweden_patriot",cat:"diplo",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/10 06:01",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-trump-putin-zelensky-nato-uk-b3099277.html",hot:1,
- head:"루비오 美국무 “젤렌스키 배은망덕”…스웨덴, 폴란드 국경에 패트리어트 첫 배치",
- sum:"마코 루비오 미국 국무장관이 G20 초청 불발을 비판한 젤렌스키 대통령을 향해 “미국 지원 없인 우크라이나도 없었다”며 배은망덕하다고 직격했습니다. 한편 스웨덴은 NATO 동부 방공 강화를 위해 폴란드 제슈프 물류 거점에 패트리어트 방공망을 사상 처음 해외 배치했습니다."}
+ sum:"대만 지룽지검이 수출통제 대상인 엔비디아 B300 AI 서버 74대를 중국으로 불법 반출한 혐의로 엔비디아 직원과 전 슈퍼마이크로 직원 등 9명을 기소했습니다. 엔비디아도 분기보고서(10-Q)에서 대만 고객사 대상 통제 품목 인도 건과 관련해 미국 정부로부터 거액의 과징금을 부과받을 수 있다고 첫 공식 경고했습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
