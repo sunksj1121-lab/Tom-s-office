@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-10 12:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-10 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"eu_digital_euro_deal_dec10",cat:"econ",place:"브뤼셀 · 벨기에",lat:50.8503,lng:4.3517,time:"12/10 14:16",src:"Reuters",url:"https://www.investing.com/news/economy-news/eu-institutions-agree-on-legal-framework-for-digital-euro-5078076",hot:1,
+ head:"EU, ‘디지털 유로’ 법적 틀 정치적 합의…美 비자·마스터카드 의존 축소",
+ sum:"유럽연합(EU) 이사회와 유럽의회가 디지털 유로 도입과 현금 결제 보호 법안에 정치적으로 합의했습니다. 유럽중앙은행(ECB)은 개인 보유 한도를 약 3,000유로로 제한하고 2027년 시범 운영을 거쳐 2029년 발행을 목표로 미국 결제망 의존도를 낮출 계획입니다."},
+{id:"china_hbm_trendforce_2028_dec10",cat:"tech",place:"선전 · 중국",lat:22.5431,lng:114.0579,time:"12/10 14:07",src:"한국경제TV · SCMP",url:"https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=202612101831i",hot:1,
+ head:"트렌드포스 “중국 HBM 대량 공급 2028년 이후…韓 선두와 미세공정 격차”",
+ sum:"대만 시장조사업체 트렌드포스는 중국 메모리 업체들이 여전히 17나노급 공정에 머물러 있어 SK하이닉스·삼성전자와 격차가 크며 HBM 대량 공급은 2028년 이후에나 가능할 것으로 전망했습니다. 미국의 대중 DUV 장비 규제(MATCH Act) 강화도 중국 증설 속도를 늦출 변수로 꼽혔습니다."},
+{id:"colombia_president_drone_attack_dec10",cat:"conflict",place:"파스토 · 콜롬비아",lat:1.2136,lng:-77.2811,time:"12/10 14:03",src:"The Guardian · Reuters",url:"https://www.theguardian.com/world/2026/dec/10/colombia-president-says-his-helicopter-targeted-in-drone-attack",hot:1,
+ head:"콜롬비아 대통령 헬기 겨냥 드론 공격…인근 추락으로 1명 사망·1명 중태",
+ sum:"콜롬비아 남서부 파스토에서 에스프리예야 대통령의 헬기를 노린 드론 테러 공격이 발생해 인근 가옥으로 추락하면서 여성 1명이 숨지고 1명이 중태에 빠졌습니다. 대통령은 옛 FARC 반군 이탈 세력을 배후로 지목하고 군사경찰 300명을 긴급 투입했습니다."},
 {id:"us_ai_unemployment_cyberattack_dec10",cat:"tech",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/10 10:00",src:"AP News",url:"https://apnews.com/article/unemployment-systems-offline-cyberattacks-dcaa6e2515043c3442e8b0be5e305b6e",hot:1,
  head:"AI 사이버 공격, 美 17개 주 실업급여 시스템 강타…최소 7개 주 포털 중단",
  sum:"인공지능(AI)을 활용한 대규모 사이버 공격이 최근 엿새간 미국 최소 17개 주의 실업급여 시스템을 타격해 최소 7개 주가 온라인 포털을 긴급 차단했습니다. 사망자 명의 허위 청구와 비정상 트래픽이 급증하면서 미 노동부와 각 주정부가 긴급 대응에 나섰습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"미국 연방준비제도가 12월 FOMC에서 기준금리를 0.25%포인트 인상해 4.00~4.25%로 올렸습니다. 점도표에서 위원들은 2027년 말 금리를 4.6%로 전망하며 내년 최소 2회 추가 인상을 시사했고, 케빈 워시 의장은 인플레이션이 여전히 너무 높다고 강조했습니다."},
 {id:"indonesia_catl_battery_dec10",cat:"econ",place:"카라왕 · 인도네시아",lat:-6.3227,lng:107.3376,time:"12/10 00:21",src:"Reuters · MINING.COM",url:"https://www.mining.com/web/indonesias-prabowo-launches-battery-cell-plant-backed-by-catl-consortium/",hot:1,
  head:"인도네시아, 中 CATL 합작 배터리 셀 공장 가동…23억 달러 소재 투자 착공",
- sum:"프라보워 수비안토 인도네시아 대통령이 서자바 카라왕에서 중국 CATL 컨소시엄과 합작한 연 6.9GWh 규모 전기차 배터리 셀 공장 가동을 선포했습니다. 니켈 제련소와 양극재 공장 등 23억 4,000만 달러 규모 배터리 소재 프로젝트도 동시 착공했습니다."},
-{id:"israel_eisenkot_utj_coalition",cat:"diplo",place:"예루살렘 · 이스라엘",lat:31.7683,lng:35.2137,time:"12/9 22:00",src:"Reuters · BBC",url:"https://www.devdiscourse.com/article/international/4018944-reuters-world-news-summary",hot:1,
- head:"이스라엘 야권 아이젠코트, 초정통파 정당과 연정 합의…네타냐후 퇴진 표결 임박",
- sum:"이스라엘 야권 지도자 가디 아이젠코트가 초정통파 유대교 정당(UTJ)과 연정 합의를 타결하며 베냐민 네타냐후 총리 교체에 한 걸음 더 다가섰습니다. 크네세트(의회)는 10일 오후 새 정부 신임 투표를 진행할 예정입니다."},
-{id:"apple_eu_spotify_fine_appeal",cat:"tech",place:"룩셈부르크 · EU",lat:49.6116,lng:6.1319,time:"12/9 18:00",src:"Reuters · Times of India",url:"https://timesofindia.indiatimes.com/india/latest-india-world-news-live-updates-today-breaking-news-december-9-2026/liveblog/136571639.cms",hot:1,
- head:"애플, EU 스포티파이 반독점 과징금 20억 달러 불복 소송 변론…“전례 없는 법 왜곡”",
- sum:"애플이 유럽일반법원 심리에서 스포티파이 등 음악 스트리밍 경쟁사 제한을 이유로 부과된 18.4억 유로(약 20억 달러) 반독점 과징금에 불복했습니다. 애플 측은 EU 집행위가 공정성 개념을 무리하게 확장했으며 스포티파이가 애플 플랫폼에 무임승차하고 있다고 반박했습니다."},
-{id:"afghan_pakistan_balochistan_strikes",cat:"conflict",place:"발루치스탄 · 파키스탄",lat:29.3956,lng:66.0402,time:"12/9 17:10",src:"Times of India · Reuters",url:"https://timesofindia.indiatimes.com/india/latest-india-world-news-live-updates-today-breaking-news-december-9-2026/liveblog/136571639.cms",hot:1,
- head:"아프간, 파키스탄 발루치스탄 보복 공습 주장…국경 교전 격화",
- sum:"아프가니스탄 국방부가 파키스탄의 아프간 님로즈주 공습에 대한 보복으로 파키스탄 발루치스탄주를 공습해 정보·군 인력 24명을 사상시켰다고 주장했습니다. 앞서 파키스탄은 레코디크 구리·금 광산 공격 배후를 겨냥한 공습으로 무장대원 36명 이상을 사살했다고 밝힌 바 있습니다."}
+ sum:"프라보워 수비안토 인도네시아 대통령이 서자바 카라왕에서 중국 CATL 컨소시엄과 합작한 연 6.9GWh 규모 전기차 배터리 셀 공장 가동을 선포했습니다. 니켈 제련소와 양극재 공장 등 23억 4,000만 달러 규모 배터리 소재 프로젝트도 동시 착공했습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
