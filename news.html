@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-11 03:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-11 06:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"jensen_huang_house_intel_selloff_dec11",cat:"tech",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/11 03:23",src:"Semafor · Yahoo Finance",url:"https://www.semafor.com/article/12/10/2026/huang-vows-to-limit-nvidia-chip-sales-pledges-loyalty-to-us-government",hot:1,
+ head:"젠슨 황, 베라 루빈 판매 제한·소유권 유지 발표…미장 AI 투매로 시총 1.5조 달러 증발",
+ sum:"젠슨 황 엔비디아 CEO가 미 하원 정보위 비공개 청문회에서 보안 관리 소홀을 사과하고 차세대 베라 루빈 칩 판매 제한 및 통합 시스템 소유권 유지·위치 추적 의무화를 발표했습니다. AI 자금난 우려까지 겹치며 뉴욕증시에서 S&P 500 시가총액 약 1조 5,000억 달러가 증발했습니다."},
+{id:"korea_us_nuclear_sub_talks_dec11",cat:"diplo",place:"서울 · 한국",lat:37.5665,lng:126.9780,time:"12/11 03:45",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261211004800071?section=international%2Fall",hot:1,
+ head:"한미 “핵잠수함·핵연료농축 협의 신속 재개 합의”…안보·원전 협상 속도전",
+ sum:"위성락 국가안보실장이 미국 측과 원자력 추진 잠수함 및 사용후핵연료 농축·재처리 협의를 신속히 재개하기로 합의했다고 밝혔습니다. 한미 핵협의그룹(NCG) 가동과 맞물려 한국의 안보·원전 역량 강화 논의가 속도를 내게 됐습니다."},
+{id:"russia_ukraine_record_defense_budget_dec11",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/11 04:20",src:"MBC · Reuters",url:"https://imnews.imbc.com/news/2026/world/article/6872561_36925.html",hot:1,
+ head:"러·우크라, 전쟁 5년째 앞두고 내년 역대 최대 국방비…우크라 210조·러 274조 원",
+ sum:"전쟁 5년째를 앞둔 우크라이나 의회가 전체 예산의 67%(GDP 대비 43.5%)에 달하는 약 210조 원 규모의 내년 국방 예산을 의결했습니다. 러시아 역시 전체 지출의 35%인 약 274조 원의 역대 최대 국방비를 확정하며 장기전 대비에 나섰습니다."},
 {id:"trump_china_truce_shutdown_cr_dec11",cat:"econ",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/11 01:12",src:"아시아경제 · AFP",url:"https://view.asiae.co.kr/article/world-stockmarket/2026121101125079009",hot:1,
  head:"트럼프 “中과 무역 휴전 연장”…G20 회담 앞두고 유화책·임시예산안 수용 시사",
  sum:"도널드 트럼프 미국 대통령이 다음 주 마이애미 G20 미·중 정상회담을 앞두고 내년 1월 만료 예정인 중국과의 무역 휴전을 연장하겠다고 밝혔습니다. 연방정부 셧다운 시한을 하루 앞두고는 해외 미군 철수 가능성을 거론하면서도 하원의 3개월 임시예산안(CR) 수용 가능성을 내비쳤습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"미국 연방정부 부분 셧다운 시한(11일 자정)을 하루 앞두고 상원이 임시예산안(CR) 토론 종결 표결에서 찬성 45표 대 반대 50표로 정족수(60표)를 채우지 못했습니다. 여야 막판 타협이 불발되면 연말 연방기관 업무 차질이 현실화할 수 있습니다."},
 {id:"nk_srbm_second_day_dec10",cat:"conflict",place:"평양 · 북한",lat:39.0392,lng:125.7625,time:"12/10 17:28",src:"연합뉴스 · AP",url:"https://www.yna.co.kr/view/AKR20261210161851504",hot:1,
  head:"북한, 이틀 연속 동해상으로 단거리 탄도미사일 발사…한미 NCG·G20 앞두고 도발",
- sum:"북한이 10일 오후 평양 일대에서 동해상으로 단거리 탄도미사일(SRBM) 수 발을 이틀 연속 발사했습니다. 한미 핵협의그룹(NCG)의 확장억제 재확인 성명 직후이자 미국 마이애미 G20 정상회의를 앞두고 무력시위에 나선 것으로 풀이됩니다."},
-{id:"rubio_nvidia_chip_smuggling_probe_dec10",cat:"tech",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/10 17:31",src:"매일경제 · WSJ",url:"https://www.mk.co.kr/news/it/12231232",hot:1,
- head:"루비오 美국무 “AI 반도체 中 밀반출 철저 조사”…대중 수출통제 위반 책임 추궁",
- sum:"마코 루비오 미국 국무장관이 연말 기자회견에서 엔비디아 등 첨단 AI 반도체의 중국 밀반출 사건에 대한 철저한 조사와 책임 추궁을 촉구했습니다. 루비오 장관은 일부 국가와 직통 연락망이 없어 위기 시 오해와 긴장이 고조될 수 있다는 점도 우려했습니다."},
-{id:"us_iran_oil_network_sanctions_dec10",cat:"econ",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/10 15:10",src:"AP News",url:"https://jamaica-gleaner.com/article/world-news/20261210/global-network-accused-moving-iranian-oil-hit-sanctions",hot:1,
- head:"美 재무부, 이란 원유 밀수출 글로벌 네트워크 제재…“호르무즈 봉쇄 돌파 차단”",
- sum:"스콧 베선트 미 재무장관이 수억 달러 규모 이란산 원유를 불법 운송하고 호르무즈 해협 봉쇄 돌파를 시도한 빅토르 바란스키 등 글로벌 유령회사 네트워크를 제재했습니다. 미국은 튀르키예·유럽·중앙아시아 파트너들과 공조해 이란의 해외 자금줄 차단을 강화하고 있습니다."},
-{id:"eu_digital_euro_deal_dec10",cat:"econ",place:"브뤼셀 · 벨기에",lat:50.8503,lng:4.3517,time:"12/10 14:16",src:"Reuters",url:"https://www.investing.com/news/economy-news/eu-institutions-agree-on-legal-framework-for-digital-euro-5078076",hot:1,
- head:"EU, ‘디지털 유로’ 법적 틀 정치적 합의…美 비자·마스터카드 의존 축소",
- sum:"유럽연합(EU) 이사회와 유럽의회가 디지털 유로 도입과 현금 결제 보호 법안에 정치적으로 합의했습니다. 유럽중앙은행(ECB)은 개인 보유 한도를 약 3,000유로로 제한하고 2027년 시범 운영을 거쳐 2029년 발행을 목표로 미국 결제망 의존도를 낮출 계획입니다."}
+ sum:"북한이 10일 오후 평양 일대에서 동해상으로 단거리 탄도미사일(SRBM) 수 발을 이틀 연속 발사했습니다. 한미 핵협의그룹(NCG)의 확장억제 재확인 성명 직후이자 미국 마이애미 G20 정상회의를 앞두고 무력시위에 나선 것으로 풀이됩니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
