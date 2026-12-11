@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-11 09:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-11 12:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"us_missile_unit_indo_pacific_korea_dec11",cat:"conflict",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/11 10:50",src:"조선일보 · AP",url:"https://www.chosun.com/international/international_general/2026/12/11/5BTS5PZKXRHAZF5FCBRLJRBSDU/",hot:1,
+ head:"美, 러시아 견제 미사일 부대 인도·태평양 전환…독일 미군도 한국행 대기",
+ sum:"미 육군이 토마호크 순항미사일 타격 역량을 갖춘 제12야전포병연대 제3대대의 지휘 체계를 유럽에서 태평양 제7보병사단으로 재배속했습니다. 독일 주둔 다영역특임단(MDTF) 병력도 한국 이동에 대비해 장비를 포장한 채 대기 중인 것으로 전해졌습니다."},
+{id:"russia_16_missiles_kyiv_dnipro_dec11",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/11 10:19",src:"The Guardian",url:"https://www.theguardian.com/world/2026/dec/11/ukraine-war-briefing-ballistic-missiles-kyiv-dnipro-putin-annual-conference",hot:1,
+ head:"푸틴 “전쟁 지속” 회견 직후 키이우·드니프로에 탄도미사일 16발 강타",
+ sum:"푸틴 러시아 대통령이 연말 기자회견에서 도네츠크 완전 장악을 공언한 지 몇 시간 만에 러시아군이 키이우와 드니프로 등 우크라이나 전역에 탄도미사일 16발을 발사했습니다. 젤렌스키 대통령은 민간 인프라가 타격됐다며 다음 주 G20에서 러시아를 압박해야 한다고 촉구했습니다."},
+{id:"un_sg_poll_delayed_after_g20_dec11",cat:"diplo",place:"뉴욕 · 미국",lat:40.7128,lng:-74.0060,time:"12/11 09:00",src:"The Times of Israel · Reuters",url:"https://www.timesofisrael.com/liveblog-december-11-2026/",hot:1,
+ head:"유엔 차기 사무총장 11차 표결, G20 이후로 연기…65년 만의 수장 공백 위기",
+ sum:"오늘로 예정됐던 유엔 안보리 차기 사무총장 11차 비공식 표결이 영국의 UAE 후보 반대 등으로 다음 주 G20 정상회의 이후로 전격 연기됐습니다. 구테흐스 총장 임기 만료가 3주 남은 가운데 65년 만에 유엔 수장이 공석이 될 위기가 커지고 있습니다."},
 {id:"israel_eisenkot_pm_netanyahu_ousted_dec11",cat:"diplo",place:"예루살렘 · 이스라엘",lat:31.7683,lng:35.2137,time:"12/11 06:51",src:"BBC · Reuters",url:"https://www.bbc.com/news/articles/cvj6lg1nk2p2o",hot:1,
  head:"이스라엘 아이젠코트 새 내각 출범…네타냐후 19년 최장수 총리 퇴진",
  sum:"가디 아이젠코트 전 군 참모총장이 이끄는 소수 연립정부가 이스라엘 의회 신임 투표를 58표 찬성으로 통과하며 베냐민 네타냐후 총리가 물러났습니다. 트럼프 대통령은 새 총리와 통화해 협력을 다짐했고, 가자 평화안과 이란 외교에도 변화가 예상됩니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"엔비디아가 지연 제출한 분기보고서(10-Q)에서 처음으로 AI 데이터센터 파트너들의 자금 조달과 전력 확보 난항을 공식 경고했습니다. 직후 엔비디아·앤트로픽이 얽힌 네오클라우드 Nscale이 웨스트버지니아 8GW급 ‘Monarch’ 데이터센터 공사를 자금 문제로 일시 중단하면서 AI 인프라주가 동반 약세를 보였습니다."},
 {id:"putin_donetsk_us_datacenter_dec10",cat:"conflict",place:"모스크바 · 러시아",lat:55.7558,lng:37.6173,time:"12/10 22:07",src:"머니투데이 · CNA",url:"https://www.mt.co.kr/world/2026/12/10/2026121022001379839",hot:1,
  head:"푸틴 “도네츠크 완전 장악 전까지 종전 협상 없다”…美엔 데이터센터·LNG 협력 제안",
- sum:"블라디미르 푸틴 러시아 대통령이 연말 기자회견에서 우크라이나 동부 도네츠크 지역을 완전히 장악하기 전에는 종전 합의를 고려하지 않겠다고 선을 그었습니다. 동시에 미국을 향해 데이터센터 공동 건설과 알래스카 LNG 개발 협력 가능성을 거론하며 경제 협력 카드를 내밀었습니다."},
-{id:"korea_chief_justice_impeachment_dec10",cat:"diplo",place:"서울 · 한국",lat:37.5665,lng:126.9780,time:"12/10 22:06",src:"이데일리 · Reuters",url:"https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=04703526645677208",hot:1,
- head:"헌정사 초유 대법원장 탄핵소추안 국회 가결…헌재 심판·사법부 공백 우려",
- sum:"한국 국회가 조희대 대법원장에 대한 탄핵소추안을 찬성 169표·반대 4표로 가결해 헌정사상 처음으로 사법부 수장이 헌법재판소 심판대에 오르게 됐습니다. 대법원장 권한 정지로 대법관 인선과 전원합의체 심리 차질 등 사법부 기능 위축 우려가 커지고 있습니다."},
-{id:"un_secretary_general_11th_vote_dec10",cat:"diplo",place:"뉴욕 · 미국",lat:40.7128,lng:-74.0060,time:"12/10 22:00",src:"데일리안 · Reuters",url:"https://www.dailian.co.kr/news/view/1725785/%EC%9C%A0%EC%97%94-5%EA%B0%9C%EC%9B%94%EC%A7%B8-%EC%B0%A8%EA%B8%B0-%EC%88%98%EC%9E%A5%EB%8F%84-%EB%AA%BB-%EB%BD%91%EC%95%84%EC%95%88-2026",hot:1,
- head:"유엔, 5개월째 차기 사무총장 인선 불발…안보리 11일 11번째 비공식 표결 추진",
- sum:"안토니우 구테흐스 유엔 사무총장 임기 만료가 3주 앞으로 다가왔지만 상임이사국 간 거부권 갈등으로 열 차례 표결에서도 후임자를 뽑지 못했습니다. 안보리는 11일 11번째 비공식 표결을 추진하며, 연내 불발 시 65년 만의 수장 공백이 우려됩니다."},
-{id:"us_treasury_curve_flattening_dec10",cat:"econ",place:"뉴욕 · 미국",lat:40.7128,lng:-74.0060,time:"12/10 15:05",src:"Reuters",url:"https://www.investing.com/news/economy-news/analysisinvestors-brace-for-growth-risks-as-fed-signals-more-rate-hikes-5078209",hot:1,
- head:"美 2·10년 국채 금리차 2년 만에 최저(13bp)…채권시장 “추가 긴축·AI 투자 둔화 우려”",
- sum:"미 연준이 기준금리를 4.00~4.25%로 인상하고 추가 긴축을 시사하면서 미국 2년·10년물 국채 금리차가 13bp까지 좁혀졌고 2·5년물은 장중 일시 역전됐습니다. 채권시장은 고금리 장기화가 2027년 성장 둔화와 AI 설비투자 위축으로 이어질 위험을 경계하고 있습니다."}
+ sum:"블라디미르 푸틴 러시아 대통령이 연말 기자회견에서 우크라이나 동부 도네츠크 지역을 완전히 장악하기 전에는 종전 합의를 고려하지 않겠다고 선을 그었습니다. 동시에 미국을 향해 데이터센터 공동 건설과 알래스카 LNG 개발 협력 가능성을 거론하며 경제 협력 카드를 내밀었습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};

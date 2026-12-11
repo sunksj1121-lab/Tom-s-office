@@ -911,7 +911,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <!-- ===== 세계 뉴스 지도 ===== -->
   <section id="sec-news">
-    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/11 09:18</span></div>
+    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/11 12:18</span></div>
     <div class="wn-card">
       <div class="wn-head">
         <span class="wn-title"><i></i>GLOBAL INTELLIGENCE</span>
@@ -1131,7 +1131,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <footer>
     <div class="brand">🖥️ Tom's Office</div>
-    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-11 09:20 KST</span></div>
+    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-11 12:18 KST</span></div>
   </footer>
 </div>
 
@@ -1525,6 +1525,9 @@ window.addEventListener('load', function(){
 /* ---------- 🌍 세계 뉴스 지도 (news.html 과 같은 소재를 축약) ---------- */
 (function(){
   var WN = [
+    {p:'워싱턴 · 미국',la:38.8977,ln:-77.0365,c:'conflict',cat:'분쟁',d:'12/11 10:50',s:'조선일보 · AP',hot:1,u:'https://www.chosun.com/international/international_general/2026/12/11/5BTS5PZKXRHAZF5FCBRLJRBSDU/',h:'美, 러시아 견제 미사일 부대 인도·태평양 전환…독일 미군도 한국행 대기',w:'미 육군이 토마호크 순항미사일 타격 역량을 갖춘 제12야전포병연대 제3대대의 지휘 체계를 유럽에서 태평양 제7보병사단으로 재배속했습니다. 독일 주둔 다영역특임단(MDTF) 병력도 한국 이동에 대비해 장비를 포장한 채 대기 중인 것으로 전해졌습니다.'},
+    {p:'키이우 · 우크라이나',la:50.4501,ln:30.5234,c:'conflict',cat:'분쟁',d:'12/11 10:19',s:'The Guardian',hot:1,u:'https://www.theguardian.com/world/2026/dec/11/ukraine-war-briefing-ballistic-missiles-kyiv-dnipro-putin-annual-conference',h:'푸틴 “전쟁 지속” 회견 직후 키이우·드니프로에 탄도미사일 16발 강타',w:'푸틴 러시아 대통령이 연말 기자회견에서 도네츠크 완전 장악을 공언한 지 몇 시간 만에 러시아군이 키이우와 드니프로 등 우크라이나 전역에 탄도미사일 16발을 발사했습니다. 젤렌스키 대통령은 민간 인프라가 타격됐다며 다음 주 G20에서 러시아를 압박해야 한다고 촉구했습니다.'},
+    {p:'뉴욕 · 미국',la:40.7128,ln:-74.0060,c:'diplo',cat:'외교',d:'12/11 09:00',s:'The Times of Israel · Reuters',hot:1,u:'https://www.timesofisrael.com/liveblog-december-11-2026/',h:'유엔 차기 사무총장 11차 표결, G20 이후로 연기…65년 만의 수장 공백 위기',w:'오늘로 예정됐던 유엔 안보리 차기 사무총장 11차 비공식 표결이 영국의 UAE 후보 반대 등으로 다음 주 G20 정상회의 이후로 전격 연기됐습니다. 구테흐스 총장 임기 만료가 3주 남은 가운데 65년 만에 유엔 수장이 공석이 될 위기가 커지고 있습니다.'},
     {p:'예루살렘 · 이스라엘',la:31.7683,ln:35.2137,c:'diplo',cat:'외교',d:'12/11 06:51',s:'BBC · Reuters',hot:1,u:'https://www.bbc.com/news/articles/cvj6lg1nk2p2o',h:'이스라엘 아이젠코트 새 내각 출범…네타냐후 19년 최장수 총리 퇴진',w:'가디 아이젠코트 전 군 참모총장이 이끄는 소수 연립정부가 이스라엘 의회 신임 투표를 58표 찬성으로 통과하며 베냐민 네타냐후 총리가 물러났습니다. 트럼프 대통령은 새 총리와 통화해 협력을 다짐했고, 가자 평화안과 이란 외교에도 변화가 예상됩니다.'},
     {p:'도쿄 · 일본',la:35.6762,ln:139.6503,c:'diplo',cat:'외교',d:'12/11 06:00',s:'중앙일보 · 교도통신',hot:1,u:'https://www.joongang.co.kr/newsletter/ainewsbriefing/21948',h:'일본 ‘유사시 핵 반입’ 국가안보전략 개정 추진…60년 비핵 3원칙 흔들',w:'일본 정부가 12월 18일 의결을 목표로 유사시 핵무기 탑재 함정의 일시 기항·통과를 허용하는 국가안보전략 개정을 추진 중입니다. 미 핵우산 실효성 확보 차원이지만, 야권과 언론에서는 60년 비핵 3원칙 해체와 역내 긴장 고조를 우려하고 있습니다.'},
     {p:'워싱턴 · 미국',la:38.8977,ln:-77.0365,c:'diplo',cat:'외교',d:'12/11 08:54',s:'Reuters',hot:1,u:'https://www.devdiscourse.com/article/international/4019741-reuters-world-news-summary',h:'미 하원, 이란전 중단 촉구 결의안 가결(213-208)…셧다운 시한과 맞물려 압박',w:'미국 하원이 여당 일부 이탈표까지 더해 의회 승인 없는 대이란 군사작전 중단을 요구하는 결의안을 213대 208로 통과시켰습니다. 금요일 자정 연방정부 셧다운 시한과 맞물려 백악관의 중동·예산 협상 부담이 커지고 있습니다.'},
@@ -1534,10 +1537,7 @@ window.addEventListener('load', function(){
     {p:'워싱턴 · 미국',la:38.8977,ln:-77.0365,c:'econ',cat:'경제',d:'12/11 01:12',s:'아시아경제 · AFP',hot:1,u:'https://view.asiae.co.kr/article/world-stockmarket/2026121101125079009',h:'트럼프 “中과 무역 휴전 연장”…G20 회담 앞두고 유화책·임시예산안 수용 시사',w:'도널드 트럼프 미국 대통령이 다음 주 마이애미 G20 미·중 정상회담을 앞두고 내년 1월 만료 예정인 중국과의 무역 휴전을 연장하겠다고 밝혔습니다. 연방정부 셧다운 시한을 하루 앞두고는 해외 미군 철수 가능성을 거론하면서도 하원의 3개월 임시예산안(CR) 수용 가능성을 내비쳤습니다.'},
     {p:'브뤼셀 · 벨기에',la:50.8503,ln:4.3517,c:'diplo',cat:'외교',d:'12/11 03:00',s:'Washington Post · Euronews',hot:1,u:'https://www.washingtonpost.com/world/2026/12/10/eu-abruptly-delays-decision-budget-ukraine-funding/',h:'EU, 2조 유로 장기예산·우크라 지원 정상회의 전격 연기…미·우크라 갈등도 격화',w:'유럽연합(EU)이 스페인 산체스 총리 실각 여파로 27개국 정상들이 모여 2조 유로 장기예산과 2027년 우크라이나 재원 공백을 논의하려던 브뤼셀 정상회의를 전격 연기했습니다. 같은 날 마코 루비오 미 국무장관은 젤렌스키 대통령을 향해 “배은망덕하다”고 비난하며 대서양 양안 갈등이 깊어지고 있습니다.'},
     {p:'워싱턴 · 미국',la:38.8977,ln:-77.0365,c:'tech',cat:'기술',d:'12/10 23:58',s:'TechCrunch · Reuters',hot:1,u:'https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/',h:'엔비디아 “AI 데이터센터 자금난” 첫 경고…Nscale 8GW 센터 공사 일시 중단',w:'엔비디아가 지연 제출한 분기보고서(10-Q)에서 처음으로 AI 데이터센터 파트너들의 자금 조달과 전력 확보 난항을 공식 경고했습니다. 직후 엔비디아·앤트로픽이 얽힌 네오클라우드 Nscale이 웨스트버지니아 8GW급 ‘Monarch’ 데이터센터 공사를 자금 문제로 일시 중단하면서 AI 인프라주가 동반 약세를 보였습니다.'},
-    {p:'모스크바 · 러시아',la:55.7558,ln:37.6173,c:'conflict',cat:'분쟁',d:'12/10 22:07',s:'머니투데이 · CNA',hot:1,u:'https://www.mt.co.kr/world/2026/12/10/2026121022001379839',h:'푸틴 “도네츠크 완전 장악 전까지 종전 협상 없다”…美엔 데이터센터·LNG 협력 제안',w:'블라디미르 푸틴 러시아 대통령이 연말 기자회견에서 우크라이나 동부 도네츠크 지역을 완전히 장악하기 전에는 종전 합의를 고려하지 않겠다고 선을 그었습니다. 동시에 미국을 향해 데이터센터 공동 건설과 알래스카 LNG 개발 협력 가능성을 거론하며 경제 협력 카드를 내밀었습니다.'},
-    {p:'서울 · 한국',la:37.5665,ln:126.9780,c:'diplo',cat:'외교',d:'12/10 22:06',s:'이데일리 · Reuters',hot:1,u:'https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=04703526645677208',h:'헌정사 초유 대법원장 탄핵소추안 국회 가결…헌재 심판·사법부 공백 우려',w:'한국 국회가 조희대 대법원장에 대한 탄핵소추안을 찬성 169표·반대 4표로 가결해 헌정사상 처음으로 사법부 수장이 헌법재판소 심판대에 오르게 됐습니다. 대법원장 권한 정지로 대법관 인선과 전원합의체 심리 차질 등 사법부 기능 위축 우려가 커지고 있습니다.'},
-    {p:'뉴욕 · 미국',la:40.7128,ln:-74.0060,c:'diplo',cat:'외교',d:'12/10 22:00',s:'데일리안 · Reuters',hot:1,u:'https://www.dailian.co.kr/news/view/1725785/%EC%9C%A0%EC%97%94-5%EA%B0%9C%EC%9B%94%EC%A7%B8-%EC%B0%A8%EA%B8%B0-%EC%88%98%EC%9E%A5%EB%8F%84-%EB%AA%BB-%EB%BD%91%EC%95%84%EC%95%88-2026',h:'유엔, 5개월째 차기 사무총장 인선 불발…안보리 11일 11번째 비공식 표결 추진',w:'안토니우 구테흐스 유엔 사무총장 임기 만료가 3주 앞으로 다가왔지만 상임이사국 간 거부권 갈등으로 열 차례 표결에서도 후임자를 뽑지 못했습니다. 안보리는 11일 11번째 비공식 표결을 추진하며, 연내 불발 시 65년 만의 수장 공백이 우려됩니다.'},
-    {p:'뉴욕 · 미국',la:40.7128,ln:-74.0060,c:'econ',cat:'경제',d:'12/10 15:05',s:'Reuters',hot:1,u:'https://www.investing.com/news/economy-news/analysisinvestors-brace-for-growth-risks-as-fed-signals-more-rate-hikes-5078209',h:'美 2·10년 국채 금리차 2년 만에 최저(13bp)…채권시장 “추가 긴축·AI 투자 둔화 우려”',w:'미 연준이 기준금리를 4.00~4.25%로 인상하고 추가 긴축을 시사하면서 미국 2년·10년물 국채 금리차가 13bp까지 좁혀졌고 2·5년물은 장중 일시 역전됐습니다. 채권시장은 고금리 장기화가 2027년 성장 둔화와 AI 설비투자 위축으로 이어질 위험을 경계하고 있습니다.'}
+    {p:'모스크바 · 러시아',la:55.7558,ln:37.6173,c:'conflict',cat:'분쟁',d:'12/10 22:07',s:'머니투데이 · CNA',hot:1,u:'https://www.mt.co.kr/world/2026/12/10/2026121022001379839',h:'푸틴 “도네츠크 완전 장악 전까지 종전 협상 없다”…美엔 데이터센터·LNG 협력 제안',w:'블라디미르 푸틴 러시아 대통령이 연말 기자회견에서 우크라이나 동부 도네츠크 지역을 완전히 장악하기 전에는 종전 합의를 고려하지 않겠다고 선을 그었습니다. 동시에 미국을 향해 데이터센터 공동 건설과 알래스카 LNG 개발 협력 가능성을 거론하며 경제 협력 카드를 내밀었습니다.'}
   ];
   var host = document.getElementById('wnmap');
   var listEl = document.getElementById('wn-list');
