@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-11 06:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-11 09:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"israel_eisenkot_pm_netanyahu_ousted_dec11",cat:"diplo",place:"예루살렘 · 이스라엘",lat:31.7683,lng:35.2137,time:"12/11 06:51",src:"BBC · Reuters",url:"https://www.bbc.com/news/articles/cvj6lg1nk2p2o",hot:1,
+ head:"이스라엘 아이젠코트 새 내각 출범…네타냐후 19년 최장수 총리 퇴진",
+ sum:"가디 아이젠코트 전 군 참모총장이 이끄는 소수 연립정부가 이스라엘 의회 신임 투표를 58표 찬성으로 통과하며 베냐민 네타냐후 총리가 물러났습니다. 트럼프 대통령은 새 총리와 통화해 협력을 다짐했고, 가자 평화안과 이란 외교에도 변화가 예상됩니다."},
+{id:"japan_nuclear_policy_shift_dec11",cat:"diplo",place:"도쿄 · 일본",lat:35.6762,lng:139.6503,time:"12/11 06:00",src:"중앙일보 · 교도통신",url:"https://www.joongang.co.kr/newsletter/ainewsbriefing/21948",hot:1,
+ head:"일본 ‘유사시 핵 반입’ 국가안보전략 개정 추진…60년 비핵 3원칙 흔들",
+ sum:"일본 정부가 12월 18일 의결을 목표로 유사시 핵무기 탑재 함정의 일시 기항·통과를 허용하는 국가안보전략 개정을 추진 중입니다. 미 핵우산 실효성 확보 차원이지만, 야권과 언론에서는 60년 비핵 3원칙 해체와 역내 긴장 고조를 우려하고 있습니다."},
+{id:"us_house_iran_war_resolution_dec11",cat:"diplo",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/11 08:54",src:"Reuters",url:"https://www.devdiscourse.com/article/international/4019741-reuters-world-news-summary",hot:1,
+ head:"미 하원, 이란전 중단 촉구 결의안 가결(213-208)…셧다운 시한과 맞물려 압박",
+ sum:"미국 하원이 여당 일부 이탈표까지 더해 의회 승인 없는 대이란 군사작전 중단을 요구하는 결의안을 213대 208로 통과시켰습니다. 금요일 자정 연방정부 셧다운 시한과 맞물려 백악관의 중동·예산 협상 부담이 커지고 있습니다."},
 {id:"jensen_huang_house_intel_selloff_dec11",cat:"tech",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/11 03:23",src:"Semafor · Yahoo Finance",url:"https://www.semafor.com/article/12/10/2026/huang-vows-to-limit-nvidia-chip-sales-pledges-loyalty-to-us-government",hot:1,
  head:"젠슨 황, 베라 루빈 판매 제한·소유권 유지 발표…미장 AI 투매로 시총 1.5조 달러 증발",
  sum:"젠슨 황 엔비디아 CEO가 미 하원 정보위 비공개 청문회에서 보안 관리 소홀을 사과하고 차세대 베라 루빈 칩 판매 제한 및 통합 시스템 소유권 유지·위치 추적 의무화를 발표했습니다. AI 자금난 우려까지 겹치며 뉴욕증시에서 S&P 500 시가총액 약 1조 5,000억 달러가 증발했습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"안토니우 구테흐스 유엔 사무총장 임기 만료가 3주 앞으로 다가왔지만 상임이사국 간 거부권 갈등으로 열 차례 표결에서도 후임자를 뽑지 못했습니다. 안보리는 11일 11번째 비공식 표결을 추진하며, 연내 불발 시 65년 만의 수장 공백이 우려됩니다."},
 {id:"us_treasury_curve_flattening_dec10",cat:"econ",place:"뉴욕 · 미국",lat:40.7128,lng:-74.0060,time:"12/10 15:05",src:"Reuters",url:"https://www.investing.com/news/economy-news/analysisinvestors-brace-for-growth-risks-as-fed-signals-more-rate-hikes-5078209",hot:1,
  head:"美 2·10년 국채 금리차 2년 만에 최저(13bp)…채권시장 “추가 긴축·AI 투자 둔화 우려”",
- sum:"미 연준이 기준금리를 4.00~4.25%로 인상하고 추가 긴축을 시사하면서 미국 2년·10년물 국채 금리차가 13bp까지 좁혀졌고 2·5년물은 장중 일시 역전됐습니다. 채권시장은 고금리 장기화가 2027년 성장 둔화와 AI 설비투자 위축으로 이어질 위험을 경계하고 있습니다."},
-{id:"eu_xi_g20_miami_talks_dec10",cat:"diplo",place:"마이애미 · 미국",lat:25.7617,lng:-80.1918,time:"12/10 17:56",src:"한국일보 · SCMP",url:"https://www.hankookilbo.com/news/article/A2026121010540005920",hot:1,
- head:"EU 지도부, G20서 시진핑과 1년 5개월 만에 별도 회동 조율…대중 무역흑자 31% 급증",
- sum:"중국의 대EU 무역흑자가 올해 1~11월 3,500억 달러로 31% 급증하고 EU가 ‘킬 스위치’ 통상 방어 입법에 나서면서, 폰데어라이엔 집행위원장 등 EU 지도부가 13일 마이애미 G20 정상회의 전 시진핑 주석과의 별도 회동을 조율 중입니다."},
-{id:"us_senate_shutdown_vote_fails_dec10",cat:"diplo",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/10 17:30",src:"AA · Reuters",url:"https://www.aa.com.tr/en/world/morning-briefing-dec-10-2026/4153846",hot:1,
- head:"美 상원, 12/11 셧다운 시한 앞두고 임시예산안 절차표결 부결(45-50)…폐쇄 위기",
- sum:"미국 연방정부 부분 셧다운 시한(11일 자정)을 하루 앞두고 상원이 임시예산안(CR) 토론 종결 표결에서 찬성 45표 대 반대 50표로 정족수(60표)를 채우지 못했습니다. 여야 막판 타협이 불발되면 연말 연방기관 업무 차질이 현실화할 수 있습니다."},
-{id:"nk_srbm_second_day_dec10",cat:"conflict",place:"평양 · 북한",lat:39.0392,lng:125.7625,time:"12/10 17:28",src:"연합뉴스 · AP",url:"https://www.yna.co.kr/view/AKR20261210161851504",hot:1,
- head:"북한, 이틀 연속 동해상으로 단거리 탄도미사일 발사…한미 NCG·G20 앞두고 도발",
- sum:"북한이 10일 오후 평양 일대에서 동해상으로 단거리 탄도미사일(SRBM) 수 발을 이틀 연속 발사했습니다. 한미 핵협의그룹(NCG)의 확장억제 재확인 성명 직후이자 미국 마이애미 G20 정상회의를 앞두고 무력시위에 나선 것으로 풀이됩니다."}
+ sum:"미 연준이 기준금리를 4.00~4.25%로 인상하고 추가 긴축을 시사하면서 미국 2년·10년물 국채 금리차가 13bp까지 좁혀졌고 2·5년물은 장중 일시 역전됐습니다. 채권시장은 고금리 장기화가 2027년 성장 둔화와 AI 설비투자 위축으로 이어질 위험을 경계하고 있습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
