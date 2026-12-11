@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-11 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-11 18:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"us_china_military_mou_stalled_dec11",cat:"diplo",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/11 17:25",src:"연합뉴스 · SCMP",url:"https://www.yna.co.kr/view/AKR20261211079351083",hot:1,
+ head:"미중 군사충돌 방지 MOU 난항…“내주 마이애미 G20 정상회담 합의 어려울 것”",
+ sum:"미중 양국이 군사적 위기 소통 및 예방 양해각서(MOU) 초안을 조율 중이나 미 부처 간 이견과 AI 반도체·희토류 갈등으로 다음 주 마이애미 G20 정상회담 타결이 어려울 전망입니다. 다만 베이징 제20차 국방부 실무그룹 회담 등 양국 군 당국 접촉은 이어지고 있습니다."},
+{id:"ukraine_rejects_moscow_summit_dec11",cat:"diplo",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/11 16:34",src:"뉴스1",url:"https://www.fnnews.com/news/202612111634434967",hot:1,
+ head:"우크라, 푸틴의 젤렌스키 모스크바 초청 일축…“회담 회피 술책”",
+ sum:"우크라이나 외무부가 푸틴 러시아 대통령의 모스크바 정상회담 초청을 진정성 없는 회피 술책으로 일축했습니다. 우크라이나는 침략 결정이 내려지는 모스크바 대신 유럽 중립국이나 튀르키예·걸프 국가 등 제3국에서 회담할 준비가 돼 있다고 강조했습니다."},
+{id:"israel_eisenkot_iran_nuclear_shift_dec11",cat:"diplo",place:"예루살렘 · 이스라엘",lat:31.7683,lng:35.2137,time:"12/11 17:38",src:"매일경제 · NYT",url:"https://www.mk.co.kr/news/world/12232242",hot:1,
+ head:"아이젠코트 새 내각, ‘이란 정권교체’ 접고 ‘핵무장 저지’ 최우선 전환",
+ sum:"가디 아이젠코트 이스라엘 신임 총리 연립정부가 네타냐후 정권의 이란 정권 교체 목표를 빼고 핵무장 저지를 최우선 과제로 내세웠습니다. 한편 그로시 IAEA 사무총장은 올해 전쟁에도 이란 핵심 핵시설과 고농축 우라늄 400kg 이상이 온존해 있다고 밝혔습니다."},
 {id:"china_retaliation_ndaa_eu_dec11",cat:"econ",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/11 12:58",src:"YTN",url:"https://www.ytn.co.kr/_ln/0104_202612111258076215",hot:1,
  head:"중국 “미 NDAA 반도체 통제·EU 탈중국 공급망 악질적”…보복 경고",
  sum:"중국 상무부가 미국 의회의 2027 회계연도 국방수권법(NDAA) 내 반도체 장비·AI 칩 대중 수출통제 강화와 EU의 영구자석·인버터 등 공급망 다변화 정책에 강하게 반발하며 단호한 대응 조치를 예고했습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"미국 하원이 여당 일부 이탈표까지 더해 의회 승인 없는 대이란 군사작전 중단을 요구하는 결의안을 213대 208로 통과시켰습니다. 금요일 자정 연방정부 셧다운 시한과 맞물려 백악관의 중동·예산 협상 부담이 커지고 있습니다."},
 {id:"jensen_huang_house_intel_selloff_dec11",cat:"tech",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/11 03:23",src:"Semafor · Yahoo Finance",url:"https://www.semafor.com/article/12/10/2026/huang-vows-to-limit-nvidia-chip-sales-pledges-loyalty-to-us-government",hot:1,
  head:"젠슨 황, 베라 루빈 판매 제한·소유권 유지 발표…미장 AI 투매로 시총 1.5조 달러 증발",
- sum:"젠슨 황 엔비디아 CEO가 미 하원 정보위 비공개 청문회에서 보안 관리 소홀을 사과하고 차세대 베라 루빈 칩 판매 제한 및 통합 시스템 소유권 유지·위치 추적 의무화를 발표했습니다. AI 자금난 우려까지 겹치며 뉴욕증시에서 S&P 500 시가총액 약 1조 5,000억 달러가 증발했습니다."},
-{id:"korea_us_nuclear_sub_talks_dec11",cat:"diplo",place:"서울 · 한국",lat:37.5665,lng:126.9780,time:"12/11 03:45",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261211004800071?section=international%2Fall",hot:1,
- head:"한미 “핵잠수함·핵연료농축 협의 신속 재개 합의”…안보·원전 협상 속도전",
- sum:"위성락 국가안보실장이 미국 측과 원자력 추진 잠수함 및 사용후핵연료 농축·재처리 협의를 신속히 재개하기로 합의했다고 밝혔습니다. 한미 핵협의그룹(NCG) 가동과 맞물려 한국의 안보·원전 역량 강화 논의가 속도를 내게 됐습니다."},
-{id:"russia_ukraine_record_defense_budget_dec11",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/11 04:20",src:"MBC · Reuters",url:"https://imnews.imbc.com/news/2026/world/article/6872561_36925.html",hot:1,
- head:"러·우크라, 전쟁 5년째 앞두고 내년 역대 최대 국방비…우크라 210조·러 274조 원",
- sum:"전쟁 5년째를 앞둔 우크라이나 의회가 전체 예산의 67%(GDP 대비 43.5%)에 달하는 약 210조 원 규모의 내년 국방 예산을 의결했습니다. 러시아 역시 전체 지출의 35%인 약 274조 원의 역대 최대 국방비를 확정하며 장기전 대비에 나섰습니다."},
-{id:"eu_summit_delayed_ukraine_row_dec11",cat:"diplo",place:"브뤼셀 · 벨기에",lat:50.8503,lng:4.3517,time:"12/11 03:00",src:"Washington Post · Euronews",url:"https://www.washingtonpost.com/world/2026/12/10/eu-abruptly-delays-decision-budget-ukraine-funding/",hot:1,
- head:"EU, 2조 유로 장기예산·우크라 지원 정상회의 전격 연기…미·우크라 갈등도 격화",
- sum:"유럽연합(EU)이 스페인 산체스 총리 실각 여파로 27개국 정상들이 모여 2조 유로 장기예산과 2027년 우크라이나 재원 공백을 논의하려던 브뤼셀 정상회의를 전격 연기했습니다. 같은 날 마코 루비오 미 국무장관은 젤렌스키 대통령을 향해 “배은망덕하다”고 비난하며 대서양 양안 갈등이 깊어지고 있습니다."}
+ sum:"젠슨 황 엔비디아 CEO가 미 하원 정보위 비공개 청문회에서 보안 관리 소홀을 사과하고 차세대 베라 루빈 칩 판매 제한 및 통합 시스템 소유권 유지·위치 추적 의무화를 발표했습니다. AI 자금난 우려까지 겹치며 뉴욕증시에서 S&P 500 시가총액 약 1조 5,000억 달러가 증발했습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
