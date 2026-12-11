@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-12 03:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-12 06:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"iran_hormuz_2yr_ban_israel_ports_dec12",cat:"conflict",place:"호르무즈 해협 · 이란",lat:26.5667,lng:56.2500,time:"12/12 05:45",src:"India Today · AA",url:"https://www.indiatoday.in/world/story/iran-announces-2-year-ban-on-all-ships-docking-in-israel-from-transiting-strait-of-hormuz-3059541-2026-12-12",hot:1,
+ head:"이란 “이스라엘 항구 기항 선박, 내년 1월부터 호르무즈 해협 2년간 통항 금지”",
+ sum:"이란 호르무즈 해협 관리청이 2027년 1월 1일부터 이스라엘 항구에 기항한 제3국 선박까지 24개월간 호르무즈 해협 통항을 전면 금지한다고 발표했습니다. 미 중부사령부 대이란 봉쇄로 상선 170척 항로가 변경된 가운데 해상 교역 긴장이 커지고 있습니다."},
+{id:"russia_zaporizhzhia_bus_strike_25_killed_dec12",cat:"conflict",place:"자포리자 · 우크라이나",lat:47.8388,lng:35.1396,time:"12/12 05:30",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-trump-putin-zelensky-uk-military-news-b3100840.html",hot:1,
+ head:"러시아, 자포리자 여객버스 공습으로 최소 25명 사망…마크롱 “젤렌스키 G20 초청” 촉구",
+ sum:"우크라이나 남부 자포리자에서 러시아군이 여객버스 2대를 공습해 최소 25명이 숨지고 18명이 다쳤습니다. 젤렌스키 대통령이 “미친 짓”이라며 규탄한 가운데 마크롱 프랑스 대통령은 트럼프 대통령에게 마이애미 G20 정상회담에 젤렌스키를 초청하라고 촉구했습니다."},
+{id:"trump_doral_g20_emoluments_probe_dec12",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/12 03:27",src:"연합뉴스 · AP",url:"https://www.yna.co.kr/view/AKR20261212005100071",hot:1,
+ head:"트럼프 소유 호화 리조트 G20 개최 논란…美 민주당·감시단체 “사익 추구 위헌 조사”",
+ sum:"다음 주 G20 정상회의가 플로리다주 트럼프 대통령 소유의 ‘트럼프 내셔널 도럴 마이애미’에서 열리면서 각국 대표단 숙박비 지출에 따른 위헌 논란이 불거졌습니다. 백악관은 원가 행사라고 해명했으나 미 민주당과 시민단체는 사익 추구 조사 방침을 밝혔습니다."},
 {id:"trump_putin_holiday_truce_dec12",cat:"diplo",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/12 02:42",src:"연합뉴스 · AFP",url:"https://www.yna.co.kr/view/AKR20261212003951071",hot:1,
  head:"트럼프 “푸틴, 연말·연초 두 차례 우크라전 휴전 동의…포로 3,404명 교환 확정”",
  sum:"트럼프 미국 대통령이 푸틴 러시아 대통령과의 통화 후 12월 31일~1월 2일, 1월 6일~8일 두 차례 우크라이나전 휴전과 양측 1,702명씩 포로 3,404명 교환 확정을 발표했습니다. 다만 우크라이나의 동의 여부는 아직 확인되지 않았습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"러시아군이 밤사이 미사일 28기와 드론 150여 대를 동원해 키이우 남부교량과 화력발전소·변전소를 타격하면서 우크라이나 전역에서 최소 16명이 숨지고 긴급 단전이 이어졌습니다. 주우크라이나 미국 대사관은 공습 여파로 대사관을 닫고 원격근무로 전환했습니다."},
 {id:"us_china_military_mou_stalled_dec11",cat:"diplo",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/11 17:25",src:"연합뉴스 · SCMP",url:"https://www.yna.co.kr/view/AKR20261211079351083",hot:1,
  head:"미중 군사충돌 방지 MOU 난항…“내주 마이애미 G20 정상회담 합의 어려울 것”",
- sum:"미중 양국이 군사적 위기 소통 및 예방 양해각서(MOU) 초안을 조율 중이나 미 부처 간 이견과 AI 반도체·희토류 갈등으로 다음 주 마이애미 G20 정상회담 타결이 어려울 전망입니다. 다만 베이징 제20차 국방부 실무그룹 회담 등 양국 군 당국 접촉은 이어지고 있습니다."},
-{id:"ukraine_rejects_moscow_summit_dec11",cat:"diplo",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/11 16:34",src:"뉴스1",url:"https://www.fnnews.com/news/202612111634434967",hot:1,
- head:"우크라, 푸틴의 젤렌스키 모스크바 초청 일축…“회담 회피 술책”",
- sum:"우크라이나 외무부가 푸틴 러시아 대통령의 모스크바 정상회담 초청을 진정성 없는 회피 술책으로 일축했습니다. 우크라이나는 침략 결정이 내려지는 모스크바 대신 유럽 중립국이나 튀르키예·걸프 국가 등 제3국에서 회담할 준비가 돼 있다고 강조했습니다."},
-{id:"israel_eisenkot_iran_nuclear_shift_dec11",cat:"diplo",place:"예루살렘 · 이스라엘",lat:31.7683,lng:35.2137,time:"12/11 17:38",src:"매일경제 · NYT",url:"https://www.mk.co.kr/news/world/12232242",hot:1,
- head:"아이젠코트 새 내각, ‘이란 정권교체’ 접고 ‘핵무장 저지’ 최우선 전환",
- sum:"가디 아이젠코트 이스라엘 신임 총리 연립정부가 네타냐후 정권의 이란 정권 교체 목표를 빼고 핵무장 저지를 최우선 과제로 내세웠습니다. 한편 그로시 IAEA 사무총장은 올해 전쟁에도 이란 핵심 핵시설과 고농축 우라늄 400kg 이상이 온존해 있다고 밝혔습니다."},
-{id:"china_retaliation_ndaa_eu_dec11",cat:"econ",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/11 12:58",src:"YTN",url:"https://www.ytn.co.kr/_ln/0104_202612111258076215",hot:1,
- head:"중국 “미 NDAA 반도체 통제·EU 탈중국 공급망 악질적”…보복 경고",
- sum:"중국 상무부가 미국 의회의 2027 회계연도 국방수권법(NDAA) 내 반도체 장비·AI 칩 대중 수출통제 강화와 EU의 영구자석·인버터 등 공급망 다변화 정책에 강하게 반발하며 단호한 대응 조치를 예고했습니다."}
+ sum:"미중 양국이 군사적 위기 소통 및 예방 양해각서(MOU) 초안을 조율 중이나 미 부처 간 이견과 AI 반도체·희토류 갈등으로 다음 주 마이애미 G20 정상회담 타결이 어려울 전망입니다. 다만 베이징 제20차 국방부 실무그룹 회담 등 양국 군 당국 접촉은 이어지고 있습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
