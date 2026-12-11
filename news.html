@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-11 18:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-11 21:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"xi_miami_g20_trump_summit_dec11",cat:"diplo",place:"마이애미 · 미국",lat:25.7617,lng:-80.1918,time:"12/11 18:53",src:"이데일리 · 중국 외교부",url:"https://www3.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03968806645677536",hot:1,
+ head:"시진핑 13~16일 미국 마이애미 G20 참석 확정…트럼프와 올해 4차 미중 정상회담",
+ sum:"중국 외교부가 시진핑 국가주석의 마이애미 G20 정상회의 참석을 공식 발표했습니다. 트럼프 대통령 초청으로 올해 네 번째로 열리는 미중 정상회담에서 내년 1월 만료 예정인 관세 무역 휴전 연장과 대중 과잉생산 관세 등이 핵심 의제로 논의될 전망입니다."},
+{id:"brent_crude_drops_5pct_netanyahu_dec11",cat:"econ",place:"런던 · 영국",lat:51.5074,lng:-0.1278,time:"12/11 20:32",src:"MBC · Reuters",url:"https://imnews.imbc.com/replay/2026/nwdesk/article/6872829_37004.html",hot:1,
+ head:"네타냐후 퇴진·미 하원 이란전 제한 결의에 브렌트유 5% 급락…8월 이후 최저",
+ sum:"이스라엘 네타냐후 총리의 19년 집권 종료와 아이젠코트 새 총리 취임, 미 하원의 이란전 중단 결의안 가결이 맞물리며 중동 지정학적 프리미엄이 빠져 브렌트유가 5.1% 급락한 배럴당 85.62달러로 내려왔습니다."},
+{id:"russia_strikes_us_embassy_closed_dec11",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/11 20:17",src:"연합뉴스 · AP",url:"https://www.yna.co.kr/view/AKR20261211175200108",hot:1,
+ head:"러시아 미사일·드론 대규모 공습에 최소 16명 사망…주우크라 美대사관 폐쇄",
+ sum:"러시아군이 밤사이 미사일 28기와 드론 150여 대를 동원해 키이우 남부교량과 화력발전소·변전소를 타격하면서 우크라이나 전역에서 최소 16명이 숨지고 긴급 단전이 이어졌습니다. 주우크라이나 미국 대사관은 공습 여파로 대사관을 닫고 원격근무로 전환했습니다."},
 {id:"us_china_military_mou_stalled_dec11",cat:"diplo",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/11 17:25",src:"연합뉴스 · SCMP",url:"https://www.yna.co.kr/view/AKR20261211079351083",hot:1,
  head:"미중 군사충돌 방지 MOU 난항…“내주 마이애미 G20 정상회담 합의 어려울 것”",
  sum:"미중 양국이 군사적 위기 소통 및 예방 양해각서(MOU) 초안을 조율 중이나 미 부처 간 이견과 AI 반도체·희토류 갈등으로 다음 주 마이애미 G20 정상회담 타결이 어려울 전망입니다. 다만 베이징 제20차 국방부 실무그룹 회담 등 양국 군 당국 접촉은 이어지고 있습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"오늘로 예정됐던 유엔 안보리 차기 사무총장 11차 비공식 표결이 영국의 UAE 후보 반대 등으로 다음 주 G20 정상회의 이후로 전격 연기됐습니다. 구테흐스 총장 임기 만료가 3주 남은 가운데 65년 만에 유엔 수장이 공석이 될 위기가 커지고 있습니다."},
 {id:"israel_eisenkot_pm_netanyahu_ousted_dec11",cat:"diplo",place:"예루살렘 · 이스라엘",lat:31.7683,lng:35.2137,time:"12/11 06:51",src:"BBC · Reuters",url:"https://www.bbc.com/news/articles/cvj6lg1nk2p2o",hot:1,
  head:"이스라엘 아이젠코트 새 내각 출범…네타냐후 19년 최장수 총리 퇴진",
- sum:"가디 아이젠코트 전 군 참모총장이 이끄는 소수 연립정부가 이스라엘 의회 신임 투표를 58표 찬성으로 통과하며 베냐민 네타냐후 총리가 물러났습니다. 트럼프 대통령은 새 총리와 통화해 협력을 다짐했고, 가자 평화안과 이란 외교에도 변화가 예상됩니다."},
-{id:"japan_nuclear_policy_shift_dec11",cat:"diplo",place:"도쿄 · 일본",lat:35.6762,lng:139.6503,time:"12/11 06:00",src:"중앙일보 · 교도통신",url:"https://www.joongang.co.kr/newsletter/ainewsbriefing/21948",hot:1,
- head:"일본 ‘유사시 핵 반입’ 국가안보전략 개정 추진…60년 비핵 3원칙 흔들",
- sum:"일본 정부가 12월 18일 의결을 목표로 유사시 핵무기 탑재 함정의 일시 기항·통과를 허용하는 국가안보전략 개정을 추진 중입니다. 미 핵우산 실효성 확보 차원이지만, 야권과 언론에서는 60년 비핵 3원칙 해체와 역내 긴장 고조를 우려하고 있습니다."},
-{id:"us_house_iran_war_resolution_dec11",cat:"diplo",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/11 08:54",src:"Reuters",url:"https://www.devdiscourse.com/article/international/4019741-reuters-world-news-summary",hot:1,
- head:"미 하원, 이란전 중단 촉구 결의안 가결(213-208)…셧다운 시한과 맞물려 압박",
- sum:"미국 하원이 여당 일부 이탈표까지 더해 의회 승인 없는 대이란 군사작전 중단을 요구하는 결의안을 213대 208로 통과시켰습니다. 금요일 자정 연방정부 셧다운 시한과 맞물려 백악관의 중동·예산 협상 부담이 커지고 있습니다."},
-{id:"jensen_huang_house_intel_selloff_dec11",cat:"tech",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/11 03:23",src:"Semafor · Yahoo Finance",url:"https://www.semafor.com/article/12/10/2026/huang-vows-to-limit-nvidia-chip-sales-pledges-loyalty-to-us-government",hot:1,
- head:"젠슨 황, 베라 루빈 판매 제한·소유권 유지 발표…미장 AI 투매로 시총 1.5조 달러 증발",
- sum:"젠슨 황 엔비디아 CEO가 미 하원 정보위 비공개 청문회에서 보안 관리 소홀을 사과하고 차세대 베라 루빈 칩 판매 제한 및 통합 시스템 소유권 유지·위치 추적 의무화를 발표했습니다. AI 자금난 우려까지 겹치며 뉴욕증시에서 S&P 500 시가총액 약 1조 5,000억 달러가 증발했습니다."}
+ sum:"가디 아이젠코트 전 군 참모총장이 이끄는 소수 연립정부가 이스라엘 의회 신임 투표를 58표 찬성으로 통과하며 베냐민 네타냐후 총리가 물러났습니다. 트럼프 대통령은 새 총리와 통화해 협력을 다짐했고, 가자 평화안과 이란 외교에도 변화가 예상됩니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
