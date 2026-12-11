@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-11 12:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-11 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"china_retaliation_ndaa_eu_dec11",cat:"econ",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/11 12:58",src:"YTN",url:"https://www.ytn.co.kr/_ln/0104_202612111258076215",hot:1,
+ head:"중국 “미 NDAA 반도체 통제·EU 탈중국 공급망 악질적”…보복 경고",
+ sum:"중국 상무부가 미국 의회의 2027 회계연도 국방수권법(NDAA) 내 반도체 장비·AI 칩 대중 수출통제 강화와 EU의 영구자석·인버터 등 공급망 다변화 정책에 강하게 반발하며 단호한 대응 조치를 예고했습니다."},
+{id:"black_sea_merchant_attacks_452_dec11",cat:"conflict",place:"오데사 · 흑해",lat:46.4825,lng:30.7233,time:"12/11 14:49",src:"YTN · NYT",url:"https://www.ytn.co.kr/_ln/0104_202612111449389889",hot:1,
+ head:"올해 흑해 상선 공격 452건·선원 40명 사망…호르무즈 해협 넘어섰다",
+ sum:"올해 들어 흑해 무역 항로에서 상선을 겨냥한 드론 공격이 452건 발생해 민간 선원 최소 40명이 숨지며 호르무즈 해협 공격 건수를 넘어섰습니다. 튀르키예의 몽트뢰 협약 해협 통제로 나토 해군이 진입하지 못하면서 역내 억제력 한계가 드러나고 있습니다."},
+{id:"ukraine_nbu_governor_resigns_dec11",cat:"econ",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/11 13:49",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-trump-putin-zelensky-uk-military-news-b3100840.html",hot:1,
+ head:"우크라이나 중앙은행 총재 전격 사임…젤렌스키와 기관 독립성 갈등",
+ sum:"2022년 10월부터 전시 경제를 이끌어온 안드리 피슈니 우크라이나 중앙은행(NBU) 총재가 젤렌스키 대통령과의 권한·독립성 갈등 끝에 사임을 발표했습니다. 피슈니 총재는 12월 22일까지 직무를 수행할 예정이며 전시 통화·재정 정책의 불확실성이 커졌습니다."},
 {id:"us_missile_unit_indo_pacific_korea_dec11",cat:"conflict",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/11 10:50",src:"조선일보 · AP",url:"https://www.chosun.com/international/international_general/2026/12/11/5BTS5PZKXRHAZF5FCBRLJRBSDU/",hot:1,
  head:"美, 러시아 견제 미사일 부대 인도·태평양 전환…독일 미군도 한국행 대기",
  sum:"미 육군이 토마호크 순항미사일 타격 역량을 갖춘 제12야전포병연대 제3대대의 지휘 체계를 유럽에서 태평양 제7보병사단으로 재배속했습니다. 독일 주둔 다영역특임단(MDTF) 병력도 한국 이동에 대비해 장비를 포장한 채 대기 중인 것으로 전해졌습니다."},
@@ -450,18 +459,9 @@ const NEWS = [
 {id:"russia_ukraine_record_defense_budget_dec11",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/11 04:20",src:"MBC · Reuters",url:"https://imnews.imbc.com/news/2026/world/article/6872561_36925.html",hot:1,
  head:"러·우크라, 전쟁 5년째 앞두고 내년 역대 최대 국방비…우크라 210조·러 274조 원",
  sum:"전쟁 5년째를 앞둔 우크라이나 의회가 전체 예산의 67%(GDP 대비 43.5%)에 달하는 약 210조 원 규모의 내년 국방 예산을 의결했습니다. 러시아 역시 전체 지출의 35%인 약 274조 원의 역대 최대 국방비를 확정하며 장기전 대비에 나섰습니다."},
-{id:"trump_china_truce_shutdown_cr_dec11",cat:"econ",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/11 01:12",src:"아시아경제 · AFP",url:"https://view.asiae.co.kr/article/world-stockmarket/2026121101125079009",hot:1,
- head:"트럼프 “中과 무역 휴전 연장”…G20 회담 앞두고 유화책·임시예산안 수용 시사",
- sum:"도널드 트럼프 미국 대통령이 다음 주 마이애미 G20 미·중 정상회담을 앞두고 내년 1월 만료 예정인 중국과의 무역 휴전을 연장하겠다고 밝혔습니다. 연방정부 셧다운 시한을 하루 앞두고는 해외 미군 철수 가능성을 거론하면서도 하원의 3개월 임시예산안(CR) 수용 가능성을 내비쳤습니다."},
 {id:"eu_summit_delayed_ukraine_row_dec11",cat:"diplo",place:"브뤼셀 · 벨기에",lat:50.8503,lng:4.3517,time:"12/11 03:00",src:"Washington Post · Euronews",url:"https://www.washingtonpost.com/world/2026/12/10/eu-abruptly-delays-decision-budget-ukraine-funding/",hot:1,
  head:"EU, 2조 유로 장기예산·우크라 지원 정상회의 전격 연기…미·우크라 갈등도 격화",
- sum:"유럽연합(EU)이 스페인 산체스 총리 실각 여파로 27개국 정상들이 모여 2조 유로 장기예산과 2027년 우크라이나 재원 공백을 논의하려던 브뤼셀 정상회의를 전격 연기했습니다. 같은 날 마코 루비오 미 국무장관은 젤렌스키 대통령을 향해 “배은망덕하다”고 비난하며 대서양 양안 갈등이 깊어지고 있습니다."},
-{id:"nvidia_10q_nscale_halt_dec10",cat:"tech",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/10 23:58",src:"TechCrunch · Reuters",url:"https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/",hot:1,
- head:"엔비디아 “AI 데이터센터 자금난” 첫 경고…Nscale 8GW 센터 공사 일시 중단",
- sum:"엔비디아가 지연 제출한 분기보고서(10-Q)에서 처음으로 AI 데이터센터 파트너들의 자금 조달과 전력 확보 난항을 공식 경고했습니다. 직후 엔비디아·앤트로픽이 얽힌 네오클라우드 Nscale이 웨스트버지니아 8GW급 ‘Monarch’ 데이터센터 공사를 자금 문제로 일시 중단하면서 AI 인프라주가 동반 약세를 보였습니다."},
-{id:"putin_donetsk_us_datacenter_dec10",cat:"conflict",place:"모스크바 · 러시아",lat:55.7558,lng:37.6173,time:"12/10 22:07",src:"머니투데이 · CNA",url:"https://www.mt.co.kr/world/2026/12/10/2026121022001379839",hot:1,
- head:"푸틴 “도네츠크 완전 장악 전까지 종전 협상 없다”…美엔 데이터센터·LNG 협력 제안",
- sum:"블라디미르 푸틴 러시아 대통령이 연말 기자회견에서 우크라이나 동부 도네츠크 지역을 완전히 장악하기 전에는 종전 합의를 고려하지 않겠다고 선을 그었습니다. 동시에 미국을 향해 데이터센터 공동 건설과 알래스카 LNG 개발 협력 가능성을 거론하며 경제 협력 카드를 내밀었습니다."}
+ sum:"유럽연합(EU)이 스페인 산체스 총리 실각 여파로 27개국 정상들이 모여 2조 유로 장기예산과 2027년 우크라이나 재원 공백을 논의하려던 브뤼셀 정상회의를 전격 연기했습니다. 같은 날 마코 루비오 미 국무장관은 젤렌스키 대통령을 향해 “배은망덕하다”고 비난하며 대서양 양안 갈등이 깊어지고 있습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
