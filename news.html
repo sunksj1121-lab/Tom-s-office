@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-12 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-12 18:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"serbia_baric_explosives_blast_dec12",cat:"conflict",place:"베오그라드 · 세르비아",lat:44.6519,lng:20.2581,time:"12/12 15:41",src:"BBC · AP",url:"https://www.bbc.com/news/live/cv5y1kekj08jt",hot:1,
+ head:"베오그라드 인근 폭발물 공장 연쇄 대폭발…사망자·최소 600~700명 부상·주민 대피",
+ sum:"세르비아 수도 베오그라드 인근 바리치 군수·폭발물 공장에서 15분 사이 10여 차례 연쇄 폭발(규모 2.8 지진 감지)이 일어나 소방관 등 사망자가 발생하고 600~700명이 다쳤습니다. 공장 잔해가 3km 밖까지 날아가고 추가 폭발 우려로 주민 수천 명에게 대피령이 내려졌습니다."},
+{id:"trump_miami_g20_china_truce_eu_dec12",cat:"econ",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/12 16:39",src:"뉴시스 · SCMP",url:"https://www.fnnews.com/news/202612121639207829",hot:1,
+ head:"트럼프, 마이애미 G20 앞두고 대중 무역휴전 연장 시사…EU는 별도 압박 변수",
+ sum:"14~15일 마이애미 G20 정상회의를 이틀 앞두고 트럼프 대통령이 내년 1월 만료되는 미중 무역휴전 연장 의사를 밝히며 중국의 미국산 농산물 추가 구매를 예고했습니다. 반면 EU는 올해 1조1,600억 달러에 달한 중국 무역흑자를 문제 삼아 시진핑 주석과의 별도 회담을 추진하고 있습니다."},
+{id:"wang_yi_uk_powell_multipolar_dec12",cat:"diplo",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/12 17:21",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261212041400083",hot:1,
+ head:"왕이 외교부장, 英 국가안보보좌관 면담…“세계 다극화·다자주의” 및 국방협의 가동",
+ sum:"왕이 중국 외교부장이 베이징에서 조너선 파월 영국 국가안보보좌관을 만나 안보리 상임이사국으로서의 다자주의와 세계 다극화 협력을 강조했습니다. 양국은 국방전략협의를 열고 군사·AI·기후·서비스 무역 협력을 확대하기로 했으며 내년 초 리창 총리의 방영도 추진 중입니다."},
 {id:"china_us_sorghum_purchase_351k_dec12",cat:"econ",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/12 14:34",src:"연합뉴스 · 로이터",url:"https://www.yna.co.kr/view/AKR20261212033900083?section=international%2Fall",hot:1,
  head:"中, 미중 정상회담 앞두고 미국산 수수 35만1천t 구매 재개…11개월 만에 최대",
  sum:"시진핑 주석의 마이애미 G20 참석을 앞두고 중국이 수개월 만에 미국산 수수 35만1천t 구매를 재개했습니다. 10% 보복관세가 유지된 상태지만 무역업계는 미중 정상회담을 앞둔 유화 제스처로 해석하고 있습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"예멘 후티 반군이 리야드 금융지구와 제다 항구 대피 경고를 내린 지 수 시간 만에 리야드를 향해 탄도미사일 2발을 발사했으나 사우디 주도 연합군이 요격했습니다. 앞서 사우디 연합군의 예멘 사다·호데이다 공습으로 50명 이상이 숨지며 홍해·아라비아반도 교전이 격화하고 있습니다."},
 {id:"iran_hormuz_2yr_ban_israel_ports_dec12",cat:"conflict",place:"호르무즈 해협 · 이란",lat:26.5667,lng:56.2500,time:"12/12 05:45",src:"India Today · AA",url:"https://www.indiatoday.in/world/story/iran-announces-2-year-ban-on-all-ships-docking-in-israel-from-transiting-strait-of-hormuz-3059541-2026-12-12",hot:1,
  head:"이란 “이스라엘 항구 기항 선박, 내년 1월부터 호르무즈 해협 2년간 통항 금지”",
- sum:"이란 호르무즈 해협 관리청이 2027년 1월 1일부터 이스라엘 항구에 기항한 제3국 선박까지 24개월간 호르무즈 해협 통항을 전면 금지한다고 발표했습니다. 미 중부사령부 대이란 봉쇄로 상선 170척 항로가 변경된 가운데 해상 교역 긴장이 커지고 있습니다."},
-{id:"russia_zaporizhzhia_bus_strike_25_killed_dec12",cat:"conflict",place:"자포리자 · 우크라이나",lat:47.8388,lng:35.1396,time:"12/12 05:30",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-trump-putin-zelensky-uk-military-news-b3100840.html",hot:1,
- head:"러시아, 자포리자 여객버스 공습으로 최소 25명 사망…마크롱 “젤렌스키 G20 초청” 촉구",
- sum:"우크라이나 남부 자포리자에서 러시아군이 여객버스 2대를 공습해 최소 25명이 숨지고 18명이 다쳤습니다. 젤렌스키 대통령이 “미친 짓”이라며 규탄한 가운데 마크롱 프랑스 대통령은 트럼프 대통령에게 마이애미 G20 정상회담에 젤렌스키를 초청하라고 촉구했습니다."},
-{id:"trump_doral_g20_emoluments_probe_dec12",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/12 03:27",src:"연합뉴스 · AP",url:"https://www.yna.co.kr/view/AKR20261212005100071",hot:1,
- head:"트럼프 소유 호화 리조트 G20 개최 논란…美 민주당·감시단체 “사익 추구 위헌 조사”",
- sum:"다음 주 G20 정상회의가 플로리다주 트럼프 대통령 소유의 ‘트럼프 내셔널 도럴 마이애미’에서 열리면서 각국 대표단 숙박비 지출에 따른 위헌 논란이 불거졌습니다. 백악관은 원가 행사라고 해명했으나 미 민주당과 시민단체는 사익 추구 조사 방침을 밝혔습니다."},
-{id:"trump_invites_eisenkot_white_house_dec12",cat:"diplo",place:"예루살렘 · 이스라엘",lat:31.7683,lng:35.2137,time:"12/12 01:33",src:"뉴시스 · AP",url:"https://www.newsis.com/view/NISX20261212_0003906195",hot:1,
- head:"트럼프, 아이젠코트 새 이스라엘 총리 백악관 초청…가자·이란 노선 조율",
- sum:"트럼프 대통령이 네타냐후 실각 후 취임한 가디 아이젠코트 신임 이스라엘 총리와 첫 통화를 갖고 백악관 방문을 초청했습니다. 아이젠코트 총리는 정착민 행정구금 부활, 10·7 안보실패 조사위 설치, 미국 주도 가자 휴전 구상 협력에 착수했습니다."}
+ sum:"이란 호르무즈 해협 관리청이 2027년 1월 1일부터 이스라엘 항구에 기항한 제3국 선박까지 24개월간 호르무즈 해협 통항을 전면 금지한다고 발표했습니다. 미 중부사령부 대이란 봉쇄로 상선 170척 항로가 변경된 가운데 해상 교역 긴장이 커지고 있습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
