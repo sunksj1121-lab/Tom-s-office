@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-13 00:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-13 03:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"nk_threatens_japan_missile_sites_dec13",cat:"conflict",place:"평양 · 북한",lat:39.0392,lng:125.7625,time:"12/13 02:12",src:"Nikkei Asia · KCNA",url:"https://asia.nikkei.com/spotlight/north-korea-tensions/north-korea-threatens-to-target-japan-s-new-missile-sites",hot:1,
+ head:"북한, 일본 홋카이도 극초음속 미사일 배치에 “주요 표적 지정” 위협",
+ sum:"북한 노동당 중앙군사위원회 김정식 위원이 일본 자위대의 홋카이도 25식 고속활공탄 배치에 대해 “신군국주의 선제공격 움직임”이라며 배치 지역을 주요 표적으로 삼을 수밖에 없다고 경고했습니다. 북한은 이달 당 중요 회의에서 대응 조치를 채택하겠다고 밝혔습니다."},
+{id:"white_house_no_trump_golf_g20_dec13",cat:"diplo",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/13 01:45",src:"한겨레 · 백악관",url:"https://news.nate.com/view/20261213n00422",hot:1,
+ head:"백악관 “트럼프, G20 기간 골프 일정 없어”…한·미 정상 골프 회동 불투명",
+ sum:"미 백악관이 14~15일 마이애미 G20 정상회의 기간 트럼프 대통령의 골프 일정이 잡혀 있지 않다고 밝혀 한·미 정상 골프 회동 성사가 불투명해졌습니다. 트럼프 대통령은 14일 튀르키예 정상회담 및 베트남 무역협정 서명, 15일 시진핑 주석 단독 만찬을 진행합니다."},
+{id:"israel_gaza_strikes_10_killed_eisenkot_dec13",cat:"conflict",place:"가자시티 · 팔레스타인",lat:31.5017,lng:34.4668,time:"12/13 01:00",src:"Taipei Times · AFP",url:"https://www.taipeitimes.com/News/world/archives/2026/12/13/2003869392",hot:1,
+ head:"이스라엘 새 총리 취임 하루 만에 가자지구 공습…어린이 포함 최소 10명 사망",
+ sum:"가디 아이젠코트 이스라엘 새 총리 취임 하루도 지나지 않아 가자지구 전역에 이스라엘군 드론·미사일 공습이 이어지며 6세 여아 등 최소 10명이 숨졌습니다. 아이젠코트 총리는 전임 네타냐후와 다른 접근을 약속하면서도 하마스 역량 파괴를 위한 공습은 지속하겠다고 밝혔습니다."},
 {id:"trump_xi_miami_g20_dinner_dec13",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/13 00:06",src:"Reuters · DAWN",url:"https://www.dawn.com/news/2050780/trump-to-host-xi-for-dinner-at-end-of-g20-summit",hot:1,
  head:"트럼프, G20 정상회의 폐막 직후 시진핑 주석과 단독 만찬…무역휴전·희토류 논의",
  sum:"트럼프 대통령이 마이애미 G20 정상회의 폐막일인 화요일 밤 도럴 리조트에서 시진핑 중국 국가주석과 단독 만찬을 갖습니다. 내년 1월 10일 만료되는 미중 무역휴전 연장 여부와 함께 반도체·AI 공급망의 핵심인 중국산 희토류 문제가 의제에 오를 전망입니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"왕이 중국 외교부장이 베이징에서 조너선 파월 영국 국가안보보좌관을 만나 안보리 상임이사국으로서의 다자주의와 세계 다극화 협력을 강조했습니다. 양국은 국방전략협의를 열고 군사·AI·기후·서비스 무역 협력을 확대하기로 했으며 내년 초 리창 총리의 방영도 추진 중입니다."},
 {id:"china_us_sorghum_purchase_351k_dec12",cat:"econ",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/12 14:34",src:"연합뉴스 · 로이터",url:"https://www.yna.co.kr/view/AKR20261212033900083?section=international%2Fall",hot:1,
  head:"中, 미중 정상회담 앞두고 미국산 수수 35만1천t 구매 재개…11개월 만에 최대",
- sum:"시진핑 주석의 마이애미 G20 참석을 앞두고 중국이 수개월 만에 미국산 수수 35만1천t 구매를 재개했습니다. 10% 보복관세가 유지된 상태지만 무역업계는 미중 정상회담을 앞둔 유화 제스처로 해석하고 있습니다."},
-{id:"hormuz_tanker_projectile_ukmto_dec12",cat:"conflict",place:"호르무즈 해협 · 이란",lat:26.5667,lng:56.2500,time:"12/12 14:21",src:"AA · UKMTO",url:"https://aa.com.tr/en/world/morning-briefing-dec-12-2026/4156447",hot:1,
- head:"호르무즈 해협 통과하던 유조선 좌현 미확인 발사체 피격…선원 전원 무사",
- sum:"영국 해사무역기구(UKMTO)는 호르무즈 해협을 빠져나가던 유조선 좌현이 미확인 발사체에 피격됐으나 선원 전원이 무사하다고 밝혔습니다. 이란이 이스라엘 기항 선박의 해협 통항 2년 금지를 선언한 가운데 해상 위협이 현실화됐습니다."},
-{id:"uk_bars_putin_2027_g20_dec12",cat:"diplo",place:"런던 · 영국",lat:51.5074,lng:-0.1278,time:"12/12 12:07",src:"Kyiv Post · 로이터",url:"https://www.kyivpost.com/post/92770",hot:1,
- head:"영국, 2027년 자국 개최 G20 정상회의서 푸틴 초청 배제 공식화",
- sum:"내년 G20 의장국을 맡는 영국 앤디 버넘 총리 측이 맨체스터 정상회의에 푸틴 대통령의 입국을 허용하지 않겠다고 공식 확인했습니다. 다만 러시아 외교대표단 참석은 열어 두고 전쟁 관련 직접 압박 채널로 활용할 방침입니다."},
-{id:"us_senate_cr_passed_82_14_dec12",cat:"econ",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/12 11:19",src:"연합뉴스 · Breaking Defense",url:"https://www.yna.co.kr/view/AKR20261212028300009",hot:1,
- head:"美 상원, 임시예산안 82대14 최종 통과…연방정부 셧다운 모면·트럼프 서명만 남아",
- sum:"릭 스콧 의원이 서머타임 법안 연계 반대를 철회하면서 미 연방 상원이 셧다운 시한을 불과 몇 시간 앞두고 내년 3월 19일까지의 임시예산안(CR)을 찬성 82표·반대 14표로 통과시켰습니다. 법안에는 국방부 AI·사이버안보 20억 달러와 해군 조선 예산 등도 포함됐습니다."}
+ sum:"시진핑 주석의 마이애미 G20 참석을 앞두고 중국이 수개월 만에 미국산 수수 35만1천t 구매를 재개했습니다. 10% 보복관세가 유지된 상태지만 무역업계는 미중 정상회담을 앞둔 유화 제스처로 해석하고 있습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
