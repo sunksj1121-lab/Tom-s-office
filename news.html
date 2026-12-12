@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-12 12:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-12 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"china_us_sorghum_purchase_351k_dec12",cat:"econ",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/12 14:34",src:"연합뉴스 · 로이터",url:"https://www.yna.co.kr/view/AKR20261212033900083?section=international%2Fall",hot:1,
+ head:"中, 미중 정상회담 앞두고 미국산 수수 35만1천t 구매 재개…11개월 만에 최대",
+ sum:"시진핑 주석의 마이애미 G20 참석을 앞두고 중국이 수개월 만에 미국산 수수 35만1천t 구매를 재개했습니다. 10% 보복관세가 유지된 상태지만 무역업계는 미중 정상회담을 앞둔 유화 제스처로 해석하고 있습니다."},
+{id:"hormuz_tanker_projectile_ukmto_dec12",cat:"conflict",place:"호르무즈 해협 · 이란",lat:26.5667,lng:56.2500,time:"12/12 14:21",src:"AA · UKMTO",url:"https://aa.com.tr/en/world/morning-briefing-dec-12-2026/4156447",hot:1,
+ head:"호르무즈 해협 통과하던 유조선 좌현 미확인 발사체 피격…선원 전원 무사",
+ sum:"영국 해사무역기구(UKMTO)는 호르무즈 해협을 빠져나가던 유조선 좌현이 미확인 발사체에 피격됐으나 선원 전원이 무사하다고 밝혔습니다. 이란이 이스라엘 기항 선박의 해협 통항 2년 금지를 선언한 가운데 해상 위협이 현실화됐습니다."},
+{id:"uk_bars_putin_2027_g20_dec12",cat:"diplo",place:"런던 · 영국",lat:51.5074,lng:-0.1278,time:"12/12 12:07",src:"Kyiv Post · 로이터",url:"https://www.kyivpost.com/post/92770",hot:1,
+ head:"영국, 2027년 자국 개최 G20 정상회의서 푸틴 초청 배제 공식화",
+ sum:"내년 G20 의장국을 맡는 영국 앤디 버넘 총리 측이 맨체스터 정상회의에 푸틴 대통령의 입국을 허용하지 않겠다고 공식 확인했습니다. 다만 러시아 외교대표단 참석은 열어 두고 전쟁 관련 직접 압박 채널로 활용할 방침입니다."},
 {id:"us_senate_cr_passed_82_14_dec12",cat:"econ",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/12 11:19",src:"연합뉴스 · Breaking Defense",url:"https://www.yna.co.kr/view/AKR20261212028300009",hot:1,
  head:"美 상원, 임시예산안 82대14 최종 통과…연방정부 셧다운 모면·트럼프 서명만 남아",
  sum:"릭 스콧 의원이 서머타임 법안 연계 반대를 철회하면서 미 연방 상원이 셧다운 시한을 불과 몇 시간 앞두고 내년 3월 19일까지의 임시예산안(CR)을 찬성 82표·반대 14표로 통과시켰습니다. 법안에는 국방부 AI·사이버안보 20억 달러와 해군 조선 예산 등도 포함됐습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"다음 주 G20 정상회의가 플로리다주 트럼프 대통령 소유의 ‘트럼프 내셔널 도럴 마이애미’에서 열리면서 각국 대표단 숙박비 지출에 따른 위헌 논란이 불거졌습니다. 백악관은 원가 행사라고 해명했으나 미 민주당과 시민단체는 사익 추구 조사 방침을 밝혔습니다."},
 {id:"trump_invites_eisenkot_white_house_dec12",cat:"diplo",place:"예루살렘 · 이스라엘",lat:31.7683,lng:35.2137,time:"12/12 01:33",src:"뉴시스 · AP",url:"https://www.newsis.com/view/NISX20261212_0003906195",hot:1,
  head:"트럼프, 아이젠코트 새 이스라엘 총리 백악관 초청…가자·이란 노선 조율",
- sum:"트럼프 대통령이 네타냐후 실각 후 취임한 가디 아이젠코트 신임 이스라엘 총리와 첫 통화를 갖고 백악관 방문을 초청했습니다. 아이젠코트 총리는 정착민 행정구금 부활, 10·7 안보실패 조사위 설치, 미국 주도 가자 휴전 구상 협력에 착수했습니다."},
-{id:"eu_china_summit_miami_g20_dec12",cat:"econ",place:"마이애미 · 미국",lat:25.7617,lng:-80.1918,time:"12/12 00:21",src:"YTN · 폴리티코",url:"https://www.ytn.co.kr/_ln/0104_202612120021018546",hot:1,
- head:"EU·중국 정상, 무역 갈등 속 13일 마이애미서 1년 반 만에 회동 확정",
- sum:"폰데어라이엔 EU 집행위원장과 코스타 정상회의 상임의장이 G20 정상회의 계기로 13일 미국 마이애미에서 시진핑 중국 국가주석과 회동합니다. EU의 대중 무역방어 강화 대책과 막대한 무역적자 시정, 러시아 지원 중단 문제가 집중 논의될 전망입니다."},
-{id:"mbs_skips_miami_g20_houthi_dec11",cat:"diplo",place:"리야드 · 사우디아라비아",lat:24.7136,lng:46.6753,time:"12/11 22:20",src:"뉴스1 · 알아라비아",url:"https://www.fnnews.com/news/202612112220517930",hot:1,
- head:"빈살만 사우디 왕세자, 마이애미 G20 정상회의 불참…“후티 안보 위협 직접 감독”",
- sum:"무함마드 빈살만 사우디 왕세자가 예멘 후티 반군의 리야드 도심 타격 등 지속되는 테러 위협으로 미국 마이애미 G20 정상회의 불참을 결정했습니다. 파이살 외무장관이 대신 참석하며 빈살만 왕세자는 국내 안보 감독에 집중할 예정입니다."},
-{id:"kyiv_car_bomb_general_killed_dec11",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/11 22:12",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-trump-putin-zelensky-uk-military-news-b3100840.html",hot:1,
- head:"키이우 도심 차량 폭발로 우크라 준장 등 고위 장교 3명 피살…10년 내 최고위",
- sum:"우크라이나 수도 키이우 도심에서 차량 폭발 사건이 발생해 북부작전사령부 부사령관 세르히 시르첸코 준장과 고위 장교 2명 등 총 4명이 숨졌습니다. 10여 년 만에 최고위급 우크라이나군 장교가 수도 한복판에서 피살되면서 전시 보안 우려가 커졌습니다."}
+ sum:"트럼프 대통령이 네타냐후 실각 후 취임한 가디 아이젠코트 신임 이스라엘 총리와 첫 통화를 갖고 백악관 방문을 초청했습니다. 아이젠코트 총리는 정착민 행정구금 부활, 10·7 안보실패 조사위 설치, 미국 주도 가자 휴전 구상 협력에 착수했습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
