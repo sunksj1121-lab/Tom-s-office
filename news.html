@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-12 06:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-12 09:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"us_senate_cr_cloture_daylight_saving_dec12",cat:"econ",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/12 08:06",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261212016700071",hot:1,
+ head:"미 상원, 셧다운 막을 임시예산안 절차표결 85대14 가결…‘서머타임법’ 변수에 최종표결 지연",
+ sum:"미 연방 상원이 내년 3월 19일까지 정부 예산을 유지하는 임시예산안(CR)의 토론종결 절차 표결을 찬성 85표·반대 14표로 가결했습니다. 다만 릭 스콧 의원이 서머타임 상시화 법안 표결 보장을 요구하며 심의 단축에 제동을 걸어 최종 처리와 셧다운 회피 여부가 막판 변수를 맞았습니다."},
+{id:"eu_22nd_russia_sanctions_36m_dec12",cat:"diplo",place:"브뤼셀 · EU",lat:50.8503,lng:4.3517,time:"12/12 08:05",src:"YTN · 로이터",url:"https://www.ytn.co.kr/_ln/0104_202612120805422890",hot:1,
+ head:"EU, 제22차 대러 제재 합의…“러 국기 달고 스포츠 출전 금지·기존 제재 36개월 연장”",
+ sum:"EU 회원국들이 브뤼셀 상주대표 회의에서 러시아 은행·암호화폐 플랫폼 60여 곳 거래 금지와 전·현직 전투원 비자 발급 중단, 스포츠·문화 활동 제한을 담은 제22차 대러 제재 패키지에 합의했습니다. 기존 제재 기간도 12개월에서 36개월로 연장되며 오는 14일 외교장관 회의 승인을 거쳐 발효됩니다."},
+{id:"houthi_missiles_riyadh_intercepted_dec12",cat:"conflict",place:"리야드 · 사우디아라비아",lat:24.7136,lng:46.6753,time:"12/12 05:34",src:"Al Jazeera · AFP",url:"https://www.aljazeera.com/news/liveblog/2026/12/12/iran-war-live-houthi-missiles-target-riyadh-as-yemen-fighting-escalates",hot:1,
+ head:"후티 반군, 사우디 수도 리야드 겨냥 탄도미사일 2발 발사…사우디군 요격",
+ sum:"예멘 후티 반군이 리야드 금융지구와 제다 항구 대피 경고를 내린 지 수 시간 만에 리야드를 향해 탄도미사일 2발을 발사했으나 사우디 주도 연합군이 요격했습니다. 앞서 사우디 연합군의 예멘 사다·호데이다 공습으로 50명 이상이 숨지며 홍해·아라비아반도 교전이 격화하고 있습니다."},
 {id:"iran_hormuz_2yr_ban_israel_ports_dec12",cat:"conflict",place:"호르무즈 해협 · 이란",lat:26.5667,lng:56.2500,time:"12/12 05:45",src:"India Today · AA",url:"https://www.indiatoday.in/world/story/iran-announces-2-year-ban-on-all-ships-docking-in-israel-from-transiting-strait-of-hormuz-3059541-2026-12-12",hot:1,
  head:"이란 “이스라엘 항구 기항 선박, 내년 1월부터 호르무즈 해협 2년간 통항 금지”",
  sum:"이란 호르무즈 해협 관리청이 2027년 1월 1일부터 이스라엘 항구에 기항한 제3국 선박까지 24개월간 호르무즈 해협 통항을 전면 금지한다고 발표했습니다. 미 중부사령부 대이란 봉쇄로 상선 170척 항로가 변경된 가운데 해상 교역 긴장이 커지고 있습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"미국 사이버사령부(USCYBERCOM) 네트워크가 최근 외국 적대 세력에 의해 해킹당한 것으로 전해졌습니다. FBI·CIA 침투에 이어 최근 수개월간 중국 연계로 추정되는 AI 지원 해킹 공격이 수천 건 규모로 확산되고 있다는 경고가 나왔습니다."},
 {id:"xi_miami_g20_trump_summit_dec11",cat:"diplo",place:"마이애미 · 미국",lat:25.7617,lng:-80.1918,time:"12/11 18:53",src:"이데일리 · 중국 외교부",url:"https://www3.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03968806645677536",hot:1,
  head:"시진핑 13~16일 미국 마이애미 G20 참석 확정…트럼프와 올해 4차 미중 정상회담",
- sum:"중국 외교부가 시진핑 국가주석의 마이애미 G20 정상회의 참석을 공식 발표했습니다. 트럼프 대통령 초청으로 올해 네 번째로 열리는 미중 정상회담에서 내년 1월 만료 예정인 관세 무역 휴전 연장과 대중 과잉생산 관세 등이 핵심 의제로 논의될 전망입니다."},
-{id:"brent_crude_drops_5pct_netanyahu_dec11",cat:"econ",place:"런던 · 영국",lat:51.5074,lng:-0.1278,time:"12/11 20:32",src:"MBC · Reuters",url:"https://imnews.imbc.com/replay/2026/nwdesk/article/6872829_37004.html",hot:1,
- head:"네타냐후 퇴진·미 하원 이란전 제한 결의에 브렌트유 5% 급락…8월 이후 최저",
- sum:"이스라엘 네타냐후 총리의 19년 집권 종료와 아이젠코트 새 총리 취임, 미 하원의 이란전 중단 결의안 가결이 맞물리며 중동 지정학적 프리미엄이 빠져 브렌트유가 5.1% 급락한 배럴당 85.62달러로 내려왔습니다."},
-{id:"russia_strikes_us_embassy_closed_dec11",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/11 20:17",src:"연합뉴스 · AP",url:"https://www.yna.co.kr/view/AKR20261211175200108",hot:1,
- head:"러시아 미사일·드론 대규모 공습에 최소 16명 사망…주우크라 美대사관 폐쇄",
- sum:"러시아군이 밤사이 미사일 28기와 드론 150여 대를 동원해 키이우 남부교량과 화력발전소·변전소를 타격하면서 우크라이나 전역에서 최소 16명이 숨지고 긴급 단전이 이어졌습니다. 주우크라이나 미국 대사관은 공습 여파로 대사관을 닫고 원격근무로 전환했습니다."},
-{id:"us_china_military_mou_stalled_dec11",cat:"diplo",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/11 17:25",src:"연합뉴스 · SCMP",url:"https://www.yna.co.kr/view/AKR20261211079351083",hot:1,
- head:"미중 군사충돌 방지 MOU 난항…“내주 마이애미 G20 정상회담 합의 어려울 것”",
- sum:"미중 양국이 군사적 위기 소통 및 예방 양해각서(MOU) 초안을 조율 중이나 미 부처 간 이견과 AI 반도체·희토류 갈등으로 다음 주 마이애미 G20 정상회담 타결이 어려울 전망입니다. 다만 베이징 제20차 국방부 실무그룹 회담 등 양국 군 당국 접촉은 이어지고 있습니다."}
+ sum:"중국 외교부가 시진핑 국가주석의 마이애미 G20 정상회의 참석을 공식 발표했습니다. 트럼프 대통령 초청으로 올해 네 번째로 열리는 미중 정상회담에서 내년 1월 만료 예정인 관세 무역 휴전 연장과 대중 과잉생산 관세 등이 핵심 의제로 논의될 전망입니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
