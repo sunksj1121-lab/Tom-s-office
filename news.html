@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-12 18:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-12 21:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"us_iran_humanitarian_aid_rejected_dec12",cat:"diplo",place:"테헤란 · 이란",lat:35.6892,lng:51.3890,time:"12/12 19:32",src:"YTN · Axios",url:"https://www.ytn.co.kr/_ln/0104_202612121932205391",hot:1,
+ head:"美, 이란에 최대 3억 달러 의약품·휘발유 인도적 지원 제안…이란 “모욕적” 거부",
+ sum:"트럼프 행정부가 독감 대유행과 해상 봉쇄로 의약품 가격이 500%까지 폭등한 이란에 호르무즈 72시간 공격 중단을 조건으로 UAE 경유 2~3억 달러 규모 인도적 지원을 제안했습니다. 그러나 이란 혁명수비대는 자체 생산이 가능하다며 제안을 ‘모욕’으로 일축했습니다."},
+{id:"russia_ukraine_christmas_truce_dates_clash_dec12",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/12 18:19",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261212043000109",hot:1,
+ head:"러·우크라, 성탄 휴전 날짜 서로 다른 주장…‘1월 정교회 성탄절 vs 12월 25일’ 혼선",
+ sum:"미국의 중재로 성탄·연말 휴전이 발표됐지만 우크라이나는 12월 24~26일을, 러시아는 정교회 성탄절에 맞춘 1월 6~8일과 연말 12월 31일~1월 2일 휴전을 각각 주장하며 엇갈리고 있습니다. 휴전 기준일 혼선으로 일방적 휴전 통보와 긴장 재연 우려가 커졌습니다."},
+{id:"yemen_saada_prison_strike_41_dead_dec12",cat:"conflict",place:"사다 · 예멘",lat:16.9402,lng:43.7639,time:"12/12 18:56",src:"AP News",url:"https://apnews.com/article/mideast-december-12-2026-605b5a05d0d54e8ab7e312193ff87972",hot:1,
+ head:"예멘 사다 후티 반군 교도소 공습 사망자 41명으로 늘어…20여 명 이상 부상",
+ sum:"예멘 북부 후티 반군 거점 사다의 보안정보국 교도소 공습으로 인한 사망자가 기존 32명에서 41명으로 늘었고 20여 명 이상이 다쳤습니다. 후티 보건당국은 붕괴 잔해 속에서 추가 생존자 수색을 이어가고 있습니다."},
 {id:"serbia_baric_explosives_blast_dec12",cat:"conflict",place:"베오그라드 · 세르비아",lat:44.6519,lng:20.2581,time:"12/12 15:41",src:"BBC · AP",url:"https://www.bbc.com/news/live/cv5y1kekj08jt",hot:1,
  head:"베오그라드 인근 폭발물 공장 연쇄 대폭발…사망자·최소 600~700명 부상·주민 대피",
  sum:"세르비아 수도 베오그라드 인근 바리치 군수·폭발물 공장에서 15분 사이 10여 차례 연쇄 폭발(규모 2.8 지진 감지)이 일어나 소방관 등 사망자가 발생하고 600~700명이 다쳤습니다. 공장 잔해가 3km 밖까지 날아가고 추가 폭발 우려로 주민 수천 명에게 대피령이 내려졌습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"존 노 미국 국방부 인도·태평양 안보 담당 차관보가 일본 방문 계기에 비공개로 방한해 서울 국방부 청사에서 한국 측과 협의했습니다. 다음 주 예상되는 한미 국방장관회담을 앞두고 전시작전통제권 전환 시기와 연합지휘구조 쟁점을 조율한 것으로 관측됩니다."},
 {id:"trump_putin_zelensky_holiday_truce_dec12",cat:"diplo",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/12 10:43",src:"연합뉴스 · 가디언",url:"https://www.yna.co.kr/view/MYH20261212003300038",hot:1,
  head:"트럼프 “푸틴, 연말·연초 우크라전 휴전 동의·포로 3,404명 교환”…젤렌스키도 지지",
- sum:"트럼프 대통령이 푸틴 대통령과의 통화에서 12월 31일~1월 2일, 1월 6일~8일 두 차례 휴전과 양측 포로 3,404명 교환에 합의했다고 밝힌 데 대해 젤렌스키 우크라이나 대통령도 “지속적 평화를 위한 좋은 기회”라며 찬성 입장을 밝혔습니다."},
-{id:"eu_22nd_russia_sanctions_36m_dec12",cat:"diplo",place:"브뤼셀 · EU",lat:50.8503,lng:4.3517,time:"12/12 08:05",src:"YTN · 로이터",url:"https://www.ytn.co.kr/_ln/0104_202612120805422890",hot:1,
- head:"EU, 제22차 대러 제재 합의…“러 국기 달고 스포츠 출전 금지·기존 제재 36개월 연장”",
- sum:"EU 회원국들이 브뤼셀 상주대표 회의에서 러시아 은행·암호화폐 플랫폼 60여 곳 거래 금지와 전·현직 전투원 비자 발급 중단, 스포츠·문화 활동 제한을 담은 제22차 대러 제재 패키지에 합의했습니다. 기존 제재 기간도 12개월에서 36개월로 연장되며 오는 14일 외교장관 회의 승인을 거쳐 발효됩니다."},
-{id:"houthi_missiles_riyadh_intercepted_dec12",cat:"conflict",place:"리야드 · 사우디아라비아",lat:24.7136,lng:46.6753,time:"12/12 05:34",src:"Al Jazeera · AFP",url:"https://www.aljazeera.com/news/liveblog/2026/12/12/iran-war-live-houthi-missiles-target-riyadh-as-yemen-fighting-escalates",hot:1,
- head:"후티 반군, 사우디 수도 리야드 겨냥 탄도미사일 2발 발사…사우디군 요격",
- sum:"예멘 후티 반군이 리야드 금융지구와 제다 항구 대피 경고를 내린 지 수 시간 만에 리야드를 향해 탄도미사일 2발을 발사했으나 사우디 주도 연합군이 요격했습니다. 앞서 사우디 연합군의 예멘 사다·호데이다 공습으로 50명 이상이 숨지며 홍해·아라비아반도 교전이 격화하고 있습니다."},
-{id:"iran_hormuz_2yr_ban_israel_ports_dec12",cat:"conflict",place:"호르무즈 해협 · 이란",lat:26.5667,lng:56.2500,time:"12/12 05:45",src:"India Today · AA",url:"https://www.indiatoday.in/world/story/iran-announces-2-year-ban-on-all-ships-docking-in-israel-from-transiting-strait-of-hormuz-3059541-2026-12-12",hot:1,
- head:"이란 “이스라엘 항구 기항 선박, 내년 1월부터 호르무즈 해협 2년간 통항 금지”",
- sum:"이란 호르무즈 해협 관리청이 2027년 1월 1일부터 이스라엘 항구에 기항한 제3국 선박까지 24개월간 호르무즈 해협 통항을 전면 금지한다고 발표했습니다. 미 중부사령부 대이란 봉쇄로 상선 170척 항로가 변경된 가운데 해상 교역 긴장이 커지고 있습니다."}
+ sum:"트럼프 대통령이 푸틴 대통령과의 통화에서 12월 31일~1월 2일, 1월 6일~8일 두 차례 휴전과 양측 포로 3,404명 교환에 합의했다고 밝힌 데 대해 젤렌스키 우크라이나 대통령도 “지속적 평화를 위한 좋은 기회”라며 찬성 입장을 밝혔습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
