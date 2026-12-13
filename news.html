@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-14 03:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-14 06:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"uk_burnham_g20_putin_ai_2027_dec14",cat:"diplo",place:"런던 · 영국",lat:51.5074,lng:-0.1278,time:"12/14 05:53",src:"CBS · The Independent",url:"https://www.cbsnews.com/news/trump-g20-summit-doral-xi-jinping-vladimir-putin/",hot:1,
+ head:"영국 버넘 총리 “푸틴 G20 화상 참석 시 직접 규탄”…2027년 G20 핵심 의제는 AI",
+ sum:"앤디 버넘 영국 총리가 마이애미 G20 정상회의에서 푸틴 대통령이 화상으로 참석하면 회의장에 남아 불법 침공을 직접 규탄하고 즉각 휴전을 촉구하겠다고 밝혔습니다. 영국은 이번 회의 후 차기 G20 의장국을 넘겨받아 2027년 맨체스터 회의 핵심 의제로 AI를 내세울 계획입니다."},
+{id:"iran_irgc_hormuz_5_tankers_drones_dec14",cat:"conflict",place:"호르무즈 · 이란",lat:26.5667,lng:56.25,time:"12/14 05:15",src:"GLOBE KOREA · IRNA",url:"https://www.globekoreanews.com/news/ko/live/iran-us/",hot:1,
+ head:"이란 혁명수비대 “호르무즈 유조선 5척 기뢰 피격·미군 드론 포획”…독립 확인 안 돼",
+ sum:"이란 혁명수비대가 13일 아침 이후 호르무즈 해협에서 유조선 5척이 기뢰에 맞아 폭발했고 케슘섬 남쪽에서 미군 드론을 격추·포획했다고 주장했습니다. 다만 독립 매체 확인은 이뤄지지 않았으며, 쿠웨이트는 이란 공격 피해 보상을 결정했습니다."},
+{id:"trump_eisenkot_saudi_khalid_miami_iran_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/14 04:45",src:"Axios · WTOP",url:"https://www.globekoreanews.com/news/ko/live/iran-us/",hot:1,
+ head:"트럼프, 플로리다서 이스라엘 아이젠코트 신임 총리 회동 예정…사우디도 긴장 완화 요청",
+ sum:"트럼프 대통령이 플로리다에서 가디 아이젠코트 이스라엘 신임 총리를 맞아 이란 등 중동 현안을 논의할 예정이라고 외신이 전했습니다. 칼리드 빈살만 사우디 국방장관 역시 마이애미에서 트럼프 대통령을 만나 이란과의 긴장 완화를 요청할 계획입니다."},
 {id:"xi_arrives_miami_g20_trump_welcome_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/14 03:02",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261214001851071?section=international%2Fchina",hot:1,
  head:"시진핑, G20 참석차 美 마이애미 도착…트럼프 “모시게 돼 영광”",
  sum:"시진핑 중국 국가주석이 주요 20개국(G20) 정상회의 참석과 트럼프 대통령과의 15일 마러라고 만찬을 위해 마이애미에 도착했습니다. 트럼프 대통령은 전용기 착륙 영상을 공유하며 환영했고, 내년 1월 만료되는 미·중 무역휴전 연장 여부가 주목됩니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"시진핑 중국 국가주석이 15일 트럼프 대통령과의 만찬을 앞두고 오늘 마이애미 G20 참석을 위해 출국했습니다. 회동 전 중국 상무부는 GM 등 미국 자동차 업체를 소집해 미 하원의 커넥티드카 금지 법안에 경고했고, 셰펑 주미대사는 “대만은 핵심 이익”이라며 미국을 견제했습니다."},
 {id:"us_china_truce_g20_rare_earth_chips_dec13",cat:"econ",place:"워싱턴 · 미국",lat:38.9072,lng:-77.0369,time:"12/13 17:39",src:"한국경제 · RFE/RL",url:"https://www.hankyung.com/article/2026121367531",hot:1,
  head:"G20 미·중 만찬 앞두고 무역휴전 연장 난항…희토류·반도체 규제 정면충돌",
- sum:"내년 1월 10일 미·중 무역휴전 만료를 앞두고 15일 마이애미 G20 만찬이 분수령으로 떠올랐습니다. 미국은 중국의 희토류 공급 이행을 압박하고 의회는 대중 반도체 수출통제 강화를 추진하는 가운데, 백악관도 이번 만찬에서 별도 합의 발표 가능성을 낮게 보고 있습니다."},
-{id:"eu_ukraine_marshall_plan_zelensky_g20_dec13",cat:"diplo",place:"브뤼셀 · 벨기에",lat:50.8503,lng:4.3517,time:"12/13 17:00",src:"The Independent · Politico",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-trump-putin-zelensky-uk-military-news-b3100840.html",hot:1,
- head:"EU, 우크라 전후 재건 ‘마셜 플랜’ 준비…젤렌스키, G20 배제 공개 반발",
- sum:"폰데어라이엔 EU 집행위원장이 우크라이나의 겨울 방어와 대러 압박을 강화하며 전후 대규모 재건 ‘마셜 플랜’을 준비 중이라고 밝혔습니다. 한편 젤렌스키 대통령은 트럼프 대통령의 휴전 제안을 수용하면서도 우크라이나가 G20 정상회의에 초청받지 못한 데 강한 유감을 표했습니다."},
-{id:"iran_irgc_mq9_drone_hormuz_tanker_dec13",cat:"conflict",place:"부셰르 · 이란",lat:28.9234,lng:50.8203,time:"12/13 15:16",src:"Anadolu Agency",url:"https://www.aa.com.tr/en/world/morning-briefing-13-december-2026-/4157159",hot:1,
- head:"이란 혁명수비대 “부셰르 상공 미군 MQ-9 무인기 격추”·호르무즈 유조선 기뢰 피격",
- sum:"이란 이슬람혁명수비대(IRGC)가 부셰르 남부 영공에 진입한 미군 MQ-9 무인기를 격추했다고 주장했습니다. 또 호르무즈 해협 남쪽에서는 원유 200만 배럴을 실은 초대형 유조선이 기뢰에 맞아 화재가 발생했으며, 예멘 아덴에서는 후티 반군 공격으로 사상자가 나왔습니다."},
-{id:"miami_g20_trump_route_imf_excluded_dec13",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/13 14:42",src:"아주경제 · SCMP",url:"https://www.ajunews.com/view/20261213142046236",hot:1,
- head:"마이애미 G20 내일 개막…트럼프, 남아공·IMF 배제하고 남캅카스 ‘트럼프 루트’ 서명 추진",
- sum:"14~15일 미국 마이애미 트럼프 도럴 리조트에서 열리는 G20 정상회의에서 미국이 남아프리카공화국과 IMF·세계은행 총재를 초청에서 배제하면서 공동선언문 채택이 불투명해졌습니다. 트럼프 대통령은 회의 기간 아르메니아·아제르바이잔·중앙아시아 정상들과 ‘트럼프 루트’ 교통 회랑 서명식을 진행합니다."}
+ sum:"내년 1월 10일 미·중 무역휴전 만료를 앞두고 15일 마이애미 G20 만찬이 분수령으로 떠올랐습니다. 미국은 중국의 희토류 공급 이행을 압박하고 의회는 대중 반도체 수출통제 강화를 추진하는 가운데, 백악관도 이번 만찬에서 별도 합의 발표 가능성을 낮게 보고 있습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
