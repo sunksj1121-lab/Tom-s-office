@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-13 18:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-13 21:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"kremlin_putin_zoom_g20_cuba_warning_dec13",cat:"diplo",place:"모스크바 · 러시아",lat:55.7558,lng:37.6173,time:"12/13 20:58",src:"연합뉴스 · 크렘린궁",url:"https://www.yna.co.kr/view/AKR20261213021952009",hot:1,
+ head:"크렘린궁 “푸틴, 트럼프 제안으로 G20 화상 참석”…트럼프 “쿠바 곧 무슨 일 발생” 경고",
+ sum:"크렘린궁은 푸틴 대통령이 트럼프 대통령의 통화 제안에 따라 마이애미 G20 정상회의에 줌(Zoom)으로 화상 참석한다고 공식 확인했습니다. 한편 젤렌스키 우크라이나 대통령은 초청 배제에 반발했고, 트럼프 대통령은 경제 봉쇄 속 쿠바 정권 위기를 거론하며 가까운 시일 내 조치를 예고했습니다."},
+{id:"us_nvidia_sea_brazil_ai_chip_curbs_dec13",cat:"tech",place:"워싱턴 · 미국",lat:38.9072,lng:-77.0369,time:"12/13 20:54",src:"헤럴드경제 · 로이터",url:"https://biz.heraldcorp.com/article/10967976",hot:1,
+ head:"백악관, 엔비디아 스캔들 여파 동남아 4국·브라질 첨단 AI 칩 판매 및 원격접속 규제",
+ sum:"백악관이 엔비디아 젠슨 황 CEO 스캔들 보도 직후 중국의 우회 경로로 지목된 말레이시아·싱가포르·인니·태국 등 동남아 4개국과 브라질로의 첨단 AI 칩 판매를 제한하고 고성능 칩 원격 접속 신규 허가 규제를 도입했습니다. G20을 앞두고 글로벌 AI 반도체 규제 리스크가 확대됐습니다."},
+{id:"xi_g20_departure_china_gm_warning_taiwan_dec13",cat:"econ",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/13 18:27",src:"파이낸셜뉴스",url:"https://www.fnnews.com/news/202612131827462450",hot:1,
+ head:"시진핑 G20 참석차 방미 출국…中 상무부, GM 등 美 자동차업체 소집 경고",
+ sum:"시진핑 중국 국가주석이 15일 트럼프 대통령과의 만찬을 앞두고 오늘 마이애미 G20 참석을 위해 출국했습니다. 회동 전 중국 상무부는 GM 등 미국 자동차 업체를 소집해 미 하원의 커넥티드카 금지 법안에 경고했고, 셰펑 주미대사는 “대만은 핵심 이익”이라며 미국을 견제했습니다."},
 {id:"us_china_truce_g20_rare_earth_chips_dec13",cat:"econ",place:"워싱턴 · 미국",lat:38.9072,lng:-77.0369,time:"12/13 17:39",src:"한국경제 · RFE/RL",url:"https://www.hankyung.com/article/2026121367531",hot:1,
  head:"G20 미·중 만찬 앞두고 무역휴전 연장 난항…희토류·반도체 규제 정면충돌",
  sum:"내년 1월 10일 미·중 무역휴전 만료를 앞두고 15일 마이애미 G20 만찬이 분수령으로 떠올랐습니다. 미국은 중국의 희토류 공급 이행을 압박하고 의회는 대중 반도체 수출통제 강화를 추진하는 가운데, 백악관도 이번 만찬에서 별도 합의 발표 가능성을 낮게 보고 있습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"마이애미 G20 정상회의에 도착한 앤서니 앨버니지 호주 총리가 다리오 아모데이, 샘 올트먼, 순다르 피차이 CEO와의 회동을 앞두고 AI 기업들이 글로벌 해킹 파동의 가속제가 아닌 해결책이 되어야 하며 인간 통제 원칙을 지켜야 한다고 촉구했습니다."},
 {id:"belgium_pm_resigns_budget_crisis_dec13",cat:"econ",place:"브뤼셀 · 벨기에",lat:50.8503,lng:4.3517,time:"12/13 08:40",src:"Reuters · DAWN",url:"https://www.dawn.com/news/2050899",hot:1,
  head:"벨기에 데 베버르 총리, 예산 협상 결렬로 내각 총사퇴…유럽 재정 위기 확산",
- sum:"바르트 데 베버르 벨기에 총리가 5당 연정의 내년 예산안 합의 실패로 국왕에게 사직서를 제출하고 과도정부가 꾸려졌습니다. 금리 상승과 물가 부담으로 재정 감축 규모가 130억 달러까지 불어난 가운데, 유럽연합(EU) 내 재정 위기가 프랑스에 이어 벨기에로 번지는 양상입니다."},
-{id:"uk_burnham_g20_ai_human_control_dec13",cat:"tech",place:"런던 · 영국",lat:51.5074,lng:-0.1278,time:"12/13 09:02",src:"Reuters · SRN",url:"https://srnnews.com/britains-burnham-heads-to-g20-with-ambitious-ai-aims/",hot:1,
- head:"영국 버넘 총리, 마이애미 G20서 ‘AI 인간 통제’ 글로벌 안전 기준 제안 추진",
- sum:"앤디 버넘 영국 총리가 마이애미 G20 정상회의에서 영국 AI안전연구소(AISI)의 프런티어 AI 안전 기준 초안을 제시하며 인간 통제 원칙 합의를 추진합니다. 차기 G20 의장국 수임을 앞두고 규제에 신중한 트럼프 미국 행정부와 중국을 설득하는 시험대에 올랐습니다."},
-{id:"iran_air_defences_us_blockade_oil_dec13",cat:"conflict",place:"테헤란 · 이란",lat:35.6892,lng:51.3890,time:"12/13 09:00",src:"Al Jazeera · 미 재무부",url:"https://www.aljazeera.com/news/liveblog/2026/12/13/iran-war-live-tehran-says-air-defences-rebuilt-israel-kills-9-in-gaza",hot:1,
- head:"이란 “방공망 전면 복구” 주장…미 재무부 “항구 봉쇄로 대중 원유 수출 사실상 차단”",
- sum:"이란 군 고위 지휘관이 미국·이스라엘 공습으로 파괴됐던 방공망을 모두 교체·복구했다고 주장했습니다. 반면 스콧 베선트 미 재무장관은 미군의 이란 항구 봉쇄로 중국행 원유 수출이 사실상 차단됐다고 밝혔고, 이란 내부는 에너지난으로 학교·관공서 문을 닫고 있습니다."},
-{id:"houthis_claim_jeddah_saudi_pipeline_dec13",cat:"conflict",place:"제다 · 사우디아라비아",lat:21.5433,lng:39.1728,time:"12/13 05:53",src:"Reuters · The Star",url:"https://www.thestar.com.my/news/world/2026/12/13/yemen039s-houthis-claim-attacks-on-jeddah-port-saudi-oil-pipeline",hot:1,
- head:"예멘 후티 반군 “사우디 제다 항구·동서 송유관 펌프장 5곳 공격” 주장",
- sum:"예멘 후티 반군 군 대변인이 사우디 제다 항구와 동서(East-West) 송유관 펌프장 등을 겨냥해 5차례 공격 작전을 수행했다고 발표했습니다. 호르무즈 해협을 우회해 홍해로 원유를 나르는 핵심 수송로가 표적으로 지목되면서 중동 에너지 안보 긴장이 다시 높아졌습니다."}
+ sum:"바르트 데 베버르 벨기에 총리가 5당 연정의 내년 예산안 합의 실패로 국왕에게 사직서를 제출하고 과도정부가 꾸려졌습니다. 금리 상승과 물가 부담으로 재정 감축 규모가 130억 달러까지 불어난 가운데, 유럽연합(EU) 내 재정 위기가 프랑스에 이어 벨기에로 번지는 양상입니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
