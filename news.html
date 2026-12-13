@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-13 09:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-13 12:20 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"canada_india_trade_defense_reset_dec13",cat:"econ",place:"오타와 · 캐나다",lat:45.4215,lng:-75.6972,time:"12/13 12:01",src:"The Japan Times",url:"https://www.japantimes.co.jp/news/2026/12/13/world/politics/carney-modi-trade-defense-canada-india/",hot:1,
+ head:"캐나다·인도, 상품 교역 95% 관세 철폐·국방 협력 합의…외교 갈등 딛고 관계 정상화",
+ sum:"마크 카니 캐나다 총리와 나렌드라 모디 인도 총리가 오타와 정상회담에서 교역 품목 95% 이상의 관세를 철폐·감축하는 경제동반자협정(CEPA) 큰 틀과 국방·핵심광물 협력에 합의했습니다. 수년간 이어진 외교 갈등을 끝내고 내년 공식 서명을 추진합니다."},
+{id:"trump_putin_zoom_g20_lee_bilateral_dec13",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/13 11:05",src:"연합뉴스 · AFP",url:"https://www.yna.co.kr/view/AKR20261213021100009?section=international%2Fall",hot:1,
+ head:"트럼프 “푸틴, 마이애미 G20 화상 참석”…이재명 대통령과도 양자 회담 예고",
+ sum:"도널드 트럼프 미국 대통령이 마이애미 G20 정상회의에 불참을 통보했던 블라디미르 푸틴 러시아 대통령이 줌(Zoom) 화상으로 참석할 것이라고 밝혔습니다. 트럼프 대통령은 또 이번 G20 계기에 이재명 대통령과 만나겠다며 양국 간 좋은 관계를 강조했습니다."},
+{id:"albanese_g20_ai_hacking_ceos_dec13",cat:"tech",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/13 10:20",src:"ABC News",url:"https://www.abc.net.au/news/2026-12-13/pm-demands-ai-companies-help-solve-hacking-wave-ahead-of-g20/107493938",hot:1,
+ head:"호주 앨버니지 총리, G20서 오픈AI·앤트로픽·구글 CEO 만나 ‘AI 해킹 대응’ 촉구",
+ sum:"마이애미 G20 정상회의에 도착한 앤서니 앨버니지 호주 총리가 다리오 아모데이, 샘 올트먼, 순다르 피차이 CEO와의 회동을 앞두고 AI 기업들이 글로벌 해킹 파동의 가속제가 아닌 해결책이 되어야 하며 인간 통제 원칙을 지켜야 한다고 촉구했습니다."},
 {id:"belgium_pm_resigns_budget_crisis_dec13",cat:"econ",place:"브뤼셀 · 벨기에",lat:50.8503,lng:4.3517,time:"12/13 08:40",src:"Reuters · DAWN",url:"https://www.dawn.com/news/2050899",hot:1,
  head:"벨기에 데 베버르 총리, 예산 협상 결렬로 내각 총사퇴…유럽 재정 위기 확산",
  sum:"바르트 데 베버르 벨기에 총리가 5당 연정의 내년 예산안 합의 실패로 국왕에게 사직서를 제출하고 과도정부가 꾸려졌습니다. 금리 상승과 물가 부담으로 재정 감축 규모가 130억 달러까지 불어난 가운데, 유럽연합(EU) 내 재정 위기가 프랑스에 이어 벨기에로 번지는 양상입니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"가디 아이젠코트 이스라엘 새 총리 취임 하루도 지나지 않아 가자지구 전역에 이스라엘군 드론·미사일 공습이 이어지며 6세 여아 등 최소 10명이 숨졌습니다. 아이젠코트 총리는 전임 네타냐후와 다른 접근을 약속하면서도 하마스 역량 파괴를 위한 공습은 지속하겠다고 밝혔습니다."},
 {id:"trump_xi_miami_g20_dinner_dec13",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/13 00:06",src:"Reuters · DAWN",url:"https://www.dawn.com/news/2050780/trump-to-host-xi-for-dinner-at-end-of-g20-summit",hot:1,
  head:"트럼프, G20 정상회의 폐막 직후 시진핑 주석과 단독 만찬…무역휴전·희토류 논의",
- sum:"트럼프 대통령이 마이애미 G20 정상회의 폐막일인 화요일 밤 도럴 리조트에서 시진핑 중국 국가주석과 단독 만찬을 갖습니다. 내년 1월 10일 만료되는 미중 무역휴전 연장 여부와 함께 반도체·AI 공급망의 핵심인 중국산 희토류 문제가 의제에 오를 전망입니다."},
-{id:"china_summons_gm_us_auto_ban_dec12",cat:"econ",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/12 23:14",src:"뉴시스 · 글로벌타임스",url:"https://www.newsis.com/view/NISX20261212_0003906521",hot:1,
- head:"中 상무부, 美 ‘중국산 車 금지법’ 통과에 GM 등 미국 자동차 업체 소환·경고",
- sum:"미 하원이 중국산 자동차의 미국 내 수입·판매·생산을 최소 2042년까지 금지하는 법안을 통과시키자 중국 상무부가 GM 등 미국 완성차 업체를 불러 우려를 표명했습니다. 중국 측은 미중 공급망 안정을 저해하는 행동을 자제하라며 필요 시 단호히 대응하겠다고 경고했습니다."},
-{id:"uk_mi6_chief_doha_ai_unpeace_dec12",cat:"tech",place:"도하 · 카타르",lat:25.2854,lng:51.5310,time:"12/12 21:54",src:"AFP · Yahoo",url:"https://sg.news.yahoo.com/uk-spy-chief-describes-era-195040055.html",hot:1,
- head:"영국 MI6 수장, 도하 포럼서 “AI가 갈등 가속하는 ‘비평화(unpeace)’ 시대” 경고",
- sum:"블레이즈 메트레웰리 영국 MI6 국장이 카타르 도하 포럼 이례적 공개 연설에서 AI가 분쟁과 인지전을 가속해 전례 없는 위험이 닥치고 있다고 경고했습니다. 이어 이란의 호르무즈 인질화와 러시아의 유럽 사보타주를 비판하는 한편 중국과는 AI 위기 핫라인 구축이 필요하다고 강조했습니다."},
-{id:"us_iran_humanitarian_aid_rejected_dec12",cat:"diplo",place:"테헤란 · 이란",lat:35.6892,lng:51.3890,time:"12/12 19:32",src:"YTN · Axios",url:"https://www.ytn.co.kr/_ln/0104_202612121932205391",hot:1,
- head:"美, 이란에 최대 3억 달러 의약품·휘발유 인도적 지원 제안…이란 “모욕적” 거부",
- sum:"트럼프 행정부가 독감 대유행과 해상 봉쇄로 의약품 가격이 500%까지 폭등한 이란에 호르무즈 72시간 공격 중단을 조건으로 UAE 경유 2~3억 달러 규모 인도적 지원을 제안했습니다. 그러나 이란 혁명수비대는 자체 생산이 가능하다며 제안을 ‘모욕’으로 일축했습니다."}
+ sum:"트럼프 대통령이 마이애미 G20 정상회의 폐막일인 화요일 밤 도럴 리조트에서 시진핑 중국 국가주석과 단독 만찬을 갖습니다. 내년 1월 10일 만료되는 미중 무역휴전 연장 여부와 함께 반도체·AI 공급망의 핵심인 중국산 희토류 문제가 의제에 오를 전망입니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
