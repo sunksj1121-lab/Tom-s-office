@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-13 12:20 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-13 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"miami_g20_trump_route_imf_excluded_dec13",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/13 14:42",src:"아주경제 · SCMP",url:"https://www.ajunews.com/view/20261213142046236",hot:1,
+ head:"마이애미 G20 내일 개막…트럼프, 남아공·IMF 배제하고 남캅카스 ‘트럼프 루트’ 서명 추진",
+ sum:"14~15일 미국 마이애미 트럼프 도럴 리조트에서 열리는 G20 정상회의에서 미국이 남아프리카공화국과 IMF·세계은행 총재를 초청에서 배제하면서 공동선언문 채택이 불투명해졌습니다. 트럼프 대통령은 회의 기간 아르메니아·아제르바이잔·중앙아시아 정상들과 ‘트럼프 루트’ 교통 회랑 서명식을 진행합니다."},
+{id:"ukraine_russia_dnipro_bridges_nuclear_fuel_dec13",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/13 14:00",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-trump-putin-zelensky-uk-military-news-b3100840.html",hot:1,
+ head:"우크라 “러시아, 키이우 드니프로강 교량 전면 타격 임박”…캐나다와 핵연료 자체 개발 착수",
+ sum:"우크라이나 총리실 고문은 러시아가 수도 키이우를 동서로 가르는 드니프로강 교량을 모두 파괴해 수도를 양단하려는 전면 공세를 임박해 개시할 것으로 내다봤습니다. 한편 우크라이나는 에너지 자립을 위해 캐나다 카메코와 협력해 자체 원전 연료 개발에 착수합니다."},
+{id:"saudi_mbs_cancels_g20_houthi_attacks_dec13",cat:"conflict",place:"리야드 · 사우디아라비아",lat:24.7136,lng:46.6753,time:"12/13 12:54",src:"AFP",url:"https://www.afp.com/en/trumps-g20-feature-putin-zoom-dinner-xi",hot:1,
+ head:"사우디 빈 살만 왕세자, 후티 반군 연일 공격에 마이애미 G20 정상회의 불참 결정",
+ sum:"G20 회원국인 사우디아라비아의 무함마드 빈 살만 왕세자가 이란 지원을 받는 후티 반군의 잇따른 본토·항구 공격에 대응하기 위해 미국 마이애미 G20 정상회의 방문 계획을 전격 취소했습니다. 이란 전쟁 여파가 G20 정상회의 외교 지형에도 그림자를 드리우고 있습니다."},
 {id:"canada_india_trade_defense_reset_dec13",cat:"econ",place:"오타와 · 캐나다",lat:45.4215,lng:-75.6972,time:"12/13 12:01",src:"The Japan Times",url:"https://www.japantimes.co.jp/news/2026/12/13/world/politics/carney-modi-trade-defense-canada-india/",hot:1,
  head:"캐나다·인도, 상품 교역 95% 관세 철폐·국방 협력 합의…외교 갈등 딛고 관계 정상화",
  sum:"마크 카니 캐나다 총리와 나렌드라 모디 인도 총리가 오타와 정상회담에서 교역 품목 95% 이상의 관세를 철폐·감축하는 경제동반자협정(CEPA) 큰 틀과 국방·핵심광물 협력에 합의했습니다. 수년간 이어진 외교 갈등을 끝내고 내년 공식 서명을 추진합니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"미 백악관은 트럼프 대통령이 내주 마이애미 G20 정상회의 기간 베트남 또 럼 주석과 무역협정에 서명하고, 인도와도 무역합의를 사실상 타결할 가능성이 크다고 밝혔습니다. 또한 아르메니아·아제르바이잔·중앙아시아 정상들과 평화·무역 회랑 선언에도 서명할 예정입니다."},
 {id:"nk_threatens_japan_missile_sites_dec13",cat:"conflict",place:"평양 · 북한",lat:39.0392,lng:125.7625,time:"12/13 02:12",src:"Nikkei Asia · KCNA",url:"https://asia.nikkei.com/spotlight/north-korea-tensions/north-korea-threatens-to-target-japan-s-new-missile-sites",hot:1,
  head:"북한, 일본 홋카이도 극초음속 미사일 배치에 “주요 표적 지정” 위협",
- sum:"북한 노동당 중앙군사위원회 김정식 위원이 일본 자위대의 홋카이도 25식 고속활공탄 배치에 대해 “신군국주의 선제공격 움직임”이라며 배치 지역을 주요 표적으로 삼을 수밖에 없다고 경고했습니다. 북한은 이달 당 중요 회의에서 대응 조치를 채택하겠다고 밝혔습니다."},
-{id:"white_house_no_trump_golf_g20_dec13",cat:"diplo",place:"워싱턴 · 미국",lat:38.8977,lng:-77.0365,time:"12/13 01:45",src:"한겨레 · 백악관",url:"https://news.nate.com/view/20261213n00422",hot:1,
- head:"백악관 “트럼프, G20 기간 골프 일정 없어”…한·미 정상 골프 회동 불투명",
- sum:"미 백악관이 14~15일 마이애미 G20 정상회의 기간 트럼프 대통령의 골프 일정이 잡혀 있지 않다고 밝혀 한·미 정상 골프 회동 성사가 불투명해졌습니다. 트럼프 대통령은 14일 튀르키예 정상회담 및 베트남 무역협정 서명, 15일 시진핑 주석 단독 만찬을 진행합니다."},
-{id:"israel_gaza_strikes_10_killed_eisenkot_dec13",cat:"conflict",place:"가자시티 · 팔레스타인",lat:31.5017,lng:34.4668,time:"12/13 01:00",src:"Taipei Times · AFP",url:"https://www.taipeitimes.com/News/world/archives/2026/12/13/2003869392",hot:1,
- head:"이스라엘 새 총리 취임 하루 만에 가자지구 공습…어린이 포함 최소 10명 사망",
- sum:"가디 아이젠코트 이스라엘 새 총리 취임 하루도 지나지 않아 가자지구 전역에 이스라엘군 드론·미사일 공습이 이어지며 6세 여아 등 최소 10명이 숨졌습니다. 아이젠코트 총리는 전임 네타냐후와 다른 접근을 약속하면서도 하마스 역량 파괴를 위한 공습은 지속하겠다고 밝혔습니다."},
-{id:"trump_xi_miami_g20_dinner_dec13",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/13 00:06",src:"Reuters · DAWN",url:"https://www.dawn.com/news/2050780/trump-to-host-xi-for-dinner-at-end-of-g20-summit",hot:1,
- head:"트럼프, G20 정상회의 폐막 직후 시진핑 주석과 단독 만찬…무역휴전·희토류 논의",
- sum:"트럼프 대통령이 마이애미 G20 정상회의 폐막일인 화요일 밤 도럴 리조트에서 시진핑 중국 국가주석과 단독 만찬을 갖습니다. 내년 1월 10일 만료되는 미중 무역휴전 연장 여부와 함께 반도체·AI 공급망의 핵심인 중국산 희토류 문제가 의제에 오를 전망입니다."}
+ sum:"북한 노동당 중앙군사위원회 김정식 위원이 일본 자위대의 홋카이도 25식 고속활공탄 배치에 대해 “신군국주의 선제공격 움직임”이라며 배치 지역을 주요 표적으로 삼을 수밖에 없다고 경고했습니다. 북한은 이달 당 중요 회의에서 대응 조치를 채택하겠다고 밝혔습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
