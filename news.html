@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-13 21:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-14 00:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"zelensky_invites_trump_kyiv_holiday_truce_dec13",cat:"diplo",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/13 23:47",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-zelensky-putin-trump-news-b3101606.html",hot:1,
+ head:"젤렌스키, 트럼프에 첫 키이우 방문 초청…신년·성탄 휴전 지지 표명",
+ sum:"볼로디미르 젤렌스키 우크라이나 대통령이 도널드 트럼프 미국 대통령에게 취임 후 첫 우크라이나 방문을 공식 초청했습니다. 젤렌스키 대통령은 연말연시·성탄 휴전 제안을 지지하면서도, 러시아가 간밤 6개 지역 인프라를 공습한 점을 들며 방공 미사일 지원을 촉구했습니다."},
+{id:"israel_gaza_strikes_5_hamas_commanders_truce_dec13",cat:"conflict",place:"가자지구 · 팔레스타인",lat:31.5017,lng:34.4668,time:"12/13 22:31",src:"Sky News Arabia",url:"https://www.skynewsarabia.com/live-story/1659732/64647-%D9%87%D8%AF%D9%86%D8%A9-%D8%BA%D8%B2%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%83-%D9%8A%D9%82%D8%AA%D8%B1%D8%A8-%D8%B4%D8%A8%D8%AD-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%AC%D8%AF%D9%8A%D8%AF",hot:1,
+ head:"이스라엘, 가자 남북부 집중 공습…“하마스 지휘관 5명 사살” 휴전 위기 고조",
+ sum:"이스라엘군이 가자지구 북부에서 남부까지 집중 공습을 재개해 하마스 군수·보급 고위 인사를 포함한 지휘관 5명을 사살했다고 발표했습니다. 공습 강도가 높아지면서 가까스로 유지되던 가자 휴전 합의가 다시 붕괴 위기에 놓였습니다."},
+{id:"trump_lee_meeting_xi_dinner_miami_g20_dec13",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/13 22:34",src:"YTN · 서울신문",url:"https://www.ytn.co.kr/_ln/0104_202612132234348995",hot:1,
+ head:"트럼프 “이재명 대통령 만날 것”·15일 시진핑과 별도 만찬…G20 외교전 개막",
+ sum:"도널드 트럼프 미국 대통령이 마이애미 G20 정상회의를 계기로 이재명 대통령과 만나겠다고 밝혔고, 15일 폐막 후에는 시진핑 주석과 별도 만찬을 갖습니다. 백악관은 중대 발표는 없을 것이라면서도 무역휴전 연장과 한반도·공급망 논의 가능성을 열어 뒀습니다."},
 {id:"kremlin_putin_zoom_g20_cuba_warning_dec13",cat:"diplo",place:"모스크바 · 러시아",lat:55.7558,lng:37.6173,time:"12/13 20:58",src:"연합뉴스 · 크렘린궁",url:"https://www.yna.co.kr/view/AKR20261213021952009",hot:1,
  head:"크렘린궁 “푸틴, 트럼프 제안으로 G20 화상 참석”…트럼프 “쿠바 곧 무슨 일 발생” 경고",
  sum:"크렘린궁은 푸틴 대통령이 트럼프 대통령의 통화 제안에 따라 마이애미 G20 정상회의에 줌(Zoom)으로 화상 참석한다고 공식 확인했습니다. 한편 젤렌스키 우크라이나 대통령은 초청 배제에 반발했고, 트럼프 대통령은 경제 봉쇄 속 쿠바 정권 위기를 거론하며 가까운 시일 내 조치를 예고했습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"G20 회원국인 사우디아라비아의 무함마드 빈 살만 왕세자가 이란 지원을 받는 후티 반군의 잇따른 본토·항구 공격에 대응하기 위해 미국 마이애미 G20 정상회의 방문 계획을 전격 취소했습니다. 이란 전쟁 여파가 G20 정상회의 외교 지형에도 그림자를 드리우고 있습니다."},
 {id:"canada_india_trade_defense_reset_dec13",cat:"econ",place:"오타와 · 캐나다",lat:45.4215,lng:-75.6972,time:"12/13 12:01",src:"The Japan Times",url:"https://www.japantimes.co.jp/news/2026/12/13/world/politics/carney-modi-trade-defense-canada-india/",hot:1,
  head:"캐나다·인도, 상품 교역 95% 관세 철폐·국방 협력 합의…외교 갈등 딛고 관계 정상화",
- sum:"마크 카니 캐나다 총리와 나렌드라 모디 인도 총리가 오타와 정상회담에서 교역 품목 95% 이상의 관세를 철폐·감축하는 경제동반자협정(CEPA) 큰 틀과 국방·핵심광물 협력에 합의했습니다. 수년간 이어진 외교 갈등을 끝내고 내년 공식 서명을 추진합니다."},
-{id:"trump_putin_zoom_g20_lee_bilateral_dec13",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/13 11:05",src:"연합뉴스 · AFP",url:"https://www.yna.co.kr/view/AKR20261213021100009?section=international%2Fall",hot:1,
- head:"트럼프 “푸틴, 마이애미 G20 화상 참석”…이재명 대통령과도 양자 회담 예고",
- sum:"도널드 트럼프 미국 대통령이 마이애미 G20 정상회의에 불참을 통보했던 블라디미르 푸틴 러시아 대통령이 줌(Zoom) 화상으로 참석할 것이라고 밝혔습니다. 트럼프 대통령은 또 이번 G20 계기에 이재명 대통령과 만나겠다며 양국 간 좋은 관계를 강조했습니다."},
-{id:"albanese_g20_ai_hacking_ceos_dec13",cat:"tech",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/13 10:20",src:"ABC News",url:"https://www.abc.net.au/news/2026-12-13/pm-demands-ai-companies-help-solve-hacking-wave-ahead-of-g20/107493938",hot:1,
- head:"호주 앨버니지 총리, G20서 오픈AI·앤트로픽·구글 CEO 만나 ‘AI 해킹 대응’ 촉구",
- sum:"마이애미 G20 정상회의에 도착한 앤서니 앨버니지 호주 총리가 다리오 아모데이, 샘 올트먼, 순다르 피차이 CEO와의 회동을 앞두고 AI 기업들이 글로벌 해킹 파동의 가속제가 아닌 해결책이 되어야 하며 인간 통제 원칙을 지켜야 한다고 촉구했습니다."},
-{id:"belgium_pm_resigns_budget_crisis_dec13",cat:"econ",place:"브뤼셀 · 벨기에",lat:50.8503,lng:4.3517,time:"12/13 08:40",src:"Reuters · DAWN",url:"https://www.dawn.com/news/2050899",hot:1,
- head:"벨기에 데 베버르 총리, 예산 협상 결렬로 내각 총사퇴…유럽 재정 위기 확산",
- sum:"바르트 데 베버르 벨기에 총리가 5당 연정의 내년 예산안 합의 실패로 국왕에게 사직서를 제출하고 과도정부가 꾸려졌습니다. 금리 상승과 물가 부담으로 재정 감축 규모가 130억 달러까지 불어난 가운데, 유럽연합(EU) 내 재정 위기가 프랑스에 이어 벨기에로 번지는 양상입니다."}
+ sum:"마크 카니 캐나다 총리와 나렌드라 모디 인도 총리가 오타와 정상회담에서 교역 품목 95% 이상의 관세를 철폐·감축하는 경제동반자협정(CEPA) 큰 틀과 국방·핵심광물 협력에 합의했습니다. 수년간 이어진 외교 갈등을 끝내고 내년 공식 서명을 추진합니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
