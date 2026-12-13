@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-14 00:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-14 03:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"xi_arrives_miami_g20_trump_welcome_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/14 03:02",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261214001851071?section=international%2Fchina",hot:1,
+ head:"시진핑, G20 참석차 美 마이애미 도착…트럼프 “모시게 돼 영광”",
+ sum:"시진핑 중국 국가주석이 주요 20개국(G20) 정상회의 참석과 트럼프 대통령과의 15일 마러라고 만찬을 위해 마이애미에 도착했습니다. 트럼프 대통령은 전용기 착륙 영상을 공유하며 환영했고, 내년 1월 만료되는 미·중 무역휴전 연장 여부가 주목됩니다."},
+{id:"putin_sarmat_operational_g20_zoom_dec14",cat:"conflict",place:"모스크바 · 러시아",lat:55.7558,lng:37.6173,time:"12/14 02:00",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-trump-putin-zelensky-uk-military-news-b3100840.html",hot:1,
+ head:"푸틴 “최강 사르마트 핵미사일 실전 배치 완료”…G20 줌(Zoom) 참석 예고",
+ sum:"블라디미르 푸틴 러시아 대통령이 남·북극을 모두 경유해 미사일 방어망을 돌파할 수 있는 차세대 대륙간탄도미사일(ICBM) 사르마트(사탄 II)가 실전 배치됐다고 주장했습니다. 푸틴 대통령은 마이애미 G20에 화상으로 참석할 예정입니다."},
+{id:"israel_eisenkot_oct7_inquiry_netanyahu_protests_dec14",cat:"diplo",place:"예루살렘 · 이스라엘",lat:31.7683,lng:35.2137,time:"12/14 00:57",src:"Al Jazeera · Reuters",url:"https://www.journalofoccurrences.com/world-brief-december-13-2026/",hot:1,
+ head:"아이젠코트 총리, 10·7 테러 국가조사위 승인 추진…네타냐후 지지층 고속도로 점거",
+ sum:"이스라엘 가디 아이젠코트 신임 총리가 월요일 각의에서 10·7 테러에 대한 독립 국가조사위원회 설치를 승인하겠다고 밝혔습니다. 이에 반발한 베냐민 네타냐후 전 총리의 호출로 수천 명의 우파 시위대가 텔아비브 고속도로를 점거하고 충돌했습니다."},
 {id:"zelensky_invites_trump_kyiv_holiday_truce_dec13",cat:"diplo",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/13 23:47",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-zelensky-putin-trump-news-b3101606.html",hot:1,
  head:"젤렌스키, 트럼프에 첫 키이우 방문 초청…신년·성탄 휴전 지지 표명",
  sum:"볼로디미르 젤렌스키 우크라이나 대통령이 도널드 트럼프 미국 대통령에게 취임 후 첫 우크라이나 방문을 공식 초청했습니다. 젤렌스키 대통령은 연말연시·성탄 휴전 제안을 지지하면서도, 러시아가 간밤 6개 지역 인프라를 공습한 점을 들며 방공 미사일 지원을 촉구했습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"이란 이슬람혁명수비대(IRGC)가 부셰르 남부 영공에 진입한 미군 MQ-9 무인기를 격추했다고 주장했습니다. 또 호르무즈 해협 남쪽에서는 원유 200만 배럴을 실은 초대형 유조선이 기뢰에 맞아 화재가 발생했으며, 예멘 아덴에서는 후티 반군 공격으로 사상자가 나왔습니다."},
 {id:"miami_g20_trump_route_imf_excluded_dec13",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/13 14:42",src:"아주경제 · SCMP",url:"https://www.ajunews.com/view/20261213142046236",hot:1,
  head:"마이애미 G20 내일 개막…트럼프, 남아공·IMF 배제하고 남캅카스 ‘트럼프 루트’ 서명 추진",
- sum:"14~15일 미국 마이애미 트럼프 도럴 리조트에서 열리는 G20 정상회의에서 미국이 남아프리카공화국과 IMF·세계은행 총재를 초청에서 배제하면서 공동선언문 채택이 불투명해졌습니다. 트럼프 대통령은 회의 기간 아르메니아·아제르바이잔·중앙아시아 정상들과 ‘트럼프 루트’ 교통 회랑 서명식을 진행합니다."},
-{id:"ukraine_russia_dnipro_bridges_nuclear_fuel_dec13",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/13 14:00",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-trump-putin-zelensky-uk-military-news-b3100840.html",hot:1,
- head:"우크라 “러시아, 키이우 드니프로강 교량 전면 타격 임박”…캐나다와 핵연료 자체 개발 착수",
- sum:"우크라이나 총리실 고문은 러시아가 수도 키이우를 동서로 가르는 드니프로강 교량을 모두 파괴해 수도를 양단하려는 전면 공세를 임박해 개시할 것으로 내다봤습니다. 한편 우크라이나는 에너지 자립을 위해 캐나다 카메코와 협력해 자체 원전 연료 개발에 착수합니다."},
-{id:"saudi_mbs_cancels_g20_houthi_attacks_dec13",cat:"conflict",place:"리야드 · 사우디아라비아",lat:24.7136,lng:46.6753,time:"12/13 12:54",src:"AFP",url:"https://www.afp.com/en/trumps-g20-feature-putin-zoom-dinner-xi",hot:1,
- head:"사우디 빈 살만 왕세자, 후티 반군 연일 공격에 마이애미 G20 정상회의 불참 결정",
- sum:"G20 회원국인 사우디아라비아의 무함마드 빈 살만 왕세자가 이란 지원을 받는 후티 반군의 잇따른 본토·항구 공격에 대응하기 위해 미국 마이애미 G20 정상회의 방문 계획을 전격 취소했습니다. 이란 전쟁 여파가 G20 정상회의 외교 지형에도 그림자를 드리우고 있습니다."},
-{id:"canada_india_trade_defense_reset_dec13",cat:"econ",place:"오타와 · 캐나다",lat:45.4215,lng:-75.6972,time:"12/13 12:01",src:"The Japan Times",url:"https://www.japantimes.co.jp/news/2026/12/13/world/politics/carney-modi-trade-defense-canada-india/",hot:1,
- head:"캐나다·인도, 상품 교역 95% 관세 철폐·국방 협력 합의…외교 갈등 딛고 관계 정상화",
- sum:"마크 카니 캐나다 총리와 나렌드라 모디 인도 총리가 오타와 정상회담에서 교역 품목 95% 이상의 관세를 철폐·감축하는 경제동반자협정(CEPA) 큰 틀과 국방·핵심광물 협력에 합의했습니다. 수년간 이어진 외교 갈등을 끝내고 내년 공식 서명을 추진합니다."}
+ sum:"14~15일 미국 마이애미 트럼프 도럴 리조트에서 열리는 G20 정상회의에서 미국이 남아프리카공화국과 IMF·세계은행 총재를 초청에서 배제하면서 공동선언문 채택이 불투명해졌습니다. 트럼프 대통령은 회의 기간 아르메니아·아제르바이잔·중앙아시아 정상들과 ‘트럼프 루트’ 교통 회랑 서명식을 진행합니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
