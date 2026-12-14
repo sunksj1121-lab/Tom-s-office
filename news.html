@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-14 21:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-15 06:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"trump_announces_christmas_ceasefire_g20_dec15",cat:"conflict",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/15 04:32",src:"ABC News · VOA",url:"https://abcnews.com/Politics/trump-host-global-leaders-including-xi-jinping-g20/story?id=138827178",hot:true,
+ head:"트럼프, G20서 러·우크라 ‘12월 24~26일 성탄절 전면 휴전’ 추가 합의 발표",
+ sum:"도널드 트럼프 미국 대통령이 마이애미 G20 정상회의 개회사에서 러시아와 우크라이나가 12월 24~26일 성탄절 전면 휴전에 추가 합의했다고 밝혔습니다. 젤렌스키 대통령도 전선과 드론·미사일 공격 중단을 확인하며 평화 논의 계기로 삼겠다고 답했습니다."},
+{id:"trump_xi_oil_refining_tariff_clash_g20_dec15",cat:"econ",place:"마이애미 · 미국",lat:25.8131,lng:-80.3356,time:"12/15 04:16",src:"연합뉴스 · 중앙일보",url:"https://www.yna.co.kr/view/AKR20261215003551071",hot:true,
+ head:"트럼프 “美 원유 中서 정제 합의 희망·연준 비판” vs 시진핑 “보호주의 반대”",
+ sum:"트럼프 대통령이 G20 개회사에서 관세 성과를 내세우며 미국산 원유를 중국에서 정제하는 에너지 협력을 제안하고 연준의 금리 인상을 비판했습니다. 뒤이어 연설한 시진핑 주석은 보호무역주의가 경쟁력을 해친다며 무역 흐름 제한 반대로 맞받았습니다."},
+{id:"iran_rezaei_warns_us_talks_eu_sanctions_dec15",cat:"conflict",place:"테헤란 · 이란",lat:35.6892,lng:51.3890,time:"12/15 03:49",src:"Iran International",url:"https://www.iranintl.com/en/liveblog/202612126297",hot:true,
+ head:"이란 안보회의 “대미 협상 낙관 안 해…전쟁 땐 미·유럽 경제 파탄” 경고",
+ sum:"모센 레자이 이란 최고국가안보회의 사무총장이 미국과의 협상을 낙관하지 않으며 전쟁이 확대되면 미국·유럽에 심각한 경제 위기가 닥칠 것이라고 경고했습니다. 같은 날 유럽연합(EU)은 유럽 인프라 사이버 공격을 이유로 이란 혁명수비대 간부 3명 등을 제재했습니다."},
 {id:"miami_g20_putin_zoom_burnham_clash_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/14 18:30",src:"한국일보 · FT",url:"https://www.hankookilbo.com/news/article/A2026121409480003755",hot:true,
  head:"G20 개막 속 “푸틴 화상 연설 vs 영국 버넘 총리 직접 규탄” 강대강 충돌 예고",
  sum:"마이애미 도럴 리조트에서 개막한 G20 정상회의에서 화상으로 참석하는 푸틴 러시아 대통령에 맞서, 영국 앤디 버넘 총리가 회의장에 남아 불법 침공을 정면 규탄하겠다고 밝혔습니다. 젤렌스키 대통령은 초청받지 못해 유럽 동맹국들이 입장을 대변합니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"17년 만에 미국에서 열리는 G20 정상회의가 14일(현지시간) 마이애미 트럼프 내셔널 도럴 리조트에서 막을 올립니다. 백악관은 논의를 경제·무역으로 좁히고 기후·사회 의제는 배제할 방침이며, 15일 트럼프-시진핑 만찬에서는 엔비디아 AI 칩 수출 논란과 무역휴전 연장이 핵심 변수로 꼽힙니다."},
 {id:"xi_meets_eu_costa_vdl_miami_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8131,lng:-80.3356,time:"12/14 08:55",src:"SRN News · Reuters",url:"https://srnnews.com/chinas-xi-meets-eus-costa-and-von-der-leyen-in-miami/",hot:true,
  head:"시진핑, G20 직전 EU 정상들과 전격 회동…대유럽 관계 관리",
- sum:"시진핑 중국 국가주석이 마이애미 G20 정상회의 개막 직전 코스타 EU 상임의장·폰데어라이엔 집행위원장과 회동했습니다. 미·중 갈등과 무역휴전 연장 협상을 앞두고 유럽과의 디커플링을 차단하려는 외교 행보입니다."},
-{id:"trump_meets_lavrov_first_miami_g20_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.7617,lng:-80.1918,time:"12/14 08:49",src:"The Jerusalem Post",url:"https://www.jpost.com/international/article-918080",hot:true,
- head:"트럼프, 마이애미 도착 직후 라브로프 러시아 외무와 첫 회담 예고",
- sum:"트럼프 대통령이 마이애미 도착 직후 G20 러시아 대표단장인 라브로프 외무장관과 첫 회담을 진행한다고 밝혔습니다. 푸틴 대통령의 화상 참석과 연휴 휴전·대규모 포로 교환 합의를 바탕으로 종전 협상을 압박하고 있습니다."},
-{id:"vietnam_zero_tariff_us_goods_g20_dec14",cat:"econ",place:"하노이 · 베트남",lat:21.0285,lng:105.8542,time:"12/14 06:05",src:"GMA News · Reuters",url:"https://www.gmanetwork.com/news/money/economy/1012540/vietnam-to-cut-tariffs-on-us-industrial-goods-to-zero-us-trade-chief-says/story/",hot:false,
- head:"베트남, G20 미·베트남 무역합의서 미국산 공산품 전면 무관세",
- sum:"그리어 USTR 대표는 베트남이 G20 정상회의 기간 서명할 무역합의에서 미국산 모든 공산품 관세를 0%로 낮추고 농산물 관세도 대부분 철폐하기로 했다고 밝혔습니다. 항공 등 기업 간 추가 계약 발표도 예고됐습니다."},
-{id:"uk_burnham_g20_putin_ai_2027_dec14",cat:"diplo",place:"런던 · 영국",lat:51.5074,lng:-0.1278,time:"12/14 05:53",src:"CBS · The Independent",url:"https://www.cbsnews.com/news/trump-g20-summit-doral-xi-jinping-vladimir-putin/",hot:1,
- head:"영국 버넘 총리 “푸틴 G20 화상 참석 시 직접 규탄”…2027년 G20 핵심 의제는 AI",
- sum:"앤디 버넘 영국 총리가 마이애미 G20 정상회의에서 푸틴 대통령이 화상으로 참석하면 회의장에 남아 불법 침공을 직접 규탄하고 즉각 휴전을 촉구하겠다고 밝혔습니다. 영국은 이번 회의 후 차기 G20 의장국을 넘겨받아 2027년 맨체스터 회의 핵심 의제로 AI를 내세울 계획입니다."}
+ sum:"시진핑 중국 국가주석이 마이애미 G20 정상회의 개막 직전 코스타 EU 상임의장·폰데어라이엔 집행위원장과 회동했습니다. 미·중 갈등과 무역휴전 연장 협상을 앞두고 유럽과의 디커플링을 차단하려는 외교 행보입니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
