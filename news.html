@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-14 09:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-14 12:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"trump_saudi_khalid_abraham_accords_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8131,lng:-80.3356,time:"12/14 12:03",src:"AP News",url:"https://apnews.com/article/trump-saudi-arabia-houthis-abraham-accords-g20-7f1523cf68d6c746cd9815d9b2ac705c",hot:true,
+ head:"트럼프, 사우디 국방장관 회동서 아브라함 협정 참여 거듭 촉구",
+ sum:"트럼프 대통령이 G20 개막 직전 마이애미 도럴 리조트에서 칼리드 빈살만 사우디 국방장관을 만나 이스라엘과의 관계 정상화(아브라함 협정) 참여를 거듭 촉구했습니다. 다만 이전과 달리 미·사우디 원전 협정 진전과 연계하겠다는 경고는 빼며 유화적 태도를 보였습니다."},
+{id:"zelensky_warns_g20_putin_power_grid_dec14",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/14 11:38",src:"The Guardian",url:"https://www.theguardian.com/world/2026/dec/14/ukraine-war-briefing-zelenskyy-warns-g20-leaders-against-welcoming-putin-back-into-the-fold",hot:true,
+ head:"젤렌스키 “혹한기 전력망 공습 와중에 푸틴 국제무대 복귀 말라” 경고",
+ sum:"젤렌스키 우크라이나 대통령이 G20 정상회의 개막을 앞두고, 러시아가 혹한기 우크라이나 전력망을 타격하며 대정전을 노리는 와중에 세계 정상들이 푸틴을 국제 무대에 다시 받아들여서는 안 된다고 경고했습니다. 우크라이나는 이번 G20에 초청받지 못했습니다."},
+{id:"miami_g20_opens_doral_nvidia_trade_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/14 11:30",src:"뉴시스 · AFP",url:"https://www.newsis.com/view/NISX20261214_0003907417",hot:true,
+ head:"마이애미 G20 오늘 개막…트럼프 사유지 개최 논란 속 엔비디아·무역 변수",
+ sum:"17년 만에 미국에서 열리는 G20 정상회의가 14일(현지시간) 마이애미 트럼프 내셔널 도럴 리조트에서 막을 올립니다. 백악관은 논의를 경제·무역으로 좁히고 기후·사회 의제는 배제할 방침이며, 15일 트럼프-시진핑 만찬에서는 엔비디아 AI 칩 수출 논란과 무역휴전 연장이 핵심 변수로 꼽힙니다."},
 {id:"xi_meets_eu_costa_vdl_miami_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8131,lng:-80.3356,time:"12/14 08:55",src:"SRN News · Reuters",url:"https://srnnews.com/chinas-xi-meets-eus-costa-and-von-der-leyen-in-miami/",hot:true,
  head:"시진핑, G20 직전 EU 정상들과 전격 회동…대유럽 관계 관리",
  sum:"시진핑 중국 국가주석이 마이애미 G20 정상회의 개막 직전 코스타 EU 상임의장·폰데어라이엔 집행위원장과 회동했습니다. 미·중 갈등과 무역휴전 연장 협상을 앞두고 유럽과의 디커플링을 차단하려는 외교 행보입니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"이스라엘 가디 아이젠코트 신임 총리가 월요일 각의에서 10·7 테러에 대한 독립 국가조사위원회 설치를 승인하겠다고 밝혔습니다. 이에 반발한 베냐민 네타냐후 전 총리의 호출로 수천 명의 우파 시위대가 텔아비브 고속도로를 점거하고 충돌했습니다."},
 {id:"zelensky_invites_trump_kyiv_holiday_truce_dec13",cat:"diplo",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/13 23:47",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-zelensky-putin-trump-news-b3101606.html",hot:1,
  head:"젤렌스키, 트럼프에 첫 키이우 방문 초청…신년·성탄 휴전 지지 표명",
- sum:"볼로디미르 젤렌스키 우크라이나 대통령이 도널드 트럼프 미국 대통령에게 취임 후 첫 우크라이나 방문을 공식 초청했습니다. 젤렌스키 대통령은 연말연시·성탄 휴전 제안을 지지하면서도, 러시아가 간밤 6개 지역 인프라를 공습한 점을 들며 방공 미사일 지원을 촉구했습니다."},
-{id:"israel_gaza_strikes_5_hamas_commanders_truce_dec13",cat:"conflict",place:"가자지구 · 팔레스타인",lat:31.5017,lng:34.4668,time:"12/13 22:31",src:"Sky News Arabia",url:"https://www.skynewsarabia.com/live-story/1659732/64647-%D9%87%D8%AF%D9%86%D8%A9-%D8%BA%D8%B2%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%83-%D9%8A%D9%82%D8%AA%D8%B1%D8%A8-%D8%B4%D8%A8%D8%AD-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%AC%D8%AF%D9%8A%D8%AF",hot:1,
- head:"이스라엘, 가자 남북부 집중 공습…“하마스 지휘관 5명 사살” 휴전 위기 고조",
- sum:"이스라엘군이 가자지구 북부에서 남부까지 집중 공습을 재개해 하마스 군수·보급 고위 인사를 포함한 지휘관 5명을 사살했다고 발표했습니다. 공습 강도가 높아지면서 가까스로 유지되던 가자 휴전 합의가 다시 붕괴 위기에 놓였습니다."},
-{id:"trump_lee_meeting_xi_dinner_miami_g20_dec13",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/13 22:34",src:"YTN · 서울신문",url:"https://www.ytn.co.kr/_ln/0104_202612132234348995",hot:1,
- head:"트럼프 “이재명 대통령 만날 것”·15일 시진핑과 별도 만찬…G20 외교전 개막",
- sum:"도널드 트럼프 미국 대통령이 마이애미 G20 정상회의를 계기로 이재명 대통령과 만나겠다고 밝혔고, 15일 폐막 후에는 시진핑 주석과 별도 만찬을 갖습니다. 백악관은 중대 발표는 없을 것이라면서도 무역휴전 연장과 한반도·공급망 논의 가능성을 열어 뒀습니다."},
-{id:"kremlin_putin_zoom_g20_cuba_warning_dec13",cat:"diplo",place:"모스크바 · 러시아",lat:55.7558,lng:37.6173,time:"12/13 20:58",src:"연합뉴스 · 크렘린궁",url:"https://www.yna.co.kr/view/AKR20261213021952009",hot:1,
- head:"크렘린궁 “푸틴, 트럼프 제안으로 G20 화상 참석”…트럼프 “쿠바 곧 무슨 일 발생” 경고",
- sum:"크렘린궁은 푸틴 대통령이 트럼프 대통령의 통화 제안에 따라 마이애미 G20 정상회의에 줌(Zoom)으로 화상 참석한다고 공식 확인했습니다. 한편 젤렌스키 우크라이나 대통령은 초청 배제에 반발했고, 트럼프 대통령은 경제 봉쇄 속 쿠바 정권 위기를 거론하며 가까운 시일 내 조치를 예고했습니다."}
+ sum:"볼로디미르 젤렌스키 우크라이나 대통령이 도널드 트럼프 미국 대통령에게 취임 후 첫 우크라이나 방문을 공식 초청했습니다. 젤렌스키 대통령은 연말연시·성탄 휴전 제안을 지지하면서도, 러시아가 간밤 6개 지역 인프라를 공습한 점을 들며 방공 미사일 지원을 촉구했습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
