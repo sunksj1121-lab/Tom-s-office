@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-14 06:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-14 09:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"xi_meets_eu_costa_vdl_miami_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8131,lng:-80.3356,time:"12/14 08:55",src:"SRN News · Reuters",url:"https://srnnews.com/chinas-xi-meets-eus-costa-and-von-der-leyen-in-miami/",hot:true,
+ head:"시진핑, G20 직전 EU 정상들과 전격 회동…대유럽 관계 관리",
+ sum:"시진핑 중국 국가주석이 마이애미 G20 정상회의 개막 직전 코스타 EU 상임의장·폰데어라이엔 집행위원장과 회동했습니다. 미·중 갈등과 무역휴전 연장 협상을 앞두고 유럽과의 디커플링을 차단하려는 외교 행보입니다."},
+{id:"trump_meets_lavrov_first_miami_g20_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.7617,lng:-80.1918,time:"12/14 08:49",src:"The Jerusalem Post",url:"https://www.jpost.com/international/article-918080",hot:true,
+ head:"트럼프, 마이애미 도착 직후 라브로프 러시아 외무와 첫 회담 예고",
+ sum:"트럼프 대통령이 마이애미 도착 직후 G20 러시아 대표단장인 라브로프 외무장관과 첫 회담을 진행한다고 밝혔습니다. 푸틴 대통령의 화상 참석과 연휴 휴전·대규모 포로 교환 합의를 바탕으로 종전 협상을 압박하고 있습니다."},
+{id:"vietnam_zero_tariff_us_goods_g20_dec14",cat:"econ",place:"하노이 · 베트남",lat:21.0285,lng:105.8542,time:"12/14 06:05",src:"GMA News · Reuters",url:"https://www.gmanetwork.com/news/money/economy/1012540/vietnam-to-cut-tariffs-on-us-industrial-goods-to-zero-us-trade-chief-says/story/",hot:false,
+ head:"베트남, G20 미·베트남 무역합의서 미국산 공산품 전면 무관세",
+ sum:"그리어 USTR 대표는 베트남이 G20 정상회의 기간 서명할 무역합의에서 미국산 모든 공산품 관세를 0%로 낮추고 농산물 관세도 대부분 철폐하기로 했다고 밝혔습니다. 항공 등 기업 간 추가 계약 발표도 예고됐습니다."},
 {id:"uk_burnham_g20_putin_ai_2027_dec14",cat:"diplo",place:"런던 · 영국",lat:51.5074,lng:-0.1278,time:"12/14 05:53",src:"CBS · The Independent",url:"https://www.cbsnews.com/news/trump-g20-summit-doral-xi-jinping-vladimir-putin/",hot:1,
  head:"영국 버넘 총리 “푸틴 G20 화상 참석 시 직접 규탄”…2027년 G20 핵심 의제는 AI",
  sum:"앤디 버넘 영국 총리가 마이애미 G20 정상회의에서 푸틴 대통령이 화상으로 참석하면 회의장에 남아 불법 침공을 직접 규탄하고 즉각 휴전을 촉구하겠다고 밝혔습니다. 영국은 이번 회의 후 차기 G20 의장국을 넘겨받아 2027년 맨체스터 회의 핵심 의제로 AI를 내세울 계획입니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"도널드 트럼프 미국 대통령이 마이애미 G20 정상회의를 계기로 이재명 대통령과 만나겠다고 밝혔고, 15일 폐막 후에는 시진핑 주석과 별도 만찬을 갖습니다. 백악관은 중대 발표는 없을 것이라면서도 무역휴전 연장과 한반도·공급망 논의 가능성을 열어 뒀습니다."},
 {id:"kremlin_putin_zoom_g20_cuba_warning_dec13",cat:"diplo",place:"모스크바 · 러시아",lat:55.7558,lng:37.6173,time:"12/13 20:58",src:"연합뉴스 · 크렘린궁",url:"https://www.yna.co.kr/view/AKR20261213021952009",hot:1,
  head:"크렘린궁 “푸틴, 트럼프 제안으로 G20 화상 참석”…트럼프 “쿠바 곧 무슨 일 발생” 경고",
- sum:"크렘린궁은 푸틴 대통령이 트럼프 대통령의 통화 제안에 따라 마이애미 G20 정상회의에 줌(Zoom)으로 화상 참석한다고 공식 확인했습니다. 한편 젤렌스키 우크라이나 대통령은 초청 배제에 반발했고, 트럼프 대통령은 경제 봉쇄 속 쿠바 정권 위기를 거론하며 가까운 시일 내 조치를 예고했습니다."},
-{id:"us_nvidia_sea_brazil_ai_chip_curbs_dec13",cat:"tech",place:"워싱턴 · 미국",lat:38.9072,lng:-77.0369,time:"12/13 20:54",src:"헤럴드경제 · 로이터",url:"https://biz.heraldcorp.com/article/10967976",hot:1,
- head:"백악관, 엔비디아 스캔들 여파 동남아 4국·브라질 첨단 AI 칩 판매 및 원격접속 규제",
- sum:"백악관이 엔비디아 젠슨 황 CEO 스캔들 보도 직후 중국의 우회 경로로 지목된 말레이시아·싱가포르·인니·태국 등 동남아 4개국과 브라질로의 첨단 AI 칩 판매를 제한하고 고성능 칩 원격 접속 신규 허가 규제를 도입했습니다. G20을 앞두고 글로벌 AI 반도체 규제 리스크가 확대됐습니다."},
-{id:"xi_g20_departure_china_gm_warning_taiwan_dec13",cat:"econ",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/13 18:27",src:"파이낸셜뉴스",url:"https://www.fnnews.com/news/202612131827462450",hot:1,
- head:"시진핑 G20 참석차 방미 출국…中 상무부, GM 등 美 자동차업체 소집 경고",
- sum:"시진핑 중국 국가주석이 15일 트럼프 대통령과의 만찬을 앞두고 오늘 마이애미 G20 참석을 위해 출국했습니다. 회동 전 중국 상무부는 GM 등 미국 자동차 업체를 소집해 미 하원의 커넥티드카 금지 법안에 경고했고, 셰펑 주미대사는 “대만은 핵심 이익”이라며 미국을 견제했습니다."},
-{id:"us_china_truce_g20_rare_earth_chips_dec13",cat:"econ",place:"워싱턴 · 미국",lat:38.9072,lng:-77.0369,time:"12/13 17:39",src:"한국경제 · RFE/RL",url:"https://www.hankyung.com/article/2026121367531",hot:1,
- head:"G20 미·중 만찬 앞두고 무역휴전 연장 난항…희토류·반도체 규제 정면충돌",
- sum:"내년 1월 10일 미·중 무역휴전 만료를 앞두고 15일 마이애미 G20 만찬이 분수령으로 떠올랐습니다. 미국은 중국의 희토류 공급 이행을 압박하고 의회는 대중 반도체 수출통제 강화를 추진하는 가운데, 백악관도 이번 만찬에서 별도 합의 발표 가능성을 낮게 보고 있습니다."}
+ sum:"크렘린궁은 푸틴 대통령이 트럼프 대통령의 통화 제안에 따라 마이애미 G20 정상회의에 줌(Zoom)으로 화상 참석한다고 공식 확인했습니다. 한편 젤렌스키 우크라이나 대통령은 초청 배제에 반발했고, 트럼프 대통령은 경제 봉쇄 속 쿠바 정권 위기를 거론하며 가까운 시일 내 조치를 예고했습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
