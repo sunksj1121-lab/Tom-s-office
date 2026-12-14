@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-14 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-14 18:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"china_globaltimes_taiwan_redline_trump_xi_dec14",cat:"diplo",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/14 17:12",src:"아시아투데이 · 글로벌타임스",url:"https://www.asiatoday.co.kr/kn/view.php?key=20261214010005580",hot:true,
+ head:"중국 관영지, 15일 미·중 정상 만찬 앞두고 “대만은 넘을 수 없는 레드라인”",
+ sum:"15일 트럼프-시진핑 만찬을 앞두고 중국 관영 글로벌타임스가 사설을 통해 대만 문제와 대만 무기 판매는 미·중 관계의 레드라인이라며 미국을 압박했습니다. 양 정상은 내년 1월 만료되는 무역휴전 연장과 대만·한반도·AI 현안을 논의할 전망입니다."},
+{id:"china_removes_sindlhauser_asml_supplier_dec14",cat:"econ",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/14 15:31",src:"SCMP · Herald Business",url:"https://www.scmp.com/economy/china-economy/article/3377965/rare-move-china-takes-german-firm-export-control-list-following-xi-merz-meeting",hot:true,
+ head:"중국, 시진핑-메르츠 회동 직후 ASML 공급 독일 기업 수출통제 해제",
+ sum:"중국 상무부가 마이애미 G20 시진핑 주석과 메르츠 독일 총리 회동 직후 독일 정밀소재 기업 신들하우저 머티리얼스를 이중용도 수출통제 명단에서 즉시 해제했습니다. ASML 공급망에 속한 이 기업은 지난 7월 EU 제재 보복 명단에 올랐으나 시정 약속 이행이 인정됐습니다."},
 {id:"us_china_travel_warning_asml_g20_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/14 14:30",src:"연합뉴스 · 한국일보",url:"https://www.yna.co.kr/view/MYH20261214010500038",hot:true,
  head:"미·중 G20 정상회담 앞두고 대중 여행경보 상향 경고·ASML 규제 압박",
  sum:"15일 트럼프-시진핑 만찬을 앞두고 미국이 억류자 석방을 요구하며 대중국 여행경보 3단계 상향 가능성을 전달했습니다. 미·중 AI 대화가 교착된 가운데 미 의회는 ASML 반도체 장비의 대중 수출 추가 제한 입법도 추진하고 있습니다."},
@@ -455,13 +461,7 @@ const NEWS = [
  sum:"이란 혁명수비대가 13일 아침 이후 호르무즈 해협에서 유조선 5척이 기뢰에 맞아 폭발했고 케슘섬 남쪽에서 미군 드론을 격추·포획했다고 주장했습니다. 다만 독립 매체 확인은 이뤄지지 않았으며, 쿠웨이트는 이란 공격 피해 보상을 결정했습니다."},
 {id:"trump_eisenkot_saudi_khalid_miami_iran_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/14 04:45",src:"Axios · WTOP",url:"https://www.globekoreanews.com/news/ko/live/iran-us/",hot:1,
  head:"트럼프, 플로리다서 이스라엘 아이젠코트 신임 총리 회동 예정…사우디도 긴장 완화 요청",
- sum:"트럼프 대통령이 플로리다에서 가디 아이젠코트 이스라엘 신임 총리를 맞아 이란 등 중동 현안을 논의할 예정이라고 외신이 전했습니다. 칼리드 빈살만 사우디 국방장관 역시 마이애미에서 트럼프 대통령을 만나 이란과의 긴장 완화를 요청할 계획입니다."},
-{id:"xi_arrives_miami_g20_trump_welcome_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/14 03:02",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261214001851071?section=international%2Fchina",hot:1,
- head:"시진핑, G20 참석차 美 마이애미 도착…트럼프 “모시게 돼 영광”",
- sum:"시진핑 중국 국가주석이 주요 20개국(G20) 정상회의 참석과 트럼프 대통령과의 15일 마러라고 만찬을 위해 마이애미에 도착했습니다. 트럼프 대통령은 전용기 착륙 영상을 공유하며 환영했고, 내년 1월 만료되는 미·중 무역휴전 연장 여부가 주목됩니다."},
-{id:"putin_sarmat_operational_g20_zoom_dec14",cat:"conflict",place:"모스크바 · 러시아",lat:55.7558,lng:37.6173,time:"12/14 02:00",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-trump-putin-zelensky-uk-military-news-b3100840.html",hot:1,
- head:"푸틴 “최강 사르마트 핵미사일 실전 배치 완료”…G20 줌(Zoom) 참석 예고",
- sum:"블라디미르 푸틴 러시아 대통령이 남·북극을 모두 경유해 미사일 방어망을 돌파할 수 있는 차세대 대륙간탄도미사일(ICBM) 사르마트(사탄 II)가 실전 배치됐다고 주장했습니다. 푸틴 대통령은 마이애미 G20에 화상으로 참석할 예정입니다."}
+ sum:"트럼프 대통령이 플로리다에서 가디 아이젠코트 이스라엘 신임 총리를 맞아 이란 등 중동 현안을 논의할 예정이라고 외신이 전했습니다. 칼리드 빈살만 사우디 국방장관 역시 마이애미에서 트럼프 대통령을 만나 이란과의 긴장 완화를 요청할 계획입니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
