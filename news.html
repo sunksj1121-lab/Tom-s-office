@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-14 18:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-14 21:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"miami_g20_putin_zoom_burnham_clash_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/14 18:30",src:"한국일보 · FT",url:"https://www.hankookilbo.com/news/article/A2026121409480003755",hot:true,
+ head:"G20 개막 속 “푸틴 화상 연설 vs 영국 버넘 총리 직접 규탄” 강대강 충돌 예고",
+ sum:"마이애미 도럴 리조트에서 개막한 G20 정상회의에서 화상으로 참석하는 푸틴 러시아 대통령에 맞서, 영국 앤디 버넘 총리가 회의장에 남아 불법 침공을 정면 규탄하겠다고 밝혔습니다. 젤렌스키 대통령은 초청받지 못해 유럽 동맹국들이 입장을 대변합니다."},
+{id:"trump_xi_dinner_trade_truce_ambiguity_dec14",cat:"econ",place:"마이애미 · 미국",lat:25.8131,lng:-80.3356,time:"12/14 17:40",src:"연합뉴스 · 로이터",url:"https://www.yna.co.kr/view/MYH20261214014500038",hot:true,
+ head:"트럼프, 시진핑과 15일 만찬 앞두고 무역휴전 연장 즉답 회피…“좋은 관계”",
+ sum:"15일 G20 폐막 후 시진핑 주석과 만찬을 앞둔 트럼프 대통령이 1월 10일 만료되는 미·중 무역휴전 연장에 대해 “좋은 관계”라며 즉답을 피했습니다. 미 의회의 ASML 등 대중 반도체 추가 제재(MATCH Act) 추진과 맞물려 실질적 성과보다는 단기 연장 타진에 그칠 전망입니다."},
 {id:"china_globaltimes_taiwan_redline_trump_xi_dec14",cat:"diplo",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/14 17:12",src:"아시아투데이 · 글로벌타임스",url:"https://www.asiatoday.co.kr/kn/view.php?key=20261214010005580",hot:true,
  head:"중국 관영지, 15일 미·중 정상 만찬 앞두고 “대만은 넘을 수 없는 레드라인”",
  sum:"15일 트럼프-시진핑 만찬을 앞두고 중국 관영 글로벌타임스가 사설을 통해 대만 문제와 대만 무기 판매는 미·중 관계의 레드라인이라며 미국을 압박했습니다. 양 정상은 내년 1월 만료되는 무역휴전 연장과 대만·한반도·AI 현안을 논의할 전망입니다."},
@@ -455,13 +461,7 @@ const NEWS = [
  sum:"그리어 USTR 대표는 베트남이 G20 정상회의 기간 서명할 무역합의에서 미국산 모든 공산품 관세를 0%로 낮추고 농산물 관세도 대부분 철폐하기로 했다고 밝혔습니다. 항공 등 기업 간 추가 계약 발표도 예고됐습니다."},
 {id:"uk_burnham_g20_putin_ai_2027_dec14",cat:"diplo",place:"런던 · 영국",lat:51.5074,lng:-0.1278,time:"12/14 05:53",src:"CBS · The Independent",url:"https://www.cbsnews.com/news/trump-g20-summit-doral-xi-jinping-vladimir-putin/",hot:1,
  head:"영국 버넘 총리 “푸틴 G20 화상 참석 시 직접 규탄”…2027년 G20 핵심 의제는 AI",
- sum:"앤디 버넘 영국 총리가 마이애미 G20 정상회의에서 푸틴 대통령이 화상으로 참석하면 회의장에 남아 불법 침공을 직접 규탄하고 즉각 휴전을 촉구하겠다고 밝혔습니다. 영국은 이번 회의 후 차기 G20 의장국을 넘겨받아 2027년 맨체스터 회의 핵심 의제로 AI를 내세울 계획입니다."},
-{id:"iran_irgc_hormuz_5_tankers_drones_dec14",cat:"conflict",place:"호르무즈 · 이란",lat:26.5667,lng:56.25,time:"12/14 05:15",src:"GLOBE KOREA · IRNA",url:"https://www.globekoreanews.com/news/ko/live/iran-us/",hot:1,
- head:"이란 혁명수비대 “호르무즈 유조선 5척 기뢰 피격·미군 드론 포획”…독립 확인 안 돼",
- sum:"이란 혁명수비대가 13일 아침 이후 호르무즈 해협에서 유조선 5척이 기뢰에 맞아 폭발했고 케슘섬 남쪽에서 미군 드론을 격추·포획했다고 주장했습니다. 다만 독립 매체 확인은 이뤄지지 않았으며, 쿠웨이트는 이란 공격 피해 보상을 결정했습니다."},
-{id:"trump_eisenkot_saudi_khalid_miami_iran_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/14 04:45",src:"Axios · WTOP",url:"https://www.globekoreanews.com/news/ko/live/iran-us/",hot:1,
- head:"트럼프, 플로리다서 이스라엘 아이젠코트 신임 총리 회동 예정…사우디도 긴장 완화 요청",
- sum:"트럼프 대통령이 플로리다에서 가디 아이젠코트 이스라엘 신임 총리를 맞아 이란 등 중동 현안을 논의할 예정이라고 외신이 전했습니다. 칼리드 빈살만 사우디 국방장관 역시 마이애미에서 트럼프 대통령을 만나 이란과의 긴장 완화를 요청할 계획입니다."}
+ sum:"앤디 버넘 영국 총리가 마이애미 G20 정상회의에서 푸틴 대통령이 화상으로 참석하면 회의장에 남아 불법 침공을 직접 규탄하고 즉각 휴전을 촉구하겠다고 밝혔습니다. 영국은 이번 회의 후 차기 G20 의장국을 넘겨받아 2027년 맨체스터 회의 핵심 의제로 AI를 내세울 계획입니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};

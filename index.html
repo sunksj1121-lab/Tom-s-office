@@ -911,7 +911,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <!-- ===== 세계 뉴스 지도 ===== -->
   <section id="sec-news">
-    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/14 15:18</span></div>
+    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/14 21:18</span></div>
     <div class="wn-card">
       <div class="wn-head">
         <span class="wn-title"><i></i>GLOBAL INTELLIGENCE</span>
@@ -1132,7 +1132,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <footer>
     <div class="brand">🖥️ Tom's Office</div>
-    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-14 18:18 KST</span></div>
+    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-14 21:18 KST</span></div>
   </footer>
 </div>
 
@@ -1526,19 +1526,19 @@ window.addEventListener('load', function(){
 /* ---------- 🌍 세계 뉴스 지도 (news.html 과 같은 소재를 축약) ---------- */
 (function(){
   var WN = [
+    {p:'마이애미 · 미국',la:25.8147,ln:-80.3401,c:'diplo',cat:'외교',d:'12/14 18:30',s:'한국일보 · FT',hot:1,u:'https://www.hankookilbo.com/news/article/A2026121409480003755',h:'G20 개막 속 “푸틴 화상 연설 vs 영국 버넘 총리 직접 규탄” 강대강 충돌 예고',w:'마이애미 도럴 리조트에서 개막한 G20 정상회의에서 화상으로 참석하는 푸틴 러시아 대통령에 맞서, 영국 앤디 버넘 총리가 회의장에 남아 불법 침공을 정면 규탄하겠다고 밝혔습니다. 젤렌스키 대통령은 초청받지 못해 유럽 동맹국들이 입장을 대변합니다.'},
+    {p:'마이애미 · 미국',la:25.8131,ln:-80.3356,c:'econ',cat:'경제',d:'12/14 17:40',s:'연합뉴스 · 로이터',hot:1,u:'https://www.yna.co.kr/view/MYH20261214014500038',h:'트럼프, 시진핑과 15일 만찬 앞두고 무역휴전 연장 즉답 회피…“좋은 관계”',w:'15일 G20 폐막 후 시진핑 주석과 만찬을 앞둔 트럼프 대통령이 1월 10일 만료되는 미·중 무역휴전 연장에 대해 “좋은 관계”라며 즉답을 피했습니다. 미 의회의 ASML 등 대중 반도체 추가 제재(MATCH Act) 추진과 맞물려 실질적 성과보다는 단기 연장 타진에 그칠 전망입니다.'},
     {p:'베이징 · 중국',la:39.9042,ln:116.4074,c:'diplo',cat:'외교',d:'12/14 17:12',s:'아시아투데이 · 글로벌타임스',hot:1,u:'https://www.asiatoday.co.kr/kn/view.php?key=20261214010005580',h:'중국 관영지, 15일 미·중 정상 만찬 앞두고 “대만은 넘을 수 없는 레드라인”',w:'15일 트럼프-시진핑 만찬을 앞두고 중국 관영 글로벌타임스가 사설을 통해 대만 문제와 대만 무기 판매는 미·중 관계의 레드라인이라며 미국을 압박했습니다. 양 정상은 내년 1월 만료되는 무역휴전 연장과 대만·한반도·AI 현안을 논의할 전망입니다.'},
     {p:'베이징 · 중국',la:39.9042,ln:116.4074,c:'econ',cat:'경제',d:'12/14 15:31',s:'SCMP · Herald Business',hot:1,u:'https://www.scmp.com/economy/china-economy/article/3377965/rare-move-china-takes-german-firm-export-control-list-following-xi-merz-meeting',h:'중국, 시진핑-메르츠 회동 직후 ASML 공급 독일 기업 수출통제 해제',w:'중국 상무부가 마이애미 G20 시진핑 주석과 메르츠 독일 총리 회동 직후 독일 정밀소재 기업 신들하우저 머티리얼스를 이중용도 수출통제 명단에서 즉시 해제했습니다. ASML 공급망에 속한 이 기업은 지난 7월 EU 제재 보복 명단에 올랐으나 시정 약속 이행이 인정됐습니다.'},
     {p:'마이애미 · 미국',la:25.8147,ln:-80.3401,c:'diplo',cat:'외교',d:'12/14 14:30',s:'연합뉴스 · 한국일보',hot:1,u:'https://www.yna.co.kr/view/MYH20261214010500038',h:'미·중 G20 정상회담 앞두고 대중 여행경보 상향 경고·ASML 규제 압박',w:'15일 트럼프-시진핑 만찬을 앞두고 미국이 억류자 석방을 요구하며 대중국 여행경보 3단계 상향 가능성을 전달했습니다. 미·중 AI 대화가 교착된 가운데 미 의회는 ASML 반도체 장비의 대중 수출 추가 제한 입법도 추진하고 있습니다.'},
     {p:'리야드 · 사우디아라비아',la:24.7136,ln:46.6753,c:'conflict',cat:'분쟁',d:'12/14 13:35',s:'AFP',hot:1,u:'https://www.afp.com/en/trump-hosts-g20-amid-tensions-over-putin-call',h:'사우디 빈 살만 왕세자, 후티 반군 잇단 공습에 마이애미 G20 불참',w:'모함메드 빈 살만 사우디 왕세자가 이란의 지원을 받는 예멘 후티 반군의 연일 이어지는 공격에 대응하기 위해 마이애미 G20 정상회의 참석을 취소했습니다. 사우디 대표단은 칼리드 빈살만 국방장관이 대신 이끌고 있습니다.'},
     {p:'마이애미 · 미국',la:25.8131,ln:-80.3356,c:'diplo',cat:'외교',d:'12/14 12:03',s:'AP News',hot:1,u:'https://apnews.com/article/trump-saudi-arabia-houthis-abraham-accords-g20-7f1523cf68d6c746cd9815d9b2ac705c',h:'트럼프, 사우디 국방장관 회동서 아브라함 협정 참여 거듭 촉구',w:'트럼프 대통령이 G20 개막 직전 마이애미 도럴 리조트에서 칼리드 빈살만 사우디 국방장관을 만나 이스라엘과의 관계 정상화(아브라함 협정) 참여를 거듭 촉구했습니다. 다만 이전과 달리 미·사우디 원전 협정 진전과 연계하겠다는 경고는 빼며 유화적 태도를 보였습니다.'},
-    {p:'키이우 · 우크라이나',la:50.4501,ln:30.5234,c:'conflict',cat:'분쟁',d:'12/14 11:38',s:'The Guardian',hot:1,u:'https://www.theguardian.com/world/2026/dec/14/ukraine-war-briefing-zelenskyy-warns-g20-leaders-against-welcoming-putin-back-into-the-fold',t:'젤렌스키 “혹한기 전력망 공습 와중에 푸틴 국제무대 복귀 말라” 경고',w:'젤렌스키 우크라이나 대통령이 G20 정상회의 개막을 앞두고, 러시아가 혹한기 우크라이나 전력망을 타격하며 대정전을 노리는 와중에 세계 정상들이 푸틴을 국제 무대에 다시 받아들여서는 안 된다고 경고했습니다. 우크라이나는 이번 G20에 초청받지 못했습니다.'},
-    {p:'마이애미 · 미국',la:25.8147,ln:-80.3401,c:'diplo',cat:'외교',d:'12/14 11:30',s:'뉴시스 · AFP',hot:1,u:'https://www.newsis.com/view/NISX20261214_0003907417',t:'마이애미 G20 오늘 개막…트럼프 사유지 개최 논란 속 엔비디아·무역 변수',w:'17년 만에 미국에서 열리는 G20 정상회의가 14일(현지시간) 마이애미 트럼프 내셔널 도럴 리조트에서 막을 올립니다. 백악관은 논의를 경제·무역으로 좁히고 기후·사회 의제는 배제할 방침이며, 15일 트럼프-시진핑 만찬에서는 엔비디아 AI 칩 수출 논란과 무역휴전 연장이 핵심 변수로 꼽힙니다.'},
-    {p:'마이애미 · 미국',la:25.8131,ln:-80.3356,c:'diplo',cat:'외교',d:'12/14 08:55',s:'SRN News · Reuters',hot:1,u:'https://srnnews.com/chinas-xi-meets-eus-costa-and-von-der-leyen-in-miami/',t:'시진핑, G20 직전 EU 정상들과 전격 회동…유럽과 접촉 유지 모색',w:'시진핑 중국 국가주석이 13일(현지시간) 마이애미 G20 정상회의 개막을 앞두고 코스타 EU 상임의장과 폰데어라이엔 집행위원장을 만났습니다. 미·중 갈등 속에서도 유럽 정상들과 디커플링을 피하고 실용적 외교 채널을 유지하려는 행보로 풀이됩니다.'},
-    {p:'마이애미 · 미국',la:25.7617,ln:-80.1918,c:'diplo',cat:'외교',d:'12/14 08:49',s:'The Jerusalem Post',hot:1,u:'https://www.jpost.com/international/article-918080',t:'트럼프, 마이애미 도착 직후 라브로프 러시아 외무와 첫 양자 회동 예고',w:'마이애미에 도착한 트럼프 대통령이 G20 본회의에 앞서 현장 대표인 라브로프 러시아 외무장관과 첫 회담을 갖겠다고 밝혔습니다. 푸틴 대통령의 화상 참석과 연휴 휴전·1,702명 규모 포로 교환 합의를 바탕으로 종전 논의에 속도를 내려는 움직임입니다.'},
-    {p:'하노이 · 베트남',la:21.0285,ln:105.8542,c:'econ',cat:'경제',d:'12/14 06:05',s:'GMA News · Reuters',hot:0,u:'https://www.gmanetwork.com/news/money/economy/1012540/vietnam-to-cut-tariffs-on-us-industrial-goods-to-zero-us-trade-chief-says/story/',t:'베트남, G20 미-베트남 무역합의서 미국산 공산품 전면 무관세 약속',w:'제이미슨 그리어 USTR 대표는 베트남이 이번 G20 정상회의 기간 서명할 미·베트남 무역합의에서 미국산 모든 공산품 관세를 0%로 낮추고 농산물 관세도 대부분 철폐하기로 했다고 밝혔습니다. 트럼프 대통령과 또 럼 베트남 주석의 서명식 이후 항공 등 기업 투자 발표도 이어질 전망입니다.'},
-    {p:'런던 · 영국',la:51.5074,ln:-0.1278,c:'diplo',cat:'외교',d:'12/14 05:53',s:'CBS · The Independent',hot:1,u:'https://www.cbsnews.com/news/trump-g20-summit-doral-xi-jinping-vladimir-putin/',h:'영국 버넘 총리 “푸틴 G20 화상 참석 시 직접 규탄”…2027년 G20 핵심 의제는 AI',w:'앤디 버넘 영국 총리가 마이애미 G20 정상회의에서 푸틴 대통령이 화상으로 참석하면 회의장에 남아 불법 침공을 직접 규탄하고 즉각 휴전을 촉구하겠다고 밝혔습니다. 영국은 이번 회의 후 차기 G20 의장국을 넘겨받아 2027년 맨체스터 회의 핵심 의제로 AI를 내세울 계획입니다.'},
-    {p:'호르무즈 · 이란',la:26.5667,ln:56.25,c:'conflict',cat:'분쟁',d:'12/14 05:15',s:'GLOBE KOREA · IRNA',hot:1,u:'https://www.globekoreanews.com/news/ko/live/iran-us/',h:'이란 혁명수비대 “호르무즈 유조선 5척 기뢰 피격·미군 드론 포획”…독립 확인 안 돼',w:'이란 혁명수비대가 13일 아침 이후 호르무즈 해협에서 유조선 5척이 기뢰에 맞아 폭발했고 케슘섬 남쪽에서 미군 드론을 격추·포획했다고 주장했습니다. 다만 독립 매체 확인은 이뤄지지 않았으며, 쿠웨이트는 이란 공격 피해 보상을 결정했습니다.'},
-    {p:'마이애미 · 미국',la:25.8147,ln:-80.3401,c:'diplo',cat:'외교',d:'12/14 04:45',s:'Axios · WTOP',hot:1,u:'https://www.globekoreanews.com/news/ko/live/iran-us/',h:'트럼프, 플로리다서 이스라엘 아이젠코트 신임 총리 회동 예정…사우디도 긴장 완화 요청',w:'트럼프 대통령이 플로리다에서 가디 아이젠코트 이스라엘 신임 총리를 맞아 이란 등 중동 현안을 논의할 예정이라고 외신이 전했습니다. 칼리드 빈살만 사우디 국방장관 역시 마이애미에서 트럼프 대통령을 만나 이란과의 긴장 완화를 요청할 계획입니다.'}
+    {p:'키이우 · 우크라이나',la:50.4501,ln:30.5234,c:'conflict',cat:'분쟁',d:'12/14 11:38',s:'The Guardian',hot:1,u:'https://www.theguardian.com/world/2026/dec/14/ukraine-war-briefing-zelenskyy-warns-g20-leaders-against-welcoming-putin-back-into-the-fold',h:'젤렌스키 “혹한기 전력망 공습 와중에 푸틴 국제무대 복귀 말라” 경고',w:'젤렌스키 우크라이나 대통령이 G20 정상회의 개막을 앞두고, 러시아가 혹한기 우크라이나 전력망을 타격하며 대정전을 노리는 와중에 세계 정상들이 푸틴을 국제 무대에 다시 받아들여서는 안 된다고 경고했습니다. 우크라이나는 이번 G20에 초청받지 못했습니다.'},
+    {p:'마이애미 · 미국',la:25.8147,ln:-80.3401,c:'diplo',cat:'외교',d:'12/14 11:30',s:'뉴시스 · AFP',hot:1,u:'https://www.newsis.com/view/NISX20261214_0003907417',h:'마이애미 G20 오늘 개막…트럼프 사유지 개최 논란 속 엔비디아·무역 변수',w:'17년 만에 미국에서 열리는 G20 정상회의가 14일(현지시간) 마이애미 트럼프 내셔널 도럴 리조트에서 막을 올립니다. 백악관은 논의를 경제·무역으로 좁히고 기후·사회 의제는 배제할 방침이며, 15일 트럼프-시진핑 만찬에서는 엔비디아 AI 칩 수출 논란과 무역휴전 연장이 핵심 변수로 꼽힙니다.'},
+    {p:'마이애미 · 미국',la:25.8131,ln:-80.3356,c:'diplo',cat:'외교',d:'12/14 08:55',s:'SRN News · Reuters',hot:1,u:'https://srnnews.com/chinas-xi-meets-eus-costa-and-von-der-leyen-in-miami/',h:'시진핑, G20 직전 EU 정상들과 전격 회동…유럽과 접촉 유지 모색',w:'시진핑 중국 국가주석이 13일(현지시간) 마이애미 G20 정상회의 개막을 앞두고 코스타 EU 상임의장과 폰데어라이엔 집행위원장을 만났습니다. 미·중 갈등 속에서도 유럽 정상들과 디커플링을 피하고 실용적 외교 채널을 유지하려는 행보로 풀이됩니다.'},
+    {p:'마이애미 · 미국',la:25.7617,ln:-80.1918,c:'diplo',cat:'외교',d:'12/14 08:49',s:'The Jerusalem Post',hot:1,u:'https://www.jpost.com/international/article-918080',h:'트럼프, 마이애미 도착 직후 라브로프 러시아 외무와 첫 양자 회동 예고',w:'마이애미에 도착한 트럼프 대통령이 G20 본회의에 앞서 현장 대표인 라브로프 러시아 외무장관과 첫 회담을 갖겠다고 밝혔습니다. 푸틴 대통령의 화상 참석과 연휴 휴전·1,702명 규모 포로 교환 합의를 바탕으로 종전 논의에 속도를 내려는 움직임입니다.'},
+    {p:'하노이 · 베트남',la:21.0285,ln:105.8542,c:'econ',cat:'경제',d:'12/14 06:05',s:'GMA News · Reuters',hot:0,u:'https://www.gmanetwork.com/news/money/economy/1012540/vietnam-to-cut-tariffs-on-us-industrial-goods-to-zero-us-trade-chief-says/story/',h:'베트남, G20 미-베트남 무역합의서 미국산 공산품 전면 무관세 약속',w:'제이미슨 그리어 USTR 대표는 베트남이 이번 G20 정상회의 기간 서명할 미·베트남 무역합의에서 미국산 모든 공산품 관세를 0%로 낮추고 농산물 관세도 대부분 철폐하기로 했다고 밝혔습니다. 트럼프 대통령과 또 럼 베트남 주석의 서명식 이후 항공 등 기업 투자 발표도 이어질 전망입니다.'},
+    {p:'런던 · 영국',la:51.5074,ln:-0.1278,c:'diplo',cat:'외교',d:'12/14 05:53',s:'CBS · The Independent',hot:1,u:'https://www.cbsnews.com/news/trump-g20-summit-doral-xi-jinping-vladimir-putin/',h:'영국 버넘 총리 “푸틴 G20 화상 참석 시 직접 규탄”…2027년 G20 핵심 의제는 AI',w:'앤디 버넘 영국 총리가 마이애미 G20 정상회의에서 푸틴 대통령이 화상으로 참석하면 회의장에 남아 불법 침공을 직접 규탄하고 즉각 휴전을 촉구하겠다고 밝혔습니다. 영국은 이번 회의 후 차기 G20 의장국을 넘겨받아 2027년 맨체스터 회의 핵심 의제로 AI를 내세울 계획입니다.'}
   ];
   var host = document.getElementById('wnmap');
   var listEl = document.getElementById('wn-list');
