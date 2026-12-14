@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-14 12:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-14 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"us_china_travel_warning_asml_g20_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/14 14:30",src:"연합뉴스 · 한국일보",url:"https://www.yna.co.kr/view/MYH20261214010500038",hot:true,
+ head:"미·중 G20 정상회담 앞두고 대중 여행경보 상향 경고·ASML 규제 압박",
+ sum:"15일 트럼프-시진핑 만찬을 앞두고 미국이 억류자 석방을 요구하며 대중국 여행경보 3단계 상향 가능성을 전달했습니다. 미·중 AI 대화가 교착된 가운데 미 의회는 ASML 반도체 장비의 대중 수출 추가 제한 입법도 추진하고 있습니다."},
+{id:"saudi_mbs_cancels_g20_houthi_attacks_dec14",cat:"conflict",place:"리야드 · 사우디아라비아",lat:24.7136,lng:46.6753,time:"12/14 13:35",src:"AFP",url:"https://www.afp.com/en/trump-hosts-g20-amid-tensions-over-putin-call",hot:true,
+ head:"사우디 빈 살만 왕세자, 후티 반군 잇단 공습에 마이애미 G20 불참",
+ sum:"모함메드 빈 살만 사우디 왕세자가 이란의 지원을 받는 예멘 후티 반군의 연일 이어지는 공격에 대응하기 위해 마이애미 G20 정상회의 참석을 취소했습니다. 사우디 대표단은 칼리드 빈살만 국방장관이 대신 이끌고 있습니다."},
 {id:"trump_saudi_khalid_abraham_accords_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8131,lng:-80.3356,time:"12/14 12:03",src:"AP News",url:"https://apnews.com/article/trump-saudi-arabia-houthis-abraham-accords-g20-7f1523cf68d6c746cd9815d9b2ac705c",hot:true,
  head:"트럼프, 사우디 국방장관 회동서 아브라함 협정 참여 거듭 촉구",
  sum:"트럼프 대통령이 G20 개막 직전 마이애미 도럴 리조트에서 칼리드 빈살만 사우디 국방장관을 만나 이스라엘과의 관계 정상화(아브라함 협정) 참여를 거듭 촉구했습니다. 다만 이전과 달리 미·사우디 원전 협정 진전과 연계하겠다는 경고는 빼며 유화적 태도를 보였습니다."},
@@ -455,13 +461,7 @@ const NEWS = [
  sum:"시진핑 중국 국가주석이 주요 20개국(G20) 정상회의 참석과 트럼프 대통령과의 15일 마러라고 만찬을 위해 마이애미에 도착했습니다. 트럼프 대통령은 전용기 착륙 영상을 공유하며 환영했고, 내년 1월 만료되는 미·중 무역휴전 연장 여부가 주목됩니다."},
 {id:"putin_sarmat_operational_g20_zoom_dec14",cat:"conflict",place:"모스크바 · 러시아",lat:55.7558,lng:37.6173,time:"12/14 02:00",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-trump-putin-zelensky-uk-military-news-b3100840.html",hot:1,
  head:"푸틴 “최강 사르마트 핵미사일 실전 배치 완료”…G20 줌(Zoom) 참석 예고",
- sum:"블라디미르 푸틴 러시아 대통령이 남·북극을 모두 경유해 미사일 방어망을 돌파할 수 있는 차세대 대륙간탄도미사일(ICBM) 사르마트(사탄 II)가 실전 배치됐다고 주장했습니다. 푸틴 대통령은 마이애미 G20에 화상으로 참석할 예정입니다."},
-{id:"israel_eisenkot_oct7_inquiry_netanyahu_protests_dec14",cat:"diplo",place:"예루살렘 · 이스라엘",lat:31.7683,lng:35.2137,time:"12/14 00:57",src:"Al Jazeera · Reuters",url:"https://www.journalofoccurrences.com/world-brief-december-13-2026/",hot:1,
- head:"아이젠코트 총리, 10·7 테러 국가조사위 승인 추진…네타냐후 지지층 고속도로 점거",
- sum:"이스라엘 가디 아이젠코트 신임 총리가 월요일 각의에서 10·7 테러에 대한 독립 국가조사위원회 설치를 승인하겠다고 밝혔습니다. 이에 반발한 베냐민 네타냐후 전 총리의 호출로 수천 명의 우파 시위대가 텔아비브 고속도로를 점거하고 충돌했습니다."},
-{id:"zelensky_invites_trump_kyiv_holiday_truce_dec13",cat:"diplo",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/13 23:47",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-zelensky-putin-trump-news-b3101606.html",hot:1,
- head:"젤렌스키, 트럼프에 첫 키이우 방문 초청…신년·성탄 휴전 지지 표명",
- sum:"볼로디미르 젤렌스키 우크라이나 대통령이 도널드 트럼프 미국 대통령에게 취임 후 첫 우크라이나 방문을 공식 초청했습니다. 젤렌스키 대통령은 연말연시·성탄 휴전 제안을 지지하면서도, 러시아가 간밤 6개 지역 인프라를 공습한 점을 들며 방공 미사일 지원을 촉구했습니다."}
+ sum:"블라디미르 푸틴 러시아 대통령이 남·북극을 모두 경유해 미사일 방어망을 돌파할 수 있는 차세대 대륙간탄도미사일(ICBM) 사르마트(사탄 II)가 실전 배치됐다고 주장했습니다. 푸틴 대통령은 마이애미 G20에 화상으로 참석할 예정입니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
