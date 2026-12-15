@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-15 12:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-15 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"g20_day2_trump_xi_trade_truce_energy_dec15",cat:"econ",place:"마이애미 · 미국",lat:25.8131,lng:-80.3356,time:"12/15 14:34",src:"CNBC · AP",url:"https://www.cnbc.com/2026/12/15/trump-xi-g20-miami-us-china-trade-truce.html",hot:true,
+ head:"G20 2일차 개막·미중 만찬 앞둬…1월 10일 무역휴전 연장 여부 최대 분수령",
+ sum:"마이애미 G20 폐막일 트럼프 대통령이 에너지 증산과 AI 혁신을 의제로 내건 가운데, 오늘 밤 시진핑 주석과의 양자 만찬이 열립니다. 엔비디아 대중 수출통제 강화와 미 의회 압박 속에 1월 10일 만료되는 무역휴전이 단기 연장될지 주목됩니다."},
+{id:"iran_blockade_break_f16_crash_hormuz_dec15",cat:"conflict",place:"호르무즈 해협 · 이란",lat:26.5667,lng:56.2500,time:"12/15 13:50",src:"뉴시스 · GLOBE KOREA",url:"https://www.newsis.com/view/NISX20261215_0003909546",hot:true,
+ head:"이란 “미 해상봉쇄 돌파 명령·작전 개시”…호르무즈 인근 미 F-16 1대 추락",
+ sum:"모센 레자이 이란 최고국가안보회의 사무총장이 미국의 해상 봉쇄를 뚫기 위한 군사 작전이 시작됐다며 접근하는 미 군함을 공격하겠다고 경고했습니다. 같은 해역 인근에서는 미군 F-16 전투기 1대가 추락해 조종사가 구조됐습니다."},
 {id:"g20_ai_safety_clash_trump_xi_si_dec15",cat:"tech",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/15 11:23",src:"한겨레 · 뉴시스",url:"https://www.hani.co.kr/arti/international/america/1292039.html",hot:true,
  head:"G20서 AI 규제 정면 충돌…핀란드 “6개월 내 재앙 경고” vs 미·중 초지능 논의",
  sum:"마이애미 G20 전체회의에서 핀란드 스투브 대통령이 6개월 내 AI 재앙 가능성을 경고하며 국제 규제를 촉구하고, 영국·캐나다가 안전협약·기술안정위 창설을 제안했습니다. 트럼프 대통령은 규제 최소화 기조 속에서도 시진핑 주석과 초지능(SI) 안전장치 마련 여부를 논의 중이라고 밝혔습니다."},
@@ -455,13 +461,7 @@ const NEWS = [
  sum:"15일 트럼프-시진핑 만찬을 앞두고 중국 관영 글로벌타임스가 사설을 통해 대만 문제와 대만 무기 판매는 미·중 관계의 레드라인이라며 미국을 압박했습니다. 양 정상은 내년 1월 만료되는 무역휴전 연장과 대만·한반도·AI 현안을 논의할 전망입니다."},
 {id:"china_removes_sindlhauser_asml_supplier_dec14",cat:"econ",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/14 15:31",src:"SCMP · Herald Business",url:"https://www.scmp.com/economy/china-economy/article/3377965/rare-move-china-takes-german-firm-export-control-list-following-xi-merz-meeting",hot:true,
  head:"중국, 시진핑-메르츠 회동 직후 ASML 공급 독일 기업 수출통제 해제",
- sum:"중국 상무부가 마이애미 G20 시진핑 주석과 메르츠 독일 총리 회동 직후 독일 정밀소재 기업 신들하우저 머티리얼스를 이중용도 수출통제 명단에서 즉시 해제했습니다. ASML 공급망에 속한 이 기업은 지난 7월 EU 제재 보복 명단에 올랐으나 시정 약속 이행이 인정됐습니다."},
-{id:"us_china_travel_warning_asml_g20_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/14 14:30",src:"연합뉴스 · 한국일보",url:"https://www.yna.co.kr/view/MYH20261214010500038",hot:true,
- head:"미·중 G20 정상회담 앞두고 대중 여행경보 상향 경고·ASML 규제 압박",
- sum:"15일 트럼프-시진핑 만찬을 앞두고 미국이 억류자 석방을 요구하며 대중국 여행경보 3단계 상향 가능성을 전달했습니다. 미·중 AI 대화가 교착된 가운데 미 의회는 ASML 반도체 장비의 대중 수출 추가 제한 입법도 추진하고 있습니다."},
-{id:"saudi_mbs_cancels_g20_houthi_attacks_dec14",cat:"conflict",place:"리야드 · 사우디아라비아",lat:24.7136,lng:46.6753,time:"12/14 13:35",src:"AFP",url:"https://www.afp.com/en/trump-hosts-g20-amid-tensions-over-putin-call",hot:true,
- head:"사우디 빈 살만 왕세자, 후티 반군 잇단 공습에 마이애미 G20 불참",
- sum:"모함메드 빈 살만 사우디 왕세자가 이란의 지원을 받는 예멘 후티 반군의 연일 이어지는 공격에 대응하기 위해 마이애미 G20 정상회의 참석을 취소했습니다. 사우디 대표단은 칼리드 빈살만 국방장관이 대신 이끌고 있습니다."}
+ sum:"중국 상무부가 마이애미 G20 시진핑 주석과 메르츠 독일 총리 회동 직후 독일 정밀소재 기업 신들하우저 머티리얼스를 이중용도 수출통제 명단에서 즉시 해제했습니다. ASML 공급망에 속한 이 기업은 지난 7월 EU 제재 보복 명단에 올랐으나 시정 약속 이행이 인정됐습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
