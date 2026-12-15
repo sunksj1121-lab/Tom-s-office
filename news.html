@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-15 18:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-15 21:20 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"zelensky_invites_trump_holiday_ceasefire_dec15",cat:"diplo",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/15 21:00",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-zelensky-putin-trump-news-b3101606.html",hot:true,
+ head:"젤렌스키, 성탄·신년 휴전안 지지하며 트럼프 첫 우크라이나 방문 공식 초청",
+ sum:"볼로디미르 젤렌스키 우크라이나 대통령이 신년(12/31~1/2) 및 정교회 성탄절(1/6~8) 휴전안에 지지를 밝히며 도널드 트럼프 대통령의 첫 키이우 방문을 공식 초청했습니다. 다만 전선 버스 공습으로 20명이 숨지는 등 교전은 이어지고 있습니다."},
+{id:"iran_drone_strike_kuwait_ali_al_salem_dec15",cat:"conflict",place:"쿠웨이트시 · 쿠웨이트",lat:29.3467,lng:47.5206,time:"12/15 20:20",src:"GLOBE KOREA · IRNA",url:"https://www.globekoreanews.com/news/ko/live/iran-us/",hot:true,
+ head:"이란 “쿠웨이트 미군 사용 공군기지 무인기 공격”…GCC·카타르 일제 규탄",
+ sum:"이란 혁명수비대가 미군 MQ-9 무인기 운용 시설이 있는 쿠웨이트 알리 알살렘 공군기지를 무인기로 공격했다고 주장했습니다. 쿠웨이트·걸프협력회의(GCC)·카타르는 즉각 규탄 성명을 냈으며, 호르무즈 동쪽 유조선 기뢰 폭발도 잇따르고 있습니다."},
 {id:"hormuz_qatar_lng_tanker_struck_saudi_dec15",cat:"conflict",place:"호르무즈 해협 · 이란",lat:26.5667,lng:56.2500,time:"12/15 18:05",src:"Iran International · UKMTO",url:"https://www.iranintl.com/en/liveblog/202612126297",hot:true,
  head:"호르무즈 해협서 카타르 LNG선 등 피격 화재…사우디 “항행 정상화 촉구”",
  sum:"카타르 국영 가스운송사(Nakilat) 소속 등 호르무즈 해협을 지나던 LNG 운반선들이 정체불명 발사체에 피격돼 기관실 화재와 선체 손상이 발생했습니다. 사우디 빈 살만 왕세자는 G20 화상 연설에서 호르무즈·바브엘만데브 항행의 즉각적인 정상화를 촉구했습니다."},
@@ -455,13 +461,7 @@ const NEWS = [
  sum:"트럼프 대통령이 G20 개회사에서 관세 성과를 내세우며 미국산 원유를 중국에서 정제하는 에너지 협력을 제안하고 연준의 금리 인상을 비판했습니다. 뒤이어 연설한 시진핑 주석은 보호무역주의가 경쟁력을 해친다며 무역 흐름 제한 반대로 맞받았습니다."},
 {id:"iran_rezaei_warns_us_talks_eu_sanctions_dec15",cat:"conflict",place:"테헤란 · 이란",lat:35.6892,lng:51.3890,time:"12/15 03:49",src:"Iran International",url:"https://www.iranintl.com/en/liveblog/202612126297",hot:true,
  head:"이란 안보회의 “대미 협상 낙관 안 해…전쟁 땐 미·유럽 경제 파탄” 경고",
- sum:"모센 레자이 이란 최고국가안보회의 사무총장이 미국과의 협상을 낙관하지 않으며 전쟁이 확대되면 미국·유럽에 심각한 경제 위기가 닥칠 것이라고 경고했습니다. 같은 날 유럽연합(EU)은 유럽 인프라 사이버 공격을 이유로 이란 혁명수비대 간부 3명 등을 제재했습니다."},
-{id:"miami_g20_putin_zoom_burnham_clash_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/14 18:30",src:"한국일보 · FT",url:"https://www.hankookilbo.com/news/article/A2026121409480003755",hot:true,
- head:"G20 개막 속 “푸틴 화상 연설 vs 영국 버넘 총리 직접 규탄” 강대강 충돌 예고",
- sum:"마이애미 도럴 리조트에서 개막한 G20 정상회의에서 화상으로 참석하는 푸틴 러시아 대통령에 맞서, 영국 앤디 버넘 총리가 회의장에 남아 불법 침공을 정면 규탄하겠다고 밝혔습니다. 젤렌스키 대통령은 초청받지 못해 유럽 동맹국들이 입장을 대변합니다."},
-{id:"trump_xi_dinner_trade_truce_ambiguity_dec14",cat:"econ",place:"마이애미 · 미국",lat:25.8131,lng:-80.3356,time:"12/14 17:40",src:"연합뉴스 · 로이터",url:"https://www.yna.co.kr/view/MYH20261214014500038",hot:true,
- head:"트럼프, 시진핑과 15일 만찬 앞두고 무역휴전 연장 즉답 회피…“좋은 관계”",
- sum:"15일 G20 폐막 후 시진핑 주석과 만찬을 앞둔 트럼프 대통령이 1월 10일 만료되는 미·중 무역휴전 연장에 대해 “좋은 관계”라며 즉답을 피했습니다. 미 의회의 ASML 등 대중 반도체 추가 제재(MATCH Act) 추진과 맞물려 실질적 성과보다는 단기 연장 타진에 그칠 전망입니다."}
+ sum:"모센 레자이 이란 최고국가안보회의 사무총장이 미국과의 협상을 낙관하지 않으며 전쟁이 확대되면 미국·유럽에 심각한 경제 위기가 닥칠 것이라고 경고했습니다. 같은 날 유럽연합(EU)은 유럽 인프라 사이버 공격을 이유로 이란 혁명수비대 간부 3명 등을 제재했습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};

@@ -911,7 +911,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <!-- ===== 세계 뉴스 지도 ===== -->
   <section id="sec-news">
-    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/15 18:18</span></div>
+    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/15 21:20</span></div>
     <div class="wn-card">
       <div class="wn-head">
         <span class="wn-title"><i></i>GLOBAL INTELLIGENCE</span>
@@ -1132,7 +1132,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <footer>
     <div class="brand">🖥️ Tom's Office</div>
-    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-15 18:18 KST</span></div>
+    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-15 21:20 KST</span></div>
   </footer>
 </div>
 
@@ -1526,6 +1526,8 @@ window.addEventListener('load', function(){
 /* ---------- 🌍 세계 뉴스 지도 (news.html 과 같은 소재를 축약) ---------- */
 (function(){
   var WN = [
+    {p:'키이우 · 우크라이나',la:50.4501,ln:30.5234,c:'diplo',cat:'외교',d:'12/15 21:00',s:'The Independent',hot:1,u:'https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-zelensky-putin-trump-news-b3101606.html',h:'젤렌스키, 성탄·신년 휴전안 지지하며 트럼프 첫 우크라이나 방문 공식 초청',w:'볼로디미르 젤렌스키 우크라이나 대통령이 신년(12/31~1/2) 및 정교회 성탄절(1/6~8) 휴전안에 지지를 밝히며 도널드 트럼프 대통령의 첫 키이우 방문을 공식 초청했습니다. 다만 전선 버스 공습으로 20명이 숨지는 등 교전은 이어지고 있습니다.'},
+    {p:'쿠웨이트시 · 쿠웨이트',la:29.3467,ln:47.5206,c:'conflict',cat:'분쟁',d:'12/15 20:20',s:'GLOBE KOREA · IRNA',hot:1,u:'https://www.globekoreanews.com/news/ko/live/iran-us/',h:'이란 “쿠웨이트 미군 사용 공군기지 무인기 공격”…GCC·카타르 일제 규탄',w:'이란 혁명수비대가 미군 MQ-9 무인기 운용 시설이 있는 쿠웨이트 알리 알살렘 공군기지를 무인기로 공격했다고 주장했습니다. 쿠웨이트·걸프협력회의(GCC)·카타르는 즉각 규탄 성명을 냈으며, 호르무즈 동쪽 유조선 기뢰 폭발도 잇따르고 있습니다.'},
     {p:'호르무즈 해협 · 이란',la:26.5667,ln:56.2500,c:'conflict',cat:'분쟁',d:'12/15 18:05',s:'Iran International · UKMTO',hot:1,u:'https://www.iranintl.com/en/liveblog/202612126297',h:'호르무즈 해협서 카타르 LNG선 등 피격 화재…사우디 “항행 정상화 촉구”',w:'카타르 국영 가스운송사(Nakilat) 소속 등 호르무즈 해협을 지나던 LNG 운반선들이 정체불명 발사체에 피격돼 기관실 화재와 선체 손상이 발생했습니다. 사우디 빈 살만 왕세자는 G20 화상 연설에서 호르무즈·바브엘만데브 항행의 즉각적인 정상화를 촉구했습니다.'},
     {p:'베이징 · 중국',la:39.9042,ln:116.4074,c:'tech',cat:'기술',d:'12/15 14:26',s:'CNBC · Reuters',hot:1,u:'https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html',h:'엔비디아, 중국향 합법 AI 칩 선적 전격 중단…350억 달러 신형 주문도 취소',w:'엔비디아가 미 수출통제 규정을 지키던 L20·RTX Pro 5000·6000D의 중국 선적을 중단하고, 바이트댄스·알리바바·텐센트가 300만 장 이상 주문했던 RTX Pro 5500 12월 출하도 취소했습니다. 미 의회의 대중 칩 유출 압박 속에 대중 매출 타격이 불가피해졌습니다.'},
     {p:'마이애미 · 미국',la:25.8131,ln:-80.3356,c:'econ',cat:'경제',d:'12/15 14:34',s:'CNBC · AP',hot:1,u:'https://www.cnbc.com/2026/12/15/trump-xi-g20-miami-us-china-trade-truce.html',h:'G20 2일차 개막·미중 만찬 앞둬…1월 10일 무역휴전 연장 여부 최대 분수령',w:'마이애미 G20 폐막일 트럼프 대통령이 에너지 증산과 AI 혁신을 의제로 내건 가운데, 오늘 밤 시진핑 주석과의 양자 만찬이 열립니다. 엔비디아 대중 수출통제 강화와 미 의회 압박 속에 1월 10일 만료되는 무역휴전이 단기 연장될지 주목됩니다.'},
@@ -1536,9 +1538,7 @@ window.addEventListener('load', function(){
     {p:'뉴델리 · 인도',la:28.6139,ln:77.2090,c:'econ',cat:'경제',d:'12/15 06:00',s:'Hindustan Times · Indian Express',hot:1,u:'https://www.hindustantimes.com/india-news/india-us-sign-trade-deal-after-pm-modi-meets-donald-trump-at-g20-summit-500-billion-101797279323389.html',h:'인도·미국, G20서 잠정 무역협정 타결…관세 17% 인하·5천억 달러 구매',w:'트럼프 대통령과 모디 인도 총리가 마이애미 G20 정상회의 계기로 잠정 양자 무역협정 협상을 사실상 타결했습니다. 미국은 인도산 주요 수출품 관세를 17%로 낮추고, 인도는 향후 5년간 5,000억 달러 규모의 미국산 에너지·항공기·기술 제품 구매를 약속했습니다.'},
     {p:'마이애미 · 미국',la:25.8147,ln:-80.3401,c:'conflict',cat:'분쟁',d:'12/15 04:32',s:'ABC News · VOA',hot:1,u:'https://abcnews.com/Politics/trump-host-global-leaders-including-xi-jinping-g20/story?id=138827178',h:'트럼프, G20서 러·우크라 ‘12월 24~26일 성탄절 전면 휴전’ 추가 합의 발표',w:'도널드 트럼프 미국 대통령이 마이애미 G20 정상회의 개회사에서 러시아와 우크라이나가 12월 24~26일 성탄절 전면 휴전에 추가 합의했다고 밝혔습니다. 젤렌스키 대통령도 전선과 드론·미사일 공격 중단을 확인하며 평화 논의 계기로 삼겠다고 답했습니다.'},
     {p:'마이애미 · 미국',la:25.8131,ln:-80.3356,c:'econ',cat:'경제',d:'12/15 04:16',s:'연합뉴스 · 중앙일보',hot:1,u:'https://www.yna.co.kr/view/AKR20261215003551071',h:'트럼프 “美 원유 中서 정제 합의 희망·연준 비판” vs 시진핑 “보호주의 반대”',w:'트럼프 대통령이 G20 개회사에서 관세 성과를 내세우며 미국산 원유를 중국에서 정제하는 에너지 협력을 제안하고 연준의 금리 인상을 비판했습니다. 뒤이어 연설한 시진핑 주석은 보호무역주의가 경쟁력을 해친다며 무역 흐름 제한 반대로 맞받았습니다.'},
-    {p:'테헤란 · 이란',la:35.6892,ln:51.3890,c:'conflict',cat:'분쟁',d:'12/15 03:49',s:'Iran International',hot:1,u:'https://www.iranintl.com/en/liveblog/202612126297',h:'이란 안보회의 “대미 협상 낙관 안 해…전쟁 땐 미·유럽 경제 파탄” 경고',w:'모센 레자이 이란 최고국가안보회의 사무총장이 미국과의 협상을 낙관하지 않으며 전쟁이 확대되면 미국·유럽에 심각한 경제 위기가 닥칠 것이라고 경고했습니다. 같은 날 유럽연합(EU)은 유럽 인프라 사이버 공격을 이유로 이란 혁명수비대 간부 3명 등을 제재했습니다.'},
-    {p:'마이애미 · 미국',la:25.8147,ln:-80.3401,c:'diplo',cat:'외교',d:'12/14 18:30',s:'한국일보 · FT',hot:1,u:'https://www.hankookilbo.com/news/article/A2026121409480003755',h:'G20 개막 속 “푸틴 화상 연설 vs 영국 버넘 총리 직접 규탄” 강대강 충돌 예고',w:'마이애미 도럴 리조트에서 개막한 G20 정상회의에서 화상으로 참석하는 푸틴 러시아 대통령에 맞서, 영국 앤디 버넘 총리가 회의장에 남아 불법 침공을 정면 규탄하겠다고 밝혔습니다. 젤렌스키 대통령은 초청받지 못해 유럽 동맹국들이 입장을 대변합니다.'},
-    {p:'마이애미 · 미국',la:25.8131,ln:-80.3356,c:'econ',cat:'경제',d:'12/14 17:40',s:'연합뉴스 · 로이터',hot:1,u:'https://www.yna.co.kr/view/MYH20261214014500038',h:'트럼프, 시진핑과 15일 만찬 앞두고 무역휴전 연장 즉답 회피…“좋은 관계”',w:'15일 G20 폐막 후 시진핑 주석과 만찬을 앞둔 트럼프 대통령이 1월 10일 만료되는 미·중 무역휴전 연장에 대해 “좋은 관계”라며 즉답을 피했습니다. 미 의회의 ASML 등 대중 반도체 추가 제재(MATCH Act) 추진과 맞물려 실질적 성과보다는 단기 연장 타진에 그칠 전망입니다.'}
+    {p:'테헤란 · 이란',la:35.6892,ln:51.3890,c:'conflict',cat:'분쟁',d:'12/15 03:49',s:'Iran International',hot:1,u:'https://www.iranintl.com/en/liveblog/202612126297',h:'이란 안보회의 “대미 협상 낙관 안 해…전쟁 땐 미·유럽 경제 파탄” 경고',w:'모센 레자이 이란 최고국가안보회의 사무총장이 미국과의 협상을 낙관하지 않으며 전쟁이 확대되면 미국·유럽에 심각한 경제 위기가 닥칠 것이라고 경고했습니다. 같은 날 유럽연합(EU)은 유럽 인프라 사이버 공격을 이유로 이란 혁명수비대 간부 3명 등을 제재했습니다.'}
   ];
   var host = document.getElementById('wnmap');
   var listEl = document.getElementById('wn-list');
