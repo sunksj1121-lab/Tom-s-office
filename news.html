@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-15 06:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-15 09:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"russia_ukraine_3404_pow_swap_g20_clash_dec15",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/15 08:30",src:"연합뉴스 · Nacionale",url:"https://www.yna.co.kr/view/MYH20261215005400038",hot:true,
+ head:"러·우크라 3,404명 최대 포로 교환 임박…G20선 푸틴·유럽 정면충돌",
+ sum:"러시아와 우크라이나가 15~16일 각각 1,702명씩 총 3,404명을 맞교환하는 전쟁 최대 규모 포로 교환을 앞두고 있습니다. 한편 G20 개막일 화상 연설에서 푸틴 대통령이 침공을 부인하자 영국·프랑스·독일 정상들이 즉각 종전을 촉구하며 정면 충돌했습니다."},
+{id:"india_us_interim_trade_deal_g20_dec15",cat:"econ",place:"뉴델리 · 인도",lat:28.6139,lng:77.2090,time:"12/15 06:00",src:"Hindustan Times · Indian Express",url:"https://www.hindustantimes.com/india-news/india-us-sign-trade-deal-after-pm-modi-meets-donald-trump-at-g20-summit-500-billion-101797279323389.html",hot:true,
+ head:"인도·미국, G20서 잠정 무역협정 타결…관세 17% 인하·5천억 달러 구매",
+ sum:"트럼프 대통령과 모디 인도 총리가 마이애미 G20 정상회의 계기로 잠정 양자 무역협정 협상을 사실상 타결했습니다. 미국은 인도산 주요 수출품 관세를 17%로 낮추고, 인도는 향후 5년간 5,000억 달러 규모의 미국산 에너지·항공기·기술 제품 구매를 약속했습니다."},
 {id:"trump_announces_christmas_ceasefire_g20_dec15",cat:"conflict",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/15 04:32",src:"ABC News · VOA",url:"https://abcnews.com/Politics/trump-host-global-leaders-including-xi-jinping-g20/story?id=138827178",hot:true,
  head:"트럼프, G20서 러·우크라 ‘12월 24~26일 성탄절 전면 휴전’ 추가 합의 발표",
  sum:"도널드 트럼프 미국 대통령이 마이애미 G20 정상회의 개회사에서 러시아와 우크라이나가 12월 24~26일 성탄절 전면 휴전에 추가 합의했다고 밝혔습니다. 젤렌스키 대통령도 전선과 드론·미사일 공격 중단을 확인하며 평화 논의 계기로 삼겠다고 답했습니다."},
@@ -455,13 +461,7 @@ const NEWS = [
  sum:"트럼프 대통령이 G20 개막 직전 마이애미 도럴 리조트에서 칼리드 빈살만 사우디 국방장관을 만나 이스라엘과의 관계 정상화(아브라함 협정) 참여를 거듭 촉구했습니다. 다만 이전과 달리 미·사우디 원전 협정 진전과 연계하겠다는 경고는 빼며 유화적 태도를 보였습니다."},
 {id:"zelensky_warns_g20_putin_power_grid_dec14",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/14 11:38",src:"The Guardian",url:"https://www.theguardian.com/world/2026/dec/14/ukraine-war-briefing-zelenskyy-warns-g20-leaders-against-welcoming-putin-back-into-the-fold",hot:true,
  head:"젤렌스키 “혹한기 전력망 공습 와중에 푸틴 국제무대 복귀 말라” 경고",
- sum:"젤렌스키 우크라이나 대통령이 G20 정상회의 개막을 앞두고, 러시아가 혹한기 우크라이나 전력망을 타격하며 대정전을 노리는 와중에 세계 정상들이 푸틴을 국제 무대에 다시 받아들여서는 안 된다고 경고했습니다. 우크라이나는 이번 G20에 초청받지 못했습니다."},
-{id:"miami_g20_opens_doral_nvidia_trade_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/14 11:30",src:"뉴시스 · AFP",url:"https://www.newsis.com/view/NISX20261214_0003907417",hot:true,
- head:"마이애미 G20 오늘 개막…트럼프 사유지 개최 논란 속 엔비디아·무역 변수",
- sum:"17년 만에 미국에서 열리는 G20 정상회의가 14일(현지시간) 마이애미 트럼프 내셔널 도럴 리조트에서 막을 올립니다. 백악관은 논의를 경제·무역으로 좁히고 기후·사회 의제는 배제할 방침이며, 15일 트럼프-시진핑 만찬에서는 엔비디아 AI 칩 수출 논란과 무역휴전 연장이 핵심 변수로 꼽힙니다."},
-{id:"xi_meets_eu_costa_vdl_miami_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8131,lng:-80.3356,time:"12/14 08:55",src:"SRN News · Reuters",url:"https://srnnews.com/chinas-xi-meets-eus-costa-and-von-der-leyen-in-miami/",hot:true,
- head:"시진핑, G20 직전 EU 정상들과 전격 회동…대유럽 관계 관리",
- sum:"시진핑 중국 국가주석이 마이애미 G20 정상회의 개막 직전 코스타 EU 상임의장·폰데어라이엔 집행위원장과 회동했습니다. 미·중 갈등과 무역휴전 연장 협상을 앞두고 유럽과의 디커플링을 차단하려는 외교 행보입니다."}
+ sum:"젤렌스키 우크라이나 대통령이 G20 정상회의 개막을 앞두고, 러시아가 혹한기 우크라이나 전력망을 타격하며 대정전을 노리는 와중에 세계 정상들이 푸틴을 국제 무대에 다시 받아들여서는 안 된다고 경고했습니다. 우크라이나는 이번 G20에 초청받지 못했습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
