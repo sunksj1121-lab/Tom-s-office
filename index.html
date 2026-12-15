@@ -911,7 +911,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <!-- ===== 세계 뉴스 지도 ===== -->
   <section id="sec-news">
-    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/16 03:18</span></div>
+    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/16 06:18</span></div>
     <div class="wn-card">
       <div class="wn-head">
         <span class="wn-title"><i></i>GLOBAL INTELLIGENCE</span>
@@ -1132,7 +1132,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <footer>
     <div class="brand">🖥️ Tom's Office</div>
-    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-16 05:18 KST</span></div>
+    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-16 06:18 KST</span></div>
   </footer>
 </div>
 
@@ -1526,6 +1526,8 @@ window.addEventListener('load', function(){
 /* ---------- 🌍 세계 뉴스 지도 (news.html 과 같은 소재를 축약) ---------- */
 (function(){
   var WN = [
+    {p:'마이애미 · 미국',la:25.8195,ln:-80.3553,c:'diplo',cat:'외교',d:'12/16 05:20',s:'뉴스1 · 이데일리',hot:1,u:'https://www.news1.kr/world/usa-canada/6388102',h:'G20 “도럴 선언” 발표…호르무즈 자유 항행 강조, 브라질은 기후 외면 반발 기권',w:'마이애미 G20 정상회의가 호르무즈 해협 자유 항행과 불필요한 수출제한 자제, AI(슈퍼지능) 각국 주권 규제를 담은 도럴 선언을 채택했습니다. 다만 브라질은 기후변화 외면을 비판하며 서명에 기권했고 우크라이나·이란 전쟁 직접 언급도 빠졌습니다.'},
+    {p:'바그다드 · 이라크',la:33.3152,ln:44.3661,c:'conflict',cat:'분쟁',d:'12/16 06:03',s:'GLOBE KOREA · NewsCord',hot:1,u:'https://www.globekoreanews.com/news/ko/live/iran-us/',h:'이라크, 친이란 민병대 3개 여단 72시간 내 해산 명령…이란 “미 무인선박 3차 나포”',w:'이라크 알자이디 총리가 친이란 민병대 카타이브헤즈볼라와 연계된 3개 여단에 72시간 내 해산을 명령했습니다. 한편 이란 혁명수비대는 호르무즈 해협에서 미군 무인 선박을 세 번째 나포했다고 주장하며 해상 봉쇄 돌파 작전 착수를 경고했습니다.'},
     {p:'마이애미 · 미국',la:25.8131,ln:-80.3356,c:'tech',cat:'기술',d:'12/16 02:33',s:'연합뉴스 · The Guardian',hot:1,u:'https://www.yna.co.kr/view/AKR20261216003200071',h:'트럼프 “AI 안전장치 중국과 논의…국제사회 과도한 AI 규제는 전면 거부”',w:'도널드 트럼프 대통령이 G20 2일차 회의에서 슈퍼지능(AI) 안전장치를 시진핑 주석과 논의하겠다고 밝히면서도, 미국은 AI를 과도하게 제한하는 글로벌 규제 체제 구축 시도를 전면 거부한다고 못 박았습니다.'},
     {p:'마이애미 · 미국',la:25.8147,ln:-80.3401,c:'diplo',cat:'외교',d:'12/16 02:05',s:'아시아투데이 · Reuters',hot:1,u:'https://www.asiatoday.co.kr/kn/view.php?key=20261216010006419',h:'트럼프, 튀르키예와 F-35 100대 초과 판매 협상…러 S-400 처분 조건',w:'트럼프 대통령이 튀르키예가 러시아산 S-400 방공체계를 처분하기로 함에 따라 F-35 스텔스 전투기 100대 이상 판매를 협상 중이라고 밝혔습니다. F-16 추가 판매 의사도 열어 두며 중동·나토 안보 협력 재편에 속도를 내고 있습니다.'},
     {p:'키이우 · 우크라이나',la:50.4501,ln:30.5234,c:'conflict',cat:'분쟁',d:'12/15 22:44',s:'AP News · The Independent',hot:1,u:'https://apnews.com/article/trump-g20-xi-ai-russia-ukraine-f8d79142d5e13539b1661991a771e148',h:'러·우크라 각 500명씩 1차 포로 교환…전선 버스 피격으로 20명 사망',w:'러시아와 우크라이나가 15일 각각 500명씩 포로를 맞교환하며 대규모 포로 교환의 1단계를 마쳤습니다. 다만 전선 인근 버스 공습으로 민간인 등 20명이 숨지면서 교전 긴장은 가라앉지 않고 있습니다.'},
@@ -1536,9 +1538,7 @@ window.addEventListener('load', function(){
     {p:'베이징 · 중국',la:39.9042,ln:116.4074,c:'tech',cat:'기술',d:'12/15 14:26',s:'CNBC · Reuters',hot:1,u:'https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html',h:'엔비디아, 중국향 합법 AI 칩 선적 전격 중단…350억 달러 신형 주문도 취소',w:'엔비디아가 미 수출통제 규정을 지키던 L20·RTX Pro 5000·6000D의 중국 선적을 중단하고, 바이트댄스·알리바바·텐센트가 300만 장 이상 주문했던 RTX Pro 5500 12월 출하도 취소했습니다. 미 의회의 대중 칩 유출 압박 속에 대중 매출 타격이 불가피해졌습니다.'},
     {p:'마이애미 · 미국',la:25.8131,ln:-80.3356,c:'econ',cat:'경제',d:'12/15 14:34',s:'CNBC · AP',hot:1,u:'https://www.cnbc.com/2026/12/15/trump-xi-g20-miami-us-china-trade-truce.html',h:'G20 2일차 개막·미중 만찬 앞둬…1월 10일 무역휴전 연장 여부 최대 분수령',w:'마이애미 G20 폐막일 트럼프 대통령이 에너지 증산과 AI 혁신을 의제로 내건 가운데, 오늘 밤 시진핑 주석과의 양자 만찬이 열립니다. 엔비디아 대중 수출통제 강화와 미 의회 압박 속에 1월 10일 만료되는 무역휴전이 단기 연장될지 주목됩니다.'},
     {p:'호르무즈 해협 · 이란',la:26.5667,ln:56.2500,c:'conflict',cat:'분쟁',d:'12/15 13:50',s:'뉴시스 · GLOBE KOREA',hot:1,u:'https://www.newsis.com/view/NISX20261215_0003909546',h:'이란 “미 해상봉쇄 돌파 명령·작전 개시”…호르무즈 인근 미 F-16 1대 추락',w:'모센 레자이 이란 최고국가안보회의 사무총장이 미국의 해상 봉쇄를 뚫기 위한 군사 작전이 시작됐다며 접근하는 미 군함을 공격하겠다고 경고했습니다. 같은 해역 인근에서는 미군 F-16 전투기 1대가 추락해 조종사가 구조됐습니다.'},
-    {p:'마이애미 · 미국',la:25.8147,ln:-80.3401,c:'tech',cat:'기술',d:'12/15 11:23',s:'한겨레 · 뉴시스',hot:1,u:'https://www.hani.co.kr/arti/international/america/1292039.html',h:'G20서 AI 규제 정면 충돌…핀란드 “6개월 내 재앙 경고” vs 미·중 초지능 논의',w:'마이애미 G20 전체회의에서 핀란드 스투브 대통령이 6개월 내 AI 재앙 가능성을 경고하며 국제 규제를 촉구하고, 영국·캐나다가 안전협약·기술안정위 창설을 제안했습니다. 트럼프 대통령은 규제 최소화 기조 속에서도 시진핑 주석과 초지능(SI) 안전장치 마련 여부를 논의 중이라고 밝혔습니다.'},
-    {p:'호르무즈 해협 · 이란',la:26.5667,ln:56.2500,c:'conflict',cat:'분쟁',d:'12/15 11:00',s:'Xinhua · Sepah News',hot:1,u:'https://english.news.cn/20261215/b67b172662b44ab08858f5a3e6179358/c.html',h:'이란 혁명수비대 “호르무즈 해협서 유조선 3척 기뢰 충돌로 화재”',w:'이란 혁명수비대(IRGC) 해군이 호르무즈 해협을 통과하던 유조선 3척이 해저 기뢰와 충돌해 폭발·화재가 발생했다고 밝혔습니다. 이 중 2척은 미군의 호위를 받으며 해협을 빠져나가려다 기뢰에 부딪힌 것으로 전해져 중동 해상 에너지 수송로 긴장이 다시 고조되고 있습니다.'},
-    {p:'키이우 · 우크라이나',la:50.4501,ln:30.5234,c:'conflict',cat:'분쟁',d:'12/15 08:30',s:'연합뉴스 · Nacionale',hot:1,u:'https://www.yna.co.kr/view/MYH20261215005400038',h:'러·우크라 3,404명 최대 포로 교환 임박…G20선 푸틴·유럽 정면충돌',w:'러시아와 우크라이나가 15~16일 각각 1,702명씩 총 3,404명을 맞교환하는 전쟁 최대 규모 포로 교환을 앞두고 있습니다. 한편 G20 개막일 화상 연설에서 푸틴 대통령이 침공을 부인하자 영국·프랑스·독일 정상들이 즉각 종전을 촉구하며 정면 충돌했습니다.'}
+    {p:'마이애미 · 미국',la:25.8147,ln:-80.3401,c:'tech',cat:'기술',d:'12/15 11:23',s:'한겨레 · 뉴시스',hot:1,u:'https://www.hani.co.kr/arti/international/america/1292039.html',h:'G20서 AI 규제 정면 충돌…핀란드 “6개월 내 재앙 경고” vs 미·중 초지능 논의',w:'마이애미 G20 전체회의에서 핀란드 스투브 대통령이 6개월 내 AI 재앙 가능성을 경고하며 국제 규제를 촉구하고, 영국·캐나다가 안전협약·기술안정위 창설을 제안했습니다. 트럼프 대통령은 규제 최소화 기조 속에서도 시진핑 주석과 초지능(SI) 안전장치 마련 여부를 논의 중이라고 밝혔습니다.'}
   ];
   var host = document.getElementById('wnmap');
   var listEl = document.getElementById('wn-list');
