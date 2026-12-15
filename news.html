@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-15 21:20 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-16 00:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"russia_ukraine_500_pow_swap_bus_strike_dec15",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/15 22:44",src:"AP News · The Independent",url:"https://apnews.com/article/trump-g20-xi-ai-russia-ukraine-f8d79142d5e13539b1661991a771e148",hot:true,
+ head:"러·우크라 각 500명씩 1차 포로 교환…전선 버스 피격으로 20명 사망",
+ sum:"러시아와 우크라이나가 15일 각각 500명씩 포로를 맞교환하며 대규모 포로 교환의 1단계를 마쳤습니다. 다만 전선 인근 버스 공습으로 민간인 등 20명이 숨지면서 교전 긴장은 가라앉지 않고 있습니다."},
+{id:"trump_expands_tripp_trade_corridor_dec15",cat:"econ",place:"마이애미 · 미국",lat:25.8131,lng:-80.3356,time:"12/15 21:28",src:"NBC News",url:"https://www.nbcnews.com/politics/trump-administration/live-blog/trump-g20-xi-china-ai-russia-ukraine-congress-live-updates-rcna614621",hot:true,
+ head:"트럼프 “러·이란 우회 유럽-아시아 무역회랑 TRIPP, 카자흐·우즈벡·튀르키예로 확대”",
+ sum:"트럼프 대통령이 러시아와 이란을 우회해 유럽과 아시아를 잇는 미국 주도 무역회랑(TRIPP)에 카자흐스탄·우즈베키스탄·튀르키예가 합류했다고 발표했습니다. 카자흐·우즈벡이 3억 5천만 달러 이상을 출자해 2027년 개통 시 연간 1,100만 톤 이상 화물을 실어나를 전망입니다."},
 {id:"zelensky_invites_trump_holiday_ceasefire_dec15",cat:"diplo",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/15 21:00",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-zelensky-putin-trump-news-b3101606.html",hot:true,
  head:"젤렌스키, 성탄·신년 휴전안 지지하며 트럼프 첫 우크라이나 방문 공식 초청",
  sum:"볼로디미르 젤렌스키 우크라이나 대통령이 신년(12/31~1/2) 및 정교회 성탄절(1/6~8) 휴전안에 지지를 밝히며 도널드 트럼프 대통령의 첫 키이우 방문을 공식 초청했습니다. 다만 전선 버스 공습으로 20명이 숨지는 등 교전은 이어지고 있습니다."},
@@ -455,13 +461,7 @@ const NEWS = [
  sum:"트럼프 대통령과 모디 인도 총리가 마이애미 G20 정상회의 계기로 잠정 양자 무역협정 협상을 사실상 타결했습니다. 미국은 인도산 주요 수출품 관세를 17%로 낮추고, 인도는 향후 5년간 5,000억 달러 규모의 미국산 에너지·항공기·기술 제품 구매를 약속했습니다."},
 {id:"trump_announces_christmas_ceasefire_g20_dec15",cat:"conflict",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/15 04:32",src:"ABC News · VOA",url:"https://abcnews.com/Politics/trump-host-global-leaders-including-xi-jinping-g20/story?id=138827178",hot:true,
  head:"트럼프, G20서 러·우크라 ‘12월 24~26일 성탄절 전면 휴전’ 추가 합의 발표",
- sum:"도널드 트럼프 미국 대통령이 마이애미 G20 정상회의 개회사에서 러시아와 우크라이나가 12월 24~26일 성탄절 전면 휴전에 추가 합의했다고 밝혔습니다. 젤렌스키 대통령도 전선과 드론·미사일 공격 중단을 확인하며 평화 논의 계기로 삼겠다고 답했습니다."},
-{id:"trump_xi_oil_refining_tariff_clash_g20_dec15",cat:"econ",place:"마이애미 · 미국",lat:25.8131,lng:-80.3356,time:"12/15 04:16",src:"연합뉴스 · 중앙일보",url:"https://www.yna.co.kr/view/AKR20261215003551071",hot:true,
- head:"트럼프 “美 원유 中서 정제 합의 희망·연준 비판” vs 시진핑 “보호주의 반대”",
- sum:"트럼프 대통령이 G20 개회사에서 관세 성과를 내세우며 미국산 원유를 중국에서 정제하는 에너지 협력을 제안하고 연준의 금리 인상을 비판했습니다. 뒤이어 연설한 시진핑 주석은 보호무역주의가 경쟁력을 해친다며 무역 흐름 제한 반대로 맞받았습니다."},
-{id:"iran_rezaei_warns_us_talks_eu_sanctions_dec15",cat:"conflict",place:"테헤란 · 이란",lat:35.6892,lng:51.3890,time:"12/15 03:49",src:"Iran International",url:"https://www.iranintl.com/en/liveblog/202612126297",hot:true,
- head:"이란 안보회의 “대미 협상 낙관 안 해…전쟁 땐 미·유럽 경제 파탄” 경고",
- sum:"모센 레자이 이란 최고국가안보회의 사무총장이 미국과의 협상을 낙관하지 않으며 전쟁이 확대되면 미국·유럽에 심각한 경제 위기가 닥칠 것이라고 경고했습니다. 같은 날 유럽연합(EU)은 유럽 인프라 사이버 공격을 이유로 이란 혁명수비대 간부 3명 등을 제재했습니다."}
+ sum:"도널드 트럼프 미국 대통령이 마이애미 G20 정상회의 개회사에서 러시아와 우크라이나가 12월 24~26일 성탄절 전면 휴전에 추가 합의했다고 밝혔습니다. 젤렌스키 대통령도 전선과 드론·미사일 공격 중단을 확인하며 평화 논의 계기로 삼겠다고 답했습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
