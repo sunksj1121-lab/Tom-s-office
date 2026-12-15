@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-15 09:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-15 12:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"g20_ai_safety_clash_trump_xi_si_dec15",cat:"tech",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/15 11:23",src:"한겨레 · 뉴시스",url:"https://www.hani.co.kr/arti/international/america/1292039.html",hot:true,
+ head:"G20서 AI 규제 정면 충돌…핀란드 “6개월 내 재앙 경고” vs 미·중 초지능 논의",
+ sum:"마이애미 G20 전체회의에서 핀란드 스투브 대통령이 6개월 내 AI 재앙 가능성을 경고하며 국제 규제를 촉구하고, 영국·캐나다가 안전협약·기술안정위 창설을 제안했습니다. 트럼프 대통령은 규제 최소화 기조 속에서도 시진핑 주석과 초지능(SI) 안전장치 마련 여부를 논의 중이라고 밝혔습니다."},
+{id:"hormuz_three_tankers_mines_ablaze_dec15",cat:"conflict",place:"호르무즈 해협 · 이란",lat:26.5667,lng:56.2500,time:"12/15 11:00",src:"Xinhua · Sepah News",url:"https://english.news.cn/20261215/b67b172662b44ab08858f5a3e6179358/c.html",hot:true,
+ head:"이란 혁명수비대 “호르무즈 해협서 유조선 3척 기뢰 충돌로 화재”",
+ sum:"이란 혁명수비대(IRGC) 해군이 호르무즈 해협을 통과하던 유조선 3척이 해저 기뢰와 충돌해 폭발·화재가 발생했다고 밝혔습니다. 이 중 2척은 미군의 호위를 받으며 해협을 빠져나가려다 기뢰에 부딪힌 것으로 전해져 중동 해상 에너지 수송로 긴장이 다시 고조되고 있습니다."},
 {id:"russia_ukraine_3404_pow_swap_g20_clash_dec15",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/15 08:30",src:"연합뉴스 · Nacionale",url:"https://www.yna.co.kr/view/MYH20261215005400038",hot:true,
  head:"러·우크라 3,404명 최대 포로 교환 임박…G20선 푸틴·유럽 정면충돌",
  sum:"러시아와 우크라이나가 15~16일 각각 1,702명씩 총 3,404명을 맞교환하는 전쟁 최대 규모 포로 교환을 앞두고 있습니다. 한편 G20 개막일 화상 연설에서 푸틴 대통령이 침공을 부인하자 영국·프랑스·독일 정상들이 즉각 종전을 촉구하며 정면 충돌했습니다."},
@@ -455,13 +461,7 @@ const NEWS = [
  sum:"15일 트럼프-시진핑 만찬을 앞두고 미국이 억류자 석방을 요구하며 대중국 여행경보 3단계 상향 가능성을 전달했습니다. 미·중 AI 대화가 교착된 가운데 미 의회는 ASML 반도체 장비의 대중 수출 추가 제한 입법도 추진하고 있습니다."},
 {id:"saudi_mbs_cancels_g20_houthi_attacks_dec14",cat:"conflict",place:"리야드 · 사우디아라비아",lat:24.7136,lng:46.6753,time:"12/14 13:35",src:"AFP",url:"https://www.afp.com/en/trump-hosts-g20-amid-tensions-over-putin-call",hot:true,
  head:"사우디 빈 살만 왕세자, 후티 반군 잇단 공습에 마이애미 G20 불참",
- sum:"모함메드 빈 살만 사우디 왕세자가 이란의 지원을 받는 예멘 후티 반군의 연일 이어지는 공격에 대응하기 위해 마이애미 G20 정상회의 참석을 취소했습니다. 사우디 대표단은 칼리드 빈살만 국방장관이 대신 이끌고 있습니다."},
-{id:"trump_saudi_khalid_abraham_accords_dec14",cat:"diplo",place:"마이애미 · 미국",lat:25.8131,lng:-80.3356,time:"12/14 12:03",src:"AP News",url:"https://apnews.com/article/trump-saudi-arabia-houthis-abraham-accords-g20-7f1523cf68d6c746cd9815d9b2ac705c",hot:true,
- head:"트럼프, 사우디 국방장관 회동서 아브라함 협정 참여 거듭 촉구",
- sum:"트럼프 대통령이 G20 개막 직전 마이애미 도럴 리조트에서 칼리드 빈살만 사우디 국방장관을 만나 이스라엘과의 관계 정상화(아브라함 협정) 참여를 거듭 촉구했습니다. 다만 이전과 달리 미·사우디 원전 협정 진전과 연계하겠다는 경고는 빼며 유화적 태도를 보였습니다."},
-{id:"zelensky_warns_g20_putin_power_grid_dec14",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/14 11:38",src:"The Guardian",url:"https://www.theguardian.com/world/2026/dec/14/ukraine-war-briefing-zelenskyy-warns-g20-leaders-against-welcoming-putin-back-into-the-fold",hot:true,
- head:"젤렌스키 “혹한기 전력망 공습 와중에 푸틴 국제무대 복귀 말라” 경고",
- sum:"젤렌스키 우크라이나 대통령이 G20 정상회의 개막을 앞두고, 러시아가 혹한기 우크라이나 전력망을 타격하며 대정전을 노리는 와중에 세계 정상들이 푸틴을 국제 무대에 다시 받아들여서는 안 된다고 경고했습니다. 우크라이나는 이번 G20에 초청받지 못했습니다."}
+ sum:"모함메드 빈 살만 사우디 왕세자가 이란의 지원을 받는 예멘 후티 반군의 연일 이어지는 공격에 대응하기 위해 마이애미 G20 정상회의 참석을 취소했습니다. 사우디 대표단은 칼리드 빈살만 국방장관이 대신 이끌고 있습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
