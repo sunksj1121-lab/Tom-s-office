@@ -911,7 +911,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <!-- ===== 세계 뉴스 지도 ===== -->
   <section id="sec-news">
-    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/16 15:18</span></div>
+    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/16 18:20</span></div>
     <div class="wn-card">
       <div class="wn-head">
         <span class="wn-title"><i></i>GLOBAL INTELLIGENCE</span>
@@ -1132,7 +1132,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <footer>
     <div class="brand">🖥️ Tom's Office</div>
-    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-16 17:18 KST</span></div>
+    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-16 18:20 KST</span></div>
   </footer>
 </div>
 
@@ -1526,6 +1526,9 @@ window.addEventListener('load', function(){
 /* ---------- 🌍 세계 뉴스 지도 (news.html 과 같은 소재를 축약) ---------- */
 (function(){
   var WN = [
+    {p:'리야드 · 사우디아라비아',la:24.7136,ln:46.6753,c:'conflict',cat:'분쟁',d:'12/16 17:18',s:'AP News',hot:1,u:'https://apnews.com/article/iran-houthi-hormuz-saudi-december-16-2026-2b4e04d7bce759427ffc5a71d3d3d979',h:'사우디, 후티 반군 리야드향 순항미사일 요격…연이틀 본토 방공전',w:'사우디아라비아 주도 연합군이 친이란 후티 반군이 수도 리야드를 향해 발사한 순항미사일을 요격했다고 밝혔습니다. 전날 미사일 1발과 드론 3대를 격추한 데 이어 사우디 본토를 겨냥한 공격 시도가 연달아 이어지고 있습니다.'},
+    {p:'민스크 · 벨라루스',la:53.9006,ln:27.5590,c:'diplo',cat:'외교',d:'12/16 17:13',s:'AP News',hot:1,u:'https://apnews.com/article/russia-ukraine-war-prisoner-exchange-belarus-34d78ab93323acf8ffc1656803792968',h:'위트코프·쿠슈너 미 특사, 러·우크라 역대 최대 포로 교환 참관차 벨라루스 도착',w:'스티브 위트코프 미 중동·우크라이나 특사와 재러드 쿠슈너가 러시아·우크라이나 개전 5년 만에 최대 규모 포로 교환 마무리를 참관하기 위해 벨라루스에 도착했습니다. 미국 중재팀이 전선 외교를 직접 챙기는 가운데 3,400명대 맞교환 최종 단계가 진행 중입니다.'},
+    {p:'서해 · 한반도',la:38.7500,ln:125.0000,c:'sec',cat:'안보',d:'12/16 17:00',s:'AP News',hot:1,u:'https://apnews.com/article/north-south-korea-tensions-launch-df5b4b727c6615b3747783e354d2763b',h:'북한, 핵무력 강화 위협 하루 만에 서해상으로 미상 발사체 발사',w:'한국 합동참모본부가 16일 북한이 서해 방향으로 미상 발사체를 발사했다고 밝혔습니다. 북한이 미·한 연합 위협을 거론하며 핵무력 강화를 공언한 지 하루 만으로, 최근 일주일 새 세 번째 무력 시위입니다.'},
     {p:'마이애미 · 미국',la:25.8195,ln:-80.3553,c:'diplo',cat:'외교',d:'12/16 14:05',s:'연합뉴스 · 신화통신',hot:1,u:'https://www.yna.co.kr/view/AKR20261216104500083',h:'미중 정상 “대중 반도체 수출 협력·대만 현상 유지”…무역휴전 연장은 빠져',w:'트럼프 대통령과 시진핑 주석의 2시간 36분 만찬회담 뒤 중국 신화통신이 양국이 반도체 수출 협력과 한반도·일본 문제를 논의했다고 전했습니다. 트럼프 대통령은 대만 현 지도자 행동을 지지하지 않는다면서도 1월 만료 무역휴전 연장은 언급하지 않았습니다.'},
     {p:'브라조스 · 미국 텍사스',la:30.6280,ln:-96.3344,c:'tech',cat:'기술',d:'12/16 13:30',s:'Bloomberg',hot:1,u:'https://www.bloomberg.com/news/articles/2026-12-16/tsmc-picks-site-for-22-6-billion-chipmaking-plant-in-texas',h:'TSMC, 美 텍사스 226억 달러 신규 반도체 공장 부지 최종 확정',w:'세계 최대 파운드리 TSMC가 미국 텍사스주 브라조스 카운티에 226억 달러(약 30조 원) 규모의 신규 칩 제조 공장 부지를 선정했다고 그렉 애벗 주지사가 발표했습니다. 주정부는 2억 6,000만 달러 이상 보조금을 지원하며 1단계 2,099명 고용이 예상됩니다.'},
     {p:'마이애미 · 미국',la:25.8195,ln:-80.3553,c:'diplo',cat:'외교',d:'12/16 11:26',s:'SCMP · AFP',hot:1,u:'https://www.scmp.com/news/china/diplomacy/article/3378238/ai-table-trump-and-xi-sit-down-private-dinner-g20-ends',h:'트럼프·시진핑, 마이애미서 2시간 30분 만찬…AI 가드레일·1월 무역휴전 논의',w:'트럼프 대통령과 시진핑 주석이 G20 폐막 직후 2시간 30분 넘게 비공개 만찬을 진행했습니다. 1월 10일 만료되는 미중 무역휴전 연장과 AI 안전장치, 미국산 원유의 중국 정제 수출 가능성까지 폭넓게 논의됐습니다.'},
@@ -1535,10 +1538,7 @@ window.addEventListener('load', function(){
     {p:'마이애미 · 미국',la:25.8195,ln:-80.3553,c:'diplo',cat:'외교',d:'12/16 05:20',s:'뉴스1 · 이데일리',hot:1,u:'https://www.news1.kr/world/usa-canada/6388102',h:'G20 “도럴 선언” 발표…호르무즈 자유 항행 강조, 브라질은 기후 외면 반발 기권',w:'마이애미 G20 정상회의가 호르무즈 해협 자유 항행과 불필요한 수출제한 자제, AI(슈퍼지능) 각국 주권 규제를 담은 도럴 선언을 채택했습니다. 다만 브라질은 기후변화 외면을 비판하며 서명에 기권했고 우크라이나·이란 전쟁 직접 언급도 빠졌습니다.'},
     {p:'바그다드 · 이라크',la:33.3152,ln:44.3661,c:'conflict',cat:'분쟁',d:'12/16 06:03',s:'GLOBE KOREA · NewsCord',hot:1,u:'https://www.globekoreanews.com/news/ko/live/iran-us/',h:'이라크, 친이란 민병대 3개 여단 72시간 내 해산 명령…이란 “미 무인선박 3차 나포”',w:'이라크 알자이디 총리가 친이란 민병대 카타이브헤즈볼라와 연계된 3개 여단에 72시간 내 해산을 명령했습니다. 한편 이란 혁명수비대는 호르무즈 해협에서 미군 무인 선박을 세 번째 나포했다고 주장하며 해상 봉쇄 돌파 작전 착수를 경고했습니다.'},
     {p:'마이애미 · 미국',la:25.8131,ln:-80.3356,c:'tech',cat:'기술',d:'12/16 02:33',s:'연합뉴스 · The Guardian',hot:1,u:'https://www.yna.co.kr/view/AKR20261216003200071',h:'트럼프 “AI 안전장치 중국과 논의…국제사회 과도한 AI 규제는 전면 거부”',w:'도널드 트럼프 대통령이 G20 2일차 회의에서 슈퍼지능(AI) 안전장치를 시진핑 주석과 논의하겠다고 밝히면서도, 미국은 AI를 과도하게 제한하는 글로벌 규제 체제 구축 시도를 전면 거부한다고 못 박았습니다.'},
-    {p:'마이애미 · 미국',la:25.8147,ln:-80.3401,c:'diplo',cat:'외교',d:'12/16 02:05',s:'아시아투데이 · Reuters',hot:1,u:'https://www.asiatoday.co.kr/kn/view.php?key=20261216010006419',h:'트럼프, 튀르키예와 F-35 100대 초과 판매 협상…러 S-400 처분 조건',w:'트럼프 대통령이 튀르키예가 러시아산 S-400 방공체계를 처분하기로 함에 따라 F-35 스텔스 전투기 100대 이상 판매를 협상 중이라고 밝혔습니다. F-16 추가 판매 의사도 열어 두며 중동·나토 안보 협력 재편에 속도를 내고 있습니다.'},
-    {p:'키이우 · 우크라이나',la:50.4501,ln:30.5234,c:'conflict',cat:'분쟁',d:'12/15 22:44',s:'AP News · The Independent',hot:1,u:'https://apnews.com/article/trump-g20-xi-ai-russia-ukraine-f8d79142d5e13539b1661991a771e148',h:'러·우크라 각 500명씩 1차 포로 교환…전선 버스 피격으로 20명 사망',w:'러시아와 우크라이나가 15일 각각 500명씩 포로를 맞교환하며 대규모 포로 교환의 1단계를 마쳤습니다. 다만 전선 인근 버스 공습으로 민간인 등 20명이 숨지면서 교전 긴장은 가라앉지 않고 있습니다.'},
-    {p:'마이애미 · 미국',la:25.8131,ln:-80.3356,c:'econ',cat:'경제',d:'12/15 21:28',s:'NBC News',hot:1,u:'https://www.nbcnews.com/politics/trump-administration/live-blog/trump-g20-xi-china-ai-russia-ukraine-congress-live-updates-rcna614621',h:'트럼프 “러·이란 우회 유럽-아시아 무역회랑 TRIPP, 카자흐·우즈벡·튀르키예로 확대”',w:'트럼프 대통령이 러시아와 이란을 우회해 유럽과 아시아를 잇는 미국 주도 무역회랑(TRIPP)에 카자흐스탄·우즈베키스탄·튀르키예가 합류했다고 발표했습니다. 카자흐·우즈벡이 3억 5천만 달러 이상을 출자해 2027년 개통 시 연간 1,100만 톤 이상 화물을 실어나를 전망입니다.'},
-    {p:'키이우 · 우크라이나',la:50.4501,ln:30.5234,c:'diplo',cat:'외교',d:'12/15 21:00',s:'The Independent',hot:1,u:'https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-zelensky-putin-trump-news-b3101606.html',h:'젤렌스키, 성탄·신년 휴전안 지지하며 트럼프 첫 우크라이나 방문 공식 초청',w:'볼로디미르 젤렌스키 우크라이나 대통령이 신년(12/31~1/2) 및 정교회 성탄절(1/6~8) 휴전안에 지지를 밝히며 도널드 트럼프 대통령의 첫 키이우 방문을 공식 초청했습니다. 다만 전선 버스 공습으로 20명이 숨지는 등 교전은 이어지고 있습니다.'}
+    {p:'마이애미 · 미국',la:25.8147,ln:-80.3401,c:'diplo',cat:'외교',d:'12/16 02:05',s:'아시아투데이 · Reuters',hot:1,u:'https://www.asiatoday.co.kr/kn/view.php?key=20261216010006419',h:'트럼프, 튀르키예와 F-35 100대 초과 판매 협상…러 S-400 처분 조건',w:'트럼프 대통령이 튀르키예가 러시아산 S-400 방공체계를 처분하기로 함에 따라 F-35 스텔스 전투기 100대 이상 판매를 협상 중이라고 밝혔습니다. F-16 추가 판매 의사도 열어 두며 중동·나토 안보 협력 재편에 속도를 내고 있습니다.'}
   ];
   var host = document.getElementById('wnmap');
   var listEl = document.getElementById('wn-list');

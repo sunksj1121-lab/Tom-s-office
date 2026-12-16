@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-16 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-16 18:20 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"saudi_intercepts_houthi_missile_riyadh_dec16",cat:"conflict",place:"리야드 · 사우디아라비아",lat:24.7136,lng:46.6753,time:"12/16 17:18",src:"AP News",url:"https://apnews.com/article/iran-houthi-hormuz-saudi-december-16-2026-2b4e04d7bce759427ffc5a71d3d3d979",hot:true,
+ head:"사우디, 후티 반군 리야드향 순항미사일 요격…연이틀 본토 방공전",
+ sum:"사우디아라비아 주도 연합군이 친이란 후티 반군이 수도 리야드를 향해 발사한 순항미사일을 요격했다고 밝혔습니다. 전날 미사일 1발과 드론 3대를 격추한 데 이어 사우디 본토를 겨냥한 공격 시도가 연달아 이어지고 있습니다."},
+{id:"witkoff_kushner_belarus_pow_swap_dec16",cat:"diplo",place:"민스크 · 벨라루스",lat:53.9006,lng:27.5590,time:"12/16 17:13",src:"AP News",url:"https://apnews.com/article/russia-ukraine-war-prisoner-exchange-belarus-34d78ab93323acf8ffc1656803792968",hot:true,
+ head:"위트코프·쿠슈너 미 특사, 러·우크라 역대 최대 포로 교환 참관차 벨라루스 도착",
+ sum:"스티브 위트코프 미 중동·우크라이나 특사와 재러드 쿠슈너가 러시아·우크라이나 개전 5년 만에 최대 규모 포로 교환 마무리를 참관하기 위해 벨라루스에 도착했습니다. 미국 중재팀이 전선 외교를 직접 챙기는 가운데 3,400명대 맞교환 최종 단계가 진행 중입니다."},
+{id:"nk_launches_projectile_west_sea_dec16",cat:"sec",place:"서해 · 한반도",lat:38.7500,lng:125.0000,time:"12/16 17:00",src:"AP News",url:"https://apnews.com/article/north-south-korea-tensions-launch-df5b4b727c6615b3747783e354d2763b",hot:true,
+ head:"북한, 핵무력 강화 위협 하루 만에 서해상으로 미상 발사체 발사",
+ sum:"한국 합동참모본부가 16일 북한이 서해 방향으로 미상 발사체를 발사했다고 밝혔습니다. 북한이 미·한 연합 위협을 거론하며 핵무력 강화를 공언한 지 하루 만으로, 최근 일주일 새 세 번째 무력 시위입니다."},
 {id:"us_china_dinner_chip_taiwan_xinhua_dec16",cat:"diplo",place:"마이애미 · 미국",lat:25.8195,lng:-80.3553,time:"12/16 14:05",src:"연합뉴스 · 신화통신",url:"https://www.yna.co.kr/view/AKR20261216104500083",hot:true,
  head:"미중 정상 “대중 반도체 수출 협력·대만 현상 유지”…무역휴전 연장은 빠져",
  sum:"트럼프 대통령과 시진핑 주석의 2시간 36분 만찬회담 뒤 중국 신화통신이 양국이 반도체 수출 협력과 한반도·일본 문제를 논의했다고 전했습니다. 트럼프 대통령은 대만 현 지도자 행동을 지지하지 않는다면서도 1월 만료 무역휴전 연장은 언급하지 않았습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"도널드 트럼프 대통령이 G20 2일차 회의에서 슈퍼지능(AI) 안전장치를 시진핑 주석과 논의하겠다고 밝히면서도, 미국은 AI를 과도하게 제한하는 글로벌 규제 체제 구축 시도를 전면 거부한다고 못 박았습니다."},
 {id:"trump_turkey_f35_sales_s400_dec16",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/16 02:05",src:"아시아투데이 · Reuters",url:"https://www.asiatoday.co.kr/kn/view.php?key=20261216010006419",hot:true,
  head:"트럼프, 튀르키예와 F-35 100대 초과 판매 협상…러 S-400 처분 조건",
- sum:"트럼프 대통령이 튀르키예가 러시아산 S-400 방공체계를 처분하기로 함에 따라 F-35 스텔스 전투기 100대 이상 판매를 협상 중이라고 밝혔습니다. F-16 추가 판매 의사도 열어 두며 중동·나토 안보 협력 재편에 속도를 내고 있습니다."},
-{id:"russia_ukraine_500_pow_swap_bus_strike_dec15",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/15 22:44",src:"AP News · The Independent",url:"https://apnews.com/article/trump-g20-xi-ai-russia-ukraine-f8d79142d5e13539b1661991a771e148",hot:true,
- head:"러·우크라 각 500명씩 1차 포로 교환…전선 버스 피격으로 20명 사망",
- sum:"러시아와 우크라이나가 15일 각각 500명씩 포로를 맞교환하며 대규모 포로 교환의 1단계를 마쳤습니다. 다만 전선 인근 버스 공습으로 민간인 등 20명이 숨지면서 교전 긴장은 가라앉지 않고 있습니다."},
-{id:"trump_expands_tripp_trade_corridor_dec15",cat:"econ",place:"마이애미 · 미국",lat:25.8131,lng:-80.3356,time:"12/15 21:28",src:"NBC News",url:"https://www.nbcnews.com/politics/trump-administration/live-blog/trump-g20-xi-china-ai-russia-ukraine-congress-live-updates-rcna614621",hot:true,
- head:"트럼프 “러·이란 우회 유럽-아시아 무역회랑 TRIPP, 카자흐·우즈벡·튀르키예로 확대”",
- sum:"트럼프 대통령이 러시아와 이란을 우회해 유럽과 아시아를 잇는 미국 주도 무역회랑(TRIPP)에 카자흐스탄·우즈베키스탄·튀르키예가 합류했다고 발표했습니다. 카자흐·우즈벡이 3억 5천만 달러 이상을 출자해 2027년 개통 시 연간 1,100만 톤 이상 화물을 실어나를 전망입니다."},
-{id:"zelensky_invites_trump_holiday_ceasefire_dec15",cat:"diplo",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/15 21:00",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-zelensky-putin-trump-news-b3101606.html",hot:true,
- head:"젤렌스키, 성탄·신년 휴전안 지지하며 트럼프 첫 우크라이나 방문 공식 초청",
- sum:"볼로디미르 젤렌스키 우크라이나 대통령이 신년(12/31~1/2) 및 정교회 성탄절(1/6~8) 휴전안에 지지를 밝히며 도널드 트럼프 대통령의 첫 키이우 방문을 공식 초청했습니다. 다만 전선 버스 공습으로 20명이 숨지는 등 교전은 이어지고 있습니다."}
+ sum:"트럼프 대통령이 튀르키예가 러시아산 S-400 방공체계를 처분하기로 함에 따라 F-35 스텔스 전투기 100대 이상 판매를 협상 중이라고 밝혔습니다. F-16 추가 판매 의사도 열어 두며 중동·나토 안보 협력 재편에 속도를 내고 있습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
