@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-16 09:20 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-16 12:17 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"trump_xi_private_dinner_ai_trade_truce_dec16",cat:"diplo",place:"마이애미 · 미국",lat:25.8195,lng:-80.3553,time:"12/16 11:26",src:"SCMP · AFP",url:"https://www.scmp.com/news/china/diplomacy/article/3378238/ai-table-trump-and-xi-sit-down-private-dinner-g20-ends",hot:true,
+ head:"트럼프·시진핑, 마이애미서 2시간 30분 만찬…AI 가드레일·1월 무역휴전 논의",
+ sum:"트럼프 대통령과 시진핑 주석이 G20 폐막 직후 2시간 30분 넘게 비공개 만찬을 진행했습니다. 1월 10일 만료되는 미중 무역휴전 연장과 AI 안전장치, 미국산 원유의 중국 정제 수출 가능성까지 폭넓게 논의됐습니다."},
+{id:"russia_kyiv_strike_trump_putin_zelensky_dec16",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/16 11:32",src:"BBC · The Guardian",url:"https://www.bbc.com/news/articles/cqkgr5yeze9po",hot:true,
+ head:"러시아 키이우 공습 최소 5명 사망…트럼프 “푸틴은 합의 원하나 젤렌스키는 글쎄”",
+ sum:"러시아의 키이우 공습으로 최소 5명이 숨진 가운데, 트럼프 대통령이 G20 폐막 회견에서 “푸틴은 합의를 원하지만 젤렌스키는 그렇지 않다”고 발언해 유럽 정상들의 거센 반발을 샀습니다. 트럼프 대통령은 네타냐후 후임 이스라엘 신임 총리와 다음 주 이란 작전 향방을 결정할 계획입니다."},
 {id:"us_senate_korea_ai_chip_export_exemptions_dec16",cat:"tech",place:"워싱턴 D.C. · 미국",lat:38.8899,lng:-77.0091,time:"12/16 07:30",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261216003900071",hot:true,
  head:"미 의회, 상무부에 한국 등 10개국 AI 칩 수출허가 예외 적용 내역 제출 요구",
  sum:"미 상원 은행위 민주당 간사 엘리자베스 워런 의원이 엔비디아 H200 등 첨단 AI 반도체가 한국 등으로 수출될 때 적용된 수출허가 예외 통보 내역을 모두 제출하라고 러트닉 상무장관에게 요구했습니다. 대중 칩 유출 차단을 명분으로 동맹국향 물량까지 감독이 확대될지 주목됩니다."},
@@ -455,13 +461,7 @@ const NEWS = [
  sum:"이란 혁명수비대가 미군 MQ-9 무인기 운용 시설이 있는 쿠웨이트 알리 알살렘 공군기지를 무인기로 공격했다고 주장했습니다. 쿠웨이트·걸프협력회의(GCC)·카타르는 즉각 규탄 성명을 냈으며, 호르무즈 동쪽 유조선 기뢰 폭발도 잇따르고 있습니다."},
 {id:"hormuz_qatar_lng_tanker_struck_saudi_dec15",cat:"conflict",place:"호르무즈 해협 · 이란",lat:26.5667,lng:56.2500,time:"12/15 18:05",src:"Iran International · UKMTO",url:"https://www.iranintl.com/en/liveblog/202612126297",hot:true,
  head:"호르무즈 해협서 카타르 LNG선 등 피격 화재…사우디 “항행 정상화 촉구”",
- sum:"카타르 국영 가스운송사(Nakilat) 소속 등 호르무즈 해협을 지나던 LNG 운반선들이 정체불명 발사체에 피격돼 기관실 화재와 선체 손상이 발생했습니다. 사우디 빈 살만 왕세자는 G20 화상 연설에서 호르무즈·바브엘만데브 항행의 즉각적인 정상화를 촉구했습니다."},
-{id:"nvidia_halts_china_rtx_pro_shipments_dec15",cat:"tech",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/15 14:26",src:"CNBC · Reuters",url:"https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html",hot:true,
- head:"엔비디아, 중국향 합법 AI 칩 선적 전격 중단…350억 달러 신형 주문도 취소",
- sum:"엔비디아가 미 수출통제 규정을 지키던 L20·RTX Pro 5000·6000D의 중국 선적을 중단하고, 바이트댄스·알리바바·텐센트가 300만 장 이상 주문했던 RTX Pro 5500 12월 출하도 취소했습니다. 미 의회의 대중 칩 유출 압박 속에 대중 매출 타격이 불가피해졌습니다."},
-{id:"g20_day2_trump_xi_trade_truce_energy_dec15",cat:"econ",place:"마이애미 · 미국",lat:25.8131,lng:-80.3356,time:"12/15 14:34",src:"CNBC · AP",url:"https://www.cnbc.com/2026/12/15/trump-xi-g20-miami-us-china-trade-truce.html",hot:true,
- head:"G20 2일차 개막·미중 만찬 앞둬…1월 10일 무역휴전 연장 여부 최대 분수령",
- sum:"마이애미 G20 폐막일 트럼프 대통령이 에너지 증산과 AI 혁신을 의제로 내건 가운데, 오늘 밤 시진핑 주석과의 양자 만찬이 열립니다. 엔비디아 대중 수출통제 강화와 미 의회 압박 속에 1월 10일 만료되는 무역휴전이 단기 연장될지 주목됩니다."}
+ sum:"카타르 국영 가스운송사(Nakilat) 소속 등 호르무즈 해협을 지나던 LNG 운반선들이 정체불명 발사체에 피격돼 기관실 화재와 선체 손상이 발생했습니다. 사우디 빈 살만 왕세자는 G20 화상 연설에서 호르무즈·바브엘만데브 항행의 즉각적인 정상화를 촉구했습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};

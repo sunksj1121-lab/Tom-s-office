@@ -911,7 +911,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <!-- ===== 세계 뉴스 지도 ===== -->
   <section id="sec-news">
-    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/16 09:20</span></div>
+    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/16 12:17</span></div>
     <div class="wn-card">
       <div class="wn-head">
         <span class="wn-title"><i></i>GLOBAL INTELLIGENCE</span>
@@ -1132,7 +1132,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <footer>
     <div class="brand">🖥️ Tom's Office</div>
-    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-16 09:20 KST</span></div>
+    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-16 12:17 KST</span></div>
   </footer>
 </div>
 
@@ -1526,6 +1526,8 @@ window.addEventListener('load', function(){
 /* ---------- 🌍 세계 뉴스 지도 (news.html 과 같은 소재를 축약) ---------- */
 (function(){
   var WN = [
+    {p:'마이애미 · 미국',la:25.8195,ln:-80.3553,c:'diplo',cat:'외교',d:'12/16 11:26',s:'SCMP · AFP',hot:1,u:'https://www.scmp.com/news/china/diplomacy/article/3378238/ai-table-trump-and-xi-sit-down-private-dinner-g20-ends',h:'트럼프·시진핑, 마이애미서 2시간 30분 만찬…AI 가드레일·1월 무역휴전 논의',w:'트럼프 대통령과 시진핑 주석이 G20 폐막 직후 2시간 30분 넘게 비공개 만찬을 진행했습니다. 1월 10일 만료되는 미중 무역휴전 연장과 AI 안전장치, 미국산 원유의 중국 정제 수출 가능성까지 폭넓게 논의됐습니다.'},
+    {p:'키이우 · 우크라이나',la:50.4501,ln:30.5234,c:'conflict',cat:'분쟁',d:'12/16 11:32',s:'BBC · The Guardian',hot:1,u:'https://www.bbc.com/news/articles/cqkgr5yeze9po',h:'러시아 키이우 공습 최소 5명 사망…트럼프 “푸틴은 합의 원하나 젤렌스키는 글쎄”',w:'러시아의 키이우 공습으로 최소 5명이 숨진 가운데, 트럼프 대통령이 G20 폐막 회견에서 “푸틴은 합의를 원하지만 젤렌스키는 그렇지 않다”고 발언해 유럽 정상들의 거센 반발을 샀습니다. 트럼프 대통령은 네타냐후 후임 이스라엘 신임 총리와 다음 주 이란 작전 향방을 결정할 계획입니다.'},
     {p:'워싱턴 D.C. · 미국',la:38.8899,ln:-77.0091,c:'tech',cat:'기술',d:'12/16 07:30',s:'연합뉴스',hot:1,u:'https://www.yna.co.kr/view/AKR20261216003900071',h:'미 의회, 상무부에 한국 등 10개국 AI 칩 수출허가 예외 적용 내역 제출 요구',w:'미 상원 은행위 민주당 간사 엘리자베스 워런 의원이 엔비디아 H200 등 첨단 AI 반도체가 한국 등으로 수출될 때 적용된 수출허가 예외 통보 내역을 모두 제출하라고 러트닉 상무장관에게 요구했습니다. 대중 칩 유출 차단을 명분으로 동맹국향 물량까지 감독이 확대될지 주목됩니다.'},
     {p:'마이애미 · 미국',la:25.8195,ln:-80.3553,c:'diplo',cat:'외교',d:'12/16 08:10',s:'연합뉴스 · WTOP',hot:1,u:'https://www.yna.co.kr/view/AKR20261216008700001',h:'G20 폐막 트럼프·시진핑 만찬…이재명 대통령도 시 주석과 16분 별도 회동',w:'트럼프 대통령이 G20 폐막 기자회견에서 “해군 봉쇄로 이란 해상 원유 수출이 0이 됐다”며 시진핑 주석과 비공개 만찬에 들어갔습니다. 앞서 이재명 대통령은 회의장에서 시 주석과 16분간 별도 회동해 한반도 평화를 위한 중국의 건설적 역할을 당부했습니다.'},
     {p:'마이애미 · 미국',la:25.8195,ln:-80.3553,c:'diplo',cat:'외교',d:'12/16 05:20',s:'뉴스1 · 이데일리',hot:1,u:'https://www.news1.kr/world/usa-canada/6388102',h:'G20 “도럴 선언” 발표…호르무즈 자유 항행 강조, 브라질은 기후 외면 반발 기권',w:'마이애미 G20 정상회의가 호르무즈 해협 자유 항행과 불필요한 수출제한 자제, AI(슈퍼지능) 각국 주권 규제를 담은 도럴 선언을 채택했습니다. 다만 브라질은 기후변화 외면을 비판하며 서명에 기권했고 우크라이나·이란 전쟁 직접 언급도 빠졌습니다.'},
@@ -1536,9 +1538,7 @@ window.addEventListener('load', function(){
     {p:'마이애미 · 미국',la:25.8131,ln:-80.3356,c:'econ',cat:'경제',d:'12/15 21:28',s:'NBC News',hot:1,u:'https://www.nbcnews.com/politics/trump-administration/live-blog/trump-g20-xi-china-ai-russia-ukraine-congress-live-updates-rcna614621',h:'트럼프 “러·이란 우회 유럽-아시아 무역회랑 TRIPP, 카자흐·우즈벡·튀르키예로 확대”',w:'트럼프 대통령이 러시아와 이란을 우회해 유럽과 아시아를 잇는 미국 주도 무역회랑(TRIPP)에 카자흐스탄·우즈베키스탄·튀르키예가 합류했다고 발표했습니다. 카자흐·우즈벡이 3억 5천만 달러 이상을 출자해 2027년 개통 시 연간 1,100만 톤 이상 화물을 실어나를 전망입니다.'},
     {p:'키이우 · 우크라이나',la:50.4501,ln:30.5234,c:'diplo',cat:'외교',d:'12/15 21:00',s:'The Independent',hot:1,u:'https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-zelensky-putin-trump-news-b3101606.html',h:'젤렌스키, 성탄·신년 휴전안 지지하며 트럼프 첫 우크라이나 방문 공식 초청',w:'볼로디미르 젤렌스키 우크라이나 대통령이 신년(12/31~1/2) 및 정교회 성탄절(1/6~8) 휴전안에 지지를 밝히며 도널드 트럼프 대통령의 첫 키이우 방문을 공식 초청했습니다. 다만 전선 버스 공습으로 20명이 숨지는 등 교전은 이어지고 있습니다.'},
     {p:'쿠웨이트시 · 쿠웨이트',la:29.3467,ln:47.5206,c:'conflict',cat:'분쟁',d:'12/15 20:20',s:'GLOBE KOREA · IRNA',hot:1,u:'https://www.globekoreanews.com/news/ko/live/iran-us/',h:'이란 “쿠웨이트 미군 사용 공군기지 무인기 공격”…GCC·카타르 일제 규탄',w:'이란 혁명수비대가 미군 MQ-9 무인기 운용 시설이 있는 쿠웨이트 알리 알살렘 공군기지를 무인기로 공격했다고 주장했습니다. 쿠웨이트·걸프협력회의(GCC)·카타르는 즉각 규탄 성명을 냈으며, 호르무즈 동쪽 유조선 기뢰 폭발도 잇따르고 있습니다.'},
-    {p:'호르무즈 해협 · 이란',la:26.5667,ln:56.2500,c:'conflict',cat:'분쟁',d:'12/15 18:05',s:'Iran International · UKMTO',hot:1,u:'https://www.iranintl.com/en/liveblog/202612126297',h:'호르무즈 해협서 카타르 LNG선 등 피격 화재…사우디 “항행 정상화 촉구”',w:'카타르 국영 가스운송사(Nakilat) 소속 등 호르무즈 해협을 지나던 LNG 운반선들이 정체불명 발사체에 피격돼 기관실 화재와 선체 손상이 발생했습니다. 사우디 빈 살만 왕세자는 G20 화상 연설에서 호르무즈·바브엘만데브 항행의 즉각적인 정상화를 촉구했습니다.'},
-    {p:'베이징 · 중국',la:39.9042,ln:116.4074,c:'tech',cat:'기술',d:'12/15 14:26',s:'CNBC · Reuters',hot:1,u:'https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html',h:'엔비디아, 중국향 합법 AI 칩 선적 전격 중단…350억 달러 신형 주문도 취소',w:'엔비디아가 미 수출통제 규정을 지키던 L20·RTX Pro 5000·6000D의 중국 선적을 중단하고, 바이트댄스·알리바바·텐센트가 300만 장 이상 주문했던 RTX Pro 5500 12월 출하도 취소했습니다. 미 의회의 대중 칩 유출 압박 속에 대중 매출 타격이 불가피해졌습니다.'},
-    {p:'마이애미 · 미국',la:25.8131,ln:-80.3356,c:'econ',cat:'경제',d:'12/15 14:34',s:'CNBC · AP',hot:1,u:'https://www.cnbc.com/2026/12/15/trump-xi-g20-miami-us-china-trade-truce.html',h:'G20 2일차 개막·미중 만찬 앞둬…1월 10일 무역휴전 연장 여부 최대 분수령',w:'마이애미 G20 폐막일 트럼프 대통령이 에너지 증산과 AI 혁신을 의제로 내건 가운데, 오늘 밤 시진핑 주석과의 양자 만찬이 열립니다. 엔비디아 대중 수출통제 강화와 미 의회 압박 속에 1월 10일 만료되는 무역휴전이 단기 연장될지 주목됩니다.'}
+    {p:'호르무즈 해협 · 이란',la:26.5667,ln:56.2500,c:'conflict',cat:'분쟁',d:'12/15 18:05',s:'Iran International · UKMTO',hot:1,u:'https://www.iranintl.com/en/liveblog/202612126297',h:'호르무즈 해협서 카타르 LNG선 등 피격 화재…사우디 “항행 정상화 촉구”',w:'카타르 국영 가스운송사(Nakilat) 소속 등 호르무즈 해협을 지나던 LNG 운반선들이 정체불명 발사체에 피격돼 기관실 화재와 선체 손상이 발생했습니다. 사우디 빈 살만 왕세자는 G20 화상 연설에서 호르무즈·바브엘만데브 항행의 즉각적인 정상화를 촉구했습니다.'}
   ];
   var host = document.getElementById('wnmap');
   var listEl = document.getElementById('wn-list');
