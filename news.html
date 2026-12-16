@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-16 06:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-16 09:20 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"us_senate_korea_ai_chip_export_exemptions_dec16",cat:"tech",place:"워싱턴 D.C. · 미국",lat:38.8899,lng:-77.0091,time:"12/16 07:30",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261216003900071",hot:true,
+ head:"미 의회, 상무부에 한국 등 10개국 AI 칩 수출허가 예외 적용 내역 제출 요구",
+ sum:"미 상원 은행위 민주당 간사 엘리자베스 워런 의원이 엔비디아 H200 등 첨단 AI 반도체가 한국 등으로 수출될 때 적용된 수출허가 예외 통보 내역을 모두 제출하라고 러트닉 상무장관에게 요구했습니다. 대중 칩 유출 차단을 명분으로 동맹국향 물량까지 감독이 확대될지 주목됩니다."},
+{id:"g20_closing_trump_xi_dinner_lee_xi_meeting_dec16",cat:"diplo",place:"마이애미 · 미국",lat:25.8195,lng:-80.3553,time:"12/16 08:10",src:"연합뉴스 · WTOP",url:"https://www.yna.co.kr/view/AKR20261216008700001",hot:true,
+ head:"G20 폐막 트럼프·시진핑 만찬…이재명 대통령도 시 주석과 16분 별도 회동",
+ sum:"트럼프 대통령이 G20 폐막 기자회견에서 “해군 봉쇄로 이란 해상 원유 수출이 0이 됐다”며 시진핑 주석과 비공개 만찬에 들어갔습니다. 앞서 이재명 대통령은 회의장에서 시 주석과 16분간 별도 회동해 한반도 평화를 위한 중국의 건설적 역할을 당부했습니다."},
 {id:"g20_doral_declaration_hormuz_brazil_abstains_dec16",cat:"diplo",place:"마이애미 · 미국",lat:25.8195,lng:-80.3553,time:"12/16 05:20",src:"뉴스1 · 이데일리",url:"https://www.news1.kr/world/usa-canada/6388102",hot:true,
  head:"G20 “도럴 선언” 발표…호르무즈 자유 항행 강조, 브라질은 기후 외면 반발 기권",
  sum:"마이애미 G20 정상회의가 호르무즈 해협 자유 항행과 불필요한 수출제한 자제, AI(슈퍼지능) 각국 주권 규제를 담은 도럴 선언을 채택했습니다. 다만 브라질은 기후변화 외면을 비판하며 서명에 기권했고 우크라이나·이란 전쟁 직접 언급도 빠졌습니다."},
@@ -455,13 +461,7 @@ const NEWS = [
  sum:"엔비디아가 미 수출통제 규정을 지키던 L20·RTX Pro 5000·6000D의 중국 선적을 중단하고, 바이트댄스·알리바바·텐센트가 300만 장 이상 주문했던 RTX Pro 5500 12월 출하도 취소했습니다. 미 의회의 대중 칩 유출 압박 속에 대중 매출 타격이 불가피해졌습니다."},
 {id:"g20_day2_trump_xi_trade_truce_energy_dec15",cat:"econ",place:"마이애미 · 미국",lat:25.8131,lng:-80.3356,time:"12/15 14:34",src:"CNBC · AP",url:"https://www.cnbc.com/2026/12/15/trump-xi-g20-miami-us-china-trade-truce.html",hot:true,
  head:"G20 2일차 개막·미중 만찬 앞둬…1월 10일 무역휴전 연장 여부 최대 분수령",
- sum:"마이애미 G20 폐막일 트럼프 대통령이 에너지 증산과 AI 혁신을 의제로 내건 가운데, 오늘 밤 시진핑 주석과의 양자 만찬이 열립니다. 엔비디아 대중 수출통제 강화와 미 의회 압박 속에 1월 10일 만료되는 무역휴전이 단기 연장될지 주목됩니다."},
-{id:"iran_blockade_break_f16_crash_hormuz_dec15",cat:"conflict",place:"호르무즈 해협 · 이란",lat:26.5667,lng:56.2500,time:"12/15 13:50",src:"뉴시스 · GLOBE KOREA",url:"https://www.newsis.com/view/NISX20261215_0003909546",hot:true,
- head:"이란 “미 해상봉쇄 돌파 명령·작전 개시”…호르무즈 인근 미 F-16 1대 추락",
- sum:"모센 레자이 이란 최고국가안보회의 사무총장이 미국의 해상 봉쇄를 뚫기 위한 군사 작전이 시작됐다며 접근하는 미 군함을 공격하겠다고 경고했습니다. 같은 해역 인근에서는 미군 F-16 전투기 1대가 추락해 조종사가 구조됐습니다."},
-{id:"g20_ai_safety_clash_trump_xi_si_dec15",cat:"tech",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/15 11:23",src:"한겨레 · 뉴시스",url:"https://www.hani.co.kr/arti/international/america/1292039.html",hot:true,
- head:"G20서 AI 규제 정면 충돌…핀란드 “6개월 내 재앙 경고” vs 미·중 초지능 논의",
- sum:"마이애미 G20 전체회의에서 핀란드 스투브 대통령이 6개월 내 AI 재앙 가능성을 경고하며 국제 규제를 촉구하고, 영국·캐나다가 안전협약·기술안정위 창설을 제안했습니다. 트럼프 대통령은 규제 최소화 기조 속에서도 시진핑 주석과 초지능(SI) 안전장치 마련 여부를 논의 중이라고 밝혔습니다."}
+ sum:"마이애미 G20 폐막일 트럼프 대통령이 에너지 증산과 AI 혁신을 의제로 내건 가운데, 오늘 밤 시진핑 주석과의 양자 만찬이 열립니다. 엔비디아 대중 수출통제 강화와 미 의회 압박 속에 1월 10일 만료되는 무역휴전이 단기 연장될지 주목됩니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
