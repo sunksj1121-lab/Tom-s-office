@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-16 18:20 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-16 21:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"uk_burnham_leak_inquiry_trump_memo_dec16",cat:"diplo",place:"런던 · 영국",lat:51.5074,lng:-0.1278,time:"12/16 19:38",src:"BBC",url:"https://www.bbc.com/news/articles/cw1l03yp549eo",hot:true,
+ head:"영국 버넘 총리, 주미대사 ‘트럼프 메모’ 유출 수사 착수…“형사 처벌 가능”",
+ sum:"앤디 버넘 영국 총리가 트럼프 대통령을 ‘레임덕이 아닌 화난 새’에 비유하고 푸틴과의 친분이 우크라이나 종전을 막는다고 적은 주미대사 메모 유출 사건에 대해 형사 처벌까지 거론하며 공식 수사에 착수했습니다. 버넘 총리는 대사에 대한 신임은 유지한다고 밝혔습니다."},
+{id:"romania_f16_shoots_down_airspace_object_dec16",cat:"conflict",place:"부쿠레슈티 · 루마니아",lat:44.4268,lng:26.1025,time:"12/16 18:21",src:"The Guardian",url:"https://www.theguardian.com/world/live/2026/dec/16/france-ukraine-macron-zelenskyy-russia-putin-g20-europe-latest-news",hot:true,
+ head:"루마니아 F-16 전투기, 영공 침범 비행체 격추…젤렌스키는 파리서 방공 논의",
+ sum:"루마니아 국방부가 영공을 침범한 비행물체 2개를 추적하던 중 F-16 전투기가 1대를 격추했다고 밝혔습니다. 같은 날 젤렌스키 우크라이나 대통령은 프랑스 파리를 찾아 마크롱 대통령과 유럽 공동 방공망 구축 방안을 논의했습니다."},
 {id:"saudi_intercepts_houthi_missile_riyadh_dec16",cat:"conflict",place:"리야드 · 사우디아라비아",lat:24.7136,lng:46.6753,time:"12/16 17:18",src:"AP News",url:"https://apnews.com/article/iran-houthi-hormuz-saudi-december-16-2026-2b4e04d7bce759427ffc5a71d3d3d979",hot:true,
  head:"사우디, 후티 반군 리야드향 순항미사일 요격…연이틀 본토 방공전",
  sum:"사우디아라비아 주도 연합군이 친이란 후티 반군이 수도 리야드를 향해 발사한 순항미사일을 요격했다고 밝혔습니다. 전날 미사일 1발과 드론 3대를 격추한 데 이어 사우디 본토를 겨냥한 공격 시도가 연달아 이어지고 있습니다."},
@@ -455,13 +461,7 @@ const NEWS = [
  sum:"마이애미 G20 정상회의가 호르무즈 해협 자유 항행과 불필요한 수출제한 자제, AI(슈퍼지능) 각국 주권 규제를 담은 도럴 선언을 채택했습니다. 다만 브라질은 기후변화 외면을 비판하며 서명에 기권했고 우크라이나·이란 전쟁 직접 언급도 빠졌습니다."},
 {id:"iraq_disbands_kataib_hezbollah_iran_usv_seized_dec16",cat:"conflict",place:"바그다드 · 이라크",lat:33.3152,lng:44.3661,time:"12/16 06:03",src:"GLOBE KOREA · NewsCord",url:"https://www.globekoreanews.com/news/ko/live/iran-us/",hot:true,
  head:"이라크, 친이란 민병대 3개 여단 72시간 내 해산 명령…이란 “미 무인선박 3차 나포”",
- sum:"이라크 알자이디 총리가 친이란 민병대 카타이브헤즈볼라와 연계된 3개 여단에 72시간 내 해산을 명령했습니다. 한편 이란 혁명수비대는 호르무즈 해협에서 미군 무인 선박을 세 번째 나포했다고 주장하며 해상 봉쇄 돌파 작전 착수를 경고했습니다."},
-{id:"trump_rejects_global_ai_overregulation_g20_dec16",cat:"tech",place:"마이애미 · 미국",lat:25.8131,lng:-80.3356,time:"12/16 02:33",src:"연합뉴스 · The Guardian",url:"https://www.yna.co.kr/view/AKR20261216003200071",hot:true,
- head:"트럼프 “AI 안전장치 중국과 논의…국제사회 과도한 AI 규제는 전면 거부”",
- sum:"도널드 트럼프 대통령이 G20 2일차 회의에서 슈퍼지능(AI) 안전장치를 시진핑 주석과 논의하겠다고 밝히면서도, 미국은 AI를 과도하게 제한하는 글로벌 규제 체제 구축 시도를 전면 거부한다고 못 박았습니다."},
-{id:"trump_turkey_f35_sales_s400_dec16",cat:"diplo",place:"마이애미 · 미국",lat:25.8147,lng:-80.3401,time:"12/16 02:05",src:"아시아투데이 · Reuters",url:"https://www.asiatoday.co.kr/kn/view.php?key=20261216010006419",hot:true,
- head:"트럼프, 튀르키예와 F-35 100대 초과 판매 협상…러 S-400 처분 조건",
- sum:"트럼프 대통령이 튀르키예가 러시아산 S-400 방공체계를 처분하기로 함에 따라 F-35 스텔스 전투기 100대 이상 판매를 협상 중이라고 밝혔습니다. F-16 추가 판매 의사도 열어 두며 중동·나토 안보 협력 재편에 속도를 내고 있습니다."}
+ sum:"이라크 알자이디 총리가 친이란 민병대 카타이브헤즈볼라와 연계된 3개 여단에 72시간 내 해산을 명령했습니다. 한편 이란 혁명수비대는 호르무즈 해협에서 미군 무인 선박을 세 번째 나포했다고 주장하며 해상 봉쇄 돌파 작전 착수를 경고했습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};

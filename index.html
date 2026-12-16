@@ -911,7 +911,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <!-- ===== 세계 뉴스 지도 ===== -->
   <section id="sec-news">
-    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/16 18:20</span></div>
+    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/16 21:18</span></div>
     <div class="wn-card">
       <div class="wn-head">
         <span class="wn-title"><i></i>GLOBAL INTELLIGENCE</span>
@@ -1132,7 +1132,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <footer>
     <div class="brand">🖥️ Tom's Office</div>
-    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-16 18:20 KST</span></div>
+    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-16 21:18 KST</span></div>
   </footer>
 </div>
 
@@ -1526,6 +1526,8 @@ window.addEventListener('load', function(){
 /* ---------- 🌍 세계 뉴스 지도 (news.html 과 같은 소재를 축약) ---------- */
 (function(){
   var WN = [
+    {p:'런던 · 영국',la:51.5074,ln:-0.1278,c:'diplo',cat:'외교',d:'12/16 19:38',s:'BBC',hot:1,u:'https://www.bbc.com/news/articles/cw1l03yp549eo',h:'영국 버넘 총리, 주미대사 ‘트럼프 메모’ 유출 수사 착수…“형사 처벌 가능”',w:'앤디 버넘 영국 총리가 트럼프 대통령을 ‘레임덕이 아닌 화난 새’에 비유하고 푸틴과의 친분이 우크라이나 종전을 막는다고 적은 주미대사 메모 유출 사건에 대해 형사 처벌까지 거론하며 공식 수사에 착수했습니다. 버넘 총리는 대사에 대한 신임은 유지한다고 밝혔습니다.'},
+    {p:'부쿠레슈티 · 루마니아',la:44.4268,ln:26.1025,c:'conflict',cat:'분쟁',d:'12/16 18:21',s:'The Guardian',hot:1,u:'https://www.theguardian.com/world/live/2026/dec/16/france-ukraine-macron-zelenskyy-russia-putin-g20-europe-latest-news',h:'루마니아 F-16 전투기, 영공 침범 비행체 격추…젤렌스키는 파리서 방공 논의',w:'루마니아 국방부가 영공을 침범한 비행물체 2개를 추적하던 중 F-16 전투기가 1대를 격추했다고 밝혔습니다. 같은 날 젤렌스키 우크라이나 대통령은 프랑스 파리를 찾아 마크롱 대통령과 유럽 공동 방공망 구축 방안을 논의했습니다.'},
     {p:'리야드 · 사우디아라비아',la:24.7136,ln:46.6753,c:'conflict',cat:'분쟁',d:'12/16 17:18',s:'AP News',hot:1,u:'https://apnews.com/article/iran-houthi-hormuz-saudi-december-16-2026-2b4e04d7bce759427ffc5a71d3d3d979',h:'사우디, 후티 반군 리야드향 순항미사일 요격…연이틀 본토 방공전',w:'사우디아라비아 주도 연합군이 친이란 후티 반군이 수도 리야드를 향해 발사한 순항미사일을 요격했다고 밝혔습니다. 전날 미사일 1발과 드론 3대를 격추한 데 이어 사우디 본토를 겨냥한 공격 시도가 연달아 이어지고 있습니다.'},
     {p:'민스크 · 벨라루스',la:53.9006,ln:27.5590,c:'diplo',cat:'외교',d:'12/16 17:13',s:'AP News',hot:1,u:'https://apnews.com/article/russia-ukraine-war-prisoner-exchange-belarus-34d78ab93323acf8ffc1656803792968',h:'위트코프·쿠슈너 미 특사, 러·우크라 역대 최대 포로 교환 참관차 벨라루스 도착',w:'스티브 위트코프 미 중동·우크라이나 특사와 재러드 쿠슈너가 러시아·우크라이나 개전 5년 만에 최대 규모 포로 교환 마무리를 참관하기 위해 벨라루스에 도착했습니다. 미국 중재팀이 전선 외교를 직접 챙기는 가운데 3,400명대 맞교환 최종 단계가 진행 중입니다.'},
     {p:'서해 · 한반도',la:38.7500,ln:125.0000,c:'sec',cat:'안보',d:'12/16 17:00',s:'AP News',hot:1,u:'https://apnews.com/article/north-south-korea-tensions-launch-df5b4b727c6615b3747783e354d2763b',h:'북한, 핵무력 강화 위협 하루 만에 서해상으로 미상 발사체 발사',w:'한국 합동참모본부가 16일 북한이 서해 방향으로 미상 발사체를 발사했다고 밝혔습니다. 북한이 미·한 연합 위협을 거론하며 핵무력 강화를 공언한 지 하루 만으로, 최근 일주일 새 세 번째 무력 시위입니다.'},
@@ -1536,9 +1538,7 @@ window.addEventListener('load', function(){
     {p:'워싱턴 D.C. · 미국',la:38.8899,ln:-77.0091,c:'tech',cat:'기술',d:'12/16 07:30',s:'연합뉴스',hot:1,u:'https://www.yna.co.kr/view/AKR20261216003900071',h:'미 의회, 상무부에 한국 등 10개국 AI 칩 수출허가 예외 적용 내역 제출 요구',w:'미 상원 은행위 민주당 간사 엘리자베스 워런 의원이 엔비디아 H200 등 첨단 AI 반도체가 한국 등으로 수출될 때 적용된 수출허가 예외 통보 내역을 모두 제출하라고 러트닉 상무장관에게 요구했습니다. 대중 칩 유출 차단을 명분으로 동맹국향 물량까지 감독이 확대될지 주목됩니다.'},
     {p:'마이애미 · 미국',la:25.8195,ln:-80.3553,c:'diplo',cat:'외교',d:'12/16 08:10',s:'연합뉴스 · WTOP',hot:1,u:'https://www.yna.co.kr/view/AKR20261216008700001',h:'G20 폐막 트럼프·시진핑 만찬…이재명 대통령도 시 주석과 16분 별도 회동',w:'트럼프 대통령이 G20 폐막 기자회견에서 “해군 봉쇄로 이란 해상 원유 수출이 0이 됐다”며 시진핑 주석과 비공개 만찬에 들어갔습니다. 앞서 이재명 대통령은 회의장에서 시 주석과 16분간 별도 회동해 한반도 평화를 위한 중국의 건설적 역할을 당부했습니다.'},
     {p:'마이애미 · 미국',la:25.8195,ln:-80.3553,c:'diplo',cat:'외교',d:'12/16 05:20',s:'뉴스1 · 이데일리',hot:1,u:'https://www.news1.kr/world/usa-canada/6388102',h:'G20 “도럴 선언” 발표…호르무즈 자유 항행 강조, 브라질은 기후 외면 반발 기권',w:'마이애미 G20 정상회의가 호르무즈 해협 자유 항행과 불필요한 수출제한 자제, AI(슈퍼지능) 각국 주권 규제를 담은 도럴 선언을 채택했습니다. 다만 브라질은 기후변화 외면을 비판하며 서명에 기권했고 우크라이나·이란 전쟁 직접 언급도 빠졌습니다.'},
-    {p:'바그다드 · 이라크',la:33.3152,ln:44.3661,c:'conflict',cat:'분쟁',d:'12/16 06:03',s:'GLOBE KOREA · NewsCord',hot:1,u:'https://www.globekoreanews.com/news/ko/live/iran-us/',h:'이라크, 친이란 민병대 3개 여단 72시간 내 해산 명령…이란 “미 무인선박 3차 나포”',w:'이라크 알자이디 총리가 친이란 민병대 카타이브헤즈볼라와 연계된 3개 여단에 72시간 내 해산을 명령했습니다. 한편 이란 혁명수비대는 호르무즈 해협에서 미군 무인 선박을 세 번째 나포했다고 주장하며 해상 봉쇄 돌파 작전 착수를 경고했습니다.'},
-    {p:'마이애미 · 미국',la:25.8131,ln:-80.3356,c:'tech',cat:'기술',d:'12/16 02:33',s:'연합뉴스 · The Guardian',hot:1,u:'https://www.yna.co.kr/view/AKR20261216003200071',h:'트럼프 “AI 안전장치 중국과 논의…국제사회 과도한 AI 규제는 전면 거부”',w:'도널드 트럼프 대통령이 G20 2일차 회의에서 슈퍼지능(AI) 안전장치를 시진핑 주석과 논의하겠다고 밝히면서도, 미국은 AI를 과도하게 제한하는 글로벌 규제 체제 구축 시도를 전면 거부한다고 못 박았습니다.'},
-    {p:'마이애미 · 미국',la:25.8147,ln:-80.3401,c:'diplo',cat:'외교',d:'12/16 02:05',s:'아시아투데이 · Reuters',hot:1,u:'https://www.asiatoday.co.kr/kn/view.php?key=20261216010006419',h:'트럼프, 튀르키예와 F-35 100대 초과 판매 협상…러 S-400 처분 조건',w:'트럼프 대통령이 튀르키예가 러시아산 S-400 방공체계를 처분하기로 함에 따라 F-35 스텔스 전투기 100대 이상 판매를 협상 중이라고 밝혔습니다. F-16 추가 판매 의사도 열어 두며 중동·나토 안보 협력 재편에 속도를 내고 있습니다.'}
+    {p:'바그다드 · 이라크',la:33.3152,ln:44.3661,c:'conflict',cat:'분쟁',d:'12/16 06:03',s:'GLOBE KOREA · NewsCord',hot:1,u:'https://www.globekoreanews.com/news/ko/live/iran-us/',h:'이라크, 친이란 민병대 3개 여단 72시간 내 해산 명령…이란 “미 무인선박 3차 나포”',w:'이라크 알자이디 총리가 친이란 민병대 카타이브헤즈볼라와 연계된 3개 여단에 72시간 내 해산을 명령했습니다. 한편 이란 혁명수비대는 호르무즈 해협에서 미군 무인 선박을 세 번째 나포했다고 주장하며 해상 봉쇄 돌파 작전 착수를 경고했습니다.'}
   ];
   var host = document.getElementById('wnmap');
   var listEl = document.getElementById('wn-list');
