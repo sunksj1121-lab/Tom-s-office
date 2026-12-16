@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-16 12:17 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-16 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"us_china_dinner_chip_taiwan_xinhua_dec16",cat:"diplo",place:"마이애미 · 미국",lat:25.8195,lng:-80.3553,time:"12/16 14:05",src:"연합뉴스 · 신화통신",url:"https://www.yna.co.kr/view/AKR20261216104500083",hot:true,
+ head:"미중 정상 “대중 반도체 수출 협력·대만 현상 유지”…무역휴전 연장은 빠져",
+ sum:"트럼프 대통령과 시진핑 주석의 2시간 36분 만찬회담 뒤 중국 신화통신이 양국이 반도체 수출 협력과 한반도·일본 문제를 논의했다고 전했습니다. 트럼프 대통령은 대만 현 지도자 행동을 지지하지 않는다면서도 1월 만료 무역휴전 연장은 언급하지 않았습니다."},
+{id:"tsmc_texas_brazos_22b_fab_dec16",cat:"tech",place:"브라조스 · 미국 텍사스",lat:30.6280,lng:-96.3344,time:"12/16 13:30",src:"Bloomberg",url:"https://www.bloomberg.com/news/articles/2026-12-16/tsmc-picks-site-for-22-6-billion-chipmaking-plant-in-texas",hot:true,
+ head:"TSMC, 美 텍사스 226억 달러 신규 반도체 공장 부지 최종 확정",
+ sum:"세계 최대 파운드리 TSMC가 미국 텍사스주 브라조스 카운티에 226억 달러(약 30조 원) 규모의 신규 칩 제조 공장 부지를 선정했다고 그렉 애벗 주지사가 발표했습니다. 주정부는 2억 6,000만 달러 이상 보조금을 지원하며 1단계 2,099명 고용이 예상됩니다."},
 {id:"trump_xi_private_dinner_ai_trade_truce_dec16",cat:"diplo",place:"마이애미 · 미국",lat:25.8195,lng:-80.3553,time:"12/16 11:26",src:"SCMP · AFP",url:"https://www.scmp.com/news/china/diplomacy/article/3378238/ai-table-trump-and-xi-sit-down-private-dinner-g20-ends",hot:true,
  head:"트럼프·시진핑, 마이애미서 2시간 30분 만찬…AI 가드레일·1월 무역휴전 논의",
  sum:"트럼프 대통령과 시진핑 주석이 G20 폐막 직후 2시간 30분 넘게 비공개 만찬을 진행했습니다. 1월 10일 만료되는 미중 무역휴전 연장과 AI 안전장치, 미국산 원유의 중국 정제 수출 가능성까지 폭넓게 논의됐습니다."},
@@ -455,13 +461,7 @@ const NEWS = [
  sum:"트럼프 대통령이 러시아와 이란을 우회해 유럽과 아시아를 잇는 미국 주도 무역회랑(TRIPP)에 카자흐스탄·우즈베키스탄·튀르키예가 합류했다고 발표했습니다. 카자흐·우즈벡이 3억 5천만 달러 이상을 출자해 2027년 개통 시 연간 1,100만 톤 이상 화물을 실어나를 전망입니다."},
 {id:"zelensky_invites_trump_holiday_ceasefire_dec15",cat:"diplo",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/15 21:00",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-zelensky-putin-trump-news-b3101606.html",hot:true,
  head:"젤렌스키, 성탄·신년 휴전안 지지하며 트럼프 첫 우크라이나 방문 공식 초청",
- sum:"볼로디미르 젤렌스키 우크라이나 대통령이 신년(12/31~1/2) 및 정교회 성탄절(1/6~8) 휴전안에 지지를 밝히며 도널드 트럼프 대통령의 첫 키이우 방문을 공식 초청했습니다. 다만 전선 버스 공습으로 20명이 숨지는 등 교전은 이어지고 있습니다."},
-{id:"iran_drone_strike_kuwait_ali_al_salem_dec15",cat:"conflict",place:"쿠웨이트시 · 쿠웨이트",lat:29.3467,lng:47.5206,time:"12/15 20:20",src:"GLOBE KOREA · IRNA",url:"https://www.globekoreanews.com/news/ko/live/iran-us/",hot:true,
- head:"이란 “쿠웨이트 미군 사용 공군기지 무인기 공격”…GCC·카타르 일제 규탄",
- sum:"이란 혁명수비대가 미군 MQ-9 무인기 운용 시설이 있는 쿠웨이트 알리 알살렘 공군기지를 무인기로 공격했다고 주장했습니다. 쿠웨이트·걸프협력회의(GCC)·카타르는 즉각 규탄 성명을 냈으며, 호르무즈 동쪽 유조선 기뢰 폭발도 잇따르고 있습니다."},
-{id:"hormuz_qatar_lng_tanker_struck_saudi_dec15",cat:"conflict",place:"호르무즈 해협 · 이란",lat:26.5667,lng:56.2500,time:"12/15 18:05",src:"Iran International · UKMTO",url:"https://www.iranintl.com/en/liveblog/202612126297",hot:true,
- head:"호르무즈 해협서 카타르 LNG선 등 피격 화재…사우디 “항행 정상화 촉구”",
- sum:"카타르 국영 가스운송사(Nakilat) 소속 등 호르무즈 해협을 지나던 LNG 운반선들이 정체불명 발사체에 피격돼 기관실 화재와 선체 손상이 발생했습니다. 사우디 빈 살만 왕세자는 G20 화상 연설에서 호르무즈·바브엘만데브 항행의 즉각적인 정상화를 촉구했습니다."}
+ sum:"볼로디미르 젤렌스키 우크라이나 대통령이 신년(12/31~1/2) 및 정교회 성탄절(1/6~8) 휴전안에 지지를 밝히며 도널드 트럼프 대통령의 첫 키이우 방문을 공식 초청했습니다. 다만 전선 버스 공습으로 20명이 숨지는 등 교전은 이어지고 있습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
