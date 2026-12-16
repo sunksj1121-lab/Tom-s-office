@@ -1132,7 +1132,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <footer>
     <div class="brand">🖥️ Tom's Office</div>
-    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-17 05:22 KST</span></div>
+    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-17 06:18 KST</span></div>
   </footer>
 </div>
 
@@ -1526,6 +1526,9 @@ window.addEventListener('load', function(){
 /* ---------- 🌍 세계 뉴스 지도 (news.html 과 같은 소재를 축약) ---------- */
 (function(){
   var WN = [
+    {p:'호르무즈 해협 · 이란',la:26.5667,ln:56.2500,c:'conflict',cat:'분쟁',d:'12/17 03:22',s:'Reuters',hot:1,u:'https://www.yahoo.com/news/articles/iran-says-oil-tankers-fire-182239338.html',h:'이란 혁명수비대 “호르무즈 해협 유조선 4척 기뢰 피격·화재”…통제 강화 선포',w:'이란 혁명수비대(IRGC) 해군이 호르무즈 해협 동·서부 해역에서 유조선 4척이 기뢰에 부딪혀 대형 화재가 발생했다고 발표하며 해상 교통의 ‘새 관리 단계’를 선포했습니다. 미 중부사령부는 주요 항로에 기뢰가 없다며 진위 확인에 나섰고 국제유가는 3%대 급등했습니다.'},
+    {p:'키이우 · 우크라이나',la:50.4501,ln:30.5234,c:'diplo',cat:'외교',d:'12/17 04:54',s:'The Independent',hot:1,u:'https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-zelensky-putin-trump-news-b3101606.html',h:'젤렌스키, 트럼프에 첫 키이우 방문 초청…“연말연시·성탄 휴전 지지”',w:'볼로디미르 젤렌스키 우크라이나 대통령이 도널드 트럼프 미국 대통령에게 취임 후 첫 키이우 방문을 공식 초청했습니다. 트럼프 대통령이 푸틴의 연말연시 휴전 동의를 언급한 직후 젤렌스키는 12월 31일~1월 2일, 1월 6~8일 휴전과 12월 24~26일 추가 휴전을 제안했습니다.'},
+    {p:'브뤼셀·뉴델리 · EU·인도',la:28.6139,ln:77.2090,c:'econ',cat:'경제',d:'12/17 02:04',s:'Euronews · Guardian',hot:1,u:'https://www.euronews.com/2026/12/16/europe-tonight-eu-seals-landmark-india-trade-deal-as-zelenskyy-offers-to-step-down',h:'EU·인도, 20년 협상 끝 역사적 FTA 타결…20억 명 시장 개방',w:'유럽연합(EU)과 인도가 약 20년 만의 협상 끝에 약 20억 명 시장을 아우르는 자유무역협정(FTA)에 최종 합의했습니다. 양측은 대중·대미 의존도를 낮추는 동시에 유럽 수출기업의 연간 관세 부담 40억 유로 절감과 대인도 수출 2배 확대를 기대하고 있습니다.'},
     {p:'남부 시리아 · 유엔 기지',la:33.1500,ln:35.8500,c:'conflict',cat:'분쟁',d:'12/17 00:10',s:'BBC',hot:1,u:'https://www.bbc.com/arabic/articles/c83vgqqpp92eo',h:'이스라엘군, 시리아 남부 유엔 기지 오인 포격…유엔군 2명 사망·약 10명 부상',w:'이스라엘군이 시리아 남부 보안구역 작전 중 유엔(UN) 시설을 실수로 포격해 유엔군 2명이 숨지고 약 10명이 다쳤다고 현지 언론과 BBC가 전했습니다. 이스라엘군은 고의가 아니었다며 경위 조사에 착수했습니다.'},
     {p:'파리 · 프랑스',la:48.8566,ln:2.3522,c:'diplo',cat:'외교',d:'12/16 21:12',s:'AP News',hot:1,u:'https://apnews.com/article/france-ukraine-missile-defenses-freyja-patriots-a73561496052f9120e28dc3790804656',h:'마크롱, 트럼프 “우크라 협상 거부” 발언 공개 반박…파리서 방공 지원 논의',w:'에마뉘엘 마크롱 프랑스 대통령이 우크라이나가 종전 협상을 원치 않는다는 트럼프 대통령의 주장을 “부정확하고 부적절하다”고 정면 반박했습니다. 마크롱 대통령은 파리를 찾은 젤렌스키 대통령과 유럽 미사일방어체계 지원 방안을 논의했습니다.'},
     {p:'런던 · 영국',la:51.5074,ln:-0.1278,c:'diplo',cat:'외교',d:'12/16 19:38',s:'BBC',hot:1,u:'https://www.bbc.com/news/articles/cw1l03yp549eo',h:'영국 버넘 총리, 주미대사 ‘트럼프 메모’ 유출 수사 착수…“형사 처벌 가능”',w:'앤디 버넘 영국 총리가 트럼프 대통령을 ‘레임덕이 아닌 화난 새’에 비유하고 푸틴과의 친분이 우크라이나 종전을 막는다고 적은 주미대사 메모 유출 사건에 대해 형사 처벌까지 거론하며 공식 수사에 착수했습니다. 버넘 총리는 대사에 대한 신임은 유지한다고 밝혔습니다.'},
@@ -1535,10 +1538,7 @@ window.addEventListener('load', function(){
     {p:'서해 · 한반도',la:38.7500,ln:125.0000,c:'sec',cat:'안보',d:'12/16 17:00',s:'AP News',hot:1,u:'https://apnews.com/article/north-south-korea-tensions-launch-df5b4b727c6615b3747783e354d2763b',h:'북한, 핵무력 강화 위협 하루 만에 서해상으로 미상 발사체 발사',w:'한국 합동참모본부가 16일 북한이 서해 방향으로 미상 발사체를 발사했다고 밝혔습니다. 북한이 미·한 연합 위협을 거론하며 핵무력 강화를 공언한 지 하루 만으로, 최근 일주일 새 세 번째 무력 시위입니다.'},
     {p:'마이애미 · 미국',la:25.8195,ln:-80.3553,c:'diplo',cat:'외교',d:'12/16 14:05',s:'연합뉴스 · 신화통신',hot:1,u:'https://www.yna.co.kr/view/AKR20261216104500083',h:'미중 정상 “대중 반도체 수출 협력·대만 현상 유지”…무역휴전 연장은 빠져',w:'트럼프 대통령과 시진핑 주석의 2시간 36분 만찬회담 뒤 중국 신화통신이 양국이 반도체 수출 협력과 한반도·일본 문제를 논의했다고 전했습니다. 트럼프 대통령은 대만 현 지도자 행동을 지지하지 않는다면서도 1월 만료 무역휴전 연장은 언급하지 않았습니다.'},
     {p:'브라조스 · 미국 텍사스',la:30.6280,ln:-96.3344,c:'tech',cat:'기술',d:'12/16 13:30',s:'Bloomberg',hot:1,u:'https://www.bloomberg.com/news/articles/2026-12-16/tsmc-picks-site-for-22-6-billion-chipmaking-plant-in-texas',h:'TSMC, 美 텍사스 226억 달러 신규 반도체 공장 부지 최종 확정',w:'세계 최대 파운드리 TSMC가 미국 텍사스주 브라조스 카운티에 226억 달러(약 30조 원) 규모의 신규 칩 제조 공장 부지를 선정했다고 그렉 애벗 주지사가 발표했습니다. 주정부는 2억 6,000만 달러 이상 보조금을 지원하며 1단계 2,099명 고용이 예상됩니다.'},
-    {p:'마이애미 · 미국',la:25.8195,ln:-80.3553,c:'diplo',cat:'외교',d:'12/16 11:26',s:'SCMP · AFP',hot:1,u:'https://www.scmp.com/news/china/diplomacy/article/3378238/ai-table-trump-and-xi-sit-down-private-dinner-g20-ends',h:'트럼프·시진핑, 마이애미서 2시간 30분 만찬…AI 가드레일·1월 무역휴전 논의',w:'트럼프 대통령과 시진핑 주석이 G20 폐막 직후 2시간 30분 넘게 비공개 만찬을 진행했습니다. 1월 10일 만료되는 미중 무역휴전 연장과 AI 안전장치, 미국산 원유의 중국 정제 수출 가능성까지 폭넓게 논의됐습니다.'},
-    {p:'키이우 · 우크라이나',la:50.4501,ln:30.5234,c:'conflict',cat:'분쟁',d:'12/16 11:32',s:'BBC · The Guardian',hot:1,u:'https://www.bbc.com/news/articles/cqkgr5yeze9po',h:'러시아 키이우 공습 최소 5명 사망…트럼프 “푸틴은 합의 원하나 젤렌스키는 글쎄”',w:'러시아의 키이우 공습으로 최소 5명이 숨진 가운데, 트럼프 대통령이 G20 폐막 회견에서 “푸틴은 합의를 원하지만 젤렌스키는 그렇지 않다”고 발언해 유럽 정상들의 거센 반발을 샀습니다. 트럼프 대통령은 네타냐후 후임 이스라엘 신임 총리와 다음 주 이란 작전 향방을 결정할 계획입니다.'},
-    {p:'워싱턴 D.C. · 미국',la:38.8899,ln:-77.0091,c:'tech',cat:'기술',d:'12/16 07:30',s:'연합뉴스',hot:1,u:'https://www.yna.co.kr/view/AKR20261216003900071',h:'미 의회, 상무부에 한국 등 10개국 AI 칩 수출허가 예외 적용 내역 제출 요구',w:'미 상원 은행위 민주당 간사 엘리자베스 워런 의원이 엔비디아 H200 등 첨단 AI 반도체가 한국 등으로 수출될 때 적용된 수출허가 예외 통보 내역을 모두 제출하라고 러트닉 상무장관에게 요구했습니다. 대중 칩 유출 차단을 명분으로 동맹국향 물량까지 감독이 확대될지 주목됩니다.'},
-    {p:'마이애미 · 미국',la:25.8195,ln:-80.3553,c:'diplo',cat:'외교',d:'12/16 08:10',s:'연합뉴스 · WTOP',hot:1,u:'https://www.yna.co.kr/view/AKR20261216008700001',h:'G20 폐막 트럼프·시진핑 만찬…이재명 대통령도 시 주석과 16분 별도 회동',w:'트럼프 대통령이 G20 폐막 기자회견에서 “해군 봉쇄로 이란 해상 원유 수출이 0이 됐다”며 시진핑 주석과 비공개 만찬에 들어갔습니다. 앞서 이재명 대통령은 회의장에서 시 주석과 16분간 별도 회동해 한반도 평화를 위한 중국의 건설적 역할을 당부했습니다.'}
+    {p:'마이애미 · 미국',la:25.8195,ln:-80.3553,c:'diplo',cat:'외교',d:'12/16 11:26',s:'SCMP · AFP',hot:1,u:'https://www.scmp.com/news/china/diplomacy/article/3378238/ai-table-trump-and-xi-sit-down-private-dinner-g20-ends',h:'트럼프·시진핑, 마이애미서 2시간 30분 만찬…AI 가드레일·1월 무역휴전 논의',w:'트럼프 대통령과 시진핑 주석이 G20 폐막 직후 2시간 30분 넘게 비공개 만찬을 진행했습니다. 1월 10일 만료되는 미중 무역휴전 연장과 AI 안전장치, 미국산 원유의 중국 정제 수출 가능성까지 폭넓게 논의됐습니다.'}
   ];
   var host = document.getElementById('wnmap');
   var listEl = document.getElementById('wn-list');

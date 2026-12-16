@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-17 00:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-17 06:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"hormuz_four_tankers_fire_mines_dec16",cat:"conflict",place:"호르무즈 해협 · 이란",lat:26.5667,lng:56.2500,time:"12/17 03:22",src:"Reuters",url:"https://www.yahoo.com/news/articles/iran-says-oil-tankers-fire-182239338.html",hot:true,
+ head:"이란 혁명수비대 “호르무즈 해협 유조선 4척 기뢰 피격·화재”…통제 강화 선포",
+ sum:"이란 혁명수비대(IRGC) 해군이 호르무즈 해협 동·서부 해역에서 유조선 4척이 기뢰에 부딪혀 대형 화재가 발생했다고 발표하며 해상 교통의 ‘새 관리 단계’를 선포했습니다. 미 중부사령부는 주요 항로에 기뢰가 없다며 진위 확인에 나섰고 국제유가는 3%대 급등했습니다."},
+{id:"zelensky_invites_trump_kyiv_truce_dec16",cat:"diplo",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/17 04:54",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-zelensky-putin-trump-news-b3101606.html",hot:true,
+ head:"젤렌스키, 트럼프에 첫 키이우 방문 초청…“연말연시·성탄 휴전 지지”",
+ sum:"볼로디미르 젤렌스키 우크라이나 대통령이 도널드 트럼프 미국 대통령에게 취임 후 첫 키이우 방문을 공식 초청했습니다. 트럼프 대통령이 푸틴의 연말연시 휴전 동의를 언급한 직후 젤렌스키는 12월 31일~1월 2일, 1월 6~8일 휴전과 12월 24~26일 추가 휴전을 제안했습니다."},
+{id:"eu_india_historic_fta_deal_dec16",cat:"econ",place:"브뤼셀·뉴델리 · EU·인도",lat:28.6139,lng:77.2090,time:"12/17 02:04",src:"Euronews · Guardian",url:"https://www.euronews.com/2026/12/16/europe-tonight-eu-seals-landmark-india-trade-deal-as-zelenskyy-offers-to-step-down",hot:true,
+ head:"EU·인도, 20년 협상 끝 역사적 FTA 타결…20억 명 시장 개방",
+ sum:"유럽연합(EU)과 인도가 약 20년 만의 협상 끝에 약 20억 명 시장을 아우르는 자유무역협정(FTA)에 최종 합의했습니다. 양측은 대중·대미 의존도를 낮추는 동시에 유럽 수출기업의 연간 관세 부담 40억 유로 절감과 대인도 수출 2배 확대를 기대하고 있습니다."},
 {id:"israel_strikes_un_post_south_syria_dec16",cat:"conflict",place:"남부 시리아 · 유엔 기지",lat:33.1500,lng:35.8500,time:"12/17 00:10",src:"BBC",url:"https://www.bbc.com/arabic/articles/c83vgqqpp92eo",hot:true,
  head:"이스라엘군, 시리아 남부 유엔 기지 오인 포격…유엔군 2명 사망·약 10명 부상",
  sum:"이스라엘군이 시리아 남부 보안구역 작전 중 유엔(UN) 시설을 실수로 포격해 유엔군 2명이 숨지고 약 10명이 다쳤다고 현지 언론과 BBC가 전했습니다. 이스라엘군은 고의가 아니었다며 경위 조사에 착수했습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"세계 최대 파운드리 TSMC가 미국 텍사스주 브라조스 카운티에 226억 달러(약 30조 원) 규모의 신규 칩 제조 공장 부지를 선정했다고 그렉 애벗 주지사가 발표했습니다. 주정부는 2억 6,000만 달러 이상 보조금을 지원하며 1단계 2,099명 고용이 예상됩니다."},
 {id:"trump_xi_private_dinner_ai_trade_truce_dec16",cat:"diplo",place:"마이애미 · 미국",lat:25.8195,lng:-80.3553,time:"12/16 11:26",src:"SCMP · AFP",url:"https://www.scmp.com/news/china/diplomacy/article/3378238/ai-table-trump-and-xi-sit-down-private-dinner-g20-ends",hot:true,
  head:"트럼프·시진핑, 마이애미서 2시간 30분 만찬…AI 가드레일·1월 무역휴전 논의",
- sum:"트럼프 대통령과 시진핑 주석이 G20 폐막 직후 2시간 30분 넘게 비공개 만찬을 진행했습니다. 1월 10일 만료되는 미중 무역휴전 연장과 AI 안전장치, 미국산 원유의 중국 정제 수출 가능성까지 폭넓게 논의됐습니다."},
-{id:"russia_kyiv_strike_trump_putin_zelensky_dec16",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/16 11:32",src:"BBC · The Guardian",url:"https://www.bbc.com/news/articles/cqkgr5yeze9po",hot:true,
- head:"러시아 키이우 공습 최소 5명 사망…트럼프 “푸틴은 합의 원하나 젤렌스키는 글쎄”",
- sum:"러시아의 키이우 공습으로 최소 5명이 숨진 가운데, 트럼프 대통령이 G20 폐막 회견에서 “푸틴은 합의를 원하지만 젤렌스키는 그렇지 않다”고 발언해 유럽 정상들의 거센 반발을 샀습니다. 트럼프 대통령은 네타냐후 후임 이스라엘 신임 총리와 다음 주 이란 작전 향방을 결정할 계획입니다."},
-{id:"us_senate_korea_ai_chip_export_exemptions_dec16",cat:"tech",place:"워싱턴 D.C. · 미국",lat:38.8899,lng:-77.0091,time:"12/16 07:30",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261216003900071",hot:true,
- head:"미 의회, 상무부에 한국 등 10개국 AI 칩 수출허가 예외 적용 내역 제출 요구",
- sum:"미 상원 은행위 민주당 간사 엘리자베스 워런 의원이 엔비디아 H200 등 첨단 AI 반도체가 한국 등으로 수출될 때 적용된 수출허가 예외 통보 내역을 모두 제출하라고 러트닉 상무장관에게 요구했습니다. 대중 칩 유출 차단을 명분으로 동맹국향 물량까지 감독이 확대될지 주목됩니다."},
-{id:"g20_closing_trump_xi_dinner_lee_xi_meeting_dec16",cat:"diplo",place:"마이애미 · 미국",lat:25.8195,lng:-80.3553,time:"12/16 08:10",src:"연합뉴스 · WTOP",url:"https://www.yna.co.kr/view/AKR20261216008700001",hot:true,
- head:"G20 폐막 트럼프·시진핑 만찬…이재명 대통령도 시 주석과 16분 별도 회동",
- sum:"트럼프 대통령이 G20 폐막 기자회견에서 “해군 봉쇄로 이란 해상 원유 수출이 0이 됐다”며 시진핑 주석과 비공개 만찬에 들어갔습니다. 앞서 이재명 대통령은 회의장에서 시 주석과 16분간 별도 회동해 한반도 평화를 위한 중국의 건설적 역할을 당부했습니다."}
+ sum:"트럼프 대통령과 시진핑 주석이 G20 폐막 직후 2시간 30분 넘게 비공개 만찬을 진행했습니다. 1월 10일 만료되는 미중 무역휴전 연장과 AI 안전장치, 미국산 원유의 중국 정제 수출 가능성까지 폭넓게 논의됐습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
