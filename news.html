@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-16 21:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-17 00:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"israel_strikes_un_post_south_syria_dec16",cat:"conflict",place:"남부 시리아 · 유엔 기지",lat:33.1500,lng:35.8500,time:"12/17 00:10",src:"BBC",url:"https://www.bbc.com/arabic/articles/c83vgqqpp92eo",hot:true,
+ head:"이스라엘군, 시리아 남부 유엔 기지 오인 포격…유엔군 2명 사망·약 10명 부상",
+ sum:"이스라엘군이 시리아 남부 보안구역 작전 중 유엔(UN) 시설을 실수로 포격해 유엔군 2명이 숨지고 약 10명이 다쳤다고 현지 언론과 BBC가 전했습니다. 이스라엘군은 고의가 아니었다며 경위 조사에 착수했습니다."},
+{id:"macron_rebukes_trump_ukraine_paris_dec16",cat:"diplo",place:"파리 · 프랑스",lat:48.8566,lng:2.3522,time:"12/16 21:12",src:"AP News",url:"https://apnews.com/article/france-ukraine-missile-defenses-freyja-patriots-a73561496052f9120e28dc3790804656",hot:true,
+ head:"마크롱, 트럼프 “우크라 협상 거부” 발언 공개 반박…파리서 방공 지원 논의",
+ sum:"에마뉘엘 마크롱 프랑스 대통령이 우크라이나가 종전 협상을 원치 않는다는 트럼프 대통령의 주장을 “부정확하고 부적절하다”고 정면 반박했습니다. 마크롱 대통령은 파리를 찾은 젤렌스키 대통령과 유럽 미사일방어체계 지원 방안을 논의했습니다."},
 {id:"uk_burnham_leak_inquiry_trump_memo_dec16",cat:"diplo",place:"런던 · 영국",lat:51.5074,lng:-0.1278,time:"12/16 19:38",src:"BBC",url:"https://www.bbc.com/news/articles/cw1l03yp549eo",hot:true,
  head:"영국 버넘 총리, 주미대사 ‘트럼프 메모’ 유출 수사 착수…“형사 처벌 가능”",
  sum:"앤디 버넘 영국 총리가 트럼프 대통령을 ‘레임덕이 아닌 화난 새’에 비유하고 푸틴과의 친분이 우크라이나 종전을 막는다고 적은 주미대사 메모 유출 사건에 대해 형사 처벌까지 거론하며 공식 수사에 착수했습니다. 버넘 총리는 대사에 대한 신임은 유지한다고 밝혔습니다."},
@@ -455,13 +461,7 @@ const NEWS = [
  sum:"미 상원 은행위 민주당 간사 엘리자베스 워런 의원이 엔비디아 H200 등 첨단 AI 반도체가 한국 등으로 수출될 때 적용된 수출허가 예외 통보 내역을 모두 제출하라고 러트닉 상무장관에게 요구했습니다. 대중 칩 유출 차단을 명분으로 동맹국향 물량까지 감독이 확대될지 주목됩니다."},
 {id:"g20_closing_trump_xi_dinner_lee_xi_meeting_dec16",cat:"diplo",place:"마이애미 · 미국",lat:25.8195,lng:-80.3553,time:"12/16 08:10",src:"연합뉴스 · WTOP",url:"https://www.yna.co.kr/view/AKR20261216008700001",hot:true,
  head:"G20 폐막 트럼프·시진핑 만찬…이재명 대통령도 시 주석과 16분 별도 회동",
- sum:"트럼프 대통령이 G20 폐막 기자회견에서 “해군 봉쇄로 이란 해상 원유 수출이 0이 됐다”며 시진핑 주석과 비공개 만찬에 들어갔습니다. 앞서 이재명 대통령은 회의장에서 시 주석과 16분간 별도 회동해 한반도 평화를 위한 중국의 건설적 역할을 당부했습니다."},
-{id:"g20_doral_declaration_hormuz_brazil_abstains_dec16",cat:"diplo",place:"마이애미 · 미국",lat:25.8195,lng:-80.3553,time:"12/16 05:20",src:"뉴스1 · 이데일리",url:"https://www.news1.kr/world/usa-canada/6388102",hot:true,
- head:"G20 “도럴 선언” 발표…호르무즈 자유 항행 강조, 브라질은 기후 외면 반발 기권",
- sum:"마이애미 G20 정상회의가 호르무즈 해협 자유 항행과 불필요한 수출제한 자제, AI(슈퍼지능) 각국 주권 규제를 담은 도럴 선언을 채택했습니다. 다만 브라질은 기후변화 외면을 비판하며 서명에 기권했고 우크라이나·이란 전쟁 직접 언급도 빠졌습니다."},
-{id:"iraq_disbands_kataib_hezbollah_iran_usv_seized_dec16",cat:"conflict",place:"바그다드 · 이라크",lat:33.3152,lng:44.3661,time:"12/16 06:03",src:"GLOBE KOREA · NewsCord",url:"https://www.globekoreanews.com/news/ko/live/iran-us/",hot:true,
- head:"이라크, 친이란 민병대 3개 여단 72시간 내 해산 명령…이란 “미 무인선박 3차 나포”",
- sum:"이라크 알자이디 총리가 친이란 민병대 카타이브헤즈볼라와 연계된 3개 여단에 72시간 내 해산을 명령했습니다. 한편 이란 혁명수비대는 호르무즈 해협에서 미군 무인 선박을 세 번째 나포했다고 주장하며 해상 봉쇄 돌파 작전 착수를 경고했습니다."}
+ sum:"트럼프 대통령이 G20 폐막 기자회견에서 “해군 봉쇄로 이란 해상 원유 수출이 0이 됐다”며 시진핑 주석과 비공개 만찬에 들어갔습니다. 앞서 이재명 대통령은 회의장에서 시 주석과 16분간 별도 회동해 한반도 평화를 위한 중국의 건설적 역할을 당부했습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
