@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-17 09:22 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-17 12:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"ru_ua_pow_swap_strikes_nuclear_debris_dec17",cat:"conflict",place:"수미·벨라루스 접경 · 우크라이나",lat:50.9077,lng:34.7981,time:"12/17 11:15",src:"KBS · The Independent",url:"https://news.kbs.co.kr/news/pc/view/view.do?ncd=8741022",hot:true,
+ head:"러·우 2,004명 최대 포로 교환 속 공습 10여 명 사망…“러 미사일서 핵물질 검출”",
+ sum:"러시아와 우크라이나가 이틀간 각 1,002명씩 총 2,004명의 포로를 교환하며 개전 이래 최대 맞교환을 진행했습니다. 그러나 같은 시기 러시아의 전역 공습으로 10여 명이 숨졌고, 우크라이나는 수미 지역 러 R-60 미사일 잔해에서 우라늄-235·238이 검출됐다고 밝혔습니다."},
+{id:"trump_xi_florida_iran_chips_dec17",cat:"diplo",place:"플로리다 · 미국",lat:26.6770,lng:-80.0369,time:"12/17 08:38",src:"India Today · Reuters",url:"https://www.indiatoday.in/world/story/donald-trump-xi-jinping-iran-war-ai-chips-us-china-trade-truce-3062892-2026-12-17",hot:true,
+ head:"트럼프 “시진핑도 이란전 종식·핵보유 반대”…저사양 AI 칩 대중 수출 시사",
+ sum:"트럼프 대통령이 플로리다 G20 만찬에서 시진핑 주석이 이란의 핵무장에 반대하며 전쟁 종식을 바랐다고 밝혔습니다. 또 최첨단 외 저사양 미국 칩의 대중 수출 협력 가능성을 시사했으나 1월 10일 만료되는 미중 무역휴전 연장은 합의되지 않았습니다."},
 {id:"eu_made_in_europe_excludes_kr_jp_dec17",cat:"econ",place:"브뤼셀 · EU",lat:50.8503,lng:4.3517,time:"12/17 07:30",src:"연합뉴스 · Reuters",url:"https://www.yna.co.kr/view/AKR20261217008251098",hot:true,
  head:"EU ‘메이드 인 유럽’ 자동차 부품 규정서 한국·일본 제외 수정안 제시",
  sum:"유럽연합(EU) 순회 의장국 아일랜드가 산업가속화법(IAA) 교착을 풀기 위해 자동차 부품의 ‘메이드 인 유럽’ 역내 생산 우대 대상에서 한국과 일본을 제외하는 수정안을 내놨습니다. 역내 산업·일자리 보호가 강화되면서 국내 자동차 부품 업계의 대유럽 수출 타격이 우려됩니다."},
@@ -455,13 +461,7 @@ const NEWS = [
  sum:"사우디아라비아 주도 연합군이 친이란 후티 반군이 수도 리야드를 향해 발사한 순항미사일을 요격했다고 밝혔습니다. 전날 미사일 1발과 드론 3대를 격추한 데 이어 사우디 본토를 겨냥한 공격 시도가 연달아 이어지고 있습니다."},
 {id:"witkoff_kushner_belarus_pow_swap_dec16",cat:"diplo",place:"민스크 · 벨라루스",lat:53.9006,lng:27.5590,time:"12/16 17:13",src:"AP News",url:"https://apnews.com/article/russia-ukraine-war-prisoner-exchange-belarus-34d78ab93323acf8ffc1656803792968",hot:true,
  head:"위트코프·쿠슈너 미 특사, 러·우크라 역대 최대 포로 교환 참관차 벨라루스 도착",
- sum:"스티브 위트코프 미 중동·우크라이나 특사와 재러드 쿠슈너가 러시아·우크라이나 개전 5년 만에 최대 규모 포로 교환 마무리를 참관하기 위해 벨라루스에 도착했습니다. 미국 중재팀이 전선 외교를 직접 챙기는 가운데 3,400명대 맞교환 최종 단계가 진행 중입니다."},
-{id:"nk_launches_projectile_west_sea_dec16",cat:"sec",place:"서해 · 한반도",lat:38.7500,lng:125.0000,time:"12/16 17:00",src:"AP News",url:"https://apnews.com/article/north-south-korea-tensions-launch-df5b4b727c6615b3747783e354d2763b",hot:true,
- head:"북한, 핵무력 강화 위협 하루 만에 서해상으로 미상 발사체 발사",
- sum:"한국 합동참모본부가 16일 북한이 서해 방향으로 미상 발사체를 발사했다고 밝혔습니다. 북한이 미·한 연합 위협을 거론하며 핵무력 강화를 공언한 지 하루 만으로, 최근 일주일 새 세 번째 무력 시위입니다."},
-{id:"us_china_dinner_chip_taiwan_xinhua_dec16",cat:"diplo",place:"마이애미 · 미국",lat:25.8195,lng:-80.3553,time:"12/16 14:05",src:"연합뉴스 · 신화통신",url:"https://www.yna.co.kr/view/AKR20261216104500083",hot:true,
- head:"미중 정상 “대중 반도체 수출 협력·대만 현상 유지”…무역휴전 연장은 빠져",
- sum:"트럼프 대통령과 시진핑 주석의 2시간 36분 만찬회담 뒤 중국 신화통신이 양국이 반도체 수출 협력과 한반도·일본 문제를 논의했다고 전했습니다. 트럼프 대통령은 대만 현 지도자 행동을 지지하지 않는다면서도 1월 만료 무역휴전 연장은 언급하지 않았습니다."}
+ sum:"스티브 위트코프 미 중동·우크라이나 특사와 재러드 쿠슈너가 러시아·우크라이나 개전 5년 만에 최대 규모 포로 교환 마무리를 참관하기 위해 벨라루스에 도착했습니다. 미국 중재팀이 전선 외교를 직접 챙기는 가운데 3,400명대 맞교환 최종 단계가 진행 중입니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
