@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-17 12:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-17 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"us_house_rejects_ndaa_dec17",cat:"diplo",place:"워싱턴 D.C. · 미국",lat:38.8899,lng:-77.0091,time:"12/17 15:07",src:"연합뉴스 · The Guardian",url:"https://www.yna.co.kr/view/AKR20261217130800009",hot:true,
+ head:"美 하원, 1.15조 달러 국방수권법안 부결…65년 만에 첫 무산 위기",
+ sum:"미국 하원이 이란 전쟁 추가 지출과 군사비 증액에 대한 민주당·공화당 보수파 반대로 2027회계연도 국방수권법안(NDAA)을 찬성 205·반대 216으로 부결시켰습니다. 상원 자체 법안 처리 여지가 남았으나 초당적 합의가 불투명해 1961년 이후 첫 무산 위기에 놓였습니다."},
+{id:"eu_ukraine_accession_all_clusters_dec17",cat:"diplo",place:"브뤼셀 · EU",lat:50.8503,lng:4.3517,time:"12/17 14:51",src:"파이낸셜뉴스",url:"https://www.fnnews.com/news/202612171442581020",hot:true,
+ head:"EU 정상, 우크라이나 가입 협상 전 분야 개방 합의…트럼프 발언 정면 돌파",
+ sum:"유럽연합(EU) 정상들이 브뤼셀 정상회의에서 헝가리의 반대를 돌파하고 우크라이나·몰도바의 EU 가입 협상 나머지 분야까지 연말 내 전면 개방하기로 합의했습니다. 트럼프 대통령의 G20 우크라 압박 발언 직후 유럽이 젤렌스키 대통령에 대한 결속을 재확인한 조치입니다."},
 {id:"ru_ua_pow_swap_strikes_nuclear_debris_dec17",cat:"conflict",place:"수미·벨라루스 접경 · 우크라이나",lat:50.9077,lng:34.7981,time:"12/17 11:15",src:"KBS · The Independent",url:"https://news.kbs.co.kr/news/pc/view/view.do?ncd=8741022",hot:true,
  head:"러·우 2,004명 최대 포로 교환 속 공습 10여 명 사망…“러 미사일서 핵물질 검출”",
  sum:"러시아와 우크라이나가 이틀간 각 1,002명씩 총 2,004명의 포로를 교환하며 개전 이래 최대 맞교환을 진행했습니다. 그러나 같은 시기 러시아의 전역 공습으로 10여 명이 숨졌고, 우크라이나는 수미 지역 러 R-60 미사일 잔해에서 우라늄-235·238이 검출됐다고 밝혔습니다."},
@@ -455,13 +461,7 @@ const NEWS = [
  sum:"앤디 버넘 영국 총리가 트럼프 대통령을 ‘레임덕이 아닌 화난 새’에 비유하고 푸틴과의 친분이 우크라이나 종전을 막는다고 적은 주미대사 메모 유출 사건에 대해 형사 처벌까지 거론하며 공식 수사에 착수했습니다. 버넘 총리는 대사에 대한 신임은 유지한다고 밝혔습니다."},
 {id:"romania_f16_shoots_down_airspace_object_dec16",cat:"conflict",place:"부쿠레슈티 · 루마니아",lat:44.4268,lng:26.1025,time:"12/16 18:21",src:"The Guardian",url:"https://www.theguardian.com/world/live/2026/dec/16/france-ukraine-macron-zelenskyy-russia-putin-g20-europe-latest-news",hot:true,
  head:"루마니아 F-16 전투기, 영공 침범 비행체 격추…젤렌스키는 파리서 방공 논의",
- sum:"루마니아 국방부가 영공을 침범한 비행물체 2개를 추적하던 중 F-16 전투기가 1대를 격추했다고 밝혔습니다. 같은 날 젤렌스키 우크라이나 대통령은 프랑스 파리를 찾아 마크롱 대통령과 유럽 공동 방공망 구축 방안을 논의했습니다."},
-{id:"saudi_intercepts_houthi_missile_riyadh_dec16",cat:"conflict",place:"리야드 · 사우디아라비아",lat:24.7136,lng:46.6753,time:"12/16 17:18",src:"AP News",url:"https://apnews.com/article/iran-houthi-hormuz-saudi-december-16-2026-2b4e04d7bce759427ffc5a71d3d3d979",hot:true,
- head:"사우디, 후티 반군 리야드향 순항미사일 요격…연이틀 본토 방공전",
- sum:"사우디아라비아 주도 연합군이 친이란 후티 반군이 수도 리야드를 향해 발사한 순항미사일을 요격했다고 밝혔습니다. 전날 미사일 1발과 드론 3대를 격추한 데 이어 사우디 본토를 겨냥한 공격 시도가 연달아 이어지고 있습니다."},
-{id:"witkoff_kushner_belarus_pow_swap_dec16",cat:"diplo",place:"민스크 · 벨라루스",lat:53.9006,lng:27.5590,time:"12/16 17:13",src:"AP News",url:"https://apnews.com/article/russia-ukraine-war-prisoner-exchange-belarus-34d78ab93323acf8ffc1656803792968",hot:true,
- head:"위트코프·쿠슈너 미 특사, 러·우크라 역대 최대 포로 교환 참관차 벨라루스 도착",
- sum:"스티브 위트코프 미 중동·우크라이나 특사와 재러드 쿠슈너가 러시아·우크라이나 개전 5년 만에 최대 규모 포로 교환 마무리를 참관하기 위해 벨라루스에 도착했습니다. 미국 중재팀이 전선 외교를 직접 챙기는 가운데 3,400명대 맞교환 최종 단계가 진행 중입니다."}
+ sum:"루마니아 국방부가 영공을 침범한 비행물체 2개를 추적하던 중 F-16 전투기가 1대를 격추했다고 밝혔습니다. 같은 날 젤렌스키 우크라이나 대통령은 프랑스 파리를 찾아 마크롱 대통령과 유럽 공동 방공망 구축 방안을 논의했습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
