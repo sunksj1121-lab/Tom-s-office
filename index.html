@@ -911,7 +911,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <!-- ===== 세계 뉴스 지도 ===== -->
   <section id="sec-news">
-    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/17 00:18</span></div>
+    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/17 09:22</span></div>
     <div class="wn-card">
       <div class="wn-head">
         <span class="wn-title"><i></i>GLOBAL INTELLIGENCE</span>
@@ -1132,7 +1132,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <footer>
     <div class="brand">🖥️ Tom's Office</div>
-    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-17 09:20 KST</span></div>
+    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-17 09:22 KST</span></div>
   </footer>
 </div>
 
@@ -1526,6 +1526,8 @@ window.addEventListener('load', function(){
 /* ---------- 🌍 세계 뉴스 지도 (news.html 과 같은 소재를 축약) ---------- */
 (function(){
   var WN = [
+    {p:'브뤼셀 · EU',la:50.8503,ln:4.3517,c:'econ',cat:'경제',d:'12/17 07:30',s:'연합뉴스 · Reuters',hot:1,u:'https://www.yna.co.kr/view/AKR20261217008251098',h:'EU ‘메이드 인 유럽’ 자동차 부품 규정서 한국·일본 제외 수정안 제시',w:'유럽연합(EU) 순회 의장국 아일랜드가 산업가속화법(IAA) 교착을 풀기 위해 자동차 부품의 ‘메이드 인 유럽’ 역내 생산 우대 대상에서 한국과 일본을 제외하는 수정안을 내놨습니다. 역내 산업·일자리 보호가 강화되면서 국내 자동차 부품 업계의 대유럽 수출 타격이 우려됩니다.'},
+    {p:'뉴욕 · 유엔본부',la:40.7489,ln:-73.9680,c:'diplo',cat:'외교',d:'12/17 07:26',s:'노컷뉴스 · 연합뉴스',hot:1,u:'https://www.nocutnews.co.kr/news/6623090',h:'유엔총회, 美 기권 속 북한인권결의안 채택…11년 만에 표결 처리',w:'유엔총회 본회의가 북한의 인권침해를 규탄하는 북한인권결의안을 찬성 95표, 반대 13표, 기권 63표로 가결해 22년 연속 채택했습니다. 미국이 국제형사재판소 문구에 반발해 표결을 요구하면서 10년간 이어진 무표결 합의 채택 관행이 깨졌습니다.'},
     {p:'호르무즈 해협 · 이란',la:26.5667,ln:56.2500,c:'conflict',cat:'분쟁',d:'12/17 03:22',s:'Reuters',hot:1,u:'https://www.yahoo.com/news/articles/iran-says-oil-tankers-fire-182239338.html',h:'이란 혁명수비대 “호르무즈 해협 유조선 4척 기뢰 피격·화재”…통제 강화 선포',w:'이란 혁명수비대(IRGC) 해군이 호르무즈 해협 동·서부 해역에서 유조선 4척이 기뢰에 부딪혀 대형 화재가 발생했다고 발표하며 해상 교통의 ‘새 관리 단계’를 선포했습니다. 미 중부사령부는 주요 항로에 기뢰가 없다며 진위 확인에 나섰고 국제유가는 3%대 급등했습니다.'},
     {p:'키이우 · 우크라이나',la:50.4501,ln:30.5234,c:'diplo',cat:'외교',d:'12/17 04:54',s:'The Independent',hot:1,u:'https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-zelensky-putin-trump-news-b3101606.html',h:'젤렌스키, 트럼프에 첫 키이우 방문 초청…“연말연시·성탄 휴전 지지”',w:'볼로디미르 젤렌스키 우크라이나 대통령이 도널드 트럼프 미국 대통령에게 취임 후 첫 키이우 방문을 공식 초청했습니다. 트럼프 대통령이 푸틴의 연말연시 휴전 동의를 언급한 직후 젤렌스키는 12월 31일~1월 2일, 1월 6~8일 휴전과 12월 24~26일 추가 휴전을 제안했습니다.'},
     {p:'브뤼셀·뉴델리 · EU·인도',la:28.6139,ln:77.2090,c:'econ',cat:'경제',d:'12/17 02:04',s:'Euronews · Guardian',hot:1,u:'https://www.euronews.com/2026/12/16/europe-tonight-eu-seals-landmark-india-trade-deal-as-zelenskyy-offers-to-step-down',h:'EU·인도, 20년 협상 끝 역사적 FTA 타결…20억 명 시장 개방',w:'유럽연합(EU)과 인도가 약 20년 만의 협상 끝에 약 20억 명 시장을 아우르는 자유무역협정(FTA)에 최종 합의했습니다. 양측은 대중·대미 의존도를 낮추는 동시에 유럽 수출기업의 연간 관세 부담 40억 유로 절감과 대인도 수출 2배 확대를 기대하고 있습니다.'},
@@ -1536,9 +1538,7 @@ window.addEventListener('load', function(){
     {p:'리야드 · 사우디아라비아',la:24.7136,ln:46.6753,c:'conflict',cat:'분쟁',d:'12/16 17:18',s:'AP News',hot:1,u:'https://apnews.com/article/iran-houthi-hormuz-saudi-december-16-2026-2b4e04d7bce759427ffc5a71d3d3d979',h:'사우디, 후티 반군 리야드향 순항미사일 요격…연이틀 본토 방공전',w:'사우디아라비아 주도 연합군이 친이란 후티 반군이 수도 리야드를 향해 발사한 순항미사일을 요격했다고 밝혔습니다. 전날 미사일 1발과 드론 3대를 격추한 데 이어 사우디 본토를 겨냥한 공격 시도가 연달아 이어지고 있습니다.'},
     {p:'민스크 · 벨라루스',la:53.9006,ln:27.5590,c:'diplo',cat:'외교',d:'12/16 17:13',s:'AP News',hot:1,u:'https://apnews.com/article/russia-ukraine-war-prisoner-exchange-belarus-34d78ab93323acf8ffc1656803792968',h:'위트코프·쿠슈너 미 특사, 러·우크라 역대 최대 포로 교환 참관차 벨라루스 도착',w:'스티브 위트코프 미 중동·우크라이나 특사와 재러드 쿠슈너가 러시아·우크라이나 개전 5년 만에 최대 규모 포로 교환 마무리를 참관하기 위해 벨라루스에 도착했습니다. 미국 중재팀이 전선 외교를 직접 챙기는 가운데 3,400명대 맞교환 최종 단계가 진행 중입니다.'},
     {p:'서해 · 한반도',la:38.7500,ln:125.0000,c:'sec',cat:'안보',d:'12/16 17:00',s:'AP News',hot:1,u:'https://apnews.com/article/north-south-korea-tensions-launch-df5b4b727c6615b3747783e354d2763b',h:'북한, 핵무력 강화 위협 하루 만에 서해상으로 미상 발사체 발사',w:'한국 합동참모본부가 16일 북한이 서해 방향으로 미상 발사체를 발사했다고 밝혔습니다. 북한이 미·한 연합 위협을 거론하며 핵무력 강화를 공언한 지 하루 만으로, 최근 일주일 새 세 번째 무력 시위입니다.'},
-    {p:'마이애미 · 미국',la:25.8195,ln:-80.3553,c:'diplo',cat:'외교',d:'12/16 14:05',s:'연합뉴스 · 신화통신',hot:1,u:'https://www.yna.co.kr/view/AKR20261216104500083',h:'미중 정상 “대중 반도체 수출 협력·대만 현상 유지”…무역휴전 연장은 빠져',w:'트럼프 대통령과 시진핑 주석의 2시간 36분 만찬회담 뒤 중국 신화통신이 양국이 반도체 수출 협력과 한반도·일본 문제를 논의했다고 전했습니다. 트럼프 대통령은 대만 현 지도자 행동을 지지하지 않는다면서도 1월 만료 무역휴전 연장은 언급하지 않았습니다.'},
-    {p:'브라조스 · 미국 텍사스',la:30.6280,ln:-96.3344,c:'tech',cat:'기술',d:'12/16 13:30',s:'Bloomberg',hot:1,u:'https://www.bloomberg.com/news/articles/2026-12-16/tsmc-picks-site-for-22-6-billion-chipmaking-plant-in-texas',h:'TSMC, 美 텍사스 226억 달러 신규 반도체 공장 부지 최종 확정',w:'세계 최대 파운드리 TSMC가 미국 텍사스주 브라조스 카운티에 226억 달러(약 30조 원) 규모의 신규 칩 제조 공장 부지를 선정했다고 그렉 애벗 주지사가 발표했습니다. 주정부는 2억 6,000만 달러 이상 보조금을 지원하며 1단계 2,099명 고용이 예상됩니다.'},
-    {p:'마이애미 · 미국',la:25.8195,ln:-80.3553,c:'diplo',cat:'외교',d:'12/16 11:26',s:'SCMP · AFP',hot:1,u:'https://www.scmp.com/news/china/diplomacy/article/3378238/ai-table-trump-and-xi-sit-down-private-dinner-g20-ends',h:'트럼프·시진핑, 마이애미서 2시간 30분 만찬…AI 가드레일·1월 무역휴전 논의',w:'트럼프 대통령과 시진핑 주석이 G20 폐막 직후 2시간 30분 넘게 비공개 만찬을 진행했습니다. 1월 10일 만료되는 미중 무역휴전 연장과 AI 안전장치, 미국산 원유의 중국 정제 수출 가능성까지 폭넓게 논의됐습니다.'}
+    {p:'마이애미 · 미국',la:25.8195,ln:-80.3553,c:'diplo',cat:'외교',d:'12/16 14:05',s:'연합뉴스 · 신화통신',hot:1,u:'https://www.yna.co.kr/view/AKR20261216104500083',h:'미중 정상 “대중 반도체 수출 협력·대만 현상 유지”…무역휴전 연장은 빠져',w:'트럼프 대통령과 시진핑 주석의 2시간 36분 만찬회담 뒤 중국 신화통신이 양국이 반도체 수출 협력과 한반도·일본 문제를 논의했다고 전했습니다. 트럼프 대통령은 대만 현 지도자 행동을 지지하지 않는다면서도 1월 만료 무역휴전 연장은 언급하지 않았습니다.'}
   ];
   var host = document.getElementById('wnmap');
   var listEl = document.getElementById('wn-list');
