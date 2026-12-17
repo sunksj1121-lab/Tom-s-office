@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-17 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-17 18:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"china_mofcom_us_truce_extend_dec17",cat:"econ",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/17 17:34",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261217160251083",hot:true,
+ head:"中 상무부 “미중 무역전쟁 휴전 추가 연장할 것”…플로리다 정상 합의 이행",
+ sum:"중국 상무부가 내년 1월 10일 만료 예정인 미중 관세·무역전쟁 휴전 합의를 추가로 연장할 것이라고 공식 발표했습니다. 황링 대변인은 플로리다 미중 정상회담에서 중요 합의가 이뤄졌으며, 양국 경제·무역팀이 소통을 강화해 기업에 안정적 환경을 제공할 것이라고 밝혔습니다."},
+{id:"aden_saudi_tanker_sunk_houthi_missiles_dec17",cat:"conflict",place:"아덴만 · 지부티 해역",lat:11.5721,lng:43.1456,time:"12/17 17:20",src:"AP News",url:"https://apnews.com/article/djibouti-saudi-oil-tanker-lilac-sinking-gulf-of-aden-bab-el-mandeb-red-sea-c2cf5500fe2f465c4c482bcc134e4cfc",hot:true,
+ head:"아덴만 사우디 연계 유조선 피격 침몰·7명 실종…사우디, 후티 미사일 요격",
+ sum:"지부티 앞 아덴만 해역에서 사우디아라비아 연계 유조선이 공격을 받아 침몰해 승조원 26명 중 19명이 구조되고 7명이 실종됐습니다. 같은 날 사우디군은 예멘 후티 반군이 동부 지역을 향해 발사한 탄도미사일 2발을 요격했고, 호르무즈 해협에서도 유조선 피격이 보고됐습니다."},
+{id:"us_senate_bans_chinese_cars_2042_dec17",cat:"econ",place:"워싱턴 D.C. · 미국",lat:38.9072,lng:-77.0369,time:"12/17 16:44",src:"연합뉴스 · Reuters",url:"https://www.yna.co.kr/view/AKR20261217125451009",hot:true,
+ head:"美 상원, ‘2042년까지 중국차 미국 판매 금지’ 법안 만장일치 가결",
+ sum:"미국 연방 상원이 중국 자동차의 미국 내 판매를 최소 2042년까지 금지하고 상무부가 국가안보 이유로 무기한 연장할 수 있도록 한 법안을 만장일치로 가결했습니다. 2029년까지 중국 지분 25% 이상, 이후 20% 이상 완성차에 적용되며 하원 표결을 앞두고 있습니다."},
 {id:"us_house_rejects_ndaa_dec17",cat:"diplo",place:"워싱턴 D.C. · 미국",lat:38.8899,lng:-77.0091,time:"12/17 15:07",src:"연합뉴스 · The Guardian",url:"https://www.yna.co.kr/view/AKR20261217130800009",hot:true,
  head:"美 하원, 1.15조 달러 국방수권법안 부결…65년 만에 첫 무산 위기",
  sum:"미국 하원이 이란 전쟁 추가 지출과 군사비 증액에 대한 민주당·공화당 보수파 반대로 2027회계연도 국방수권법안(NDAA)을 찬성 205·반대 216으로 부결시켰습니다. 상원 자체 법안 처리 여지가 남았으나 초당적 합의가 불투명해 1961년 이후 첫 무산 위기에 놓였습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"유럽연합(EU)과 인도가 약 20년 만의 협상 끝에 약 20억 명 시장을 아우르는 자유무역협정(FTA)에 최종 합의했습니다. 양측은 대중·대미 의존도를 낮추는 동시에 유럽 수출기업의 연간 관세 부담 40억 유로 절감과 대인도 수출 2배 확대를 기대하고 있습니다."},
 {id:"israel_strikes_un_post_south_syria_dec16",cat:"conflict",place:"남부 시리아 · 유엔 기지",lat:33.1500,lng:35.8500,time:"12/17 00:10",src:"BBC",url:"https://www.bbc.com/arabic/articles/c83vgqqpp92eo",hot:true,
  head:"이스라엘군, 시리아 남부 유엔 기지 오인 포격…유엔군 2명 사망·약 10명 부상",
- sum:"이스라엘군이 시리아 남부 보안구역 작전 중 유엔(UN) 시설을 실수로 포격해 유엔군 2명이 숨지고 약 10명이 다쳤다고 현지 언론과 BBC가 전했습니다. 이스라엘군은 고의가 아니었다며 경위 조사에 착수했습니다."},
-{id:"macron_rebukes_trump_ukraine_paris_dec16",cat:"diplo",place:"파리 · 프랑스",lat:48.8566,lng:2.3522,time:"12/16 21:12",src:"AP News",url:"https://apnews.com/article/france-ukraine-missile-defenses-freyja-patriots-a73561496052f9120e28dc3790804656",hot:true,
- head:"마크롱, 트럼프 “우크라 협상 거부” 발언 공개 반박…파리서 방공 지원 논의",
- sum:"에마뉘엘 마크롱 프랑스 대통령이 우크라이나가 종전 협상을 원치 않는다는 트럼프 대통령의 주장을 “부정확하고 부적절하다”고 정면 반박했습니다. 마크롱 대통령은 파리를 찾은 젤렌스키 대통령과 유럽 미사일방어체계 지원 방안을 논의했습니다."},
-{id:"uk_burnham_leak_inquiry_trump_memo_dec16",cat:"diplo",place:"런던 · 영국",lat:51.5074,lng:-0.1278,time:"12/16 19:38",src:"BBC",url:"https://www.bbc.com/news/articles/cw1l03yp549eo",hot:true,
- head:"영국 버넘 총리, 주미대사 ‘트럼프 메모’ 유출 수사 착수…“형사 처벌 가능”",
- sum:"앤디 버넘 영국 총리가 트럼프 대통령을 ‘레임덕이 아닌 화난 새’에 비유하고 푸틴과의 친분이 우크라이나 종전을 막는다고 적은 주미대사 메모 유출 사건에 대해 형사 처벌까지 거론하며 공식 수사에 착수했습니다. 버넘 총리는 대사에 대한 신임은 유지한다고 밝혔습니다."},
-{id:"romania_f16_shoots_down_airspace_object_dec16",cat:"conflict",place:"부쿠레슈티 · 루마니아",lat:44.4268,lng:26.1025,time:"12/16 18:21",src:"The Guardian",url:"https://www.theguardian.com/world/live/2026/dec/16/france-ukraine-macron-zelenskyy-russia-putin-g20-europe-latest-news",hot:true,
- head:"루마니아 F-16 전투기, 영공 침범 비행체 격추…젤렌스키는 파리서 방공 논의",
- sum:"루마니아 국방부가 영공을 침범한 비행물체 2개를 추적하던 중 F-16 전투기가 1대를 격추했다고 밝혔습니다. 같은 날 젤렌스키 우크라이나 대통령은 프랑스 파리를 찾아 마크롱 대통령과 유럽 공동 방공망 구축 방안을 논의했습니다."}
+ sum:"이스라엘군이 시리아 남부 보안구역 작전 중 유엔(UN) 시설을 실수로 포격해 유엔군 2명이 숨지고 약 10명이 다쳤다고 현지 언론과 BBC가 전했습니다. 이스라엘군은 고의가 아니었다며 경위 조사에 착수했습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
