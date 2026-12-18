@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"rok_us_maralago_summit_dec18",cat:"diplo",place:"팜비치 · 미국",lat:26.6770,lng:-80.0370,time:"12/18 16:36",src:"뉴스핌",url:"https://www.newspim.com/news/view/20261218001039",hot:true,
+ head:"이재명·트럼프, 내일 오전 마러라고 4차 한미 정상회담…핵잠·조선·관세 담판",
+ sum:"이재명 대통령이 트럼프 대통령의 초청으로 플로리다 마러라고에서 취임 후 4번째 한미 정상회담을 갖습니다(한국시간 19일 오전 6시). 핵추진잠수함·우라늄 농축·재처리 협의 재가동과 1,500억 달러 조선 협력(MASGA), 15% 관세 협상이 핵심 의제로 오를 전망입니다."},
+{id:"ukraine_attacks_crimean_bridge_dec18",cat:"conflict",place:"크림반도 · 흑해",lat:45.3036,lng:36.5061,time:"12/18 16:10",src:"Reuters",url:"https://www.streetinsider.com/Reuters/Ukraine+attacks+Crimean+Bridge%2C+Moscow-installed+official+says/27492819.html",hot:true,
+ head:"우크라, 러시아 본토-크림반도 잇는 크림대교 재공격…통행 전면 중단",
+ sum:"우크라이나가 러시아 본토와 2014년 강제 병합한 크림반도를 연결하는 19km 크림대교를 다시 공격해 차량 통행이 전면 중단됐습니다. 크리스마스·연말 48시간 3차례 휴전을 앞둔 가운데 흑해 해상 안보와 보복 공습 우려가 다시 커지고 있습니다."},
+{id:"r4_e4_berlin_iran_talks_dec18",cat:"diplo",place:"베를린 · 독일",lat:52.5200,lng:13.4050,time:"12/18 11:03",src:"AFP · 파이낸셜뉴스",url:"https://www.fnnews.com/news/202612181103028210",hot:true,
+ head:"유럽·중동 8개국 외무장관, 베를린서 이란전쟁 종식·호르무즈 안보 회담",
+ sum:"영국·프랑스·독일·이탈리아와 사우디·튀르키예·이집트·파키스탄 8개국 외무장관(R4+E4)이 베를린에 모여 이란 전쟁의 외교적 해법과 호르무즈 해협 항해 안전을 논의합니다. 최근 하루 새 유조선 8척이 피격되며 에너지 수송로 위기가 고조된 데 따른 긴급 협의입니다."},
 {id:"taiwan_receives_f16v_jets_dec18",cat:"diplo",place:"타이둥 · 대만",lat:22.7945,lng:121.1819,time:"12/18 13:56",src:"AP News",url:"https://apnews.com/article/taiwan-fighter-jets-delivery-f16-7a740e7bca3bac19d2c911d248d4cd9e",hot:true,
  head:"대만, 지연됐던 미국산 F-16V 전투기 3대 추가 인도…3대도 이동 중",
  sum:"수년간 인도가 지연돼 미국의 방위 공약 우려를 낳았던 미국산 F-16V 블록70 전투기 3대가 대만 타이둥 공군기지에 착륙했습니다. 추가 3대도 이동 중이며, 미중 정상회담 이후 대만 문제에 대한 미중 신경전 속에서 미국의 대만 무기 인도가 재개됐습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"유럽연합(EU)이 러시아의 우크라이나 전쟁에 대응한 제22차 제재 패키지를 공식 채택해 러시아 은행 63곳과 키르기즈스탄 암호화폐 플랫폼·쿠코인(KuCoin) 등의 거래를 전면 금지했습니다. 또한 러시아 유조선 그림자 선단 74척을 추가 지정(총 735척)하고 러시아 선수의 EU 내 국제대회 출전을 차단했습니다."},
 {id:"china_mofcom_us_truce_extend_dec17",cat:"econ",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/17 17:34",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261217160251083",hot:true,
  head:"中 상무부 “미중 무역전쟁 휴전 추가 연장할 것”…플로리다 정상 합의 이행",
- sum:"중국 상무부가 내년 1월 10일 만료 예정인 미중 관세·무역전쟁 휴전 합의를 추가로 연장할 것이라고 공식 발표했습니다. 황링 대변인은 플로리다 미중 정상회담에서 중요 합의가 이뤄졌으며, 양국 경제·무역팀이 소통을 강화해 기업에 안정적 환경을 제공할 것이라고 밝혔습니다."},
-{id:"aden_saudi_tanker_sunk_houthi_missiles_dec17",cat:"conflict",place:"아덴만 · 지부티 해역",lat:11.5721,lng:43.1456,time:"12/17 17:20",src:"AP News",url:"https://apnews.com/article/djibouti-saudi-oil-tanker-lilac-sinking-gulf-of-aden-bab-el-mandeb-red-sea-c2cf5500fe2f465c4c482bcc134e4cfc",hot:true,
- head:"아덴만 사우디 연계 유조선 피격 침몰·7명 실종…사우디, 후티 미사일 요격",
- sum:"지부티 앞 아덴만 해역에서 사우디아라비아 연계 유조선이 공격을 받아 침몰해 승조원 26명 중 19명이 구조되고 7명이 실종됐습니다. 같은 날 사우디군은 예멘 후티 반군이 동부 지역을 향해 발사한 탄도미사일 2발을 요격했고, 호르무즈 해협에서도 유조선 피격이 보고됐습니다."},
-{id:"us_house_rejects_ndaa_dec17",cat:"diplo",place:"워싱턴 D.C. · 미국",lat:38.8899,lng:-77.0091,time:"12/17 15:07",src:"연합뉴스 · The Guardian",url:"https://www.yna.co.kr/view/AKR20261217130800009",hot:true,
- head:"美 하원, 1.15조 달러 국방수권법안 부결…65년 만에 첫 무산 위기",
- sum:"미국 하원이 이란 전쟁 추가 지출과 군사비 증액에 대한 민주당·공화당 보수파 반대로 2027회계연도 국방수권법안(NDAA)을 찬성 205·반대 216으로 부결시켰습니다. 상원 자체 법안 처리 여지가 남았으나 초당적 합의가 불투명해 1961년 이후 첫 무산 위기에 놓였습니다."},
-{id:"eu_ukraine_accession_all_clusters_dec17",cat:"diplo",place:"브뤼셀 · EU",lat:50.8503,lng:4.3517,time:"12/17 14:51",src:"파이낸셜뉴스",url:"https://www.fnnews.com/news/202612171442581020",hot:true,
- head:"EU 정상, 우크라이나 가입 협상 전 분야 개방 합의…트럼프 발언 정면 돌파",
- sum:"유럽연합(EU) 정상들이 브뤼셀 정상회의에서 헝가리의 반대를 돌파하고 우크라이나·몰도바의 EU 가입 협상 나머지 분야까지 연말 내 전면 개방하기로 합의했습니다. 트럼프 대통령의 G20 우크라 압박 발언 직후 유럽이 젤렌스키 대통령에 대한 결속을 재확인한 조치입니다."}
+ sum:"중국 상무부가 내년 1월 10일 만료 예정인 미중 관세·무역전쟁 휴전 합의를 추가로 연장할 것이라고 공식 발표했습니다. 황링 대변인은 플로리다 미중 정상회담에서 중요 합의가 이뤄졌으며, 양국 경제·무역팀이 소통을 강화해 기업에 안정적 환경을 제공할 것이라고 밝혔습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
