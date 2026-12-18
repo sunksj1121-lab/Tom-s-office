@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘의 영어 · Tom's Office</title>
+<meta name="description" content="원어민 실전 회화 · 구동사 · 뉘앙스 퀴즈 — Tom's Office">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070D18">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="오늘의 영어">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#070D18; --panel:#0D1828;
+  --line:rgba(255,255,255,.09); --line2:rgba(56,189,248,.24);
+  --cyan:#38BDF8; --cyan2:#7DD3FC; --green:#34D399; --violet:#B49DF6; --gold:#FBBF24; --red:#FB7185;
+  --txt:#E9F2FB; --dim:#9AB0C7; --dim2:#6C819A;
+  --safe-t:env(safe-area-inset-top, 0px); --safe-b:env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(900px 520px at 50% -8%, rgba(56,189,248,.16) 0%, rgba(56,189,248,0) 62%),
+    radial-gradient(700px 420px at 100% 22%, rgba(52,211,153,.10) 0%, rgba(52,211,153,0) 60%),
+    var(--bg);
+  color:var(--txt);
+  font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  -webkit-font-smoothing:antialiased; line-height:1.5; min-height:100vh;
+  padding-bottom:calc(28px + var(--safe-b));
+}
+button{font-family:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:calc(12px + var(--safe-t)) 16px 0}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.top .ttl{font-size:13px;font-weight:900;letter-spacing:-.2px;color:#DCEBFA}
+.top .ttl i{font-style:normal;color:var(--cyan)}
+.top .stat{margin-left:auto;font-size:11px;font-weight:800;color:var(--dim)}
+.links{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px 2px}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:0 0 auto;text-decoration:none;font-size:11.5px;font-weight:800;color:var(--dim);background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:999px;padding:8px 12px;white-space:nowrap}
+.links a:active{background:rgba(255,255,255,.12)}
+.links a.on{color:#04121F;background:linear-gradient(135deg,#7DD3FC,#38BDF8);border-color:transparent;box-shadow:0 4px 12px rgba(56,189,248,.3)}
+
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--dim);border-radius:12px;padding:10px 6px;font-size:12px;font-weight:800;cursor:pointer}
+.tab.on{background:rgba(56,189,248,.14);border-color:var(--line2);color:#EAF6FF}
+
+.card{border-radius:18px;border:1px solid var(--line);background:var(--panel);padding:15px 15px 14px;margin-bottom:11px}
+.card.done{border-color:rgba(52,211,153,.35);background:linear-gradient(180deg,rgba(52,211,153,.06),var(--panel))}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.tag{font-size:10px;font-weight:900;color:var(--cyan2);background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.25);padding:3px 8px;border-radius:999px}
+.chk{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--dim);border-radius:999px;padding:5px 11px;font-size:11px;font-weight:800;cursor:pointer}
+.card.done .chk{background:rgba(52,211,153,.18);border-color:rgba(52,211,153,.4);color:#A7F3D0}
+
+.en{font-size:17px;font-weight:800;color:#F8FAFC;letter-spacing:-.2px;margin:2px 0 4px}
+.ko{font-size:13.5px;font-weight:700;color:#DCEBFA;margin-bottom:8px}
+.ex{font-size:12px;color:var(--dim);background:rgba(255,255,255,.035);border-radius:10px;padding:9px 11px;border-left:2px solid var(--violet)}
+.ex b{color:#EAF6FF}
+
+.q-box{border-radius:18px;border:1px solid var(--line2);background:var(--panel);padding:16px}
+.q-stem{font-size:15px;font-weight:800;color:#F8FAFC;margin-bottom:12px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt);border-radius:12px;padding:12px 13px;font-size:13.5px;font-weight:700;cursor:pointer}
+.opt.ok{background:rgba(52,211,153,.16);border-color:var(--green);color:#A7F3D0}
+.opt.no{background:rgba(251,113,133,.16);border-color:var(--red);color:#FECDD3}
+.q-exp{margin-top:11px;font-size:12.5px;color:var(--dim);background:rgba(255,255,255,.04);border-radius:10px;padding:10px 12px;display:none}
+.q-exp.show{display:block}
+.next-btn{margin-top:12px;width:100%;border:0;border-radius:12px;padding:12px;font-size:13px;font-weight:900;color:#04121F;background:linear-gradient(135deg,#7DD3FC,#38BDF8);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="ttl">🇬🇧 <i>오늘의 영어</i> · 원어민 실전</div>
+    <div class="stat" id="prog">0 / 0 완료</div>
+  </header>
+
+  <nav class="links" aria-label="바로가기">
+    <a href="index.html">🏠 홈</a>
+    <a href="deepwork.html">🎧 딥워크</a>
+    <a href="zh.html">🇨🇳 중국어</a>
+    <a class="on" href="en.html">🇬🇧 영어</a>
+    <a href="routine.html">🌙 루틴</a>
+    <a href="music.html">🎵 음악</a>
+  </nav>
+
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-cat="conv">💬 원어민 표현</button>
+    <button class="tab" data-cat="phrasal">⚡ 구동사·뉘앙스</button>
+    <button class="tab" data-cat="quiz">🎯 미니 퀴즈</button>
+  </div>
+
+  <main id="app"></main>
+</div>
+
+<script>
+const KEY = 'tom-office-en-v1';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+const CONV = [
+  {id:'e1', tag:'일상 · 반응', en:"That makes two of us.", ko:'나도 마찬가지야. (나도 그래)', ex:'<b>원어민 포인트:</b> "Me too" 대신 조금 더 자연스럽고 어른스러운 맞장구입니다.'},
+  {id:'e2', tag:'결심 · 실행', en:"Let's just play it by ear.", ko:'일단 상황 봐서 그때 정하자.', ex:'<b>원어민 포인트:</b> 계획을 딱 고정하지 않고 유동적으로 갈 때 무조건 쓰는 표현.'},
+  {id:'e3', tag:'공부 · 집중', en:"I'm trying to get back on track.", ko:'다시 페이스(정상 궤도)를 되찾으려고 해.', ex:'<b>예문:</b> Took a day off, now I’m getting back on track.'},
+  {id:'e4', tag:'부탁 · 확인', en:"Could you walk me through this?", ko:'이거 어떻게 하는 건지 차근차근 설명해 줄 수 있어?', ex:'<b>원어민 포인트:</b> "Explain"보다 실무·대화에서 훨씬 자연스럽습니다.'},
+  {id:'e5', tag:'솔직함', en:"To be fair, it wasn't as bad as I thought.", ko:'공정하게 말해서(솔직히), 생각보다 나쁘진 않았어.', ex:'<b>원어민 포인트:</b> 균형 잡힌 의견을 꺼낼 때 문장 맨 앞에 자주 붙입니다.'},
+  {id:'e6', tag:'쇼츠 · 콘텐츠', en:"That hook hits hard right away.", ko:'저 도입부 후킹이 바로 꽂히네.', ex:'<b>실전 팁:</b> 영상·음악이 임팩트 있을 때 "hits hard / hits different"를 씁니다.'}
+];
+
+const PHRASAL = [
+  {id:'p1', tag:'구동사', en:'figure out vs find out', ko:'이해하고 해결책을 찾아내다 vs 새로운 사실을 알게 되다', ex:'<b>구분:</b> I figured it out(방법을 알아냈어) / I just found out(방금 소식을 들었어).'},
+  {id:'p2', tag:'구동사', en:'pull off', ko:'어려운 걸 멋지게 해내다', ex:'<b>예문:</b> Can we actually pull this off before tomorrow?'},
+  {id:'p3', tag:'구동사', en:'narrow down', ko:'후보를 좁히다, 추리다', ex:'<b>예문:</b> Let’s narrow it down to the top two options.'},
+  {id:'p4', tag:'뉘앙스', en:'worth it vs worth the hype', ko:'값어치를 한다 vs 소문·기대만큼 좋네', ex:'<b>예문:</b> Honestly, it’s totally worth the hype.'},
+  {id:'p5', tag:'경제·투자', en:'priced in', ko:'이미 주가/가격에 선반영됐다', ex:'<b>예문:</b> The rate cut was already priced in by the market.'}
+];
+
+const QUIZ = [
+  {q:'"일단 상황 봐서 정하자"를 가장 원어민스럽게 말하면?', opts:["Let's play it by ear.","Let's see with our ears.","Let's decide the situation.","Let's make it by hand."], a:0, exp:'"play it by ear"는 악보 없이 즉흥 연주하듯 상황 봐서 정하자는 관용구입니다.'},
+  {q:'"고민하던 문제의 해결 방법을 겨우 알아냈어!"에 가장 알맞은 구동사는?', opts:['figured it out','found it out','picked it up','turned it down'], a:0, exp:'문제를 풀거나 해결책을 찾았을 때는 "figure out"을 씁니다.'},
+  {q:'"그 금리 인하는 이미 시장에 선반영됐어"를 영어로 표현할 때 핵심 표현은?', opts:['priced in','costed out','valued up','booked in'], a:0, exp:'금융 뉴스에서 "선반영되다"는 무조건 "priced in"입니다.'},
+  {q:'"나도 마찬가지야"를 "Me too" 말고 원어민처럼 말하면?', opts:["That makes two of us.","We are two people.","That gives me two.","Same as you are."], a:0, exp:'"That makes two of us."는 동의·공감할 때 매우 자주 쓰입니다.'}
+];
+
+let curTab = 'conv';
+let qIdx = 0;
+let qAnswered = false;
+
+function updateProg(){
+  const all = [...CONV, ...PHRASAL];
+  const done = all.filter(x => state[x.id]).length;
+  document.getElementById('prog').textContent = `${done} / ${all.length} 완료`;
+}
+
+function renderList(items){
+  document.getElementById('app').innerHTML = items.map(it => {
+    const done = !!state[it.id];
+    return `
+      <article class="card ${done?'done':''}">
+        <div class="card-top">
+          <span class="tag">${it.tag}</span>
+          <button class="chk" onclick="toggleDone('${it.id}')">${done?'✓ 익힘':'익힘 체크'}</button>
+        </div>
+        <div class="en">${it.en}</div>
+        <div class="ko">${it.ko}</div>
+        <div class="ex">${it.ex}</div>
+      </article>
+    `;
+  }).join('');
+}
+
+window.toggleDone = function(id){
+  state[id] = !state[id];
+  save();
+  updateProg();
+  render();
+};
+
+function renderQuiz(){
+  const item = QUIZ[qIdx % QUIZ.length];
+  qAnswered = false;
+  document.getElementById('app').innerHTML = `
+    <div class="q-box">
+      <div class="card-top"><span class="tag">문제 ${(qIdx%QUIZ.length)+1} / ${QUIZ.length}</span></div>
+      <div class="q-stem">${item.q}</div>
+      <div class="opts">
+        ${item.opts.map((o,i)=>`<button class="opt" onclick="pickOpt(${i})">${o}</button>`).join('')}
+      </div>
+      <div class="q-exp" id="qexp">${item.exp}</div>
+      <button class="next-btn" onclick="nextQ()">다음 문제 →</button>
+    </div>
+  `;
+}
+
+window.pickOpt = function(i){
+  if(qAnswered) return;
+  qAnswered = true;
+  const item = QUIZ[qIdx % QUIZ.length];
+  const btns = document.querySelectorAll('.opt');
+  btns.forEach((b, idx)=>{
+    if(idx === item.a) b.classList.add('ok');
+    else if(idx === i) b.classList.add('no');
+  });
+  document.getElementById('qexp').classList.add('show');
+};
+
+window.nextQ = function(){ qIdx++; renderQuiz(); };
+
+function render(){
+  updateProg();
+  if(curTab === 'conv') renderList(CONV);
+  else if(curTab === 'phrasal') renderList(PHRASAL);
+  else renderQuiz();
+}
+
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    curTab = btn.dataset.cat;
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
