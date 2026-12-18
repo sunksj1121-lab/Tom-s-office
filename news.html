@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-18 12:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-18 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"taiwan_receives_f16v_jets_dec18",cat:"diplo",place:"타이둥 · 대만",lat:22.7945,lng:121.1819,time:"12/18 13:56",src:"AP News",url:"https://apnews.com/article/taiwan-fighter-jets-delivery-f16-7a740e7bca3bac19d2c911d248d4cd9e",hot:true,
+ head:"대만, 지연됐던 미국산 F-16V 전투기 3대 추가 인도…3대도 이동 중",
+ sum:"수년간 인도가 지연돼 미국의 방위 공약 우려를 낳았던 미국산 F-16V 블록70 전투기 3대가 대만 타이둥 공군기지에 착륙했습니다. 추가 3대도 이동 중이며, 미중 정상회담 이후 대만 문제에 대한 미중 신경전 속에서 미국의 대만 무기 인도가 재개됐습니다."},
+{id:"iran_no_serious_talks_strait_dec18",cat:"conflict",place:"테헤란 · 이란",lat:35.6892,lng:51.3890,time:"12/18 13:48",src:"Reuters · Arab News",url:"https://www.arabnews.jp/en/middle-east/iran-says-no-serious-negotiation-process-with-us-underway-3001950",hot:true,
+ head:"이란 외무 “美와 실질 협상 없어…압박 강화 시 조건 더 강경해질 것”",
+ sum:"아바스 아라그치 이란 외무장관이 미국과 메시지는 주고받았으나 진지한 협상 절차는 진행 중이지 않다고 밝혔습니다. 아라그치 장관은 호르무즈 해협 재개방을 위해 지난 6월 합의안의 7개 조건 충족이 필수이며, 미국의 봉쇄 압박이 강해지면 조건도 더 강경해질 것이라고 경고했습니다."},
+{id:"russia_europe_defense_sabotage_csis_dec18",cat:"conflict",place:"브뤼셀 · 유럽",lat:50.8503,lng:4.3517,time:"12/18 12:46",src:"YTN · CSIS",url:"https://www.ytn.co.kr/_ln/0104_202612181246380730",hot:true,
+ head:"러, 유럽 방산업체 겨냥 파괴공작 급증…우크라 지원 표적 비중 50%",
+ sum:"미국 전략국제문제연구소(CSIS) 보고서에 따르면 올해 유럽 내 러시아 연계 공격·모의 중 우크라이나 지원 관련 표적 비중이 지난해 15%에서 50%로 급증했습니다. 특히 에스토니아·폴란드 등 방산시설을 노린 사보타주가 전체의 5분의 1을 차지해 유럽 안보 당국이 경계를 높이고 있습니다."},
 {id:"trump_trade_truce_right_deal_oil_dec18",cat:"econ",place:"워싱턴 D.C. · 미국",lat:38.8951,lng:-77.0364,time:"12/18 11:39",src:"연합뉴스",url:"https://www.yna.co.kr/view/MYH20261218006800038",hot:true,
  head:"트럼프 “올바른 합의 시 미중 무역휴전 연장”…미중 원유 교역도 초기 논의",
  sum:"트럼프 대통령이 내년 1월 10일 만료되는 미중 무역휴전과 관련해 “올바른 합의를 한다면 연장될 것”이라며 희토류 등 막판 조건 협상 의지를 밝혔습니다. 한편 크리스 라이트 미 에너지장관은 기업 간 거래 형태로 미국산 정제용 원유의 대중국 수출을 확대하는 초기 협상을 시작했다고 전했습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"미국 하원이 이란 전쟁 추가 지출과 군사비 증액에 대한 민주당·공화당 보수파 반대로 2027회계연도 국방수권법안(NDAA)을 찬성 205·반대 216으로 부결시켰습니다. 상원 자체 법안 처리 여지가 남았으나 초당적 합의가 불투명해 1961년 이후 첫 무산 위기에 놓였습니다."},
 {id:"eu_ukraine_accession_all_clusters_dec17",cat:"diplo",place:"브뤼셀 · EU",lat:50.8503,lng:4.3517,time:"12/17 14:51",src:"파이낸셜뉴스",url:"https://www.fnnews.com/news/202612171442581020",hot:true,
  head:"EU 정상, 우크라이나 가입 협상 전 분야 개방 합의…트럼프 발언 정면 돌파",
- sum:"유럽연합(EU) 정상들이 브뤼셀 정상회의에서 헝가리의 반대를 돌파하고 우크라이나·몰도바의 EU 가입 협상 나머지 분야까지 연말 내 전면 개방하기로 합의했습니다. 트럼프 대통령의 G20 우크라 압박 발언 직후 유럽이 젤렌스키 대통령에 대한 결속을 재확인한 조치입니다."},
-{id:"ru_ua_pow_swap_strikes_nuclear_debris_dec17",cat:"conflict",place:"수미·벨라루스 접경 · 우크라이나",lat:50.9077,lng:34.7981,time:"12/17 11:15",src:"KBS · The Independent",url:"https://news.kbs.co.kr/news/pc/view/view.do?ncd=8741022",hot:true,
- head:"러·우 2,004명 최대 포로 교환 속 공습 10여 명 사망…“러 미사일서 핵물질 검출”",
- sum:"러시아와 우크라이나가 이틀간 각 1,002명씩 총 2,004명의 포로를 교환하며 개전 이래 최대 맞교환을 진행했습니다. 그러나 같은 시기 러시아의 전역 공습으로 10여 명이 숨졌고, 우크라이나는 수미 지역 러 R-60 미사일 잔해에서 우라늄-235·238이 검출됐다고 밝혔습니다."},
-{id:"trump_xi_florida_iran_chips_dec17",cat:"diplo",place:"플로리다 · 미국",lat:26.6770,lng:-80.0369,time:"12/17 08:38",src:"India Today · Reuters",url:"https://www.indiatoday.in/world/story/donald-trump-xi-jinping-iran-war-ai-chips-us-china-trade-truce-3062892-2026-12-17",hot:true,
- head:"트럼프 “시진핑도 이란전 종식·핵보유 반대”…저사양 AI 칩 대중 수출 시사",
- sum:"트럼프 대통령이 플로리다 G20 만찬에서 시진핑 주석이 이란의 핵무장에 반대하며 전쟁 종식을 바랐다고 밝혔습니다. 또 최첨단 외 저사양 미국 칩의 대중 수출 협력 가능성을 시사했으나 1월 10일 만료되는 미중 무역휴전 연장은 합의되지 않았습니다."},
-{id:"eu_made_in_europe_excludes_kr_jp_dec17",cat:"econ",place:"브뤼셀 · EU",lat:50.8503,lng:4.3517,time:"12/17 07:30",src:"연합뉴스 · Reuters",url:"https://www.yna.co.kr/view/AKR20261217008251098",hot:true,
- head:"EU ‘메이드 인 유럽’ 자동차 부품 규정서 한국·일본 제외 수정안 제시",
- sum:"유럽연합(EU) 순회 의장국 아일랜드가 산업가속화법(IAA) 교착을 풀기 위해 자동차 부품의 ‘메이드 인 유럽’ 역내 생산 우대 대상에서 한국과 일본을 제외하는 수정안을 내놨습니다. 역내 산업·일자리 보호가 강화되면서 국내 자동차 부품 업계의 대유럽 수출 타격이 우려됩니다."}
+ sum:"유럽연합(EU) 정상들이 브뤼셀 정상회의에서 헝가리의 반대를 돌파하고 우크라이나·몰도바의 EU 가입 협상 나머지 분야까지 연말 내 전면 개방하기로 합의했습니다. 트럼프 대통령의 G20 우크라 압박 발언 직후 유럽이 젤렌스키 대통령에 대한 결속을 재확인한 조치입니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
