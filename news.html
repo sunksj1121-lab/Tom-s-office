@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-18 15:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-19 00:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"ny_stocks_micron_drop_dec19",cat:"econ",place:"뉴욕 · 미국",lat:40.7128,lng:-74.0060,time:"12/19 00:02",src:"연합뉴스",url:"https://www.fnnews.com/news/202612190002377335",hot:true,
+ head:"뉴욕증시 상승 출발 속 마이크론 8.95% 급락…수출규제·중 수요둔화 경고",
+ sum:"18일(현지시간) 뉴욕 3대 지수는 상승 출발했으나 마이크론이 사상 최대 실적에도 미 수출규제와 중국 소비자용 수요 둔화 역풍을 경고하며 장 초반 8.95% 급락했습니다. 인텔(-2.98%)·AMD(-1.35%) 등 주요 반도체주도 차익실현 매물에 동반 약세를 보였습니다."},
+{id:"doj_kessler_nvidia_smuggling_dec18",cat:"tech",place:"워싱턴 D.C. · 미국",lat:38.8951,lng:-77.0364,time:"12/18 23:07",src:"이데일리 · Reuters",url:"https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=04493606645679832",hot:true,
+ head:"美 법무부, ‘엔비디아 칩 밀수 수사 정보 요구’ 러트닉 측근 차관 조사 시도",
+ sum:"미국 상무부 산업안보국(BIS)을 총괄하는 제프리 케슬러 차관이 엔비디아 칩 중국 밀수 사건 수사 정보를 요구해 법무부가 조사에 나섰으나 답변을 거부한 것으로 전해졌습니다. 하워드 러트닉 상무장관이 의회에서 수사 관여를 부인한 지 하루 만에 나온 보도로 파장이 커지고 있습니다."},
+{id:"us_congress_china_auto_ban_dec18",cat:"econ",place:"워싱턴 D.C. · 미국",lat:38.8899,lng:-77.0091,time:"12/18 21:24",src:"연합뉴스",url:"https://www.yna.co.kr/view/MYH20261218020000038",hot:true,
+ head:"美 의회, 중국 자동차 금지법 압도적 가결…트럼프 서명만 남아",
+ sum:"중국 측 지분 25%(2030년 20%) 초과 자동차 업체의 미국 내 판매·제조를 금지하는 법안이 미 하원에서 찬성 405표·반대 7표로 통과됐습니다. 전날 상원 만장일치 가결에 이어 트럼프 대통령 서명만 남은 가운데 중국 외교부가 단호한 대응을 예고했습니다."},
 {id:"japan_nuclear_sub_review_dec18",cat:"sec",place:"도쿄 · 일본",lat:35.6762,lng:139.6503,time:"12/18 16:41",src:"파이낸셜뉴스",url:"https://www.fnnews.com/section/001002003",hot:true,
  head:"日 정부, 안보 3문서 개정 발표…핵추진 잠수함 도입 공식 검토",
  sum:"일본 정부가 18일 안보 관련 3개 문서 개정을 발표하며 핵추진 잠수함 도입을 공식 검토하겠다고 밝혔습니다. 같은 날 일본은행(BOJ)의 31년 만의 금리 인상(1.50%)과 맞물려 방위력 증강 및 법인세 인상 추진이 본격화하고 있습니다."},
@@ -438,9 +447,6 @@ const NEWS = [
 {id:"ukraine_attacks_crimean_bridge_dec18",cat:"conflict",place:"크림반도 · 흑해",lat:45.3036,lng:36.5061,time:"12/18 16:10",src:"Reuters",url:"https://www.streetinsider.com/Reuters/Ukraine+attacks+Crimean+Bridge%2C+Moscow-installed+official+says/27492819.html",hot:true,
  head:"우크라, 러시아 본토-크림반도 잇는 크림대교 재공격…통행 전면 중단",
  sum:"우크라이나가 러시아 본토와 2014년 강제 병합한 크림반도를 연결하는 19km 크림대교를 다시 공격해 차량 통행이 전면 중단됐습니다. 크리스마스·연말 48시간 3차례 휴전을 앞둔 가운데 흑해 해상 안보와 보복 공습 우려가 다시 커지고 있습니다."},
-{id:"r4_e4_berlin_iran_talks_dec18",cat:"diplo",place:"베를린 · 독일",lat:52.5200,lng:13.4050,time:"12/18 11:03",src:"AFP · 파이낸셜뉴스",url:"https://www.fnnews.com/news/202612181103028210",hot:true,
- head:"유럽·중동 8개국 외무장관, 베를린서 이란전쟁 종식·호르무즈 안보 회담",
- sum:"영국·프랑스·독일·이탈리아와 사우디·튀르키예·이집트·파키스탄 8개국 외무장관(R4+E4)이 베를린에 모여 이란 전쟁의 외교적 해법과 호르무즈 해협 항해 안전을 논의합니다. 최근 하루 새 유조선 8척이 피격되며 에너지 수송로 위기가 고조된 데 따른 긴급 협의입니다."},
 {id:"taiwan_receives_f16v_jets_dec18",cat:"diplo",place:"타이둥 · 대만",lat:22.7945,lng:121.1819,time:"12/18 13:56",src:"AP News",url:"https://apnews.com/article/taiwan-fighter-jets-delivery-f16-7a740e7bca3bac19d2c911d248d4cd9e",hot:true,
  head:"대만, 지연됐던 미국산 F-16V 전투기 3대 추가 인도…3대도 이동 중",
  sum:"수년간 인도가 지연돼 미국의 방위 공약 우려를 낳았던 미국산 F-16V 블록70 전투기 3대가 대만 타이둥 공군기지에 착륙했습니다. 추가 3대도 이동 중이며, 미중 정상회담 이후 대만 문제에 대한 미중 신경전 속에서 미국의 대만 무기 인도가 재개됐습니다."},
@@ -450,18 +456,9 @@ const NEWS = [
 {id:"russia_europe_defense_sabotage_csis_dec18",cat:"conflict",place:"브뤼셀 · 유럽",lat:50.8503,lng:4.3517,time:"12/18 12:46",src:"YTN · CSIS",url:"https://www.ytn.co.kr/_ln/0104_202612181246380730",hot:true,
  head:"러, 유럽 방산업체 겨냥 파괴공작 급증…우크라 지원 표적 비중 50%",
  sum:"미국 전략국제문제연구소(CSIS) 보고서에 따르면 올해 유럽 내 러시아 연계 공격·모의 중 우크라이나 지원 관련 표적 비중이 지난해 15%에서 50%로 급증했습니다. 특히 에스토니아·폴란드 등 방산시설을 노린 사보타주가 전체의 5분의 1을 차지해 유럽 안보 당국이 경계를 높이고 있습니다."},
-{id:"trump_trade_truce_right_deal_oil_dec18",cat:"econ",place:"워싱턴 D.C. · 미국",lat:38.8951,lng:-77.0364,time:"12/18 11:39",src:"연합뉴스",url:"https://www.yna.co.kr/view/MYH20261218006800038",hot:true,
- head:"트럼프 “올바른 합의 시 미중 무역휴전 연장”…미중 원유 교역도 초기 논의",
- sum:"트럼프 대통령이 내년 1월 10일 만료되는 미중 무역휴전과 관련해 “올바른 합의를 한다면 연장될 것”이라며 희토류 등 막판 조건 협상 의지를 밝혔습니다. 한편 크리스 라이트 미 에너지장관은 기업 간 거래 형태로 미국산 정제용 원유의 대중국 수출을 확대하는 초기 협상을 시작했다고 전했습니다."},
 {id:"us_china_taiwan_leader_spat_dec18",cat:"diplo",place:"워싱턴 D.C. · 미국",lat:38.9072,lng:-77.0369,time:"12/18 11:31",src:"뉴스1 · Reuters",url:"https://www.fnnews.com/news/202612181131353695",hot:true,
  head:"트럼프 ‘대만 지도자’ 발언 미중 신경전…美 “中 발표 부정확, 정책 불변”",
- sum:"중국 외교부가 미중 정상회담 결과문에서 트럼프 대통령이 대만 지도자들의 생각을 지지하지 않는다고 밝혔다고 주장하자, 미 국무부가 “중국 측 인용은 정확하지 않다”며 대만 정책 불변을 재확인했습니다. 중국 관영매체가 대만 독립 세력을 겨냥한 경고라며 부각한 가운데 양국의 미묘한 신경전이 이어지고 있습니다."},
-{id:"philippines_vp_sara_duterte_impeached_dec18",cat:"diplo",place:"마닐라 · 필리핀",lat:14.5995,lng:120.9842,time:"12/18 05:43",src:"Reuters · Dawn",url:"https://www.dawn.com/news/2052059",hot:true,
- head:"필리핀 상원 탄핵재판부, 사라 두테르테 부통령 파면…정계 영구 퇴출",
- sum:"필리핀 상원 탄핵재판부가 재판관 20명 중 15명의 유죄 평결로 사라 두테르테 부통령의 부정 축재 혐의를 인정해 직위를 박탈하고 공직 취임을 영구 금지했습니다. 2028년 차기 대선 유력 주자였던 두테르테의 낙마로 마르코스 대통령과의 권력 갈등이 마무리되며 필리핀 정계 지형이 크게 재편될 전망입니다."},
-{id:"iran_hormuz_8_tankers_oil_surge_dec18",cat:"conflict",place:"호르무즈 해협 · 이란",lat:26.5667,lng:56.2500,time:"12/18 05:33",src:"연합뉴스 · Reuters",url:"https://www.yna.co.kr/view/AKR20261218009000072",hot:true,
- head:"이란, 하루 새 유조선 최소 8척 타격…국제유가 4% 급등",
- sum:"이란 이슬람혁명수비대(IRGC)가 호르무즈 해협 ‘지능형 통제’ 새 단계를 선언한 가운데 지난 24시간 동안 중동 지역 유조선 최소 8척이 피격되며 개전 이후 하루 최다 타격 규모를 기록했습니다. 원유 공급 차질 우려가 재부각되면서 브렌트유는 배럴당 89.66달러(+4.04%), WTI는 81.51달러(+4.05%)로 급등했습니다."}
+ sum:"중국 외교부가 미중 정상회담 결과문에서 트럼프 대통령이 대만 지도자들의 생각을 지지하지 않는다고 밝혔다고 주장하자, 미 국무부가 “중국 측 인용은 정확하지 않다”며 대만 정책 불변을 재확인했습니다. 중국 관영매체가 대만 독립 세력을 겨냥한 경고라며 부각한 가운데 양국의 미묘한 신경전이 이어지고 있습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
