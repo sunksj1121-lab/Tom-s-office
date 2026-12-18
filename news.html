@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-19 02:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-19 03:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"ny_fed_williams_ai_inflation_dec19",cat:"econ",place:"뉴욕 · 미국",lat:40.7128,lng:-74.0060,time:"12/19 01:07",src:"Investing.com · Reuters",url:"https://kr.investing.com/news/economy-news/article-2214691",hot:true,
+ head:"뉴욕 연은 윌리엄스 “AI 투자발 물가 압력에 추가 금리 인상 시사”",
+ sum:"존 윌리엄스 뉴욕 연은 총재가 CNBC 인터뷰에서 AI 설비투자 급증으로 수요가 공급을 앞서며 물가 상승 압력이 커지고 있다고 진단했습니다. 단기·중기적으로 통화정책이 다소 더 긴축적이어야 한다고 밝혀 시장의 1월 추가 금리 인상 전망이 높아졌습니다."},
+{id:"us_dxy_mmf_8trillion_dec19",cat:"econ",place:"뉴욕 · 미국",lat:40.7128,lng:-74.0060,time:"12/19 01:57",src:"동아일보 · 뉴시스",url:"https://www.donga.com/news/Economy/article/all/20261219/135229247/1",hot:true,
+ head:"달러인덱스 105.9·21개월 최고…美 MMF 대기 자금 8조 달러 돌파",
+ sum:"연준의 추가 금리 인상 전망과 안전자산 선호가 겹치며 달러인덱스(DXY)가 105.9로 21개월 만에 최고치를 기록했고 7주 연속 상승했습니다. 주식·금·비트코인이 흔들리는 사이 미국 머니마켓펀드(MMF) 규모도 8조 달러를 넘어섰습니다."},
+{id:"us_commerce_47_blacklist_chips_dec19",cat:"tech",place:"워싱턴 D.C. · 미국",lat:38.8951,lng:-77.0364,time:"12/19 02:20",src:"Economic Times",url:"https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/dow-jones-today-live-updates-us-stock-market-nasdaq-sp-500-nvidia-micron-amd-chip-ai-triple-witching-options-expiry-china-export-brent-crude-oil-prices-december-18-2026/liveblog/136853552.cms",hot:true,
+ head:"美 상무부, 중국·인도네시아 등 47개 기관 블랙리스트 추가…AI 칩 우회 차단",
+ sum:"미국 상무부가 첨단 AI 반도체와 서버의 무단 우회 반입에 관여한 혐의로 중국 및 메가스피드 인도네시아 등 47개 기관을 수출통제 블랙리스트에 올렸습니다. 상무부는 중국행 칩 우회를 막기 위한 신규 위치 추적 요건도 함께 추진 중입니다."},
 {id:"ny_stocks_micron_drop_dec19",cat:"econ",place:"뉴욕 · 미국",lat:40.7128,lng:-74.0060,time:"12/19 00:02",src:"연합뉴스",url:"https://www.fnnews.com/news/202612190002377335",hot:true,
  head:"뉴욕증시 상승 출발 속 마이크론 8.95% 급락…수출규제·중 수요둔화 경고",
  sum:"18일(현지시간) 뉴욕 3대 지수는 상승 출발했으나 마이크론이 사상 최대 실적에도 미 수출규제와 중국 소비자용 수요 둔화 역풍을 경고하며 장 초반 8.95% 급락했습니다. 인텔(-2.98%)·AMD(-1.35%) 등 주요 반도체주도 차익실현 매물에 동반 약세를 보였습니다."},
@@ -449,16 +458,7 @@ const NEWS = [
  sum:"우크라이나가 러시아 본토와 2014년 강제 병합한 크림반도를 연결하는 19km 크림대교를 다시 공격해 차량 통행이 전면 중단됐습니다. 크리스마스·연말 48시간 3차례 휴전을 앞둔 가운데 흑해 해상 안보와 보복 공습 우려가 다시 커지고 있습니다."},
 {id:"taiwan_receives_f16v_jets_dec18",cat:"diplo",place:"타이둥 · 대만",lat:22.7945,lng:121.1819,time:"12/18 13:56",src:"AP News",url:"https://apnews.com/article/taiwan-fighter-jets-delivery-f16-7a740e7bca3bac19d2c911d248d4cd9e",hot:true,
  head:"대만, 지연됐던 미국산 F-16V 전투기 3대 추가 인도…3대도 이동 중",
- sum:"수년간 인도가 지연돼 미국의 방위 공약 우려를 낳았던 미국산 F-16V 블록70 전투기 3대가 대만 타이둥 공군기지에 착륙했습니다. 추가 3대도 이동 중이며, 미중 정상회담 이후 대만 문제에 대한 미중 신경전 속에서 미국의 대만 무기 인도가 재개됐습니다."},
-{id:"iran_no_serious_talks_strait_dec18",cat:"conflict",place:"테헤란 · 이란",lat:35.6892,lng:51.3890,time:"12/18 13:48",src:"Reuters · Arab News",url:"https://www.arabnews.jp/en/middle-east/iran-says-no-serious-negotiation-process-with-us-underway-3001950",hot:true,
- head:"이란 외무 “美와 실질 협상 없어…압박 강화 시 조건 더 강경해질 것”",
- sum:"아바스 아라그치 이란 외무장관이 미국과 메시지는 주고받았으나 진지한 협상 절차는 진행 중이지 않다고 밝혔습니다. 아라그치 장관은 호르무즈 해협 재개방을 위해 지난 6월 합의안의 7개 조건 충족이 필수이며, 미국의 봉쇄 압박이 강해지면 조건도 더 강경해질 것이라고 경고했습니다."},
-{id:"russia_europe_defense_sabotage_csis_dec18",cat:"conflict",place:"브뤼셀 · 유럽",lat:50.8503,lng:4.3517,time:"12/18 12:46",src:"YTN · CSIS",url:"https://www.ytn.co.kr/_ln/0104_202612181246380730",hot:true,
- head:"러, 유럽 방산업체 겨냥 파괴공작 급증…우크라 지원 표적 비중 50%",
- sum:"미국 전략국제문제연구소(CSIS) 보고서에 따르면 올해 유럽 내 러시아 연계 공격·모의 중 우크라이나 지원 관련 표적 비중이 지난해 15%에서 50%로 급증했습니다. 특히 에스토니아·폴란드 등 방산시설을 노린 사보타주가 전체의 5분의 1을 차지해 유럽 안보 당국이 경계를 높이고 있습니다."},
-{id:"us_china_taiwan_leader_spat_dec18",cat:"diplo",place:"워싱턴 D.C. · 미국",lat:38.9072,lng:-77.0369,time:"12/18 11:31",src:"뉴스1 · Reuters",url:"https://www.fnnews.com/news/202612181131353695",hot:true,
- head:"트럼프 ‘대만 지도자’ 발언 미중 신경전…美 “中 발표 부정확, 정책 불변”",
- sum:"중국 외교부가 미중 정상회담 결과문에서 트럼프 대통령이 대만 지도자들의 생각을 지지하지 않는다고 밝혔다고 주장하자, 미 국무부가 “중국 측 인용은 정확하지 않다”며 대만 정책 불변을 재확인했습니다. 중국 관영매체가 대만 독립 세력을 겨냥한 경고라며 부각한 가운데 양국의 미묘한 신경전이 이어지고 있습니다."}
+ sum:"수년간 인도가 지연돼 미국의 방위 공약 우려를 낳았던 미국산 F-16V 블록70 전투기 3대가 대만 타이둥 공군기지에 착륙했습니다. 추가 3대도 이동 중이며, 미중 정상회담 이후 대만 문제에 대한 미중 신경전 속에서 미국의 대만 무기 인도가 재개됐습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
