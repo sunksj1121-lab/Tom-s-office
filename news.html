@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-18 06:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-18 12:18 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,15 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"trump_trade_truce_right_deal_oil_dec18",cat:"econ",place:"워싱턴 D.C. · 미국",lat:38.8951,lng:-77.0364,time:"12/18 11:39",src:"연합뉴스",url:"https://www.yna.co.kr/view/MYH20261218006800038",hot:true,
+ head:"트럼프 “올바른 합의 시 미중 무역휴전 연장”…미중 원유 교역도 초기 논의",
+ sum:"트럼프 대통령이 내년 1월 10일 만료되는 미중 무역휴전과 관련해 “올바른 합의를 한다면 연장될 것”이라며 희토류 등 막판 조건 협상 의지를 밝혔습니다. 한편 크리스 라이트 미 에너지장관은 기업 간 거래 형태로 미국산 정제용 원유의 대중국 수출을 확대하는 초기 협상을 시작했다고 전했습니다."},
+{id:"us_china_taiwan_leader_spat_dec18",cat:"diplo",place:"워싱턴 D.C. · 미국",lat:38.9072,lng:-77.0369,time:"12/18 11:31",src:"뉴스1 · Reuters",url:"https://www.fnnews.com/news/202612181131353695",hot:true,
+ head:"트럼프 ‘대만 지도자’ 발언 미중 신경전…美 “中 발표 부정확, 정책 불변”",
+ sum:"중국 외교부가 미중 정상회담 결과문에서 트럼프 대통령이 대만 지도자들의 생각을 지지하지 않는다고 밝혔다고 주장하자, 미 국무부가 “중국 측 인용은 정확하지 않다”며 대만 정책 불변을 재확인했습니다. 중국 관영매체가 대만 독립 세력을 겨냥한 경고라며 부각한 가운데 양국의 미묘한 신경전이 이어지고 있습니다."},
+{id:"philippines_vp_sara_duterte_impeached_dec18",cat:"diplo",place:"마닐라 · 필리핀",lat:14.5995,lng:120.9842,time:"12/18 05:43",src:"Reuters · Dawn",url:"https://www.dawn.com/news/2052059",hot:true,
+ head:"필리핀 상원 탄핵재판부, 사라 두테르테 부통령 파면…정계 영구 퇴출",
+ sum:"필리핀 상원 탄핵재판부가 재판관 20명 중 15명의 유죄 평결로 사라 두테르테 부통령의 부정 축재 혐의를 인정해 직위를 박탈하고 공직 취임을 영구 금지했습니다. 2028년 차기 대선 유력 주자였던 두테르테의 낙마로 마르코스 대통령과의 권력 갈등이 마무리되며 필리핀 정계 지형이 크게 재편될 전망입니다."},
 {id:"iran_hormuz_8_tankers_oil_surge_dec18",cat:"conflict",place:"호르무즈 해협 · 이란",lat:26.5667,lng:56.2500,time:"12/18 05:33",src:"연합뉴스 · Reuters",url:"https://www.yna.co.kr/view/AKR20261218009000072",hot:true,
  head:"이란, 하루 새 유조선 최소 8척 타격…국제유가 4% 급등",
  sum:"이란 이슬람혁명수비대(IRGC)가 호르무즈 해협 ‘지능형 통제’ 새 단계를 선언한 가운데 지난 24시간 동안 중동 지역 유조선 최소 8척이 피격되며 개전 이후 하루 최다 타격 규모를 기록했습니다. 원유 공급 차질 우려가 재부각되면서 브렌트유는 배럴당 89.66달러(+4.04%), WTI는 81.51달러(+4.05%)로 급등했습니다."},
@@ -452,16 +461,7 @@ const NEWS = [
  sum:"트럼프 대통령이 플로리다 G20 만찬에서 시진핑 주석이 이란의 핵무장에 반대하며 전쟁 종식을 바랐다고 밝혔습니다. 또 최첨단 외 저사양 미국 칩의 대중 수출 협력 가능성을 시사했으나 1월 10일 만료되는 미중 무역휴전 연장은 합의되지 않았습니다."},
 {id:"eu_made_in_europe_excludes_kr_jp_dec17",cat:"econ",place:"브뤼셀 · EU",lat:50.8503,lng:4.3517,time:"12/17 07:30",src:"연합뉴스 · Reuters",url:"https://www.yna.co.kr/view/AKR20261217008251098",hot:true,
  head:"EU ‘메이드 인 유럽’ 자동차 부품 규정서 한국·일본 제외 수정안 제시",
- sum:"유럽연합(EU) 순회 의장국 아일랜드가 산업가속화법(IAA) 교착을 풀기 위해 자동차 부품의 ‘메이드 인 유럽’ 역내 생산 우대 대상에서 한국과 일본을 제외하는 수정안을 내놨습니다. 역내 산업·일자리 보호가 강화되면서 국내 자동차 부품 업계의 대유럽 수출 타격이 우려됩니다."},
-{id:"un_nk_human_rights_resolution_vote_dec17",cat:"diplo",place:"뉴욕 · 유엔본부",lat:40.7489,lng:-73.9680,time:"12/17 07:26",src:"노컷뉴스 · 연합뉴스",url:"https://www.nocutnews.co.kr/news/6623090",hot:true,
- head:"유엔총회, 美 기권 속 북한인권결의안 채택…11년 만에 표결 처리",
- sum:"유엔총회 본회의가 북한의 인권침해를 규탄하는 북한인권결의안을 찬성 95표, 반대 13표, 기권 63표로 가결해 22년 연속 채택했습니다. 미국이 국제형사재판소 문구에 반발해 표결을 요구하면서 10년간 이어진 무표결 합의 채택 관행이 깨졌습니다."},
-{id:"hormuz_four_tankers_fire_mines_dec16",cat:"conflict",place:"호르무즈 해협 · 이란",lat:26.5667,lng:56.2500,time:"12/17 03:22",src:"Reuters",url:"https://www.yahoo.com/news/articles/iran-says-oil-tankers-fire-182239338.html",hot:true,
- head:"이란 혁명수비대 “호르무즈 해협 유조선 4척 기뢰 피격·화재”…통제 강화 선포",
- sum:"이란 혁명수비대(IRGC) 해군이 호르무즈 해협 동·서부 해역에서 유조선 4척이 기뢰에 부딪혀 대형 화재가 발생했다고 발표하며 해상 교통의 ‘새 관리 단계’를 선포했습니다. 미 중부사령부는 주요 항로에 기뢰가 없다며 진위 확인에 나섰고 국제유가는 3%대 급등했습니다."},
-{id:"zelensky_invites_trump_kyiv_truce_dec16",cat:"diplo",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/17 04:54",src:"The Independent",url:"https://www.independent.co.uk/news/world/europe/ukraine-russia-war-live-zelensky-putin-trump-news-b3101606.html",hot:true,
- head:"젤렌스키, 트럼프에 첫 키이우 방문 초청…“연말연시·성탄 휴전 지지”",
- sum:"볼로디미르 젤렌스키 우크라이나 대통령이 도널드 트럼프 미국 대통령에게 취임 후 첫 키이우 방문을 공식 초청했습니다. 트럼프 대통령이 푸틴의 연말연시 휴전 동의를 언급한 직후 젤렌스키는 12월 31일~1월 2일, 1월 6~8일 휴전과 12월 24~26일 추가 휴전을 제안했습니다."}
+ sum:"유럽연합(EU) 순회 의장국 아일랜드가 산업가속화법(IAA) 교착을 풀기 위해 자동차 부품의 ‘메이드 인 유럽’ 역내 생산 우대 대상에서 한국과 일본을 제외하는 수정안을 내놨습니다. 역내 산업·일자리 보호가 강화되면서 국내 자동차 부품 업계의 대유럽 수출 타격이 우려됩니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
