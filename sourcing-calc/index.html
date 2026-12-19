@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SourcingCalc — 1688·타오바오 소싱 마진·관부가세 계산기</title>
+  <meta name="description" content="SourcingCalc — 1688·타오바오 위안화 단가와 무게로 착지 원가, 150달러 목록통관 판정, 스마트스토어 수수료, 구매대행(525105) 대행수수료와 사입(525101) 마진을 계산하는 셀러용 웹앱.">
+  <meta name="theme-color" content="#0a0f14">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d141a'/%3E%3Crect x='15' y='13' width='34' height='38' rx='7' fill='none' stroke='%2334d399' stroke-width='4'/%3E%3Cpath d='M23 25h18M23 33h12M23 41h8' stroke='%23f2b45c' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="SourcingCalc">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8M8 12.5h5M8 16.5h3"/></svg>
+        </span>
+        <span class="brand-name">SourcingCalc</span>
+        <span class="brand-tag" data-i18n="brandTag">소싱 마진 · 관부가세 계산기</span>
+      </a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#calc" data-i18n="navCalc">계산기</a>
+        <a href="#saved" data-i18n="navSaved">비교 목록</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="ko" aria-pressed="true">KR</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================= HERO ======================= -->
+    <section class="hero wrap">
+      <div class="badge"><span class="badge-dot" aria-hidden="true"></span><span data-i18n="heroBadge">MICRO SAAS · MVP 03</span></div>
+      <h1 class="hero-title">
+        <span data-i18n="heroTitle1">1688 위안화 가격만 넣으면,</span><br>
+        <span class="grad" data-i18n="heroTitle2">마진과 관부가세까지 한 번에.</span>
+      </h1>
+      <p class="hero-sub" data-i18n="heroSub">위안화 단가·무게·판매가를 입력하면 착지 원가, 150달러 목록통관 판정, 스마트스토어 수수료, 구매대행(525105) 대행수수료와 사입(525101) 마진을 실시간으로 계산합니다.</p>
+      <ul class="hero-chips">
+        <li data-i18n="chip1">트랙 A·B 프리셋 10종</li>
+        <li data-i18n="chip2">$150 목록통관 자동 판정</li>
+        <li data-i18n="chip3">구매대행 525105 · 사입 525101</li>
+        <li data-i18n="chip4">견적 요약 복사 · 브라우저 저장</li>
+      </ul>
+    </section>
+
+    <!-- ======================= CALCULATOR ======================= -->
+    <section id="calc" class="section wrap">
+      <div class="calc-grid">
+
+        <!-- ============ INPUTS ============ -->
+        <div class="inputs-col">
+
+          <!-- 01 Presets -->
+          <div class="panel-card">
+            <div class="card-head">
+              <span class="card-step">01</span>
+              <div>
+                <h2 data-i18n="presetsTitle">프리셋으로 시작</h2>
+                <p class="card-desc" data-i18n="presetsDesc">2026-12-19 조사한 1688 노출가 기준의 트랙 A·B 품목입니다. 클릭하면 단가·무게·배대지 비용·판매가가 채워지고 바로 시뮬레이션됩니다.</p>
+              </div>
+            </div>
+            <div class="track-tabs" role="tablist" aria-label="Tracks">
+              <button type="button" class="track-tab active" role="tab" aria-selected="true" data-track="A" id="trackTabA">🖥️ <span data-i18n="trackATab">트랙 A · 데스크테리어</span></button>
+              <button type="button" class="track-tab" role="tab" aria-selected="false" data-track="B" id="trackTabB">👟 <span data-i18n="trackBTab">트랙 B · 스트릿·키링</span></button>
+            </div>
+            <div class="preset-grid" id="presetGrid"></div>
+          </div>
+
+          <!-- 02 Mode -->
+          <div class="panel-card">
+            <div class="card-head">
+              <span class="card-step">02</span>
+              <div>
+                <h2 data-i18n="modeTitle">거래 모드</h2>
+                <p class="card-desc" data-i18n="modeDesc">고객 명의로 통관하는 구매대행과, 사업자 명의로 들여와 파는 사입은 세금 구조가 다릅니다.</p>
+              </div>
+            </div>
+            <div class="mode-switch" id="modeSwitch">
+              <button type="button" class="mode-btn active" data-mode="agency" aria-pressed="true">
+                <span class="mode-top"><span class="mode-name" data-i18n="modeAgencyName">해외직구 구매대행</span><span class="mode-code" data-i18n="modeAgencyCode">업종 525105</span></span>
+                <span class="mode-desc" data-i18n="modeAgencyDesc">고객 명의 통관 · $150 목록통관 면세 자동 판정 · 대행수수료만 매출</span>
+              </button>
+              <button type="button" class="mode-btn" data-mode="wholesale" aria-pressed="false">
+                <span class="mode-top"><span class="mode-name" data-i18n="modeWholesaleName">일반 사입 · B2B 도매</span><span class="mode-code" data-i18n="modeWholesaleCode">업종 525101</span></span>
+                <span class="mode-desc" data-i18n="modeWholesaleDesc">사업자 통관 · 관세 8% + 부가세 10% · 통관수수료 수량 배분 · 간이/일반과세</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 03 Product & logistics -->
+          <div class="panel-card">
+            <div class="card-head">
+              <span class="card-step">03</span>
+              <div>
+                <h2 data-i18n="productTitle">상품·물류 입력</h2>
+                <p class="card-desc" data-i18n="productDesc">1688 단가와 무게, 국내 판매가를 입력하세요. 모든 값은 즉시 반영됩니다.</p>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field field-full">
+                <label for="fName" data-i18n="labelName">상품명 (선택)</label>
+                <input id="fName" type="text" maxlength="60" autocomplete="off" placeholder="예: 알루미늄 접이식 노트북 거치대" data-i18n-placeholder="phName">
+              </div>
+              <div class="field">
+                <label for="fCny" data-i18n="labelCny">위안화 단가 (¥, 개당)</label>
+                <input id="fCny" type="number" inputmode="decimal" min="0" step="0.01" value="16">
+              </div>
+              <div class="field">
+                <label for="fShipCny" data-i18n="labelShipCny">중국 내 배송비 (¥, 주문 기준)</label>
+                <input id="fShipCny" type="number" inputmode="decimal" min="0" step="0.1" value="2">
+              </div>
+              <div class="field">
+                <label for="fWeight" data-i18n="labelWeight">무게 (kg)</label>
+                <input id="fWeight" type="number" inputmode="decimal" min="0" step="0.01" value="0.7">
+              </div>
+              <div class="field">
+                <label for="fForward" data-i18n="labelForward">배대지 비용 (₩ · 국제배송+검수)</label>
+                <div class="input-with-btn">
+                  <input id="fForward" type="number" inputmode="decimal" min="0" step="100" value="6900">
+                  <button type="button" class="mini-btn" id="autoForward" data-i18n="btnAuto">무게로 자동 계산</button>
+                </div>
+              </div>
+              <div class="field field-full">
+                <label for="fSale" data-i18n="labelSale">국내 판매가 (₩, 고객 결제가)</label>
+                <input id="fSale" type="number" inputmode="decimal" min="0" step="100" value="24900">
+              </div>
+            </div>
+            <p class="hint" data-i18n="forwardHint">무게 추정: 국제배송 1,500 + 6,250×kg + 검수 1,000원 (0.1kg≈3,100 · 0.3kg≈4,400 · 0.5kg≈5,600 · 0.8kg≈7,500). 실제 배대지 요금표로 조정하세요.</p>
+          </div>
+
+          <!-- 04 Rates, fees, tax -->
+          <div class="panel-card">
+            <div class="card-head">
+              <span class="card-step">04</span>
+              <div>
+                <h2 data-i18n="feesTitle">환율·수수료·세금</h2>
+                <p class="card-desc" data-i18n="feesDesc">2026년 12월 기준 기본값입니다. 요금제·환율에 맞게 직접 수정하세요.</p>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="fCnyRate" data-i18n="labelCnyRate">CNY→KRW 환율 (₩)</label>
+                <input id="fCnyRate" type="number" inputmode="decimal" min="0" step="0.5" value="195">
+              </div>
+              <div class="field">
+                <label for="fUsdRate" data-i18n="labelUsdRate">USD→KRW 환율 (₩)</label>
+                <input id="fUsdRate" type="number" inputmode="decimal" min="0" step="1" value="1380">
+              </div>
+              <div class="field">
+                <label for="fPayFee" data-i18n="labelPayFee">결제/송금 수수료 (%)</label>
+                <input id="fPayFee" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="3">
+              </div>
+              <div class="field">
+                <label for="fPlatformFee" data-i18n="labelPlatformFee">플랫폼 수수료 (%)</label>
+                <input id="fPlatformFee" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="6.6">
+              </div>
+              <div class="field field-full">
+                <div class="fee-chips" role="group" aria-label="Platform fee presets">
+                  <button type="button" class="fee-chip" data-fee="6.6" data-i18n="chipSmart">스마트스토어 6.6%</button>
+                  <button type="button" class="fee-chip" data-fee="4.63" data-i18n="chipMarketing">마케팅 링크 4.63%</button>
+                  <button type="button" class="fee-chip" data-fee="21.7" data-i18n="chipKmong">크몽 21.7%</button>
+                  <button type="button" class="fee-chip" data-fee="0" data-i18n="chipSoomgo">숨고 0%</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="fDomShip" data-i18n="labelDomesticShip">국내 택배비·포장비 (₩, 개당)</label>
+                <input id="fDomShip" type="number" inputmode="decimal" min="0" step="100" value="3000">
+              </div>
+              <div class="field">
+                <label for="fDuty" data-i18n="labelDuty">관세율 (%)</label>
+                <input id="fDuty" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="8">
+              </div>
+            </div>
+            <p class="hint" data-i18n="platformHint">플랫폼 수수료: 스마트스토어 = Npay 3.63% + 판매 3% (신규 일반 등급·네이버 유입) = 6.6% · 마케팅 링크 유입은 +1% (4.63%) · 결제/송금: 타오바오 카드 3% + 카드사 해외서비스 1.2~1.4% ≈ 4.3%, 콰징바오 0.8%.</p>
+
+            <div class="wholesale-fields" id="wholesaleFields">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="fQty" data-i18n="labelQty">주문 수량 (MOQ)</label>
+                  <input id="fQty" type="number" inputmode="numeric" min="1" step="1" value="10">
+                </div>
+                <div class="field">
+                  <label for="fClearance" data-i18n="labelClearance">통관수수료 (₩, 출고 1묶음)</label>
+                  <input id="fClearance" type="number" inputmode="decimal" min="0" step="1000" value="33000">
+                </div>
+              </div>
+              <div class="party-row">
+                <span class="party-label" data-i18n="partyLabel">과세유형</span>
+                <div class="party-toggle" id="partyToggle">
+                  <button type="button" class="party-btn active" data-party="simplified" aria-pressed="true" data-i18n="partySimple">간이과세자</button>
+                  <button type="button" class="party-btn" data-party="general" aria-pressed="false" data-i18n="partyGeneral">일반과세자</button>
+                </div>
+              </div>
+              <p class="hint" id="partyHint"></p>
+              <p class="hint" data-i18n="clearanceHint">통관수수료(배대지 관세사 대행료 2.5만~4.4만원)는 수량 N개로 나눠 개당으로 반영합니다. 관세·부가세는 사업자통관 시 금액과 무관하게 과세됩니다.</p>
+            </div>
+            <p class="hint" data-i18n="dutyHint">관세율은 HS코드별로 다릅니다(기본 8%, 의류 13% 등). 정확한 세액은 관세청 UNI-PASS '해외직구물품 예상세액 조회'로 확인하세요.</p>
+          </div>
+        </div>
+
+        <!-- ============ RESULTS ============ -->
+        <div class="results-col">
+          <div class="results-card" id="results">
+            <div class="results-head">
+              <div class="results-title">
+                <span class="eyebrow" data-i18n="liveEyebrow">실시간 시뮬레이션</span>
+                <h2 id="resultName">알루미늄 접이식 노트북 거치대</h2>
+              </div>
+              <span class="live-cap"><span class="live-dot" aria-hidden="true"></span>LIVE</span>
+            </div>
+
+            <div class="badges" id="badges"></div>
+
+            <div class="profit-hero">
+              <div class="profit-label" data-i18n="netProfitLabel">개당 순수익 (세후)</div>
+              <div class="profit-value" id="netProfit">₩0</div>
+              <div class="profit-sub"><span id="marginBig">0%</span> <span data-i18n="netMarginLabel">순마진율</span><span class="profit-sep">·</span><span id="batchNote"></span></div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-card">
+                <div class="stat-label" data-i18n="statMargin">순마진율</div>
+                <div class="stat-value" id="statMargin">0%</div>
+                <div class="stat-sub" data-i18n="statMarginSub">세후 순수익 ÷ 판매가</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label" data-i18n="statRoi">투자 대비 수익률 (ROI)</div>
+                <div class="stat-value" id="statRoi">0%</div>
+                <div class="stat-sub" id="statRoiSub"></div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label" data-i18n="statBreakeven">손익분기 최소 판매가</div>
+                <div class="stat-value" id="statBreakeven">—</div>
+                <div class="stat-sub" data-i18n="statBreakevenSub">순수익 0원이 되는 판매가</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label" data-i18n="statTarget">목표 마진 도달 권장 판매가</div>
+                <div class="stat-value" id="statTarget">—</div>
+                <div class="stat-sub target-sub">
+                  <label for="fTarget" data-i18n="targetLabel">목표 마진율</label>
+                  <span class="input-inline"><input id="fTarget" type="number" inputmode="decimal" min="0" max="90" step="1" value="30">%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="costbar-block">
+              <div class="costbar-head">
+                <h3 data-i18n="costBarTitle">비용 구성</h3>
+                <span class="costbar-total" id="costTotal"></span>
+              </div>
+              <div class="costbar" id="costbar" role="img" aria-label="Cost composition bar"></div>
+              <ul class="cost-legend" id="costLegend"></ul>
+            </div>
+
+            <div class="breakdown-block">
+              <h3 data-i18n="breakdownTitle">상세 내역</h3>
+              <div class="table-wrap">
+                <table class="breakdown-table" id="breakdownTable"></table>
+              </div>
+            </div>
+
+            <ul class="notes" id="notes"></ul>
+
+            <div class="actions-row">
+              <button type="button" class="btn btn-primary" id="saveBtn" data-i18n="saveBtn">이 상품 저장</button>
+              <button type="button" class="btn btn-ghost" id="copyBtn" data-i18n="copyBtn">요약 복사</button>
+            </div>
+
+            <div class="summary-block">
+              <div class="summary-head">
+                <h3 data-i18n="summaryTitle">견적·소명용 요약</h3>
+                <span class="summary-note" data-i18n="summaryNote">주문별 대행수수료 산출·B2B 제안에 그대로 붙여넣을 수 있습니다.</span>
+              </div>
+              <pre id="summaryText" tabindex="0"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= SAVED ======================= -->
+    <section id="saved" class="section wrap">
+      <div class="section-head">
+        <span class="eyebrow">02 — SAVED ITEMS</span>
+        <h2 data-i18n="savedTitle">저장한 상품 비교</h2>
+        <p data-i18n="savedDesc">계산한 상품을 저장해 한 표에서 비교합니다. 이 브라우저(localStorage)에만 보관되며 [불러오기]로 입력값을 다시 채울 수 있습니다.</p>
+      </div>
+      <div class="saved-card">
+        <div class="saved-head">
+          <span class="saved-count" id="savedCount">0</span>
+          <button type="button" class="mini-btn danger" id="clearSaved" data-i18n="clearSaved">전체 삭제</button>
+        </div>
+        <div class="table-wrap" id="savedTableWrap">
+          <table class="saved-table" id="savedTable"></table>
+        </div>
+        <div class="empty" id="savedEmpty" data-i18n="savedEmpty">아직 저장한 상품이 없습니다. 위 계산기에서 [이 상품 저장]을 누르면 여기에 쌓입니다.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <span class="footer-brand">SourcingCalc</span>
+        <span class="footer-tagline" data-i18n="footerTagline">1688·타오바오 소싱과 판매 마진을 한 화면에.</span>
+      </div>
+      <div class="footer-right">
+        <span data-i18n="footerNote">참고용 시뮬레이션입니다. 세무·법률 자문이 아니며 실제 세액은 관세청 UNI-PASS와 세무서·관세사 확인이 필요합니다. 입력값과 저장 목록은 이 브라우저에만 저장됩니다.</span>
+        <span>© 2026 SourcingCalc</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
