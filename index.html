@@ -915,7 +915,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <!-- ===== 세계 뉴스 지도 ===== -->
   <section id="sec-news">
-    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/21 12:18</span></div>
+    <div class="h"><h2>🌍 세계 뉴스 지도</h2><span>국제정세 · 12/21 15:18</span></div>
     <div class="wn-card">
       <div class="wn-head">
         <span class="wn-title"><i></i>GLOBAL INTELLIGENCE</span>
@@ -1135,7 +1135,7 @@ footer .sync .dot{background:var(--good);width:5px;height:5px;animation:none}
 
   <footer>
     <div class="brand">🖥️ Tom's Office</div>
-    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-21 14:18 KST</span></div>
+    <div class="sync"><i class="dot"></i>마지막 업데이트 <span id="ts">2026-12-21 15:18 KST</span></div>
   </footer>
 </div>
 
@@ -1529,7 +1529,8 @@ window.addEventListener('load', function(){
 /* ---------- 🌍 세계 뉴스 지도 (news.html 과 같은 소재를 축약) ---------- */
 (function(){
   var WN = [
-    {p:'오슬로 · 노르웨이',la:59.9139,ln:10.7522,c:'diplo',cat:'외교',d:'12/20 20:10',s:'GMT EIGHT · Independent',hot:1,u:'https://gmteight.com/flash/detail/1565701',h:'우크라·북유럽·미 특사, 오슬로 평화회담…윗코프 21일 푸틴 면담 예정',w:'젤렌스키 우크라이나 대통령과 노르웨이·핀란드 정상이 오슬로에서 미국 윗코프 특사와 만나 대러시아 평화안 핵심 쟁점을 조율했습니다. 윗코프 특사는 21일 러시아 상트페테르부르크를 방문해 푸틴 대통령에게 회담 결과를 설명할 예정입니다.'},
+    {p:'텔아비브 · 이스라엘',la:32.0853,ln:34.7818,c:'diplo',cat:'외교',d:'12/21 13:05',s:'AP · 연합뉴스',hot:1,u:'https://news.tvb.com/tc/1212985-GlobalnewshighlightsfromAP',h:'이스라엘 신임 총리, 네타냐후 지지 대규모 시위 충돌 규탄…22일 방미 정상회담 주목',w:'가디 아이젠코트 이스라엘 신임 총리가 취임 후 최대 규모로 열린 전임 네타냐후 지지 시위에서 경찰·시위대 60여 명이 다친 폭력 충돌을 규탄했습니다. 아이젠코트 총리는 22일 미국에서 트럼프 대통령과 첫 정상회담을 갖고 이란전 종전 방안을 논의할 예정입니다.'},
+    {p:'런던 · 영국',la:51.5074,ln:-0.1278,c:'econ',cat:'경제',d:'12/21 14:56',s:'연합뉴스 · Bloomberg',hot:1,u:'https://www.yna.co.kr/view/AKR20261221086800009',h:'국제유가, 이란·후티 공세에 6% 급등…브렌트유 배럴당 $90.6 돌파',w:'중동 원유 수송로 위협이 커지며 런던 ICE 선물거래소에서 브렌트유가 배럴당 90.6달러, WTI가 81.3달러까지 올라 지난주 이후 5~6%대 급등을 기록했습니다. 미군의 이란 항구 봉쇄 시도와 유조선 피격 속에 내년 공급과잉 전망과 지정학 위험이 정면 충돌하고 있습니다.'},
     {p:'테헤란 · 이란',la:35.6892,ln:51.3890,c:'conflict',cat:'분쟁',d:'12/21 10:56',s:'YTN · Al Jazeera',hot:1,u:'https://www.ytn.co.kr/_ln/0104_202612211056113211',h:'이란군 “중동 외 미국 자산도 공격 가능” 경고…호르무즈 선박 피격 고조',w:'이란군 대변인은 미국·이스라엘과의 협상이 교착된 가운데 재공격이 발생하면 서아시아 바깥의 미국 자산까지 타격할 첨단 장비를 자체 생산 중이라고 경고했습니다. 같은 날 아라그치 외무장관도 가혹한 제재에도 굴복하지 않겠다고 밝혔으며 호르무즈 해협 내 선박 피격도 잇따르고 있습니다.'},
     {p:'베이루트 · 레바논',la:33.8938,ln:35.5018,c:'conflict',cat:'분쟁',d:'12/20 23:24',s:'BBC · AP',hot:1,u:'https://www.bbc.com/news/articles/cq3dd9xlz8x9o',h:'레바논 헤즈볼라 지지자 15만 명 베이루트 대규모 시위…해산 과정 총격 1명 사망',w:'레바논 정부가 헤즈볼라 무장 해제와 미국 중재 이스라엘 협상을 추진하자 베이루트 도심에서 지지자 15만여 명이 대규모 반정부 시위를 벌였습니다. 시위대 해산 과정에서 총격이 발생해 최소 1명이 숨지는 등 정정 불안이 거의 20년 만에 최고조로 치닫고 있습니다.'},
     {p:'바스라 · 이라크',la:30.5085,ln:47.7804,c:'conflict',cat:'분쟁',d:'12/21 03:04',s:'Euronews · Reuters',hot:1,u:'https://www.euronews.com/2026/12/20/drone-strike-halts-oil-pumping-in-basra-as-irgc-reports-tanker-blasts-in-the-strait-of-hor',h:'이라크 바스라 유조선 드론 피격에 원유 펌핑 중단…호르무즈서도 유조선 2척 폭발',w:'이라크 영해 바스라 항구 인근에서 유조선이 정체불명의 드론 공격을 받아 안전 점검을 위해 원유 펌핑 작업이 일시 중단됐습니다. 같은 날 이란 혁명수비대도 호르무즈 해협에서 유조선 2척이 폭발과 화재를 겪었다고 밝혀 중동 에너지 수송로 위기가 커지고 있습니다.'},
@@ -1537,7 +1538,6 @@ window.addEventListener('load', function(){
     {p:'도쿄 · 일본',la:35.6762,ln:139.6503,c:'diplo',cat:'외교',d:'12/21 01:01',s:'Euronews',hot:1,u:'https://www.euronews.com/2026/12/20/japans-410bn-defence-overhaul-wins-us-and-european-support-as-china-and-russia-object',h:'일본, 5년간 66.3조 엔 방위비 개편 승인…미국·유럽 지지 속 중·러·북 반발',w:'일본 다카이치 내각이 2027~2031 회계연도 방위비를 66.3조 엔(약 4,100억 달러)으로 54% 증액하는 3대 안보문서 개정을 승인했습니다. 미국과 유럽은 환영했으나 중국·러시아·북한은 군국주의 회귀라며 반발했고, 한국도 독도 영유권 주장에 항의했습니다.'},
     {p:'워싱턴 D.C. · 미국',la:38.8951,ln:-77.0364,c:'tech',cat:'기술',d:'12/21 06:06',s:'Reuters · Straits Times',hot:1,u:'https://www.straitstimes.com/world/while-you-were-sleeping-5-stories-you-might-have-missed-dec-21-2026',h:'미 상원, 엔비디아 여파 대중 반도체 수출통제 법안 3건 통과…오늘 하원 표결',w:'미 상원이 엔비디아 CEO 스캔들 여파로 첨단 AI 칩 대중 수출통제를 강화하고 칩 위치 추적을 의무화하는 법안 3건을 통과시켜 21일 하원 표결을 앞두고 있습니다. 동맹국 공급망 타격과 미·중 통상 갈등 재점화 우려가 커지며 미 기술주에도 부담으로 작용하고 있습니다.'},
     {p:'키이우 · 우크라이나',la:50.4501,ln:30.5234,c:'conflict',cat:'분쟁',d:'12/21 11:44',s:'연합뉴스 · AP · Independent',hot:1,u:'https://www.yna.co.kr/view/AKR20261221071300009',h:'성탄·신년 휴전 앞둔 러·우크라 공방 격화…크림대교 철도 중단·젤렌스키 트럼프 초청',w:'러시아와 우크라이나가 성탄절·연말연시 일시 휴전을 앞두고 공세를 높여 크림대교 철도 운행이 전면 중단됐고 자포리자에서는 러 포격으로 4명이 숨지고 4만여 가구가 정전됐습니다. 한편 젤렌스키 대통령은 휴전 논의 속 트럼프 대통령에게 취임 후 첫 우크라이나 방문을 공식 초청했습니다.'},
-    {p:'제다 · 사우디아라비아',la:21.4858,ln:39.1925,c:'conflict',cat:'분쟁',d:'12/20 15:51',s:'Al Jazeera · AA',hot:1,u:'https://www.aljazeera.com/news/liveblog/2026/12/20/iran-war-live-tehran-warns-us-of-greater-risks-if-fighting-resumes',h:'후티 드론, 사우디 제다 가스시설 타격…사우디군 “단호히 대응” 경고',w:'예멘 후티 반군의 드론이 사우디아라비아 홍해 연안 도시 제다의 카진 가스시설을 타격해 사우디군이 단호한 대응을 경고했습니다. 이란 당국은 기상 악화로 호르무즈 해협 선박 통행을 일시 통제했으며 루비오 미 국무장관은 원유 수송이 상당 부분 회복됐다고 밝혔습니다.'},
     {p:'자잔 · 사우디아라비아',la:16.8892,ln:42.5706,c:'conflict',cat:'분쟁',d:'12/21 05:24',s:'Reuters',hot:1,u:'https://www.devdiscourse.com/article/international/4023740-reuters-world-news-summary',h:'후티, 사우디 남부 자잔 산업항 부두 공격…호르무즈서도 벌크선 피격 화재',w:'사우디 주도 연합군은 21일 예멘 후티 반군이 사우디 남부 자잔 산업항 부두를 공격했다고 밝혔습니다. 같은 날 영국 해사무역기구(UKMTO)도 호르무즈 해협을 지나던 벌크선이 미확인 발사체에 맞아 화재가 발생했다고 보고했습니다.'}
   ];
   var host = document.getElementById('wnmap');
