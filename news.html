@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-23 02:16 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-23 03:16 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,12 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
-{id:"us_house_s6088_pass_dec22",cat:"tech",place:"워싱턴 D.C. · 미국",lat:38.9072,lng:-77.0369,time:"12/22 06:26",src:"ABC · The Hill",url:"https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252",hot:true,
- head:"미 하원, 대중 반도체 수출통제 법안(S.6088) 331-0 만장일치 통과…트럼프 서명만 남아",
- sum:"미국 하원이 최첨단 AI 칩 대중 수출 금지·위치 추적·동맹국 장비 통제 연동(MATCH)을 묶은 수출통제 현대화법(S.6088)을 331대 0 만장일치로 통과시켰습니다. 상원 만장일치에 이어 트럼프 대통령 서명만 남았으며, 중국 외교부는 단호한 대응을 예고했고 네덜란드 등 동맹국 반발도 변수로 남아 있습니다."},
-{id:"us_saudi_missile_warn_dec22",cat:"conflict",place:"리야드 · 사우디아라비아",lat:24.7136,lng:46.6753,time:"12/22 10:27",src:"연합뉴스 · Reuters",url:"https://www.yna.co.kr/view/AKR20261222067200009",hot:true,
- head:"미, 사우디에 120억 달러 규모 위성 탄도미사일 경보시스템 판매 승인",
- sum:"미국 국무부가 사우디아라비아에 120억 달러(약 16조 원) 규모의 탄도미사일 경보 위성 및 위성통신·보안 시스템 판매를 승인했습니다. 이란 전쟁 확산과 예멘 후티 반군의 사우디 에너지 시설 공격이 격화하는 가운데 방어망을 보강하는 조치입니다."},
+{id:"us_chip_bill_backlash_dec23",cat:"tech",place:"워싱턴 D.C. · 미국",lat:38.9072,lng:-77.0369,time:"12/23 01:32",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261223002000071",hot:true,
+ head:"美 칩통제법(S.6088) 글로벌 파장…中 보복 예고, 유럽·日 강력 반발",
+ sum:"미 의회가 대중 AI 칩 수출통제 강화법(S.6088)을 만장일치로 통과시키며 글로벌 무역·공급망 긴장이 커지고 있습니다. 중국 상무부는 반격을 예고하며 내년 1월 만료되는 미·중 무역휴전 연장을 위협했고, EU·ASML·일본도 ‘매치법’의 동맹국 통제 강요에 강하게 반발했습니다."},
+{id:"italy_ukraine_aid_dec23",cat:"conflict",place:"로마 · 이탈리아",lat:41.9028,lng:12.4964,time:"12/23 01:06",src:"연합뉴스 · Bloomberg",url:"https://www.yna.co.kr/view/AKR20261223001500109",hot:true,
+ head:"이탈리아, 우크라이나에 최대 20억 유로 추가 군사지원 승인…유로파이터 포함",
+ sum:"이탈리아가 올해 첫이자 13번째 우크라이나 군사 지원 패키지로 최대 20억 유로(약 2조8천억 원) 규모를 승인했습니다. 퇴역 절차를 밟는 구형 유로파이터 전투기 12대와 약 10억 유로 규모의 방공용 탄약 등이 포함됐으며, 신속한 방공무기 지원이 최우선 과제로 꼽혔습니다."},
 {id:"kremlin_truce_holds_dec22",cat:"conflict",place:"모스크바 · 러시아",lat:55.7558,lng:37.6173,time:"12/22 20:02",src:"연합뉴스 · Reuters",url:"https://www.yna.co.kr/view/AKR20261222180700108",hot:true,
  head:"크렘린궁 “크림대교 공격에도 성탄·새해 휴전 유지”…24일 1차 개시",
  sum:"러시아 크렘린궁이 우크라이나의 잇따른 크림대교 공격에도 오는 24일 0시 1분부터 48시간씩 3차례 이어질 연말연시 임시 휴전 방침에 변함이 없다고 밝혔습니다. 다만 휴전을 앞두고도 자포리자 교량과 흑해 화물선 등에 대한 양측의 공격은 계속되고 있습니다."},
@@ -441,9 +441,9 @@ const NEWS = [
 {id:"trump_anthracite_tariff_dec22",cat:"econ",place:"팜비치 · 미국",lat:26.7056,lng:-80.0364,time:"12/22 20:44",src:"매일경제 · Reuters",url:"https://www.mk.co.kr/news/world/12240715",hot:true,
  head:"트럼프, 수입 무연탄 차등 관세 포고…중국 100%·한국·일본 15%",
  sum:"도널드 트럼프 미국 대통령이 무역확장법 232조에 근거해 내년 1월 11일 발효되는 중국산 등 수입 무연탄 100% 추가 관세 포고문에 서명했습니다. 한국·일본·대만·EU에는 기존 무역 합의에 따라 기본 관세를 합쳐 15% 상한을 유지하며, 미 의회의 S.6088 통과와 맞물려 미·중 갈등 변수가 커지고 있습니다."},
-{id:"nk_wpk_nuclear_dec22",cat:"conflict",place:"평양 · 북한",lat:39.0392,lng:125.7625,time:"12/22 13:30",src:"연합뉴스 · KCNA",url:"https://en.yna.co.kr/view/AEN20261222003700315",hot:true,
- head:"김정은, 노동당 전원회의서 핵 태세 강화 “추가적 결정적 조치” 강조",
- sum:"김정은 북한 국무위원장이 평양에서 나흘간 열린 노동당 연말 전원회의를 마치며 핵 역량 강화를 위한 추가적이고 결정적인 조치를 취했다고 밝혔습니다. 조선중앙통신에 따르면 기존의 강경한 군사·대외 정책 기조는 그대로 유지하기로 했습니다."},
+{id:"nigeria_niger_border_dec23",cat:"diplo",place:"아부자 · 나이지리아",lat:9.0765,lng:7.3986,time:"12/23 02:55",src:"연합뉴스 · AP",url:"https://www.yna.co.kr/view/AKR20261223003900099",hot:true,
+ head:"나이지리아, 니제르 아랍계 유목민 2만 명 유입에 국경 일부 폐쇄",
+ sum:"니제르 군정의 추방 조치로 마하미드 아랍족 2만 명 이상이 나이지리아 북동부로 유입되자 나이지리아가 니제르 접경 검문소 일부를 폐쇄했습니다. 유엔난민기구(UNHCR)는 수천 명이 무국적 상태에 놓일 위험을 경고했으며, 나이지리아는 범정부 국경안보 태스크포스를 구성했습니다."},
 {id:"us_drone_iraq_iran_dec22",cat:"conflict",place:"바그다드 · 이라크",lat:33.3152,lng:44.3661,time:"12/22 17:35",src:"The Independent · Axios",url:"https://www.independent.co.uk/news/world/middle-east/iran-kuwait-air-base-attack-us-strike-iraq-middle-east-latest-b3106826.html",hot:true,
  head:"미군, 이라크 남부 고속도로서 이란계 차량 드론 타격…3명 사망",
  sum:"이라크 바그다드와 바스라를 잇는 고속도로에서 드론 공격으로 차량이 피격됐으며, 미 고위 당국자는 미군이 이란계 표적을 노려 타격했다고 Axios에 확인했습니다. 이란의 쿠웨이트 미군 기지 보복 주장과 맞물려 중동 내 미·이란 군사 긴장이 한층 고조되고 있습니다."},
