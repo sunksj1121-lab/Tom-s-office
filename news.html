@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-23 18:19 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-23 21:17 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,9 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
-{id:"us_chip_bill_backlash_dec23",cat:"tech",place:"워싱턴 D.C. · 미국",lat:38.9072,lng:-77.0369,time:"12/23 01:32",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261223002000071",hot:true,
- head:"美 칩통제법(S.6088) 글로벌 파장…中 보복 예고, 유럽·日 강력 반발",
- sum:"미 의회가 대중 AI 칩 수출통제 강화법(S.6088)을 만장일치로 통과시키며 글로벌 무역·공급망 긴장이 커지고 있습니다. 중국 상무부는 반격을 예고하며 내년 1월 만료되는 미·중 무역휴전 연장을 위협했고, EU·ASML·일본도 ‘매치법’의 동맹국 통제 강요에 강하게 반발했습니다."},
+{id:"trump_s6088_skeptic_dec23",cat:"tech",place:"워싱턴 D.C. · 미국",lat:38.9072,lng:-77.0369,time:"12/23 20:34",src:"WSJ · 머니투데이",url:"https://www.mt.co.kr/world/2026/12/23/2026122319473035366",hot:true,
+ head:"트럼프 “S.6088, 무역전쟁보다 더한 일 초래”…서명 여부 즉답 회피",
+ sum:"도널드 트럼프 미국 대통령이 WSJ 인터뷰에서 의회를 만장일치로 통과한 대중 반도체 수출통제 법안(S.6088)에 대해 “반도체 시장을 끌어내리고 무역전쟁보다 더한 일을 초래할 수 있다”며 회의적 입장을 밝혔습니다. 최상위 칩(블랙웰 등)만 막고 나머지는 판매를 허용해야 한다고 말했으나 서명·거부권 여부는 “아주 자세히 검토 중”이라며 즉답을 피했습니다."},
+{id:"china_rare_earth_retal_dec23",cat:"econ",place:"베이징 · 중국",lat:39.9042,lng:116.4074,time:"12/23 19:14",src:"로이터 · 연합뉴스",url:"https://www.yna.co.kr/view/AKR20261223171500083",hot:true,
+ head:"中, 美 반도체 규제 강화에 ‘희토류 수출통제’ 보복 검토",
+ sum:"중국이 미국의 첨단 AI 칩 수출통제 입법(S.6088)에 맞서 중국산 희토류를 함유한 외국산 반도체 제조 장비까지 역외 수출통제를 확대하는 보복 카드를 검토 중이라고 로이터가 보도했습니다. 지난해 10월 합의한 미·중 무역휴전과 희토류 통제 유예 시한이 내년 1월 10일 만료돼 공급망 긴장이 고조되고 있습니다."},
 {id:"pak_afg_airstrike_dec23",cat:"conflict",place:"카불 · 아프가니스탄",lat:34.5553,lng:69.2075,time:"12/23 17:56",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261223161400104",hot:true,
  head:"아프간 “파키스탄 공습에 12명 사망” vs 파키스탄 “무장단체 19명 사살”",
  sum:"아프간 탈레반 정권은 동부 파크티카주 민가 3채가 파키스탄 공습을 받아 어린이·여성 등 12명이 사망하고 20명이 다쳤다고 주장했습니다. 반면 파키스탄 정부는 무장단체 은신처를 정밀 타격해 지휘관 포함 19명을 사살했다고 맞섰습니다."},
@@ -435,15 +438,15 @@ const NEWS = [
 {id:"rus_nk_monument_dec23",cat:"conflict",place:"쿠르스크 · 러시아",lat:51.7304,lng:36.1926,time:"12/23 17:14",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261223152600704?section=international%2Fall",hot:true,
  head:"러시아, 쿠르스크에 북한군 참전 기념물 제막…김영복·리창호 참석",
  sum:"안드레이 벨로우소프 러시아 국방장관이 22일(현지시간) 쿠르스크에서 우크라이나 전쟁 참전 북한군을 기리는 높이 3m의 양국 군인상 기념물 제막식에 참석했습니다. 북한군 대표로 김영복·리창호 등 고위 지휘관들도 자리해 러·북 ‘혈맹’을 과시했습니다."},
-{id:"ukr_russian_strikes_dec23",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/23 12:54",src:"BBC · Reuters",url:"https://www.bbc.co.uk/news/articles/cqgkk722013zo",hot:true,
- head:"러시아 공습에 키이우·자포리자 최소 12명 사망…성탄 휴전 직전 난타전",
- sum:"성탄 휴전(24일) 발효를 앞두고 러시아가 키이우·자포리자 등에 탄도미사일과 드론 공습을 집중해 최소 12명이 숨지고 수십 명이 다쳤습니다. 자포리자 6만 가구가 정전됐고, 우크라이나도 드론으로 크림반도 연결 교량을 타격해 통행이 일시 중단됐습니다."},
+{id:"ukr_russian_strikes_dec23",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/23 19:18",src:"AP · 뉴시스",url:"https://www.newsis.com/view/NISX20261223_0003921892",hot:true,
+ head:"러, 성탄 휴전 직전 탄도미사일 공습 12명 사망…IMF “우크라 부채 지속 불가”",
+ sum:"성탄절 휴전 발효를 하루 앞두고 러시아가 키이우·자포리자 등에 탄도미사일과 드론 공습을 쏟아부어 민간인 최소 12명이 숨지고 전력·난방 공급이 끊겼습니다. 한편 IMF는 장기전 여파로 우크라이나 경제 회복 시점을 2028년으로 늦추며 부채가 ‘지속 불가능한 수준’이라고 경고했습니다."},
 {id:"trump_eisenkot_iran_dec23",cat:"diplo",place:"팜비치 · 미국",lat:26.7056,lng:-80.0364,time:"12/23 17:56",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261223161700079",hot:true,
  head:"트럼프·아이젠코트 “이란 핵 저지 공동 실무그룹 신설”…美 원조 중단 우려",
  sum:"마러라고 첫 정상회담을 마친 가디 아이젠코트 이스라엘 신임 총리가 미국과 이란 핵·화학무기 저지 공동 전략 실무그룹을 신설하기로 했다고 밝혔습니다. 다만 트럼프 대통령이 예고한 2027년 이스라엘 군사원조 조기 중단 가능성에는 강한 우려를 표했습니다."},
-{id:"us_somalia_refugees_dec23",cat:"diplo",place:"워싱턴 · 미국",lat:38.9072,lng:-77.0369,time:"12/23 14:51",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261223118800009",hot:true,
- head:"美 “소말리아 난민 4천명, 2월 15일까지 출국 안하면 강제 추방”",
- sum:"미 국토안보부가 난민 지위를 보유한 소말리아 국적자 전원(4천여 명)에 대해 내년 2월 15일까지 출국하지 않으면 강제 추방하겠다고 밝혔습니다. 시한 내 자진 출국 시 3천 달러와 무료 귀국 항공편을 제공한다고 안내했습니다."},
+{id:"iea_energy_shift_dec23",cat:"econ",place:"워싱턴 · 미국",lat:38.9072,lng:-77.0369,time:"12/23 15:24",src:"FT · 로이터",url:"https://international.astroawani.com/global-news/us-iran-war-triggers-profound-shift-energy-markets-iea-chief-tells-ft",hot:true,
+ head:"IEA 사무총장 “미·이란 전쟁, 에너지 시장 ‘신세계’ 열어…향후 25년 영향”",
+ sum:"파티 비롤 국제에너지기구(IEA) 사무총장은 미·이란 전쟁에 따른 호르무즈 해협 원유·가스 공급 차질이 향후 25년간 에너지 시장을 바꿀 구조적 전환을 촉발했다고 FT에 밝혔습니다. 각국이 비용 부담을 감수하더라도 에너지 안보를 최우선에 두는 흐름이 2027년부터 더욱 뚜렷해질 것이라고 경고했습니다."},
 {id:"mofa_hack_dec23",cat:"tech",place:"서울 · 대한민국",lat:37.5665,lng:126.9780,time:"12/23 16:26",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261223140800504?section=politics%2Fdiplomacy",hot:true,
  head:"외교부 영사안전콜센터 해킹…전·현직 상담관 210명 정보 유출",
  sum:"외교부 영사안전콜센터 SNS 상담시스템이 외부 해킹을 당해 전·현직 상담관 등 약 210명의 성명·아이디·전화번호·이메일이 유출됐습니다. 외교부는 민원인 개인정보는 유출되지 않았으며, 보안 점검을 위해 SNS 상담을 잠정 중단했다고 밝혔습니다."},
