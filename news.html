@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-24 03:17 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-24 06:17 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,6 +423,12 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
+{id:"us_china_truce_ext_dec24",cat:"econ",place:"워싱턴 D.C. · 미국",lat:38.9072,lng:-77.0369,time:"12/24 06:05",src:"CNBC · 연합뉴스",url:"https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",hot:true,
+ head:"美·中, 무역휴전(부산 합의) 6개월 연장 전격 합의…내년 7월 10일까지",
+ sum:"스콧 베선트 미 재무장관과 제이미슨 그리어 USTR 대표가 공동성명을 내고 내년 1월 10일 만료 예정이던 미·중 무역휴전(부산 합의)을 2027년 7월 10일까지 6개월 연장한다고 밝혔습니다. 미 의회의 AI 칩 수출통제 법안(S.6088) 서명 검토와 중국의 희토류 보복 경고 속에 공급망 충격을 일단 피했습니다."},
+{id:"un_caretaker_pollard_dec24",cat:"diplo",place:"뉴욕 · 미국",lat:40.7128,lng:-74.0060,time:"12/24 04:18",src:"AP · 워싱턴포스트",url:"https://www.washingtonpost.com/world/2026/12/23/un-caretaker-secretary-general-pollard-guterres/9a5dccfc-ff05-11f1-80de-af242cb53285_story.html",hot:true,
+ head:"유엔, 캐서린 폴라드 ‘대행 사무총장’ 최종 승인 임박…1월 1일 임기 시작",
+ sum:"유엔 안전보장이사회가 차기 사무총장 인선에 합의하지 못한 가운데, 유엔 총회가 내년 1월 1일부터 조직을 이끌 과도 사무총장 대행으로 캐서린 폴라드 고위 관료를 최종 승인할 예정입니다."},
 {id:"us_pce_gdp_dec23",cat:"econ",place:"워싱턴 D.C. · 미국",lat:38.9072,lng:-77.0369,time:"12/23 23:52",src:"연합뉴스 · BEA",url:"https://www.yna.co.kr/view/AKR20261223183551072",hot:true,
  head:"美 11월 PCE 3.8%·근원 3.4%…3년 만에 최고, 10년물 5.02% 돌파",
  sum:"미국 11월 개인소비지출(PCE) 물가가 전년 대비 3.8%(예상 3.7%), 근원 PCE가 3.4%(예상 3.3%)로 3년 만에 최고치를 기록했습니다. 3분기 GDP 확정치도 연율 4.3%로 견조해 미 10년물 국채금리가 5.02%를 넘어섰고, 연준의 내년 1월 추가 금리 인상 전망이 강해졌습니다."},
@@ -450,15 +456,9 @@ const NEWS = [
 {id:"beirut_gaza_dec23",cat:"conflict",place:"베이루트 · 레바논",lat:33.8938,lng:35.5018,time:"12/23 22:58",src:"AP",url:"https://www.cadillacnews.com/ap/national/ap-news-summary-at-8-58-a-m-est/article_c2156124-53f9-573c-8f39-318e3971d4cf.html",hot:true,
  head:"베이루트 헤즈볼라 시위 격화·가자 공습 3명 사망…중동 긴장 재점화",
  sum:"레바논 수도 베이루트에서 헤즈볼라 지지자들이 도로를 봉쇄하고 대형 크리스마스트리 화재가 발생하는 등 시위가 격화되며 보안군과 충돌했습니다. 같은 날 가자지구 중부 난민촌에서도 이스라엘 공습으로 최소 3명이 사망해 이스라엘군이 경위를 조사 중입니다."},
-{id:"pak_afg_airstrike_dec23",cat:"conflict",place:"카불 · 아프가니스탄",lat:34.5553,lng:69.2075,time:"12/23 17:56",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261223161400104",hot:true,
- head:"아프간 “파키스탄 공습에 12명 사망” vs 파키스탄 “무장단체 19명 사살”",
- sum:"아프간 탈레반 정권은 동부 파크티카주 민가 3채가 파키스탄 공습을 받아 어린이·여성 등 12명이 사망하고 20명이 다쳤다고 주장했습니다. 반면 파키스탄 정부는 무장단체 은신처를 정밀 타격해 지휘관 포함 19명을 사살했다고 맞섰습니다."},
-{id:"rus_nk_monument_dec23",cat:"conflict",place:"쿠르스크 · 러시아",lat:51.7304,lng:36.1926,time:"12/23 17:14",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261223152600704?section=international%2Fall",hot:true,
- head:"러시아, 쿠르스크에 북한군 참전 기념물 제막…김영복·리창호 참석",
- sum:"안드레이 벨로우소프 러시아 국방장관이 22일(현지시간) 쿠르스크에서 우크라이나 전쟁 참전 북한군을 기리는 높이 3m의 양국 군인상 기념물 제막식에 참석했습니다. 북한군 대표로 김영복·리창호 등 고위 지휘관들도 자리해 러·북 ‘혈맹’을 과시했습니다."},
-{id:"trump_eisenkot_iran_dec23",cat:"diplo",place:"팜비치 · 미국",lat:26.7056,lng:-80.0364,time:"12/23 17:56",src:"연합뉴스",url:"https://www.yna.co.kr/view/AKR20261223161700079",hot:true,
- head:"트럼프·아이젠코트 “이란 핵 저지 공동 실무그룹 신설”…美 원조 중단 우려",
- sum:"마러라고 첫 정상회담을 마친 가디 아이젠코트 이스라엘 신임 총리가 미국과 이란 핵·화학무기 저지 공동 전략 실무그룹을 신설하기로 했다고 밝혔습니다. 다만 트럼프 대통령이 예고한 2027년 이스라엘 군사원조 조기 중단 가능성에는 강한 우려를 표했습니다."}
+{id:"pak_afg_airstrike_dec24",cat:"conflict",place:"카불 · 아프가니스탄",lat:34.5553,lng:69.2075,time:"12/24 04:42",src:"AP · NBC",url:"https://www.nbcnews.com/world/afghanistan/pakistan-carries-airstrikes-eastern-afghanistan-causing-multiple-casua-rcna616186",hot:true,
+ head:"유엔 “파키스탄의 아프간 공습으로 민간인 최소 8명 사망·19명 부상”",
+ sum:"아프간 탈레반 정권은 동부 파크티카주 공습으로 12명이 숨졌다고 주장했고 파키스탄은 무장대원 21명 이상 사살을 주장한 가운데, 유엔아프간지원단(UNAMA)이 어린이 포함 민간인 최소 8명 사망·19명 부상을 공식 확인했습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
