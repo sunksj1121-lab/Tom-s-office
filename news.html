@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2026-12-24 14:17 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2026-12-24 15:17 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,9 +423,9 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
-{id:"us_china_truce_ext_dec24",cat:"econ",place:"워싱턴 D.C. · 미국",lat:38.9072,lng:-77.0369,time:"12/24 07:19",src:"CNBC · 연합뉴스",url:"https://www.yna.co.kr/view/AKR20261224007551071",hot:true,
- head:"美·中, 무역휴전(부산 합의) 6개월 연장 합의…연장 조건은 비공개",
- sum:"스콧 베선트 미 재무장관과 제이미슨 그리어 USTR 대표가 내년 1월 10일 만료 예정이던 미·중 무역휴전(부산 합의)을 2027년 7월 10일까지 6개월 연장하기로 합의했다고 발표했습니다. 다만 구체적 연장 조건과 중국 측 공식 입장은 아직 공개되지 않았으며, S.6088(1월 1일 시한) 처리 여부가 변수로 남아 있습니다."},
+{id:"us_china_truce_ext_dec24",cat:"econ",place:"워싱턴 D.C. · 미국",lat:38.9072,lng:-77.0369,time:"12/24 14:29",src:"로이터 · 연합뉴스",url:"https://www.yna.co.kr/view/AKR20261224007552071",hot:true,
+ head:"美·中, 무역휴전 6개월 연장 양측 공식 확인…세부 조건은 비공개",
+ sum:"미국에 이어 중국 상무부와 신화통신도 24일 내년 1월 10일 만료 예정이던 무역휴전(부산 합의)을 2027년 7월 10일까지 6개월 연장하기로 합의했다고 공식 확인했습니다. 다만 반도체 수출통제·희토류 등 구체적 연장 조건은 양측 모두 공개하지 않았고, 트럼프 대통령의 S.6088(1월 1일 시한) 서명 여부가 변수로 남아 있습니다."},
 {id:"un_caretaker_pollard_dec24",cat:"diplo",place:"뉴욕 · 미국",lat:40.7128,lng:-74.0060,time:"12/24 07:11",src:"Straits Times · AP",url:"https://www.straitstimes.com/world/while-you-were-sleeping-5-stories-you-might-have-missed-dec-24-2026",hot:true,
  head:"유엔 총회, 캐서린 폴라드 ‘과도 사무총장 대행’ 박수로 공식 승인",
  sum:"차기 사무총장 인선 교착 속에 유엔 총회가 안전보장이사회 권고를 박수로 채택해 캐서린 폴라드 고위 관료를 내년 2월 말까지 임기의 과도 사무총장 대행으로 공식 선임했습니다. 유엔이 주요 분쟁 중재와 예산난으로 흔들리는 가운데 공백을 메우기 위한 임시 체제입니다."},
@@ -444,21 +444,21 @@ const NEWS = [
 {id:"uae_trump_wlfi_dec24",cat:"econ",place:"아부다비 · UAE",lat:24.4539,lng:54.3773,time:"12/24 03:01",src:"WSJ · 연합뉴스",url:"https://www.yna.co.kr/view/AKR20261224002900072?section=international%2Fall",hot:true,
  head:"UAE 실세, 트럼프家 가상화폐 지분 전량 처분…美 민주 조사 대비 관측",
  sum:"아랍에미리트(UAE) 왕실 실세 타흐눈 국가안보보좌관 측 투자사가 트럼프 대통령 일가·윗코프 특사 일가의 월드리버티파이낸셜 지분 49%(약 5억 달러 투자)를 미국 자선신탁에 전량 기부했습니다. 민주당의 내년 상·하원 장악과 첨단 AI 칩 수출 완화 이해충돌 조사 예고를 앞두고 거리두기에 나선 것으로 풀이됩니다."},
-{id:"hormuz_tankers_dec24",cat:"conflict",place:"호르무즈 해협 · 이란",lat:26.5667,lng:56.2500,time:"12/24 09:00",src:"알자지라 · 연합뉴스",url:"https://www.aljazeera.com/news/liveblog/2026/12/24/iran-war-live-houthi-drones-target-riyadh-four-tankers-ablaze-in-hormuz",hot:true,
- head:"호르무즈 유조선 4척 화재·리야드 겨냥 후티 드론 4기 요격",
- sum:"이란 혁명수비대가 호르무즈 해협에서 유조선 4척이 기뢰에 부딪혀 불이 났다고 주장했고, 이라크 바스라 항구 인근에서도 유조선 3척이 드론 공격을 받았습니다. 사우디 주도 연합군은 리야드 방면으로 날아온 후티 드론 4기를 요격했다고 발표했습니다."},
-{id:"ukr_christmas_truce_dec24",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/24 09:51",src:"AFP · 연합뉴스",url:"https://www.yna.co.kr/view/AKR20261224019300009",hot:true,
- head:"우크라·러, 48시간 성탄 휴전 돌입…양측 “위반 시 보복” 경고",
- sum:"우크라이나와 러시아가 한국시간 24일 오전 6시 1분을 기해 48시간 성탄 휴전에 들어갔습니다. 휴전 직전까지 미사일 공습(최소 20명 사망·ICRC 키이우 사무소 피해)을 주고받았던 양측은 위반 시 즉각 보복하겠다고 경고했고, 트럼프 대통령은 새해·정교회 성탄 휴전까지 이어 종전하길 촉구했습니다."},
+{id:"hormuz_tankers_dec24",cat:"conflict",place:"호르무즈 해협 · 이란",lat:26.5667,lng:56.2500,time:"12/24 14:15",src:"알자지라 · ISNA",url:"https://www.globekoreanews.com/news/live/iran-us/",hot:true,
+ head:"이란 해군 “호르무즈 동쪽 유조선 4척 기뢰 화재”…카타르 공격 규탄",
+ sum:"이란 해군이 호르무즈 해협 동쪽 금지 구역에서 유조선 4척이 기뢰에 부딪혀 화재가 발생했다고 발표했습니다. 카타르는 자국 LNG선 ‘알 샤말’ 공격을 규탄했고 이라크는 테헤란에 조사단을 파견했으며, 사우디 연합군은 리야드행 후티 드론 4기를 요격했습니다."},
+{id:"ukr_christmas_truce_dec24",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"12/24 14:34",src:"알자지라 · 연합뉴스",url:"https://www.yna.co.kr/view/MYH20261224013300038",hot:true,
+ head:"러·우 48시간 성탄 휴전 진행…직전 17~20명 사망, 위반 시 보복 경고",
+ sum:"미국이 중재한 3차례 연휴 휴전 중 첫 번째 48시간 성탄 휴전이 한국시간 24일 오전 6시 1분 발효돼 25일 말까지 이어집니다. 휴전 직전까지 공습과 드론 공격으로 우크라이나에서 17~20명이 숨졌고, 크렘린궁과 젤렌스키 대통령 모두 위반 시 즉각 대응하겠다고 경고했습니다."},
 {id:"finland_shootdown_dec24",cat:"conflict",place:"하부카매키 · 핀란드",lat:63.9500,lng:27.7000,time:"12/24 01:47",src:"BBC · 연합뉴스",url:"https://www.yna.co.kr/view/AKR20261223180551082",hot:true,
  head:"핀란드, 러시아 국경 침범 비행체 격추…2차대전 후 첫 영토 발포",
  sum:"나토 회원국 핀란드 공군이 F/A-18 호넷 전투기로 동쪽 러시아 국경에서 넘어온 정체불명 비행체를 약 30분 추적 끝에 중부 하부카매키 상공에서 격추했습니다. 핀란드 공군사령관은 제2차 세계대전 이후 자국 영토에서 적대적 표적에 발포한 첫 사례로 보인다고 밝혔습니다."},
 {id:"oil_drop_iran_dec24",cat:"econ",place:"런던 · 영국",lat:51.5072,lng:-0.1276,time:"12/24 05:49",src:"KBS · ICE",url:"https://news.kbs.co.kr/news/pc/view/view.do?ncd=8747020",hot:true,
  head:"국제유가 3%대 급락…트럼프 “당장 이란 공격 계획 없다”",
  sum:"도널드 트럼프 미국 대통령이 아이젠코트 이스라엘 총리와의 회동 뒤 이란 추가 공격에 대해 “당장의 계획은 없다”고 밝히면서 브렌트유가 3.46% 내린 배럴당 90.65달러(6거래일 만에 첫 하락), WTI가 3.62% 내린 81.29달러로 마감했습니다. 달러 강세와 미 원유 재고 증가도 하락 압력을 키웠습니다."},
-{id:"pak_afg_airstrike_dec24",cat:"conflict",place:"카불 · 아프가니스탄",lat:34.5553,lng:69.2075,time:"12/24 04:42",src:"AP · NBC",url:"https://www.nbcnews.com/world/afghanistan/pakistan-carries-airstrikes-eastern-afghanistan-causing-multiple-casua-rcna616186",hot:true,
- head:"유엔 “파키스탄의 아프간 공습으로 민간인 최소 8명 사망·19명 부상”",
- sum:"아프간 탈레반 정권은 동부 파크티카주 공습으로 12명이 숨졌다고 주장했고 파키스탄은 무장대원 21명 이상 사살을 주장한 가운데, 유엔아프간지원단(UNAMA)이 어린이 포함 민간인 최소 8명 사망·19명 부상을 공식 확인했습니다."}
+{id:"seoul_us_fm_nk_dec24",cat:"diplo",place:"서울 · 대한민국",lat:37.5665,lng:126.9780,time:"12/24 12:23",src:"연합뉴스",url:"https://www.yna.co.kr/view/MYH20261224010700038",hot:true,
+ head:"한·미 외교장관 첫 통화·내달 방미…北 “日 안보문서 개정에 대응”",
+ sum:"임웅순 외교부 장관과 마코 루비오 미 국무장관이 취임 후 첫 전화 통화를 갖고 내년 1월 워싱턴에서 한미 정상회담 공동설명자료(JFS) 이행과 무역·북핵 문제를 심도 있게 논의하기로 했습니다. 같은 날 북한 외무성은 일본의 3대 안보문서 개정을 비난하며 대응 조치를 경고했습니다."}
 ];
 
 const CATNAME = {diplo:"외교·정치", conflict:"분쟁·군사", econ:"경제·금융", tech:"기술·보안", sec:"안보"};
