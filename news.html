@@ -411,7 +411,7 @@ footer .row2{margin-top:5px}
 
   <footer>
       <div class="brand">🌍 WORLD NEWS MAP · TOM DESK</div>
-      <div>마지막 업데이트 <span id="ts">2027-01-02 07:56 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
+      <div>마지막 업데이트 <span id="ts">2027-01-02 10:56 KST</span> · 출처: 연합뉴스 · BBC · AP · 가디언 · 로이터</div>
       <div class="row2">지도 타일 © Esri — Esri, DeLorme, NAVTEQ · 경계 표기는 원자료 기준입니다.</div>
       <div class="row2"><a href="./index.html">← Tom’s Office 대시보드로</a></div>
     </footer>
@@ -423,9 +423,9 @@ footer .row2{margin-top:5px}
    뉴스 데이터 — 항목당 한 줄. 자동 갱신 시 이 배열만 고칩니다.
    ============================================================ */
 const NEWS = [
-{id:"us_israel_iran_talks_dec30",cat:"conflict",place:"신시내티 · 미국",lat:39.1031,lng:-84.5120,time:"12/31 13:11",src:"NYT · Indian Express",url:"https://indianexpress.com/article/world/cuba-crisis-us-iran-live-updates-trump-strait-of-hormuz-iran-attack-australia-new-zealand-new-year-11027793/",hot:true,
- head:"트럼프, 호르무즈 긴장 속 이란 추가 대규모 공습 검토…밴스·이스라엘 협의",
- sum:"뉴욕타임스(NYT)는 트럼프 대통령이 호르무즈 해협 충돌 격화와 외교 교착 속에서 이란에 대한 추가 대규모 군사 공습 옵션을 검토 중이라고 보도했습니다. JD 밴스 부통령과 니찬 알론 이스라엘 NSC 수장도 신시내티에서 대이란 재개 시나리오를 논의하고 있습니다."},
+{id:"us_israel_iran_talks_dec30",cat:"conflict",place:"예루살렘 · 이스라엘",lat:31.7683,lng:35.2137,time:"01/02 09:22",src:"Al Jazeera · Guardian",url:"https://www.aljazeera.com/news/2027/1/1/explosions-heard-in-tehran-mashhad-and-other-iranian-cities",hot:true,
+ head:"이란, 이스라엘 향해 보복 미사일 발사…예루살렘·텔아비브 전역 공습 경보",
+ sum:"미·이스라엘의 합동 공습 직후 이란군이 “결정적 대응”을 선언하며 이스라엘 본토로 보복 미사일을 발사했습니다. 예루살렘·텔아비브에서 요격 폭발음이 이어졌고, 미 중부사령부(CENTCOM)는 공습이 계속 진행 중이라고 밝혔습니다."},
 {id:"korea_us_chip_curbs_dec31",cat:"tech",place:"서울 · 대한민국",lat:37.5665,lng:126.9780,time:"12/31 09:27",src:"전자신문(ETNews)",url:"https://en.etnews.com/20261231200001",hot:true,
  head:"美 대중 반도체 수출통제법 1/1 자동 발효…삼성·SK 5년 면제, 희토류 보복 변수",
  sum:"트럼프 대통령이 서명·거부권을 행사하지 않아 MATCH Act·AI OVERWATCH Act가 1월 1일 자동 발효됩니다. 삼성·SK하이닉스 중국 기존 공장은 5년 한시 면제되지만 연례 허가와 중국의 희토류·이트륨 보복 가능성이 남았고, 일본·네덜란드 장비 유지보수까지 규제 대상입니다."},
@@ -444,18 +444,18 @@ const NEWS = [
 {id:"riyadh_houthi_debris_dec26",cat:"conflict",place:"리야드 · 사우디아라비아",lat:24.7136,lng:46.6753,time:"01/01 01:18",src:"CNBC · The National",url:"https://www.cnbc.com/2026/12/31/houthi-mine-red-sea-saudi-arabia-iran-war.html",hot:true,
  head:"후티, 홍해 남부 유조선 길목에 부유 기뢰 살포…사우디군 26발 제거",
  sum:"사우디 주도 연합군이 예멘 후티 반군이 홍해 남부 원유 수송 요충지에 부유 기뢰를 무차별 살포하기 시작했으며 현재까지 26발을 탐지·제거했다고 밝혔습니다. 호르무즈 해협 봉쇄 위협으로 사우디가 동서 송유관 우회로로 삼던 홍해마저 위협받으며 리야드 도심 탄도미사일 요격과 겹쳐 해상 물류 리스크가 커지고 있습니다."},
-{id:"hormuz_garc_dec25",cat:"conflict",place:"테헤란 · 이란",lat:35.6892,lng:51.3890,time:"01/02 07:47",src:"AP · The Independent",url:"https://apnews.com/article/iran-us-strikes-explosions-3bc20ac4ffa4604c708d16c3c0dfce1a",hot:true,
- head:"테헤란·마슈하드 연쇄 폭발 보도…영국 대사관 철수·미 공중급유기 이스라엘 도착 직후",
- sum:"이란 국영매체가 수도 테헤란과 북동부 마슈하드 등에서 폭발음을 보도했습니다. 영국 외무부의 주이란 대사관 직원 임시 철수와 미 공중급유기 이스라엘 도착 직후 벌어졌으며, 미·이스라엘의 공식 확인은 아직 나오지 않았습니다."},
+{id:"hormuz_garc_dec25",cat:"conflict",place:"테헤란 · 이란",lat:35.6892,lng:51.3890,time:"01/02 10:51",src:"BBC · AP · NBC",url:"https://www.bbc.com/news/live/cm9wwgg2vnk9t",hot:true,
+ head:"미·이스라엘 대이란 합동 공습 공식 확인…영공 폐쇄, 마슈하드 2명 사망",
+ sum:"트럼프 대통령과 이스라엘군(IDF)이 미사일·공습·드론을 동원한 합동 군사작전(Operation True Alliance)을 공식 확인했습니다. 테헤란·마슈하드·이스파한 등 11개 이상 도시 군사·핵 시설이 타격됐고 미 당국은 모즈타바 하메네이도 표적에 포함됐다고 전했으며, 이란 영공은 오전 8시(현지)까지 폐쇄됐습니다."},
 {id:"ukr_zelensky_trump_dec25",cat:"conflict",place:"키이우 · 우크라이나",lat:50.4501,lng:30.5234,time:"01/02 06:27",src:"NBC News",url:"https://www.nbcnews.com/world/ukraine/russia-ukraine-war-new-year-ceasefire-ends-rcna617335",hot:true,
  head:"새해 48시간 휴전 종료 수 분 만에 우크라이나 전역 미사일 경보 발령",
  sum:"미국 중재로 시작됐던 새해 48시간 휴전이 끝나자마자 우크라이나 전역에 미사일 공습 경보가 다시 울렸다고 NBC 뉴스가 보도했습니다. 휴전 기간에도 양측은 수천 건의 위반과 민간인 피해를 주장하며 맞섰습니다."},
 {id:"taiwan_porcupine_act_dec31",cat:"sec",place:"타이베이 · 대만",lat:25.0330,lng:121.5654,time:"01/02 01:02",src:"LA Times",url:"https://www.latimes.com/world-nation/story/2027-01-01/taiwans-lai-calls-for-peace-with-china-as-xi-urges-reunification",hot:true,
  head:"라이칭더 대만 총통 신년사 “중국과 평화·현상 유지”…시진핑 통일 촉구에 응답",
  sum:"라이칭더 대만 총통이 신년사에서 시진핑 주석의 전날 통일 촉구 발언 직후 양안 평화와 현상 유지를 강조했습니다. 자유·민주·인권에 기반한 삶의 방식은 도발이 아니라며 양안 모두 주민 복지를 우선해야 한다고 밝혔습니다."},
-{id:"cuba_trump_review_dec25",cat:"conflict",place:"아바나 · 쿠바",lat:23.1136,lng:-82.3666,time:"01/01 18:37",src:"TodoAlicante · Republic World",url:"https://www.todoalicante.es/english/pentagon-prepares-contingency-plans-20270101090159-nt.html",hot:true,
- head:"美 국방부, 남부사령부에 쿠바 정권 붕괴 대비 비상계획 검토 지시",
- sum:"미 국방부가 아바나 항구 공습을 지휘한 남부사령부에 쿠바 정권 붕괴 가능성과 관타나모 기지 보복에 대비한 비상계획을 재검토하라고 지시했습니다. 주아바나 미국 대사관은 자국민에게 저자세 유지·출국 검토를 권고한 가운데, 아메리칸·사우스웨스트항공은 1월 2일 아바나 노선 재개를 계획 중입니다."},
+{id:"cuba_trump_review_dec25",cat:"conflict",place:"아바나 · 쿠바",lat:23.1136,lng:-82.3666,time:"01/02 08:38",src:"WSJ · Anadolu",url:"https://aa.com.tr/en/americas/us-positions-military-equipment-for-possible-further-strikes-on-cuba-report/4178371",hot:true,
+ head:"美, 쿠바 2차 공습 대비 공격 자산 배치…동부 영공 비행금지 1/3까지 연장",
+ sum:"월스트리트저널(WSJ)은 대쿠바 협상이 난항을 겪으면서 미국이 추가 공습에 대비해 공격용 군사 장비를 배치 중이라고 보도했습니다. 미 연방항공청(FAA)도 동부 쿠바 일부 영공 비행금지 조치를 현지시간 1월 3일 오후 2시까지 연장했습니다."},
 {id:"dprk_icbm_units_dec31",cat:"sec",place:"평양 · 북한",lat:39.0392,lng:125.7625,time:"01/01 11:47",src:"Al Jazeera · 연합뉴스",url:"https://www.aljazeera.com/news/2027/1/1/kim-jong-un-urges-cuba-to-safeguard-its-sovereignty-following-us-strikes",hot:true,
  head:"김정은, 쿠바 혁명 68주년 축전…“적대 세력 위협 맞서 주권 수호” 촉구",
  sum:"김정은 북한 국무위원장이 쿠바 혁명 68주년을 맞아 디아스카넬 쿠바 대통령에게 서한을 보내 미국의 공습에 맞선 주권·안보 수호를 촉구했다고 조선중앙방송을 인용해 알자지라·연합뉴스가 보도했습니다. 김 위원장은 앞서 최고인민회의 연설에서도 쿠바 공습을 비판하는 한편, 북한의 핵보유국 지위를 존중하면 대미 관계 개선 의향이 있다고 밝혔습니다."}
